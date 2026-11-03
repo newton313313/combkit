@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {"runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
+SKIP_DIRS = {".git", "runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
 SKIP_SUFFIX = {".pyc", ".zip"}
 GENERATED = {".tex", ".pdf", ".aux", ".log", ".mp4", ".png"}      # 只在 examples/ 裡略過（範例產生的檔案）
 

@@ -16,3 +16,6 @@ examples/*.aux
 examples/*.log
 examples/*.mp4
 examples/*.png
+_artcache/
+*.mp4
+dist/

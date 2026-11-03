@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIM = Path(r"C:\mypython\manim")
 TOP = Path("combkit_with_manim")
-SKIP_DIRS = {"runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
+SKIP_DIRS = {".git", "runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
 GENERATED = {".tex", ".pdf", ".aux", ".log", ".mp4", ".png"}
 DOCS = ["環境與交接_ENVIRONMENT.md", "manim使用說明.md", "新計畫起步指南_NEW_PROJECT_GUIDE.md"]
 PINNED = """addict==2.4.0

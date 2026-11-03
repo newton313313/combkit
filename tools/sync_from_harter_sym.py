@@ -30,6 +30,10 @@ FILES = [                                   # (harter_sym 的檔名, combkit 裡
     ("sym_draw.py", ROOT / "combkit" / "draw" / "sym_draw.py"),
 ]
 NOTE = "# 由 combkit/tools/sync_from_harter_sym.py 從 harter_sym 專案的 codes/utils/{name} 複製；請改 harter_sym 那份再同步。\n"
+# 全書演示庫（2026-10-27 起）：harter_sym 的 codes/demos/ 整包複製成 combkit/harter_demos/（core.load 在這裡會取 combkit.sym_xxx）
+DEMOS_SRC = SRC.parent / "demos"
+DEMOS_DST = ROOT / "combkit" / "harter_demos"
+NOTE_D = "# 由 combkit/tools/sync_from_harter_sym.py 從 harter_sym 專案的 codes/demos/{name} 複製；請改 harter_sym 那份再同步。\n"
 
 
 def main():
@@ -38,6 +42,13 @@ def main():
         assert "from utils" not in text and "import utils" not in text, f"{name} 依賴 harter_sym 的 utils，不能直接複製"
         dst.write_text(NOTE.format(name=name) + text, encoding="utf-8", newline="\n")
         print(f"{name} → {dst.relative_to(ROOT)}")
+    DEMOS_DST.mkdir(exist_ok=True)
+    for f in sorted(DEMOS_SRC.glob("*.py")) + [DEMOS_SRC / "COVERAGE.md"]:
+        text = f.read_text(encoding="utf-8")
+        assert "from utils" not in text and "import utils" not in text, f"demos/{f.name} 依賴 harter_sym 的 utils，不能直接複製"
+        head = NOTE_D.format(name=f.name) if f.suffix == ".py" else ""
+        (DEMOS_DST / f.name).write_text(head + text, encoding="utf-8", newline="\n")
+    print(f"demos/ → {DEMOS_DST.relative_to(ROOT)}（{len(list(DEMOS_SRC.glob('*.py')))} 個 .py＋COVERAGE.md）")
     subprocess.run([sys.executable, str(ROOT / "tools" / "make_api.py")], check=True)
 
 
