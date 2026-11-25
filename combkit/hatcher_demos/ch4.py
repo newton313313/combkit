@@ -2,7 +2,7 @@
 """
 ch4.py —— 第 4 章 Homotopy Theory 的演示（第一批：正文 4.0–4.3 的 66 個；第二批：附加主題 4.A–4.L 的 51 個；共 117 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_homotopy.py（AHt）、codes\\utils\\at_cohomology.py（ACo）、
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_homotopy.py（AHt）、codes\\utils\\at_cohomology.py（ACo）、
   codes\\utils\\at_homology.py（AH）、codes\\utils\\at_pi1.py（AP）、codes\\utils\\at_stable.py（ASt，第二批），
   演示表 notes\\plan_ch04.md §10（第一批）、§15（第二批），數字 notes\\plan_ch04.md §6、§11。第二批接在第一批的習題之後，SECTIONS 多了 4.A–4.L。）
 

@@ -2,7 +2,7 @@
 r"""
 mdraw.py —— milling_dde 的畫圖模組（ManimGL 1.7.2；數學由 utils\dde_core.py（DC）與 utils\milling_core.py（MC）算）
 
-（相對路徑以 C:\mypython\manim\projects\milling_dde\codes\ 為基準。）場景裡記作 MD：
+（相對路徑以 manim\projects\milling_dde\codes\ 為基準。）場景裡記作 MD：
 
     from utils import mdraw as MD
     pl = MD.Plot((0, 10), (-1.5, 1.5), width=6, height=3, x_label="t", y_label="x(t)", x_step=2, y_step=1)

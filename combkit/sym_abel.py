@@ -3,7 +3,7 @@ r"""
 sym_abel.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 2 章
 Basic Theory and Applications of Symmetry Representations（Abelian Symmetry Groups）的數學
 （純 Python＋numpy＋sympy＋scipy，不 import manim；「最小方程」的投影算符借用同資料夾的 sym_mat）。
-書上的式號、筆誤與〔注〕見 ref/md/ch02_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+書上的式號、筆誤與〔注〕見 ref/md/ch02_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 精確值用 sympy（Rational、sqrt、I、單位根 ε = e^{2πi/n} 展成 cos + i sin）；浮點用 numpy。f-string 不能直接 :.4f 一個 sympy 數或

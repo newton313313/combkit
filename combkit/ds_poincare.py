@@ -2,7 +2,7 @@
 r"""
 ds_poincare.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 9 章 Poincaré Maps and Nonautonomous Systems in the Plane 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用；numba 用來加速，沒有 numba 時同一份程式用純 Python 跑，慢約 100 倍，長計算請靠快取）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch09_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch09_formulas.md（相對於 manim\projects\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭呼叫 orbit／strobe 算好存成陣列（都不到 1 秒），或取 card_values。
 
 一維返回映射（例 9.1–9.3、習題 9.1–9.5）
@@ -409,7 +409,8 @@ def section_area(E, kind="hh"):
     V = (lambda q: hh_V(0.0, q)) if kind == "hh" else (lambda q: toda_V(0.0, q))
     lo, hi = section_q2_range(E, kind)
     q = np.linspace(lo, hi, 4001)
-    return float(np.trapezoid(2 * np.sqrt(np.maximum(2 * (E - V(q)), 0.0)), q))
+    y = 2 * np.sqrt(np.maximum(2 * (E - V(q)), 0.0))
+    return float(np.trapezoid(y, q)) if hasattr(np, "trapezoid") else float(np.trapz(y, q))   # numpy 1.23.5 沒有 trapezoid
 
 
 def _uniform_starts(E, n, kind, seed):

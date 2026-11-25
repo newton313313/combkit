@@ -2,7 +2,7 @@
 """
 ch2.py —— 第 2 章 Homology（含 2.A、2.B、2.C）的演示（59 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_homology.py（AH）、codes\\utils\\at_pi1.py（AP）、
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_homology.py（AH）、codes\\utils\\at_pi1.py（AP）、
   codes\\utils\\at_cells.py（AC），演示表 notes\\plan_ch02.md §10，中文術語 notes\\plan_ch02.md §0（同構寫 ≅，「同胚」一律寫文字）。）
 
 2.0（2）toy_holes、boundary_formula

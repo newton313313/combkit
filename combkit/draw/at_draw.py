@@ -2,7 +2,7 @@
 """
 at_draw.py —— Hatcher《Algebraic Topology》系列的 ManimGL 畫圖元件（第 0 章建立；之後各章擴充）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。場景照 notes\\plan_book.md §6 的骨架 import：
+（相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。場景照 notes\\plan_book.md §6 的骨架 import：
   本模組記作 AD，數學模組 utils/at_cells.py 記作 AC；這裡的幾何都用 AC 的參數式，畫面上的數字由 AC 算。）
 這台的 wgpu 渲染器碰到 Surface、Sphere、TrueDot、GlowDot、frame.reorient 會 GPU validation error：
 3D 一律用 combkit 的 View3D 投影成 2D 線框（前面實線、後面淡線：法向量朝觀眾的算前面）。

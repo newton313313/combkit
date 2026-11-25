@@ -2,17 +2,17 @@
 
 整理日期：2026-10-09，最後更新 2026-10-13。本文件說明這台電腦上 manim 動畫工作的**環境、依賴、檔案結構與注意事項**。
 各專案的內容細節請看各自的說明（見第 4 節）。
-本文件的正本在 `C:\mypython\manim`；`projects/catalan_portable_105`、`projects/catalan_portable_104`、`projects/catalan_portable_103` 與 `projects/combkit` 裡各有一份副本，
+本文件的正本在 `manim`；`projects/catalan_portable_105`、`projects/catalan_portable_104`、`projects/catalan_portable_103` 與 `projects/combkit` 裡各有一份副本，
 副本裡的路徑仍然指開發機上的位置。
 
-**路徑的寫法：** 本文件中沒有寫磁碟機的相對路徑，一律相對於 `C:\mypython\manim`（本文件所在的資料夾）。
-例如 `projects/combkit` 就是 `C:\mypython\manim\projects\combkit`。
+**路徑的寫法：** 本文件中沒有寫磁碟機的相對路徑，一律相對於 `manim`（本文件所在的資料夾）。
+例如 `projects/combkit` 就是 `manim\projects\combkit`。
 
 ---
 
 ## 1. 一句話總覽
 
-- 用的是 **ManimGL**（3Blue1Brown 版，`manimgl` 指令、`from manimlib import *`）**v1.7.2**，原始碼就在 `C:\mypython\manim`，以**可編輯模式**安裝。
+- 用的是 **ManimGL**（3Blue1Brown 版，`manimgl` 指令、`from manimlib import *`）**v1.7.2**，原始碼就在 `manim`，以**可編輯模式**安裝。
 - **不是** Manim Community（`manim` 指令、`from manim import *`）。網路上大多數教學是社群版，語法不通用。
 - 作業系統：Windows 11 Home，**繁體中文**（系統編碼 cp950）。這一點會影響設定檔與中文字的處理，見第 6 節。
 
@@ -22,12 +22,12 @@
 
 | 項目 | 版本／位置 | 備註 |
 |---|---|---|
-| Python | 3.10.9，Anaconda base：`C:\Users\User\anaconda3\python.exe` | conda 23.3.1、pip 22.3.1 |
-| ManimGL | 1.7.2，git commit **fafa083**（2026-09-09，"Add VideoMobject and Sprite (#2521)"），remote `https://github.com/3b1b/manim.git` | `pip install -e .` 可編輯安裝；`import manimlib` 會載入 `C:\mypython\manim\manimlib` |
+| Python | 3.10.9，Anaconda base：`%USERPROFILE%\anaconda3\python.exe` | conda 23.3.1、pip 22.3.1 |
+| ManimGL | 1.7.2，git commit **fafa083**（2026-09-09，"Add VideoMobject and Sprite (#2521)"），remote `https://github.com/3b1b/manim.git` | `pip install -e .` 可編輯安裝；`import manimlib` 會載入 `manim\manimlib` |
 | 繪圖後端 | `wgpu` 0.31.0、`rendercanvas` 2.7.2、`glfw` 2.10.2 | 這個版本的 ManimGL 已不用 moderngl |
 | 其他主要套件 | numpy 1.23.5、scipy 1.10.0、sympy 1.11.1、Pillow 9.4.0、matplotlib 3.7.0、ManimPango 0.6.1、skia-pathops 0.9.2、svgelements 1.9.6、diskcache 5.6.3、PyYAML 6.0、`av` 17.1.0 | `av` 不在 setup.cfg 裡，要另外由 `requirements.txt` 安裝 |
-| ffmpeg／ffprobe | 4.3.1（conda-forge），`C:\Users\User\anaconda3\Library\bin\` | |
-| LaTeX | MiKTeX 25.12（使用者安裝）：`C:\Users\User\AppData\Local\Programs\MiKTeX\miktex\bin\x64\` | `latex`（pdfTeX 4.23）、`xelatex`（XeTeX 4.16）、`dvisvgm` 3.4.3 |
+| ffmpeg／ffprobe | 4.3.1（conda-forge），`%USERPROFILE%\anaconda3\Library\bin\` | |
+| LaTeX | MiKTeX 25.12（使用者安裝）：`%USERPROFILE%\AppData\Local\Programs\MiKTeX\miktex\bin\x64\` | `latex`（pdfTeX 4.23）、`xelatex`（XeTeX 4.16）、`dvisvgm` 3.4.3 |
 | MiKTeX 額外套件 | **`cm-super`**（必要，否則公式出現 "SVG has no content"）；講義另需 `xeCJK`、`tcolorbox`、`tikz` 等（MiKTeX 第一次用到時會自動安裝） | MiKTeX 會警告「尚未檢查更新」，可忽略 |
 | 中文字型 | 微軟正黑體 `Microsoft JhengHei`（`C:\Windows\Fonts\msjh*.ttc`） | 動畫字幕與講義都用它 |
 | git | 2.44.0.windows.1 | |
@@ -75,7 +75,7 @@
 ## 3. 檔案結構
 
 ```text
-C:\mypython\manim\                      ← ManimGL 原始碼（git：3b1b/manim，master，commit fafa083）
+manim\                      ← ManimGL 原始碼（git：3b1b/manim，master，commit fafa083）
 ├── manimlib\                           ManimGL 本體（可編輯安裝；不要修改）
 ├── example_scenes.py, docs\, ...       官方原始內容
 ├── install.log                         安裝記錄（2026-09-30）

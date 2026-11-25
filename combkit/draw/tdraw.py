@@ -2,7 +2,7 @@
 r"""
 tdraw.py —— tu_dg 的畫圖元件（ManimGL 1.7.2；數學由 utils\dg_core.py 算；由 tu_manifolds 複製，類別都還在，場景代理人看 notes\tdraw_cheatsheet.md 就夠）
 
-（相對路徑以 C:\mypython\manim\projects\tu_dg\codes\ 為基準。）場景裡記作 TD：from utils import tdraw as TD
+（相對路徑以 manim\projects\tu_dg\codes\ 為基準。）場景裡記作 TD：from utils import tdraw as TD
 
     TD.COLORS                                 配色：chart 藍、chart2 橘、transition 紫、form 綠、vector 黃、point 紅、manifold 灰
     TD.eq_tag("Lemma 1.4", mob)               書上的編號／頁碼（灰色小字），放在公式旁；TD.page_tag("p. 26") 右下角
@@ -990,7 +990,7 @@ def check():
     assert len(surface_wire(view, lambda u, v: np.array([u, v, 0.0]), nu=2, nv=3)) == 3 + 4
     assert surface_patch(view, lambda u, v: np.array([u, v, 0.0])).get_width() > 0.5
     assert orient_loop(radius=0.5).get_width() < 1.2
-    from utils import dg_core as DG                      # 新工具：環面線框、K 網格、形變、搬標架
+    from combkit import dg_core as DG                      # 新工具：環面線框、K 網格、形變、搬標架
     T_ = DG.torus(2, 1)
     wv = View3D(theta=-30, phi=65, scale=0.9)
     ws = wire_surface(wv, T_, (-PI, PI), (0, TAU), nu=8, nv=12)
@@ -1119,6 +1119,250 @@ def check():
     print("tdraw：全部驗證通過")
 
 
+# ============================================================================= 第 3 章（§13–§17）共用元件
+# DGScene（say 自動加 say_pad）、HalfPlane（半平面座標框）、球面小工具 sphere_outline／lat_circle／sph_curve／sph_arrow／sph_dot、
+# AngleDial（角度轉盤）、MatGrid（矩陣即時數字）、CommSquare（交換方塊）。用法見 notes\tdraw_cheatsheet.md「第 3 章」。
+from combkit.draw.scene_base import ChuScene  # noqa: E402
+
+
+class DGScene(ChuScene):
+    """第 3 章場景的基底：類別屬性 say_pad（秒）＝每句 wait ≥ 1 的字幕多停多久；場景不要再覆寫 say。
+    連續播放 FullDemo 由 main.py 讀同一個 say_pad。這個類別不能加別的方法（FullDemo 借用 construct 時拿不到）。"""
+    say_pad = 0.0
+
+    def say(self, *parts, wait=0.0, **kw):
+        return ChuScene.say(self, *parts, wait=(wait + self.say_pad if wait >= 1.0 else wait), **kw)
+
+
+class HalfPlane(VGroup):
+    """半平面座標框：視窗 x ∈ xr、y ∈ yr（yr[0] 通常 0），整個框的中心放在畫面點 center、框寬 width（等比例）。
+    .p(x, y) 或 .p((x, y)) → 畫面點；.scale 每單位畫面長；.contains(pt)
+    .curve(pts, color, width)       座標點列 (n,2) → 折線，超出視窗的部分剪掉（VGroup，可能多段）
+    .geodesic(p, q, color, width)   p 到 q 的測地線段；.full_geodesic(d, R, color, width) 整條半圓（R = inf 為垂直線 x = d）
+    .arrow(p, v, color, k, width)   從 p 出發、座標位移 k·v 的箭頭；.dot(p, color, radius)
+    內容：.boundary（y = 0 粗灰線）、.grid（整數格線，淡）、.labels（刻度數字，labels=False 不畫）。"""
+
+    def __init__(self, xr=(-3, 3), yr=(0, 4), center=ORIGIN, width=6.0, step=1.0, labels=True, font_size=20,
+                 grid_color=COLORS["grid"], boundary_color=GREY_B):
+        super().__init__()
+        self.xr, self.yr = (float(xr[0]), float(xr[1])), (float(yr[0]), float(yr[1]))
+        self.scale = float(width) / (self.xr[1] - self.xr[0])
+        self.center = np.asarray(center, float)
+        self.grid, self.labels = VGroup(), VGroup()
+        for gx in np.arange(np.ceil(self.xr[0] / step) * step, self.xr[1] + 1e-9, step):
+            self.grid.add(Line(self.p(gx, self.yr[0]), self.p(gx, self.yr[1])).set_stroke(grid_color, 1.2))
+            if labels:
+                self.labels.add(Text(_fmt(gx), font_size=font_size, color=GREY_B).next_to(self.p(gx, self.yr[0]), DOWN, buff=0.08))
+        for gy in np.arange(np.ceil(self.yr[0] / step) * step, self.yr[1] + 1e-9, step):
+            if gy <= 1e-9:
+                continue
+            self.grid.add(Line(self.p(self.xr[0], gy), self.p(self.xr[1], gy)).set_stroke(grid_color, 1.2))
+            if labels:
+                self.labels.add(Text(_fmt(gy), font_size=font_size, color=GREY_B).next_to(self.p(self.xr[0], gy), LEFT, buff=0.08))
+        self.boundary = Line(self.p(self.xr[0], 0), self.p(self.xr[1], 0)).set_stroke(boundary_color, 4)
+        self.add(self.grid, self.boundary, self.labels)
+
+    def p(self, xx, yy=None):
+        if yy is None:
+            xx, yy = xx[0], xx[1]
+        mid = np.array([(self.xr[0] + self.xr[1]) / 2, (self.yr[0] + self.yr[1]) / 2])
+        return self.center + self.scale * np.array([float(xx) - mid[0], float(yy) - mid[1], 0.0])
+
+    def contains(self, q, pad=1e-9):
+        return self.xr[0] - pad <= q[0] <= self.xr[1] + pad and self.yr[0] - pad <= q[1] <= self.yr[1] + pad
+
+    def curve(self, pts, color=COLORS["chart"], width=3.0, step=0.04):
+        pts = np.asarray(pts, float)
+        dense = [pts[0]]
+        for a, b in zip(pts[:-1], pts[1:]):                      # 加密，讓出界處切得準
+            m = max(1, int(np.ceil(np.linalg.norm(b - a) / step)))
+            dense.extend(a + (b - a) * s for s in np.arange(1, m + 1) / m)
+        out, run = VGroup(), []
+        for q in dense:
+            if self.contains(q):
+                run.append(self.p(q))
+            else:
+                if len(run) > 1:
+                    out.add(VMobject().set_points_as_corners(run).set_stroke(color, width))
+                run = []
+        if len(run) > 1:
+            out.add(VMobject().set_points_as_corners(run).set_stroke(color, width))
+        return out
+
+    def geodesic(self, p, q, color=COLORS["chart"], width=3.0, n=81):
+        from combkit import dg_core as _DG
+        return self.curve(_DG.hp_arc(p, q, n), color, width)
+
+    def full_geodesic(self, d, R, color=COLORS["chart"], width=3.0, n=181):
+        if np.isinf(R):
+            return self.curve([(d, self.yr[0]), (d, self.yr[1])], color, width)
+        a = np.linspace(0, PI, n)
+        return self.curve(np.stack([d + R * np.cos(a), R * np.sin(a)], -1), color, width)
+
+    def arrow(self, p, v, color=COLORS["vector"], k=1.0, width=4.0):
+        a, b = self.p(p), self.p(p[0] + k * v[0], p[1] + k * v[1])
+        return Arrow(a, b, buff=0, stroke_width=width, max_tip_length_to_length_ratio=0.3).set_color(color)
+
+    def dot(self, p, color=COLORS["point"], radius=0.07):
+        return Dot(self.p(p), radius=radius).set_color(color)
+
+
+def sphere_outline(view, radius=1.6, color=GREY_B, width=2.0):
+    """正交投影下球的輪廓圓（畫面半徑 radius·view.scale）。"""
+    return Circle(radius=radius * view.scale).move_to(view.center).set_stroke(color, width)
+
+
+def sph_curve(view, P, radius=1.6, color=COLORS["chart"], width=3.0, back=0.25):
+    """單位球上的點列 P (n,3) 放大 radius 倍再投影（前亮後淡）。"""
+    return projected_curve([radius * np.asarray(q, float) for q in P], view, color=color, width=width, back=back)
+
+
+def lat_circle(view, phi0, radius=1.6, color=COLORS["chart2"], width=3.0, back=0.25, n=121):
+    """餘緯度 φ0（弧度，從北極量）的緯線。"""
+    t = np.linspace(0, TAU, n)
+    P = np.stack([np.sin(phi0) * np.cos(t), np.sin(phi0) * np.sin(t), np.full(n, np.cos(phi0))], -1)
+    return sph_curve(view, P, radius, color, width, back)
+
+
+def sph_arrow(view, p, v, radius=1.6, length=0.6, color=COLORS["vector"], width=4.0, back=0.35):
+    """球面點 p（單位向量）上的切向箭頭：3D 從 radius·p 到 radius·p + length·v；在背面時變淡。"""
+    p, v = np.asarray(p, float), np.asarray(v, float)
+    m = arrow3d(view, radius * p, radius * p + length * v, color=color, width=width)
+    if view.depth(p) < 0:
+        m.set_opacity(back)
+    return m
+
+
+def sph_dot(view, p, radius=1.6, color=COLORS["point"], size=0.07, back=0.35):
+    m = Dot(view.project(radius * np.asarray(p, float)), radius=size).set_color(color)
+    if view.depth(p) < 0:
+        m.set_opacity(back)
+    return m
+
+
+class AngleDial(VGroup):
+    """角度轉盤（§17.2、17.A、14.5–14.6 共用）：圓、參考方向刻度（a = 0 的方向＝畫面 +x）、指針、累加弧、讀數。
+    AngleDial(center, radius=0.8, a0=0.0, label=r"\\zeta", ref_label=r"e_1", color=, places=4)
+    .set_angle(a)：指針轉到 a（弧度、ℝ 中的提升值），弧從 a0 畫到 a（多於一圈時半徑逐圈加大 0.12），讀數＝a。
+    驅動：UpdateFromAlphaFunc(dial, lambda m, al: m.set_angle(a_of(al)))。.needle、.trail、.readout、.ring。"""
+
+    def __init__(self, center=ORIGIN, radius=0.8, a0=0.0, label=r"\zeta", ref_label=r"e_1", color=COLORS["vector"],
+                 places=4, font_size=28):
+        super().__init__()
+        self.c, self.r, self.a0, self.color = np.asarray(center, float), float(radius), float(a0), color
+        self.ring = Circle(radius=self.r).move_to(self.c).set_stroke(GREY_B, 2)
+        ticks = VGroup(*[Line(self.c + 0.88 * self.r * np.array([np.cos(q), np.sin(q), 0]),
+                              self.c + self.r * np.array([np.cos(q), np.sin(q), 0])).set_stroke(GREY_B, 2) for q in np.arange(4) * PI / 2])
+        self.ref = DashedLine(self.c, self.c + 1.25 * self.r * RIGHT).set_stroke(GREY_A, 2)
+        ref_tex = Tex(ref_label, font_size=font_size - 6).set_color(GREY_A).next_to(self.ref, RIGHT, buff=0.06)
+        self.needle = Arrow(self.c, self.c + self.r * RIGHT, buff=0, stroke_width=5, max_tip_length_to_length_ratio=0.25).set_color(color)
+        self.trail = VMobject().set_stroke(color, 3, 0.8)
+        lab = Tex(label + "=", font_size=font_size).set_color(color)
+        self.readout = DecimalNumber(self.a0, num_decimal_places=places, font_size=font_size, include_sign=True).set_color(color)
+        row = VGroup(lab, self.readout).arrange(RIGHT, buff=0.1).next_to(self.ring, DOWN, buff=0.18)
+        self.readout_row = row
+        self.add(self.ring, ticks, self.ref, ref_tex, self.trail, self.needle, row)
+        self.set_angle(self.a0)
+
+    def set_angle(self, a):
+        a = float(a)
+        d = np.array([np.cos(a), np.sin(a), 0.0])
+        self.needle.put_start_and_end_on(self.c, self.c + self.r * d)
+        n = max(2, int(abs(a - self.a0) / 0.05) + 2)
+        qs = np.linspace(self.a0, a, n)
+        rr = 0.45 * self.r + 0.12 * np.abs(qs - self.a0) / TAU
+        pts = [self.c + w * np.array([np.cos(q), np.sin(q), 0.0]) for q, w in zip(qs, rr)]
+        self.trail.set_points_as_corners(pts if abs(a - self.a0) > 1e-6 else [self.c, self.c + 1e-4 * RIGHT])
+        self.readout.set_value(a)
+        return self
+
+
+class MatGrid(VGroup):
+    """矩陣的即時數字顯示（§15.5–15.7）：方括號＋每格一個 DecimalNumber。
+    MatGrid(M, center, cell=(1.15, 0.55), places=3, font_size=30, color=WHITE)；.set_values(M)；.entry(i, j)；.values
+    驅動：UpdateFromAlphaFunc(mg, lambda m, al: m.set_values(DG.Ad(DG.expm(al * A), B)))。"""
+
+    def __init__(self, M, center=ORIGIN, cell=(1.15, 0.55), places=3, font_size=30, color=WHITE):
+        super().__init__()
+        M = np.asarray(M, float)
+        self.nr, self.nc = M.shape
+        c = np.asarray(center, float)
+        self.cells = VGroup()
+        self._e = {}
+        for i in range(self.nr):
+            for j in range(self.nc):
+                d = DecimalNumber(M[i, j], num_decimal_places=places, font_size=font_size, include_sign=False).set_color(color)
+                d.move_to(c + np.array([(j - (self.nc - 1) / 2) * cell[0], ((self.nr - 1) / 2 - i) * cell[1], 0.0]))
+                self._e[i, j] = d
+                self.cells.add(d)
+        w, h = self.nc * cell[0] + 0.1, self.nr * cell[1] + 0.1
+        x0, x1, y0, y1 = c[0] - w / 2, c[0] + w / 2, c[1] - h / 2, c[1] + h / 2
+        k = 0.15
+        lb = VMobject().set_points_as_corners([[x0 + k, y1, 0], [x0, y1, 0], [x0, y0, 0], [x0 + k, y0, 0]]).set_stroke(GREY_A, 2.5)
+        rb = VMobject().set_points_as_corners([[x1 - k, y1, 0], [x1, y1, 0], [x1, y0, 0], [x1 - k, y0, 0]]).set_stroke(GREY_A, 2.5)
+        self.brackets = VGroup(lb, rb)
+        self.values = M.copy()
+        self.add(self.brackets, self.cells)
+
+    def set_values(self, M):
+        M = np.asarray(M, float)
+        for (i, j), d in self._e.items():
+            d.set_value(M[i, j] if abs(M[i, j]) > 5e-10 else 0.0)
+        self.values = M.copy()
+        return self
+
+    def entry(self, i, j):
+        return self._e[i, j]
+
+
+class CommSquare(CDGrid):
+    """交換方塊（§15.6、15.9）：tl → tr（上，top）、bl → br（下，bottom）、tl ↓ bl（左，left）、tr ↓ br（右，right）。
+    CommSquare(tl, tr, bl, br, top, bottom, left, right, center, dx=3.2, dy=2.0)；.node(r, c)、.h(r, 0)、.v(0, c)、.tag_h、.tag_v 同 CDGrid。
+    左邊箭頭的字放在箭頭左側。"""
+
+    def __init__(self, tl, tr, bl, br, top=None, bottom=None, left=None, right=None, center=ORIGIN, dx=3.2, dy=2.0,
+                 font_size=32, label_size=26, color=GREY_A):
+        hl = {k: s for k, s in (((0, 0), top), ((1, 0), bottom)) if s}
+        vl = {k: s for k, s in (((0, 0), left), ((0, 1), right)) if s}
+        super().__init__([[tl, tr], [bl, br]], dx=dx, dy=dy, center=center, font_size=font_size, h_labels=hl, v_labels=vl,
+                         v_up=False, label_size=label_size, color=color)
+        if left:
+            self.tag_v(0, 0).next_to(self.v(0, 0), LEFT, buff=0.07)
+        if bottom:
+            self.tag_h(1, 0).next_to(self.h(1, 0), DOWN, buff=0.07)
+
+
+def check_ch3():
+    from combkit import dg_core as _DG
+    hpw = HalfPlane((-3, 3), (0, 4), center=(-3.2, 0, 0), width=6)
+    assert np.allclose(hpw.p(-3, 0), [-6.2, -2, 0]) and np.allclose(hpw.p(3, 4), [-0.2, 2, 0]) and abs(hpw.scale - 1) < 1e-12
+    g = hpw.full_geodesic(0.5, np.sqrt(1.25))
+    assert len(g) == 1 and abs(g[0].get_top()[1] - hpw.p(0, np.sqrt(1.25))[1]) < 0.02
+    assert len(hpw.full_geodesic(5.0, 3.0)) == 1 and len(hpw.curve([(0, 1), (0, 5), (1, 5), (1, 1)])) == 2      # 出界剪成兩段
+    seg = hpw.geodesic((0, 1), (1, 1))
+    assert seg[0].get_top()[1] > hpw.p(0, 1.1)[1]
+    assert len(HalfPlane(labels=False).labels) == 0
+    v3 = View3D(theta=-30, phi=65, scale=1.0, center=(-3.2, 0, 0))
+    assert abs(sphere_outline(v3, 1.6).get_width() - 3.2) < 0.02
+    assert lat_circle(v3, PI / 3).get_width() > 2.0 and len(sph_curve(v3, _DG.great_arc((1, 0, 0), (0, 0, 1)))) >= 1
+    assert isinstance(sph_arrow(v3, (0, 0, 1), (1, 0, 0)), Arrow)
+    assert sph_dot(v3, (0, 0, -1)).get_fill_opacity() < 0.5 < sph_dot(v3, (0, 0, 1)).get_fill_opacity()
+    dl = AngleDial(center=(4, 2, 0))
+    dl.set_angle(PI / 2)
+    assert np.allclose(dl.needle.get_end(), [4, 2.8, 0], atol=0.02) and abs(dl.readout.get_value() - PI / 2) < 1e-9
+    dl.set_angle(3 * PI)
+    assert np.allclose(dl.needle.get_end(), [3.2, 2, 0], atol=0.02) and dl.trail.get_width() > 0.8
+    mg = MatGrid(np.eye(2), center=(3, -1, 0))
+    mg.set_values([[0.5, -0.25], [1, -0.5]])
+    assert abs(mg.entry(0, 1).get_value() + 0.25) < 1e-9 and mg.get_width() > 2.0 and mg.entry(1, 0).get_center()[1] < mg.entry(0, 0).get_center()[1]
+    cs = CommSquare(r"\mathfrak{gl}(2)", r"\mathbb R", r"GL(2)", r"\mathbb R^\times", r"\operatorname{tr}", r"\det", r"\exp", r"\exp")
+    assert cs.v(0, 0).get_end()[1] < cs.v(0, 0).get_start()[1] and cs.tag_v(0, 0).get_center()[0] < cs.v(0, 0).get_center()[0]
+    assert cs.tag_h(1, 0).get_center()[1] < cs.h(1, 0).get_center()[1]
+    assert DGScene.say_pad == 0.0 and "say" in DGScene.__dict__
+    print("tdraw 第 3 章：元件驗證通過")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     check()
+    check_ch3()

@@ -2,7 +2,7 @@
 """
 at_cells.py —— Hatcher《Algebraic Topology》第 0 章的數學（純 Python＋numpy，不 import manim）
 
-（本檔的相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。）
+（本檔的相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。）
     python utils/at_cells.py            自我測試 check()（約 1 秒），最後印出「at_cells：…全部驗證通過」
     python utils/at_cells.py --summary  另外印出 A001–A008 畫面上的每一個數字（screen_numbers()）
 場景、講義（notes\\ch0\\make_figs.py）、演示庫（codes\\demos\\ch0.py）的數字都從這裡取；每個數字在 check() 裡用兩種獨立的算法核對。

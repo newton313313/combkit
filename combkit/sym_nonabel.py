@@ -3,7 +3,7 @@ r"""
 sym_nonabel.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 3 章
 Basic Theory and Applications of Symmetry Representations（Non-Abelian Symmetry Groups）的數學
 （純 Python＋numpy＋sympy＋scipy，不 import manim；借用同資料夾的 sym_abel（平面波轉子、單擺環、外積）與 sym_mat）。
-書上的式號、筆誤與〔注〕見 ref/md/ch03_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+書上的式號、筆誤與〔注〕見 ref/md/ch03_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 群乘積 ab = 先 b 後 a（書 p. 152）；乘法表 table[a, b] = ab（列 a、行 b）。精確值用 sympy；卡片上的小數一律 f"{float(x):.4f}"

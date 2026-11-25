@@ -2,7 +2,7 @@
 r"""
 ch5.py —— 第 5 章 Representations of Continuous Rotation Groups and Applications 的演示（34 個）
 
-（相對路徑以 C:\mypython\manim\projects\harter_sym\ 為基準；數學模組 codes\utils\sym_rot.py，式子與筆誤見 ref\md\ch05_formulas.md，
+（相對路徑以 manim\projects\harter_sym\ 為基準；數學模組 codes\utils\sym_rot.py，式子與筆誤見 ref\md\ch05_formulas.md，
  場景卡見 notes\plan_ch05.md §6。角度一律用度（球諧的 θ, φ 代入時用弧度）；ħ = 1。）
 
 orthogonal_groups_o3_o2           —— §5.1  —— O3：det = ±1、反演 I、i_z = 繞 z 180°；O2 的轉動與鏡射；O_n 的參數個數 n(n−1)/2

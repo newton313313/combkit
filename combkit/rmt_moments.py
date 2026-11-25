@@ -12,7 +12,7 @@ rmt_moments.py —— 隨機矩陣的動差與卡塔蘭數（純 Python，不需
     GUE  H Hermite 矩陣，E[H_ab H_cd] = δ_ad δ_bc / N               （|H_ab|^2 的期望 1/N）
 多項式表示成 {N 的冪次: 係數}，例如 GOE k=2 是 {1: 2, 0: 5, -1: 5}，即 E Tr J^4 = 2N + 5 + 5/N。
 
-來源：spglass 專案（C:\\mypython\\spglass）先修講義的練習解答（notes/prerequisite_solutions.pdf，練習 3(a) 與附錄）。
+來源：spglass 專案（manim\\..\\spglass）先修講義的練習解答（notes/prerequisite_solutions.pdf，練習 3(a) 與附錄）。
 """
 from __future__ import annotations
 

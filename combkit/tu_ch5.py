@@ -2,7 +2,7 @@
 r"""
 tu_ch5.py —— Tu《An Introduction to Manifolds》第 5 章（§17–§20）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TF：from utils import tu_ch5 as TF
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TF：from utils import tu_ch5 as TF
 慣例同書：楔積是 shuffle 和（行列式慣例，無階乘因子）、d 的全域公式無 ½、ι 塞第一格。
 
 符號形式（一個形式是 dict {遞增指標 tuple: sympy 式}，座標是 sympy 符號的 list；0 是 x，1 是 y…）

@@ -2,7 +2,7 @@
 r"""
 tu_ch6.py —— Tu《An Introduction to Manifolds》第 6 章（§21–§23）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TI：from utils import tu_ch6 as TI
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TI：from utils import tu_ch6 as TI
 形式運算沿用 tu_ch5（TF）。慣例同書：ℍⁿ = {xⁿ ≥ 0}；邊界定向 ι_X ω，X 外向（外向排第一）；基底當行，[u] = [v]A。
 
 §21 定向

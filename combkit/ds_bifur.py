@@ -2,7 +2,7 @@
 r"""
 ds_bifur.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 7 章 Bifurcation Theory 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch07_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch07_formulas.md（相對於 manim\projects\lynch_ds）。
 
 模型物件（ds_species.Model：m.f、m.fs、m.jac、m.eqs、m.box、m.tex（兩行 LaTeX）、m.labels、m.kind(name)；積分一律 DH.safe_orbit(m, z0, t_end, n=…)）
     saddle_node(mu)        式 (7.2)  ẋ = μ − x²、ẏ = −y；eqs：μ > 0 有 A(√μ, 0)、B(−√μ, 0)；μ = 0 有 O；μ < 0 空

@@ -10,7 +10,7 @@ import ast
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\mypython\manim\projects")
+ROOT = Path(__file__).resolve().parents[2]
 UTILS = ROOT / "catalan930" / "codes" / "utils"
 FIGS = ROOT / "catalan930" / "notes" / "make_catalan_figs.py"
 DST = Path(__file__).resolve().parents[1]

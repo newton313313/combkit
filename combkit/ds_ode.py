@@ -2,7 +2,7 @@
 r"""
 ds_ode.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 2 章 Differential Equations 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch02_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch02_formulas.md（相對於 manim\projects\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭算好存成陣列，或取 card_values。全部函式都不到 0.1 秒（memristor、ex8_true 不到 0.5 秒）。
 
 工具

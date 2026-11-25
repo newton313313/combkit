@@ -2,7 +2,7 @@
 r"""
 ds_species.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 4 章 Interacting Species 的數學
 （純 Python＋numpy，不 import manim；分類用同資料夾的 ds_core.classify。scipy 只在 check() 裡當獨立的第二種算法）。
-式子、頁碼、參數的來源與書上的錯誤見 ref\md\ch04_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數的來源與書上的錯誤見 ref\md\ch04_formulas.md（相對於 manim\projects\lynch_ds）。
 
 模型物件 Model（每個例子一個）
     m.key "4.1a" 之類；m.zh 中文短名；m.page 書頁；m.tex 兩行 LaTeX（已避開 \! \; \:）；m.labels 軸名 ("x","y") 或 ("S","I")

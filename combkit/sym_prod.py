@@ -3,7 +3,7 @@ r"""
 sym_prod.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 6 章
 Theory and Applications of Symmetry Representation Products 的數學（純 Python＋numpy＋sympy＋scipy，不 import manim；
 有限群工具借用同資料夾的 sym_nonabel（FiniteGroup、C3V、QUAT、rot2/refl2/rot3）、sym_oct（O、O_h、T、irreps 與子群鏈、六井、XF6）、
-sym_rot（O3 ↓ O、χ^j），不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch06_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+sym_rot（O3 ↓ O、χ^j），不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch06_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 群乘積 ab = 先 b 後 a；ħ = 1；卡片上的小數一律 f"{float(x):.4f}"（Fraction、sympy 數要 float()）。精確的表用 exact(x)／exact_mat(M)

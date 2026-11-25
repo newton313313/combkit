@@ -2,7 +2,7 @@
 """
 ch1.py —— 第 1 章 The Fundamental Group（含 1.A、1.B）的演示（44 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_pi1.py（AP）與 codes\\utils\\at_cells.py（AC），
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_pi1.py（AP）與 codes\\utils\\at_cells.py（AC），
   式子與書頁 ref\\md\\ch1_formulas.md，演示表 notes\\plan_ch01.md §10，中文術語 notes\\plan_ch01.md §0（「同胚」一律寫文字，同構寫 ≅）。）
 
 1.0（3）linking_numbers、borromean_word、hopf_vs_unlinked

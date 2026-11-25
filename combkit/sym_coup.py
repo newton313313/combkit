@@ -4,7 +4,7 @@ sym_coup.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy�
 Theory and Application of Symmetry Representation Products (Continuous Rotation Groups) 的數學
 （純 Python＋numpy＋sympy＋scipy，不 import manim；J 矩陣、𝒟^j、球諧、SF6 能階用同資料夾的 sym_rot，O 群、誘導表示用 sym_oct，
 ±√(p/q) 的精確化用 sym_prod，不重寫；sympy.physics.wigner 只當獨立核對）。書上的式號、筆誤與〔注〕見 ref/md/ch07_formulas.md
-（相對於 C:\mypython\manim\projects\harter_sym）。
+（相對於 manim\projects\harter_sym）。
 
 約定
   * ħ = 1；j、m 可為半整數（int、Fraction、sympy Rational 或 "3/2" 都可以；內部用 sympy Rational）。基底 m = j, j−1, …, −j（列＝行同序）。

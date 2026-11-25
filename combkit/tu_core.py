@@ -2,7 +2,7 @@
 r"""
 tu_core.py —— Tu《An Introduction to Manifolds》第 1、2 章（§1–§7）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TU：from utils import tu_core as TU
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TU：from utils import tu_core as TU
 
 §1 光滑函數
     flat(x)                       f(x) = e^{-1/x}（x > 0）、0（x ≤ 0）：C^∞ 但在 0 不解析〔書 Example 1.3〕

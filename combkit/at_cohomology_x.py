@@ -2,7 +2,7 @@
 """
 at_cohomology_x.py —— Hatcher《Algebraic Topology》第 3 章附加主題 3.A–3.H 的數學（純 Python＋numpy＋sympy，不 import manim）
 
-（本檔的相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。）
+（本檔的相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。）
     python utils/at_cohomology_x.py            自我測試 check()，最後印出「at_cohomology_x：…全部驗證通過（x 秒）」
     python utils/at_cohomology_x.py --summary  另外印出 A315–A328 畫面上的每一個數字（screen_numbers()）
 場景（記作 ACx）、講義（notes\\ch3x\\make_figs.py）、演示庫（codes\\demos\\ch3.py 的 3.A–3.H）的數字都從這裡取；每個數字在 check() 裡用兩種獨立的算法核對。

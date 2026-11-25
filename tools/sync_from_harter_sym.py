@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\harter_sym\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "harter_sym" / "codes" / "utils"
 FILES = [                                   # (harter_sym 的檔名, combkit 裡的位置)
     ("sym_mat.py", ROOT / "combkit" / "sym_mat.py"),
     ("sym_abel.py", ROOT / "combkit" / "sym_abel.py"),

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\milling_dde\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "milling_dde" / "codes" / "utils"
 NOTE = "# 由 combkit/tools/sync_from_milling_dde.py 從 milling_dde 專案的 codes/{rel} 複製；請改 milling_dde 那份再同步。\n"
 TOP_LEVEL_UTILS = re.compile(r"^(from utils\b|import utils\b)", re.M)
 FILES = [("dde_core.py", ROOT / "combkit" / "dde_core.py"),

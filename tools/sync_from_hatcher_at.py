@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\hatcher_at\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "hatcher_at" / "codes" / "utils"
 DEMOS_SRC = SRC.parent / "demos"
 DEMOS_DST = ROOT / "combkit" / "hatcher_demos"
 NOTE = "# 由 combkit/tools/sync_from_hatcher_at.py 從 hatcher_at 專案的 codes/{rel} 複製；請改 hatcher_at 那份再同步。\n"

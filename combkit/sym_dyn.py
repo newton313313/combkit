@@ -3,7 +3,7 @@ r"""
 sym_dyn.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 8 章
 Symmetry Analysis for Semiclassical and Quantum Mechanics: Dynamics with High Quanta 的數學
 （純 Python＋numpy＋sympy＋scipy，不 import manim；J 矩陣、𝒟^j 用同資料夾的 sym_rot，自旋向量、曲柄向量、轉子能階用 sym_coup，
-不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch08_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch08_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 諧振子一律 ħ = μ = ω = 1（書上 §8.3 也取 ω = 1）：a = (x + ip)/√2、a† = (x − ip)/√2（(8.2.3)），x = (a + a†)/√2、p = i(a† − a)/√2；

@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\freed_cs\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "freed_cs" / "codes" / "utils"
 NOTE = "# 由 combkit/tools/sync_from_freed_cs.py 從 freed_cs 專案的 codes/{rel} 複製；請改 freed_cs 那份再同步。\n"
 TOP_LEVEL_UTILS = re.compile(r"^(from utils\b|import utils\b)", re.M)
 FILES = [("cs_core.py", ROOT / "combkit" / "cs_core.py"),

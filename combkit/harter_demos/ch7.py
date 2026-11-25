@@ -3,7 +3,7 @@ r"""
 ch7.py —— 第 7 章 R3 and U2 Coupling, Rotors and Oscillators（書上 Ch. 7：Theory and Application of Symmetry
 Representation Products, Continuous Rotation Groups）的演示（30 個）
 
-（相對路徑以 C:\mypython\manim\projects\harter_sym\codes\ 為基準；數學取自 utils/sym_coup.py（SC）、utils/sym_rot.py（RT）、
+（相對路徑以 manim\projects\harter_sym\codes\ 為基準；數學取自 utils/sym_coup.py（SC）、utils/sym_rot.py（RT）、
 utils/sym_oct.py（SO）；書上的筆誤照 ref/md/ch07_formulas.md 用更正後的式子，另在說明裡註明。）
 
 hyperfine_coupled_states —— §7.1A —— ½⊗½ = 1⊕0：降算子、Racah、sympy 三種 CG 表；aJ^p·J^e 的三重態 +a/4、單重態 −3a/4

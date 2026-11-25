@@ -2,10 +2,10 @@
 
 從 catalan930 專案（卡塔蘭數、Chu 的廣義卡塔蘭數、MIT 18.212、Fulton《Young Tableaux》的演示）整理出來的程式，
 可以直接拿到別的計畫用；1.6.0 起也收了 spglass（SK 自旋玻璃）專案的隨機矩陣組合。版本 1.10.1（2026-10-16）。
-整台電腦的 ManimGL 環境、依賴與檔案結構，見同資料夾的 `環境與交接_ENVIRONMENT.md`（副本；正本在 `C:\mypython\manim`）。
+整台電腦的 ManimGL 環境、依賴與檔案結構，見同資料夾的 `環境與交接_ENVIRONMENT.md`（副本；正本在 `manim`）。
 
-**路徑的寫法：** 本文件裡的相對路徑都相對於本文件所在的資料夾 `C:\mypython\manim\projects\combkit`
-（例如 `examples/ex01_dyck_paths.py` 就是 `C:\mypython\manim\projects\combkit\examples\ex01_dyck_paths.py`）。
+**路徑的寫法：** 本文件裡的相對路徑都相對於本文件所在的資料夾 `manim\projects\combkit`
+（例如 `examples/ex01_dyck_paths.py` 就是 `manim\projects\combkit\examples\ex01_dyck_paths.py`）。
 
 ---
 
@@ -38,6 +38,8 @@
 
 ## 2. 需求與使用方式
 
+**全部的調色盤**（名稱、底色、字色、主色、來自哪個模組、用在哪些作品）整理在 `PALETTES.md`；色票總表 `PALETTES.png`；同樣的資料給非 manim 程式用：`data/palettes.json`。其他計畫要配色，從這三個檔案挑。
+
 | 部分 | 需要 |
 |---|---|
 | `combkit.counting`、`combkit.tableaux`、`combkit.rep_data`、`combkit.raney`、`combkit.raney_examples`、`combkit.schubert`、`combkit.fulton_appendix`、`combkit.rmt_moments`、`combkit.tikz`、`combkit.tikz_trees` | 只要 Python 3.10 以上，不需要其他套件 |
@@ -47,12 +49,12 @@
 
 - **A. 不安裝**：把整個 `combkit` 資料夾放在任何地方，在程式開頭加
   ```python
-  import sys; sys.path.insert(0, r"C:\mypython\manim\projects\combkit")
+  import sys; sys.path.insert(0, r"manim\projects\combkit")
   ```
   （`examples/` 裡的範例就是這樣寫的。）
 - **B. 安裝成套件**（可編輯模式，之後改程式不用重裝）：
   ```bash
-  python -m pip install -e C:/mypython/manim/projects/combkit
+  python -m pip install -e manim/projects/combkit
   ```
   `pyproject.toml` 刻意**沒有**列出 ManimGL，所以 pip 不會去換掉你固定版本的 ManimGL。
 
@@ -78,6 +80,7 @@
 | 1/N 的多項式（隨機矩陣動差） | `{N 的冪次: 係數}` | GOE 的 E Tr J⁴ = 2N + 5 + 5/N 寫成 `{1: 2, 0: 5, -1: 5}` |
 | 閉路徑 | 頂點序列（list），頂點按第一次到訪編號、從 0 起算 | `[0,1,0,2,3,2,0]` |
 | 根／左／右 | 字串 `'root'`、`'left'`、`'right'`，畫圖時對應橘／青／粉紅（TikZ：`cTop`／`cLeft`／`cRight`） | `dyck_parts(t)` |
+| 方格上的方向（Gillis 轉彎走路） | 索引 0–3 ＝ 東、北、西、南（逆時針）；右轉＝索引 −1、左轉＝+1；論文的 C1–C4（東、西、北、南）＝ `PAPER = [0, 2, 1, 3]` | `gillis_turn.turn_path(0.5, 60)` |
 
 ---
 
@@ -141,7 +144,7 @@ G. N. Raney, *Functional composition patterns and power series reversion* (1960)
 
 ### 4.2d `combkit.rmt_moments`（純 Python）
 
-高斯變數數「所有配對」，大隨機矩陣的特徵值數「不交叉配對」——spglass 專案（`C:\mypython\spglass`）先修講義練習解答的組合部分。
+高斯變數數「所有配對」，大隨機矩陣的特徵值數「不交叉配對」——spglass 專案（`manim\..\spglass`）先修講義練習解答的組合部分。
 - 配對：`double_factorial_odd(k)`（$(2k-1)!!$）、`pairing_counts(k)` → (全部配對數, 不交叉配對數)
 - 有限 $N$ 的精確動差（Wick 配對＋數獨立指標）：`goe_moment_poly(k)`、`gue_moment_poly(k)`（Harer–Zagier）、`normalized_moment(poly, N)`（精確 `Fraction`）。
   約定：GOE 非對角方差 $1/N$、對角 $2/N$；GUE $\mathbb{E}|H_{ab}|^2=1/N$。例：GOE $\frac1N\mathbb{E}\,\mathrm{Tr}\, J^4=2+\frac5N+\frac5{N^2}$、$\frac1N\mathbb{E}\,\mathrm{Tr}\, J^6=5+\frac{22}N+\frac{52}{N^2}+\frac{41}{N^3}$
@@ -183,7 +186,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2g `combkit.walk1d`（純 Python）
 
 一維簡單隨機漫步（步長 1、左右各 1/2），J. Rudnick & G. Gaspari《Elements of the Random Walk》第 1 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk1d.py`），用 `tools/sync_from_walk017.py` 複製過來。
+（`manim\projects\walk017\codes\utils\walk1d.py`），用 `tools/sync_from_walk017.py` 複製過來。
 - 計數與機率：`walk_count(N, d)`（$C(N,d)$，不同奇偶為 0）、`walk_prob`（`Fraction`）、`distribution(N)`、`biased_prob(N, n, p)`、`all_walks`、`sequences_with_heads`、`positions`；主例 `MAIN_COINS = "HTHHTHTTHH"`
 - 模擬（固定種子）：`ensemble(M, N, seed)`、`finals`、`mean`、`mean_square`、`histogram`
 - 動差：`moment_exact`（對分布加總）、`moment_formula`（$N,\ 3N^2-2N,\ 15N^3-30N^2+16N,\dots$）、`moment_via_cosh`（$(-2)^k\,\partial_y^k\cosh(y/2)^N$ 的冪級數）、`fourth_moment_pairings`
@@ -197,7 +200,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2h `combkit.walk_gf`（純 Python）
 
 格子上的隨機漫步與生成函數，《Elements of the Random Walk》第 2 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_gf.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴 `walk1d`。
+（`manim\projects\walk017\codes\utils\walk_gf.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴 `walk1d`。
 - 生成函數入門：`exp_coeffs`、`legendre_gf`（由 $1/\sqrt{1-2xz+z^2}$ 展開，`Fraction` 精確）、`legendre_bonnet`、`poly_int11`、`ex22_integral`、`ex23_coeffs`、
   `bessel_series`／`bessel_integral`、理想氣體 `ideal_gas_Z`／`grand_probs`、會消失的走路人 `mortal_walkers`／`mortal_trail`／`mortal_origin_exact`（$(1-z)\frac2\pi K(z)$，`ellipk` 用 AGM）
 - 格子計數：`SQ_STEPS`、`SC_STEPS`、`BCC_STEPS`、`FCC_STEPS`（整數座標）、`count_grid(N, steps)`（遞迴「最後一步來自鄰居」）、`count_sq`（兩枚硬幣公式）、
@@ -215,7 +218,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2i `combkit.walk_rec`（純 Python）
 
 回家（常返）、維度與走過幾個點，《Elements of the Random Walk》第 3 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_rec.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_gf`。
+（`manim\projects\walk017\codes\utils\walk_rec.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_gf`。
 - 到訪次數的生成函數：`walks_1d`、`visit_counts_1d`（暴力列舉）＝`visit_counts_gf_1d`（(3.9)–(3.10) 的閉式）、`visit_poly`／`counts_from_poly`（(3.1)(3.2)）、`virial_terms_1d`（Fig. 3.1 的排容）
 - 一維：`never_return_1d`（$2\binom{N-1}{\lfloor(N-1)/2\rfloor}$）＝`never_return_1d_brute`＝`never_return_1d_gf`、`escape_1d`、`escape_1d_asym`（$\sqrt{2/\pi N}$）／`escape_1d_book`、
   偏硬幣 `escape_biased`／`escape_biased_series`／`escape_biased_dp`
@@ -230,7 +233,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2j `combkit.walk_bc`（純 Python）
 
 邊界條件、穩定態與靜電類比，《Elements of the Random Walk》第 4 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_bc.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_gf`、`walk_rec`。
+（`manim\projects\walk017\codes\utils\walk_bc.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_gf`、`walk_rec`。
 約定：吸收牆是「踩到就消失」的格點；一面牆在 0（鏡像點 $-x_0$），兩面牆在 0 與 $L$（內點 $1..L-1$，特徵值 $2\cos(m\pi/L)$）。
 - 反射原理：`walks`、`survivors_brute`＝`survivors_image`（$C(N;x-x_0)-C(N;x+x_0)$）＝`survivors_dp`、`reflect_first`／`reflection_pairs`（Fig. 4.1 的一一對應）、
   `survival_prob`／`survival_asym`（$x_0\sqrt{2/\pi N}$）、三維吸收平面 `survival_3d`／`survival_3d_dp`／`survival_3d_asym`、`wall_reduction_1d`（(4.8) 的一維版）
@@ -247,7 +250,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2k `combkit.walk_var`（Python＋numpy／scipy.special）
 
 隨機漫步的變形，《Elements of the Random Walk》第 5 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_var.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_bc`（→ `walk_gf`、`walk_rec`）、numpy 與 scipy.special。
+（`manim\projects\walk017\codes\utils\walk_var.py`），用 `tools/sync_from_walk017.py` 複製過來。依賴同資料夾的 `walk_bc`（→ `walk_gf`、`walk_rec`）、numpy 與 scipy.special。
 約定：密度一律標準歸一化（書上二維是 $2\pi\rho$、三維是 $2\pi^2\rho$）；電報方程的 $\gamma$ 是反轉率，二三維的 $\gamma$ 是轉成隨機新方向的速率。
 - 偏向漫步：`biased_pmf`＝`biased_dp`、`biased_gauss`（(5.7)）、`taylor_residual`（(5.3) 的號）、`diffusion_D`（Ex. 5.1：$2p(1-p)$ vs $\frac12$）、`width_ratio`、
   「先走一步再亂走」`shift_pmf`／`shift_dp`／`shift_fourier`（(5.9)(5.10)）
@@ -265,7 +268,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2l `combkit.walk_shape`（Python＋numpy／scipy.integrate）
 
 隨機漫步的形狀，《Elements of the Random Walk》第 6 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_shape.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴其他 combkit 模組（numpy、scipy.integrate）。
+（`manim\projects\walk017\codes\utils\walk_shape.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴其他 combkit 模組（numpy、scipy.integrate）。
 約定：$N$ 步走過 $N+1$ 個點，$\overleftrightarrow T=\frac1{N+1}\sum_j(\vec r_j-\bar r)(\vec r_j-\bar r)^{\mathsf T}$，特徵值＝主迴轉半徑的平方 $R_i^2$；模擬一律固定種子。
 - 迴轉半徑張量：`tensor`（定義式）＝`tensor_pairs`（兩兩差）＝`tensor_kramers`（Kramers 恆等式 (6.21)，`kramers` 是精確的 $a_{\alpha\beta}$，含對角線）、`tensor_frac`（整數點的精確值）、
   `principal`、`rotate`、`extent`（$\vec n\cdot T\cdot\vec n$）、主例 `small_example`（「東東北西」：$\frac35,\frac15$）、`cloud`／`fig63`／`fig64`（Fig. 6.1、6.3、6.4 的固定種子漫步）
@@ -281,7 +284,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2m `combkit.walk_saw`（Python＋numpy／scipy）
 
 路徑積分與自迴避，《Elements of the Random Walk》第 7 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_saw.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴其他 combkit 模組（numpy、scipy.integrate／special／optimize）。
+（`manim\projects\walk017\codes\utils\walk_saw.py`），用 `tools/sync_from_walk017.py` 複製過來。不依賴其他 combkit 模組（numpy、scipy.integrate／special／optimize）。
 約定：二維正方格子（E、N、W、S）；「嚴格」自迴避＝$N+1$ 個點兩兩不同；平均場的格點數 $\mathcal N$（程式裡 `Ns`）、步數 $m$。
 - 路徑和：`count1`、`count2`、`count_brute`、`split_terms`／`split_sum`（(7.3)：一維 $1\cdot1+2\cdot2+1\cdot1=6$、二維 $36$）、`multi_split`（(7.5)）、`gauss1`／`gauss_conv`／`conv_ratio`（Ex. 7.1：變異數相加；書上的前因子少了 3）
 - 自迴避漫步：`saw_enum`（DFS＋對稱，$c_N$ 與 $\sum R^2$，$N\le14$ 約 0.2 秒）＝`SAW_KNOWN_C`（文獻）＝`saw_brute`（暴力列舉 $4^N$ 條）、`saw_R2`、`saw_frac`、`saw_list`（逐條點列）、`sample_saw`／`sample_rw`、`two_nu_eff`（→ $\frac32$）
@@ -296,7 +299,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2n `combkit.walk_scale`（Python＋numpy／scipy）
 
 標度入門，《Elements of the Random Walk》第 8 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_scale.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_gf`（Cauchy、冪級數係數、回原點條數）與 `walk_saw`（$c_N$、Flory）。
+（`manim\projects\walk017\codes\utils\walk_scale.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_gf`（Cauchy、冪級數係數、回原點條數）與 `walk_saw`（$c_N$、Flory）。
 約定：長尾巴（Pareto）步伐 $P(\text{步長}>r)=r^{-y}$（三維 $p\propto r^{-3-y}$，書上 $r^{-5+\delta}$，$y=2-\delta$）；§8.1.2 的 $a=\chi(0)$（簡單立方 $a=2d$、$b=1$、$z_c=\frac1{2d}$）；重新標度 $s'=l_2s$、$\vec r\,'=l_1\vec r$。
 - 非高斯：`moment2_trunc`（(8.2) 截斷的二階動差）、`chi_pareto`（QAWF 數值）vs `chi_small`（$1-Bq^y$，`B_pareto` 閉式＝`B_pareto_quad`）、`median_width`／`width_pred`／`width_slope`（固定種子；寬度 $\propto N^{1/y}$）、`trail`、
   `levy_density`（數值逆 Fourier）vs `levy_tail`（換變數的尾巴 $r^{-5+\delta}$；$y=1$ 即第 2 章 Cauchy）、`subst_integral`／`subst_closed`（(8.6)(8.7)，$w=kr$）
@@ -311,7 +314,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2o `combkit.walk_crit`（Python＋numpy／scipy）
 
 標度與臨界現象，《Elements of the Random Walk》第 9 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_crit.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（$c_N$、$\langle R^2\rangle_N$、重合點對數、配對）與 `walk_scale`（$\mu$、$\gamma$、$\eta$、$\nu$ 的引用值）。
+（`manim\projects\walk017\codes\utils\walk_crit.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（$c_N$、$\langle R^2\rangle_N$、重合點對數、配對）與 `walk_scale`（$\mu$、$\gamma$、$\eta$、$\nu$ 的引用值）。
 約定：$J=k_B=1$、$K=J/T$、無因次外場 $H=h/T$；平均場 $m=\tanh(m/T)$（$T_c=1$）、二維 Ising $T_c=2/\ln(1+\sqrt2)$；Landau $F=\frac r2m^2+\frac u4m^4-hm$；O($n$) 小圖用 $|\vec S|^2=n$、權重 $\prod(1+K\vec S_i\cdot\vec S_j)$。
 - 自發磁化：`mf_m`＝`mf_m_newton`、`onsager_M`（＝低溫展開 `onsager_lowT`）、`beta_slope`（0.5000、0.1250）、`ms_table`
 - 對稱破缺：`rotation_spins`／`rotation_check`（(9.4) 在整體旋轉下不變）、`ising_exact`（逐一列舉：$Z$、$\langle|m|\rangle$、$P(M)$、外場）＝`ring4_closed`、
@@ -328,7 +331,7 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 ### 4.2p `combkit.walk_cond`（Python＋numpy／scipy）
 
 O($n$) 模型的平均場、自旋波與關在盒子裡的漫步，《Elements of the Random Walk》第 10 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_cond.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（無限平面的 $c_N$、全部 $4^N$ 條漫步、(7.57) 的 $G_{MF}$）、`walk_crit`（$z_c=1/\mu$、指數表）、`walk_rec`（sc 的 $G_c$、回家機率）與 `walk_gf`（sc 的 $C(N;0)$）。
+（`manim\projects\walk017\codes\utils\walk_cond.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（無限平面的 $c_N$、全部 $4^N$ 條漫步、(7.57) 的 $G_{MF}$）、`walk_crit`（$z_c=1/\mu$、指數表）、`walk_rec`（sc 的 $G_c$、回家機率）與 `walk_gf`（sc 的 $C(N;0)$）。
 約定：$e^{-r}=z/z_c$；平均場 $f(\lambda)=e^{-N_0(\frac r2\lambda+\frac u4\lambda^2)}$、$\Gamma_{MF}=\frac{N_0}2\int_0^\infty f$（書上的 $\frac{N_0}4$ 是筆誤）；環面格點 $s=x+Ly$。
 - 環面上的自迴避漫步：`torus_counts`（位元遮罩 DFS、8 重對稱；＝`torus_counts_plain`＝`torus_counts_brute`）、`torus_vs_inf`、`torus_first_diff`（$N=L$ 時少 4 條）、`GRAY_Q4`（$16\times5712=91392$）、
   畫圖用的 `torus_walks`／`torus_example`／`torus_segments`（越界的一步拆兩個半段）／`torus_lift`、`torus_mean_N`
@@ -343,7 +346,7 @@ O($n$) 模型的平均場、自旋波與關在盒子裡的漫步，《Elements o
 ### 4.2q `combkit.walk_rg`（Python＋numpy／scipy）
 
 標度、碎形與重整化，《Elements of the Random Walk》第 11 章用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_rg.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（四方向步伐、全部 $4^N$ 條漫步、$2\nu_{\rm eff}$）與 `walk_crit`（$\nu$ 的已知值、指數表、Landau 的根、Widom 指數）。
+（`manim\projects\walk017\codes\utils\walk_rg.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（四方向步伐、全部 $4^N$ 條漫步、$2\nu_{\rm eff}$）與 `walk_crit`（$\nu$ 的已知值、指數表、Landau 的根、Widom 指數）。
 約定：Landau 用 $\frac r2m^2+\frac u4m^4-hm$（$u=1$）；一維 Gaussian 鏈 $\sum[\frac r2S_i^2+\frac a2(S_i-S_{i+1})^2]$、$a=1$；抽格 $b=2$、連續 $b=e^\ell$；指數用 Fraction。
 - 碎形：`koch_points`／`koch_counts`、`cantor_intervals`／`cantor_counts`、`mass_table`／`mass_radius_dim`（$n(R/3)=n(R)/4$ 精確 → $\ln4/\ln3$）＝`box_dim`（盒子計數）＝`replica_dim`（(11.6)）；
   `rw_rg2`＝`rg2_exact`（$\langle R_g^2\rangle=\frac{N(N+2)}{6(N+1)}$）、`rw_df`（→ 2）、`saw_df`（$1/\nu$）、`saw_df_eff`
@@ -358,7 +361,7 @@ O($n$) 模型的平均場、自旋波與關在盒子裡的漫步，《Elements o
 ### 4.2r `combkit.walk_eps`（Python＋numpy／scipy）
 
 重整化群的 ε 展開，《Elements of the Random Walk》第 12 章（全書最後一章）用的數學；正本在 walk017 專案
-（`C:\mypython\manim\projects\walk017\codes\utils\walk_eps.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（$c_N$、`count2`）、
+（`manim\projects\walk017\codes\utils\walk_eps.py`），用 `tools/sync_from_walk017.py` 複製過來。用相對 import 引用同套件的 `walk_saw`（$c_N$、`count2`）、
 `walk_crit`（$\nu$ 的已知值、$z_c$、Flory 差距）與 `walk_rg`（$\ln4/\ln3$、複本公式）。
 約定：遞迴方程把書上 (12.37) 的 $d$ 併進 $u$：$\frac{dr}{d\ell}=2r+\frac{Au}{1+r}$、$\frac{du}{d\ell}=\epsilon u-\frac{Bu^2}{(1+r)^2}$，$A=4(n+2)$、$B=4(n+8)$（Ising 12、36）；分數用 Fraction。
 - 積掉自由度：`toy_Heff`（兩變數玩具，閉式＝數值積分）、`toy_coeffs`（$r'=r+\frac{12u}{1+r}$、$u'=u-\frac{36u^2}{(1+r)^2}$）＝`toy_coeffs_numeric`、`toy_Z`（$Z=A\,Z'$）；
@@ -379,7 +382,7 @@ youngart（Fulton《Young Tableaux》全書 60 張 4K 藝術桌布）裡可重�
 
 ### 4.2t `combkit.sym_mat`（Python＋numpy／scipy／sympy）
 
-Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 1 章（矩陣代數與量子力學的複習）用的數學；正本在 harter_sym 專案（`C:\mypython\manim\projects\harter_sym\codes\utils\sym_mat.py`），用 `tools/sync_from_harter_sym.py` 複製過來。精確值用 sympy（Rational、sqrt、I）。
+Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 1 章（矩陣代數與量子力學的複習）用的數學；正本在 harter_sym 專案（`manim\projects\harter_sym\codes\utils\sym_mat.py`），用 `tools/sync_from_harter_sym.py` 複製過來。精確值用 sympy（Rational、sqrt、I）。
 約定：分析器轉 $\theta$ 的轉換矩陣是書上 (1.1.3) 的 $U(\theta)=\begin{pmatrix}\cos\frac\theta2&-i\sin\frac\theta2\\-i\sin\frac\theta2&\cos\frac\theta2\end{pmatrix}$；久期多項式取首一的 $\det(\varepsilon\mathbf1-M)$。
 - 分析器與 Axiom 4：`U`、`T`（$T(\beta\leftarrow\alpha)$）、`T_real`、`pass_fraction`、`analyzer_chain`（密度矩陣；只留一通道／相干合併／量了走哪條）＝`axiom4`（振幅求和）、`analyzer_chain_num`、
   `series_table`（$0\to90\to180^\circ$：0、0、$\frac12$、$\frac14$）、`problem_111`、`zeno`（$\cos^{2n}\frac\pi{4n}$）
@@ -461,7 +464,7 @@ $\mathcal D^j_{m'm}=\langle jm'|e^{-i\alpha J_z}e^{-i\beta J_y}e^{-i\gamma J_z}|
 
 ### 4.2y `combkit.symosc`（Python＋numpy）與 `combkit.draw.osc_draw`（ManimGL）
 
-對稱群與耦合振盪子的小演示（symosc 專案，正本 `C:\mypython\manim\projects\symosc\codes\utils\`，用 `tools/sync_from_symosc.py` 複製過來）。
+對稱群與耦合振盪子的小演示（symosc 專案，正本 `manim\projects\symosc\codes\utils\`，用 `tools/sync_from_symosc.py` 複製過來）。
 - D3：`d3_matrix`、`K_d3`、`d3_chars_of`、`decompose`、`projector_d3`、`class_sum_values`（類和＝不可約表示的標籤）、`d3_freqs`、`beat`
 - 破缺：`P_CYC`、`v_m`、`H_flux`／`flux_levels`（帶相位的耦合）、`gyro_freqs`／`gyro_freqs_numeric`（陀螺項，裂距 √3 g）、`precession`、`K_c2`／`c2_levels`
 - Q8：`q8_mul`、`q8_inv`、`Q8_REP2`、`L`／`R`（左右乘法）、`K_q8`、`Q8_CHARS`、`q8_levels`、`q8_irrep_vector`、`q8_E_basis`（標籤 (L(i), R(i))）、`frobenius_schur`
@@ -566,7 +569,7 @@ Hatcher《Algebraic Topology》第 0 章（hatcher_at 專案，動畫 A001–A00
 
 ### 4.2z7 `combkit.ring_ovm`（Python＋numpy）與 `combkit.draw.ring_draw`（ManimGL）
 
-Sugiyama et al. (2008) 環形道路自發塞車的模型（正本在 `C:\mypython\manim\projects\sugiyama_ring\codes\utils\`，用 `tools/sync_from_sugiyama_ring.py` 同步）。
+Sugiyama et al. (2008) 環形道路自發塞車的模型（正本在 `manim\projects\sugiyama_ring\codes\utils\`，用 `tools/sync_from_sugiyama_ring.py` 同步）。
 - `Config()`：$N=22$、$L=230$ m、車長 4.5 m、靜止安全距離 2.5 m、$\tau=0.15$ s、反應時間 $\tau_r=0.3$ s；`BASELINE` 是無延遲的 $\tau=0.46$ s。
 - `simulate(cfg)`／`run(cfg)`（有快取）：延遲微分方程 $\tau\dot v_i(t)=V(s_i(t-\tau_r))-v_i(t)$ 的 RK4（過去車距用三次 Hermite 插值）；`validate` 檢查相撞。
 - `linear_growth_rates(cfg, q)`：特徵方程 $\tau\sigma^2+\sigma=V'e^{-\sigma\tau_r}(e^{iq}-1)$ 的根（從 $\tau_r=0$ 的閉式解沿 $\tau_r$ 延續，步數自動加密）；`fastest_mode`、`mode_table`、`finite_n_threshold`、`c_lin`、`d_eff`。
@@ -576,10 +579,10 @@ Sugiyama et al. (2008) 環形道路自發塞車的模型（正本在 `C:\mypytho
 
 ### 4.2z8 `combkit.ds_core`、`combkit.ds_ode`、`combkit.ds_planar`、`combkit.ds_species`、`combkit.ds_limit`、`combkit.ds_hamilton`、`combkit.ds_bifur`、`combkit.ds_chaos`、`combkit.ds_poincare`、`combkit.ds_lcbif`、`combkit.ds_hilbert`、`combkit.ds_delay`（Python＋numpy／scipy／sympy）與 `combkit.draw.ds_draw`（ManimGL）
 
-Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）的動畫（正本在 `C:\mypython\manim\projects\lynch_ds\codes\utils\`，用 `tools/sync_from_lynch_ds.py` 同步）。
+Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）的動畫（正本在 `manim\projects\lynch_ds\codes\utils\`，用 `tools/sync_from_lynch_ds.py` 同步）。
 - `ds_core`（全書共用）：`rk4`、`solve`／`solve_in_box`（出框就停）、`linear_flow`（$e^{At}x_0$）、`saddle_manifolds`、`field_samples`、`nullcline_points`、`equilibria`（fsolve 多起點＋去重）、`jacobian`、`classify`（鞍點／節點／焦點／中心／退化／奇異／非雙曲＋特徵值與整數化特徵向量）。
 - `ds_planar`（第 3 章）：例 3.1–3.13 的系統 `EX1`…`EX13`（附解析 Jacobian、平衡點、TeX）、彈簧 `spring(mu)`、`trace_det_region`、`canonical`（$J_1$–$J_4$）、SIR 的閾值／守恆量／$I_{\max}$、兔子模型的滅絕分界、`card_values()`；`check()` 用兩種算法核對並驗證書上的 5 個錯誤（`python -m combkit.ds_planar`）。
-- `ds_species`（第 4 章，純 numpy 的 RK4；scipy 只在 `check()` 當第二種算法）：競爭物種 `competing(...)`（$O,P,Q,R$、$C_1$–$C_3$、零斜線直線）、圖 4.1 的 `COMP_A`／`COMP_B`、習題 4.1 `EXER1`、四種零斜線排列 `ARRANGE` 與 `outcome`（截距判斷 vs 積分）、鞍點分界線 `separatrix`、推零斜線的家族 `comp_b`／`comp_k`；Lotka–Volterra `LV`（參數由圖反推）、守恆量 `lv_logK`、閉軌範圍 `lv_extent`、週期 `lv_period`（事件法 vs $\oint dx/\dot x$）、擾動 `lv_perturbed`；Holling–Tanner `HT25`／`HT05`、Hopf 值 `ht_hopf_N`（0.782）、極限環 `ht_limit_cycle`（截面 vs FFT，19.14）；宿主–寄生–掠食者 `HP_BOOK`（極限環）、`HP_EXTINCT`（$	heta=1$ 兩者滅絕）、`HP_NOPARA`；`card_values()`；`check()` 也驗證書上 3 個錯誤（`python -m combkit.ds_species`，約 6 秒）。
+- `ds_species`（第 4 章，純 numpy 的 RK4；scipy 只在 `check()` 當第二種算法）：競爭物種 `competing(...)`（$O,P,Q,R$、$C_1$–$C_3$、零斜線直線）、圖 4.1 的 `COMP_A`／`COMP_B`、習題 4.1 `EXER1`、四種零斜線排列 `ARRANGE` 與 `outcome`（截距判斷 vs 積分）、鞍點分界線 `separatrix`、推零斜線的家族 `comp_b`／`comp_k`；Lotka–Volterra `LV`（參數由圖反推）、守恆量 `lv_logK`、閉軌範圍 `lv_extent`、週期 `lv_period`（事件法 vs $\oint dx/\dot x$）、擾動 `lv_perturbed`；Holling–Tanner `HT25`／`HT05`、Hopf 值 `ht_hopf_N`（0.782）、極限環 `ht_limit_cycle`（截面 vs FFT，19.14）；宿主–寄生–掠食者 `HP_BOOK`（極限環）、`HP_EXTINCT`（$\theta=1$ 兩者滅絕）、`HP_NOPARA`；`card_values()`；`check()` 也驗證書上 3 個錯誤（`python -m combkit.ds_species`，約 6 秒）。
 - `ds_limit`（第 5 章，LSODA／Radau，stiff 系統安全）：Rayleigh、van der Pol（`vdp` 正確符號、`vdp_printed` 照書上 (5.13) 印反的符號）、FitzHugh–Nagumo `FHN_BOOK`、同心圓 `polar_cycles`、半穩定 `semistable`、例 5.2 的矩形與小橢圓 `ex2_*`、例 5.3、例 5.5(a)–(e)、例 5.6（正確的 $\psi=|y|^{-3/2}$）、14 次 Liénard `lienard14`；`cycle_stats`（截面 vs FFT）、回返映射 `first_return`、`find_cycles_lienard`（圍著原點 6 個環，穩定環正向、不穩定環反向積分，$\oint\operatorname{div}X\,dt$ 判穩定性）、`index_along`（指標）、`div`／`weighted_div`、`closed_flux`／`div_area`（Green 定理）、攝動 `ex7_*`、`duffing_*`（$x_P$、$x_{LP}$）、`R_slow`、`vdp_ms`（多尺度）；`card_values(*parts)`；`check()` 驗證書上 8 個錯誤（`python -m combkit.ds_limit`，約 1 分鐘）。
 - `ds_hamilton`（第 6 章；一律 LSODA＋終止事件，會爆掉的系統也不會當掉）：由一個函數產生流的 `EnergyModel`（`hamiltonian`、`gradient`：沿等高線走或往下走）、單擺 `pendulum`（週期的橢圓積分 vs 事件法、分界線解析解）、阻尼單擺 `damped_pendulum`（條紋吸引域 `damped_stripes`、門檻 `damped_thresholds`）、例 6.1–6.7 與習題 6.1、6.3、6.4、6.6、6.8、`safe_orbit`、`stable_manifold`、`basin_grid`（向量化 RK4）、`flow_patch`／`patch_area`（點群面積）、Hopfield（`hopfield_fixed`、`hopfield_recall`）、`card_values(*parts)`；`draw/ds_draw.py` 同時多了 `Pendulum`、`SurfacePlot`（`View3D` 投影、深度排序的四邊形）、`surface_ball`、`level_set`、`region`、`basin_stripes`、`epsilon_delta`、`AreaPatch`、`Readout`、`track_value`。
 - `ds_bifur`（第 7 章；純 Python＋numpy／scipy，`check()` 用 sympy）：標準型 `saddle_node`、`transcritical`、`pitchfork`、`hopf`、`sub`（截斷的次臨界）、不完美乾草叉 `imperfect`（`imperfect_fold`、`imperfect_branches`）、極座標系統 `polar_model`、`model15`、`model16(mu, c)`、習題 7.9 `exer9` 與它的精確環 `exer9_w`、`exer9_cycle`、`exer9_range`、`exer9_angles`（$w=r^{-2}$ 線性化，$\sin2\theta$ 的符號已推導並積分驗證）、鬼影 `passage_time`、`ghost_x`；正規形 `ex2_series`、`ex2_exact`、`M_diag`、`M_diag3`、`resonant`、`resonance_solution`；遲滯 `folds(c)`、`curve15`、`curve16`、捕魚 `fish`、`fish_roots`、`fish_eqs`、**準靜態掃描 `sweep`**（參數連續掃會得到錯的跳點）、`hyst15`、`hyst16`、`hyst_fish`；SNIC `snic`、`snic_points`、`snic_J`、`snic_period`（公式 vs 積分）、`snic_fraction`、`snic_theta`、`snic_branches`；`card_values`。`check()` 驗證書上的錯誤 1–10（`python -m combkit.ds_bifur`，約 6 秒）。
@@ -589,14 +592,19 @@ Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018�
 - `ds_lcbif`（第 10 章；numba 加速，沒有 numba 時同一份程式用純 Python 跑；依賴同目錄的 `ds_poincare`；長計算有 `cache/` 快取）：多項式向量場 `Sys`、`lienard`、`sys1010`、`ex10`、`exer10`、`ex8`、`ex9`；返回映射與位移函數 `Ray`、`ret`、`disp`、`zeros`、`cycle`、`stable_cycle`、`traj`；玩具 `toy_d`、`toy_cycles`、`stage`；焦點量 `focal`（書上的規範，引理 10.1、例 10.7 的 $L(3)$、$L(4)$ 全部重現）；Gröbner 基 `parse`、`divide`（逐步記錄）、`s_poly`、`buchberger`、`tex_poly`、`terms_tex`；Melnikov `M_ex8`、`M_ex9`、`M_num`、`budget`、比值 `R_in`、`R_out`；同宿 `C_star`、`lam0`、`family1010`、`family_ex10`；受迫 Duffing 的 `M_duffing`、`Gamma_c`、`tangency_table`、`lobe_frames`；`card_values`。
 - `ds_hilbert`（第 11 章；numba 加速，沒有 numba 時同一份程式用純 Python 跑；依賴同目錄的 `ds_lcbif`、`ds_core`；長計算有 `cache/` 快取）：Poincaré 緊化 `sphere`、`disk`、`sphere_traj`（球面上的向量場，$w=0$ 也有定義）、`g_theta`、`f_theta`、`inf_roots`、`chart_X`、`chart_Y`、`chart_sys`、`inf_points`；例 11.1、11.2 `EX1A`、`EX1B`、`EX2`、`ex2_cycles`、`ex2_arcs`、習題 `EXER`；非書上的三環二次系統 `quad3`、Bautin 焦點量 `bautin_etas`；定理 11.3、11.4 `div_loop`、`hprime`、`lyap_V`、`thm4_cycle`、`arcs4`（書上直線與更正直線的四段比較）；定理 11.5 `rel_cycle`、`jordan`、`haus`、`relax_family`、`annulus`（圖 11.14 逐段核對）；表 11.1 `TABLE`、`Hhat_formula`；式 (11.10) `ex10_cycles`、`ex10_thresh`、`mel_roots`；`BOUNDS`（書上的歷史結果，未經程式驗證）；`card_values`。
 - `ds_delay`（第 12 章；numba 加速，沒有 numba 時同一份程式用純 Python 跑；`check()` 用 sympy；長計算有 `cache/` 快取；時間序列都等距，只有峰值散點不等距）：多時滯、多維的 `solve`（RK4＋三次 Hermite，四階）、`mol`（Chebyshev 方法線，第二法）、`lyapunov`（函數空間的兩條軌跡）、`lyap_tangent_mg`（切線方程）、`char_roots`（Chebyshev 特徵根）、`refine_root`、`ramp`（慢掃參數的峰值）、`maxima`、`period`、`delayed`、`spectrum`；例 12.1 的精確多項式 `steps_polys`、Lambert W 的 `lambert_roots`、`root_frames`；模型 Hutchinson（`logi_run`、`hopf_amp`）、兩個時滯的 logistic（`logi2_mu_c`，書上的負號應為正）、掠食者（`pp_run`、`pp_hopf`、`pp_diagram`）、Mackey–Glass（`mg_B`、`mg_hopf_tau`、`mg_hopf_delta`、`mg_run`、`mg_diagram`、`mg_tau_diagram`）、式 (12.10)（`mg2_run`、`mg2_star`、`mg2_ramp`、`mg2_section`；分母的 β 應去掉）、血管新生（`ang_run`，第三式更正，$n=2$）、Lang–Kobayashi（`lk_run`）、Ikeda（`ikeda_fixed`、`ikeda_hopf`、`ikeda_run`、`ikeda_map_cycle`）、雙穩態（`bistab_y`、`bistab_folds`、`bistab_roots`、`bistab_tau_c`）、ENSO（`enso_hopf`、`enso_run`、`enso_threshold`、`enso_branch`、`enso_wc`：Hopf 2.0603，1.84 只是歷史 $T=0.1$ 的門檻）、神經網路（`nn_run`、`nn_roots`、`nn_equilibria`、`nn_hopf_scale`）、`osc_growth`（習題 12.8 照印的參數無界）、`pend_root`、`card_values`、`verify_book_text`、`check`。
-- `ds_maps`（第 13 章起的離散系統，第 14、15 章已加，第 17 章往下加；numba 可有可無）：`rec1`、`rec1_closed`（定理 13.1）、`rec2`、`solve2`（定理 13.2，含重根、複根）、`fib`、`binet`、`income`（例 13.3 直接走 $S,P,I$）；Leslie 模型 `leslie`、`leslie_frac`、`pop_run`、`pop_exact`、`shares`、`leslie_poly`、`euler_p`、`net_rate`、`dominant`、`power_lam`、`stable_vec`、`positive_root`、`cycle_gcd`；收穫 `harvest`、`sustain_lhs`（式 (13.7) 更正版）、`sustain_printed`、`sustain_vec`、`policy_d`、`catch`、`run_policy`；`card_values`、`check13`（有理數精確迭代、sympy `rsolve`、符號行列式、四種主特徵值算法；書上 12 處更正全部 assert；約 3 秒）。
+- `ds_maps`（第 13 章起的離散系統，第 14、15、17 章已加；numba 可有可無）：第 17 章（碎形與多重碎形）：Cantor 集 `cantor_intervals`、`ternary_book`、`ternary_period`、`in_cantor`、`cantor_fn`、`ex6_sets`；Koch／Lévy `motif_curve`、`prog17a`、`island`（Koch 方形、雪花、往裡長）、`shoelace`、`winding`、`koch_square_area`（$2-(5/9)^k$）、`snow_area`；混沌遊戲與 IFS `prog17b`、`chaos_game`、`sier_depth`、`sier_triangles`、`ifs_points`、`ifs_norms`、`prog17c`、`pascal`、`pascal_cells`、`carpet_squares`；維數 `sim_dim`、`moran_dim`、`box_counts`、`box_cells`、`densify`、`loglog_fit`、`local_slopes`、`henon17`、`sfr_attractor`、`ky_dim`；多重碎形 `tau_c`、`tau_eq`、`Dq_c`、`alpha_c`、`legendre`、`partition`、`binom_spectrum`、`spec_ends`、`multinom_count`、`cascade_2d`、`chhabra`、`prog17d`；`card17`、`check17`（書上 6 條更正全部 assert；約 7 秒）。第 13 章：`rec1`、`rec1_closed`（定理 13.1）、`rec2`、`solve2`（定理 13.2，含重根、複根）、`fib`、`binet`、`income`（例 13.3 直接走 $S,P,I$）；Leslie 模型 `leslie`、`leslie_frac`、`pop_run`、`pop_exact`、`shares`、`leslie_poly`、`euler_p`、`net_rate`、`dominant`、`power_lam`、`stable_vec`、`positive_root`、`cycle_gcd`；收穫 `harvest`、`sustain_lhs`（式 (13.7) 更正版）、`sustain_printed`、`sustain_vec`、`policy_d`、`catch`、`run_policy`；`card_values`、`check13`（有理數精確迭代、sympy `rsolve`、符號行列式、四種主特徵值算法；書上 12 處更正全部 assert；約 3 秒）。
+- `ds_apps`（第 16 章起的應用章：第 16 章電磁波與光學共振腔，第 20、21 章往下加；不需要 numba）：Maxwell → 波動方程的 sympy 核對 `maxwell_sympy`、耦合器 `coupler`、Kerr 係數 `kerr_coef`；SFR 映射 `sfr`、`sfr_real`、`orbit`、一圈的幾何 `round_trip_path`、反映射 `inverse`；穩態 `steady_A2`（式 16.12）、`slope_D`（16.13）、`fix_of_I`、`fixed_points`（一維）／`fixed_points_2d`（二維 fsolve）；倍率 `jac`、`jac_fd`、`wirtinger`（ξ′ = aξ + b ξ̄）、`mults`、`mults_of_I`（乘積 B²）；`regions`、`table_row`（表 16.1）；掃描 `ramp`（第二迭代法，三角或高斯脈衝）、`jumps`、`first_method`（第一迭代法，numpy 向量化）；`prog16a`、`prog16b`、`prog16c`；`disc_radius`（定理 16.1 的圓盤）、`attractor`、`lyap`、`lyap_fd`；`card16`、`check16`（書上 8 條更正全部 assert；約 4 秒）。
+- `ds_image`（第 18 章影像處理與 FFT；影像只從 scipy／skimage 內附的資料讀，不下載；不需要 numba）：影像 `face`、`camera`、`hubble`、`downsample`、`nearest`；多重碎形格子 `prog18a`（Program 18a 照抄）、`lattice`（Kronecker 積 $P^{\otimes k}$）、`lattice_entry`（一個像素＝每一位選一個重量）、`book_gray`、`motif_tau`、`motif_alpha`、`motif_ends`；計數 `prog18b`、`white_mask`、`green_mask`；叢集 `prog18c`、`label_bfs`（4／8 連通）、`cluster_stats`（面積、重心）、`canny_edges`；DFT `dft_book`、`idft_book`、`dft_matrix`、`fft_r2`（radix-2，數乘法）、`ft_numeric`；例 4 `prog18d`、`tone_amp`（頻率格子的閉式）、`peak`、`scallop`；例 5 `map181`、`prog18e`、`spectrum`（正確的頻率軸 ν）、`book_f_to_nu`、`lyap181`、`lyap181_fd`、`period_of`、習題 18.5–18.8 的 `EX_MAPS`、`ex_orbit`、`ex_lyap`、`neuro_fixed18`、`acf`；影像 FFT `fft_image`、`log_mag`、`lowpass`（理想／高斯）、`highpass`、`overshoot`（Gibbs）、`kernel_minmax`、`gauss2d`、`ROBERTS`、`SOBEL`、`edges_own`；`card18`、`check18`（書上 6 條更正全部 assert；約 15 秒）。
+- `ds_control`（第 19 章混沌控制與同步；numba 可有可無，長計算存 `cache/ch19_*.npz`）：週期點 `upo_mu4`、`mult_mu4`（$\mu=4$：$2^p$ 個、倍率 $2^p$）；logistic 的週期比例脈衝 `fp`、`Cp`、`Cp_mu4`（閉式 $2^p\tan\phi\cot(2^p\phi)$）、`ranges`、`cp_runs`、`poles_mu4`、`zeros_mu4`、`k_of`、`prog19a`、`pulse_series`、`pulse_capture`；Hénon 的 OGY `hen`、`hen_orbit`、`hen_from_X`、`hen_fixed`、`hen_eig`、`hen_cycle2`、`closed_loop`、`poles`、`triangle`、`in_triangle`、`K_ogy`、`K_deadbeat`、`prog19b`、`ogy_series`、`switch_ok`、控制區域與等待 `wait_run`、`wait_stats`、`wait_table`、`escape_scan`（習題 19.4、19.5 的參數沒有吸引子）；同步 `prog19c`、`pc_rk4`、`pc_error`、`pc_bound`、`cle_pc`（三種驅動訊號的條件 Lyapunov 指數）、`prog19d`、`gs_rk4`、`gs_cle`、`gs_sweep`、`gs_basins`、`lyap_bound`；習題 `ex1_sympy`、`ikeda_fixed`；`card19`、`check19`（書上 6 條更正全部 assert；快取後約 17 秒）。
+- `ds_neural`（第 20 章神經網路；長計算存 `cache/ch20_*.npz`；`check20` 讀 `sage_check/ds_neural_sage.json`（WSL 的 SageMath 10.9 算的對照值）；波士頓房價讀 sklearn 內附的 CSV）：激活函數 `phi_a`…`phi_d` 與導數（圖 20.2(b) 的中段是 $2v$）、感知器 `perceptron`、`xor_infeasible`、Program 20a `prog20a`、線性 delta 律 `lin_system`、`lin_gd`（$\eta_c=2/\lambda_{\max}$）、反向傳播 `mlp_grad`（vs `mlp_grad_fd`）、`mlp_batch`（例 2）、`xor_mlp`；連續 Hopfield `hop_V`、`hop_eq`、`ex3_c`、`ex4_c`、`hop_traj`；離散 Hopfield `hebb`、`hsgn`、`energy`、`async_run`、`converge`、`sync_step`、`fixed_states`、`order_outcomes`、`prog20b`、`DIGITS`、`recall81`、`recall_demo`；神經模組 `nm_step`、`nm_fixed`、`nm_cycle2`、`nm_lyap`、`nm_lyap_benettin`、`nm_ogy`（習題 20.10）、`hysteresis`、`prog20d`、`fold_b1`、`fold_w11`、`loss_lower`、`ex209`、`pas_bistable`；`card20(part)`、`check20()`。
+- `ds_oscill`（第 21 章二元振子計算；長計算存 `cache/ch21_*.npz`；`check21` 讀 `sage_check/ds_oscill_sage.json`（WSL 的 SageMath 10.9 算的對照值）、import 同目錄的 `ds_ode` 做第二法）：Hodgkin–Huxley `hh_rhs`、`hh_rest`、`hh_hopf`、`prog21a`、`hh_spikes`、`hh_freq`、`hh_thresholds`、`hh_fI`；FitzHugh–Nagumo `fhn_eq`、`fhn_hopf`、`fhn_field`、`fhn_amp_curve`、`ex2_cycle`（習題 21.2）；振子電路 `circuit`、`circuit_run`、`seg_bits`、`prog21b`（`fixed=False` 照抄）、`half_sim`、`full_sim`、`mult_sim`、`count7_sim`、`transmission`；精確的門邏輯 `gate`、`half_window`、`full_window`、`count7_logic`、`mult_table`、`mult_logic`；SR 正反器 `flip_run`、`flip_states`、`flip_min_pulse`、`flip_noise`、`degrade`；Josephson 結 `jj_rhs`、`jj_eq`、`prog21c`、`jj_period`、`jj_retrap`、`jj_beta_star`、`jj_sweep`；憶阻器 `mem_loop`；`card21(part)`、`check21()`。
   第 15 章（複數迭代）同一個模組往下加：`fix_points`、`stable_mult`、`c_of_mu`、`cycle2`、`mult2`、`mult3`、`c3_of_mu`、`cardioid`、`disc2`、`p3_curves`、`esc_time`、`esc_grid`（Mandelbrot、Julia、$z^d+c$、$c-z^2$、$z^2-2z+c$、$z^3+3z^2$）、`frac_spec`、`frac_data`、`k_components`、`book_inverse`、`inverse_points`、`inverse_tree`、`near_counts`、`j_coverage`、`periodic_points`、`newton_grid`、`newton_map`、`n3_preimages`、`n3_tree`、`prog15b`、`prog15c`、`prog15d`、`card15`、`check15`；浮點極限、像素不是證明都寫在 `lynch_ds\notes\plan_ch15.md`。
   第 14 章（非線性離散系統）同一個模組往下加：帳篷的精確分數 `tent_orbit`、`tent_kinks`、`tent_fixed`、`tent_period`、`prime_count`、`moebius_count`、`float_collapse`；一維映射的 numba 核心 `orbit1`、`bif_points`、`lyap1`、`lyap1_fd`（kind：logistic、tent、gauss、blood、day、sine）；Feigenbaum `feig_bk`、`feig_sk`（mpmath 50 位）、`ratios`、`period3`；間歇 `intermit`；高斯 `gauss_fixed`、`gauss_pd`；Hénon `henon_orbit`、`henon_qr`、`henon_fd`、`henon_square`、`henon_a1`、`henon_a2`；`card14`（書上 13 條更正全部 assert）。
-- `draw.ds_draw`：`PhasePlane`（向量場、零斜線、平衡點記號、特徵向量直線、截框軌跡、流動的點 `flow_grid`、繞平面原點的 `matrix_anim`）、`TraceDetMap`（五區上色＋中文標籤）、`TimeSeries`。這台 ManimGL 1.7.2 的 `AnimatedStreamLines` 會 TypeError，用 `flow_grid` 代替。 第 4 章加：`movable_line`（直線 $ax+by=c$ 隨 ValueTracker 移動、截框）、`tracked_dot`、`contour`（等高線）、`PopulationPlot`（獵物綠、掠食者紅、圖例、和 `flow_dots` 同步的 `grow`）；`TimeSeries.curve` 超出範圍改成斷開（`clip="clamp"` 是舊行為）；`PhasePlane(numbers=True)` 的軸名不壓刻度數字、0.5 這種刻度印小數；收進 `short_eig`、`inbox_run`、`stack_label`、`check_labels`、`fix_xlabel`。 第 5 章加：`PhaseLine`（一維相線：$\dot r$ 的圖、軸上箭頭、三種穩定性記號）、`flux_box`／`flux_curve`（邊界上的向內／向外箭頭）、`ring_region`／`annulus`（挖洞的區域）、`Compass`（沿閉曲線走的指南針，累加 $\Delta\Theta$、`dial`、`readout`）、`ErrorPlot`（誤差圖，$10^{-6}$ 也有刻度，`mark_max`）、`envelope`、`grow_curve`、`minmax_thin`；`TimeSeries` 多 `numbers=True`、`curve(..., minmax=True)`（$t\le800$ 的長時間圖）。 第 7 章加：`BifurcationDiagram`（實線虛線的枝可以隨 tracker 長出來）、`ParamSlider`、`MovingGraph`（Program 07a 的曲線、零點記號、軸上箭頭每格重算）、`LiveMarks`、`LiveField`（整個向量場一條 VMobject，每格只改點陣列；720p 比沒有箭頭只多 0.02 秒／影片秒，`always_redraw(plane.field)` 是 4.31）、`FlowStreaks`、`live_curve`、`EigenPlane`、`GridWarp`、`CircleFlow`、`HysteresisPath`、`BentRuler`、`FishIcon`。 第 8 章加（全部用 `View3D` 投影到 2D，不用 3D 相機）：`Space3D`（一個 updater 驅動全部子元件；`spin`、`follow`；`fade` tracker）、`Curve3D`（一條 VMobject，可邊畫邊長、依 $z$ 上色、`depth` 遠處變淡；15000 點幾乎不加時間）、`Dots3D`（一團點，frames 內插）、`Surface3D`、`Wire3D`（`ellipsoid`、`cylinder`、`circle`）、`RAxis`、`DataBox`（範圍不含 0 的座標框）、`ScatterImage`（大量的點畫成透明 PNG，由左往右揭開）、`Beaker`、`ChuaCircuit`、`PiecewiseG`。 第 9 章加：`to_screen`、`PointCloud2D`（一大團點放一條 VMobject，可逐點出現、幀間內插；`from_points`）、`SectionLine`（截面亮線，軌跡穿過時亮一個點、舊線變淡）、`CobwebPlot`（返回映射、蛛網、切線，可隨參數 tracker 更新）、`CircleMapDial`、`TorusWire`、`FrameFlip`、`SectionPlot`、`potential_contour`、`SteelBeam`、`StrobeLamp`、`MultiplierDisk`、`CoinStrip`、`Horseshoe`；`Space3D` 多 `axes=False`。第 12 章（1.68.0）加 `HistoryPlot`（時間軸含負的）、`step_bands`、`DelayWindow`（滑動的窗 $[t-	au,t]$）、`DelayBelt`（輸送帶：帶上的曲線就是狀態）、`RingCavity`、`HISTORY_COLOR`、`PAST_COLOR`、`NOW_COLOR`。
+- `draw.ds_draw`：`PhasePlane`（向量場、零斜線、平衡點記號、特徵向量直線、截框軌跡、流動的點 `flow_grid`、繞平面原點的 `matrix_anim`）、`TraceDetMap`（五區上色＋中文標籤）、`TimeSeries`。這台 ManimGL 1.7.2 的 `AnimatedStreamLines` 會 TypeError，用 `flow_grid` 代替。 第 4 章加：`movable_line`（直線 $ax+by=c$ 隨 ValueTracker 移動、截框）、`tracked_dot`、`contour`（等高線）、`PopulationPlot`（獵物綠、掠食者紅、圖例、和 `flow_dots` 同步的 `grow`）；`TimeSeries.curve` 超出範圍改成斷開（`clip="clamp"` 是舊行為）；`PhasePlane(numbers=True)` 的軸名不壓刻度數字、0.5 這種刻度印小數；收進 `short_eig`、`inbox_run`、`stack_label`、`check_labels`、`fix_xlabel`。 第 5 章加：`PhaseLine`（一維相線：$\dot r$ 的圖、軸上箭頭、三種穩定性記號）、`flux_box`／`flux_curve`（邊界上的向內／向外箭頭）、`ring_region`／`annulus`（挖洞的區域）、`Compass`（沿閉曲線走的指南針，累加 $\Delta\Theta$、`dial`、`readout`）、`ErrorPlot`（誤差圖，$10^{-6}$ 也有刻度，`mark_max`）、`envelope`、`grow_curve`、`minmax_thin`；`TimeSeries` 多 `numbers=True`、`curve(..., minmax=True)`（$t\le800$ 的長時間圖）。 第 7 章加：`BifurcationDiagram`（實線虛線的枝可以隨 tracker 長出來）、`ParamSlider`、`MovingGraph`（Program 07a 的曲線、零點記號、軸上箭頭每格重算）、`LiveMarks`、`LiveField`（整個向量場一條 VMobject，每格只改點陣列；720p 比沒有箭頭只多 0.02 秒／影片秒，`always_redraw(plane.field)` 是 4.31）、`FlowStreaks`、`live_curve`、`EigenPlane`、`GridWarp`、`CircleFlow`、`HysteresisPath`、`BentRuler`、`FishIcon`。 第 8 章加（全部用 `View3D` 投影到 2D，不用 3D 相機）：`Space3D`（一個 updater 驅動全部子元件；`spin`、`follow`；`fade` tracker）、`Curve3D`（一條 VMobject，可邊畫邊長、依 $z$ 上色、`depth` 遠處變淡；15000 點幾乎不加時間）、`Dots3D`（一團點，frames 內插）、`Surface3D`、`Wire3D`（`ellipsoid`、`cylinder`、`circle`）、`RAxis`、`DataBox`（範圍不含 0 的座標框）、`ScatterImage`（大量的點畫成透明 PNG，由左往右揭開）、`Beaker`、`ChuaCircuit`、`PiecewiseG`。 第 9 章加：`to_screen`、`PointCloud2D`（一大團點放一條 VMobject，可逐點出現、幀間內插；`from_points`）、`SectionLine`（截面亮線，軌跡穿過時亮一個點、舊線變淡）、`CobwebPlot`（返回映射、蛛網、切線，可隨參數 tracker 更新）、`CircleMapDial`、`TorusWire`、`FrameFlip`、`SectionPlot`、`potential_contour`、`SteelBeam`、`StrobeLamp`、`MultiplierDisk`、`CoinStrip`、`Horseshoe`；`Space3D` 多 `axes=False`。第 12 章（1.68.0）加 `HistoryPlot`（時間軸含負的）、`step_bands`、`DelayWindow`（滑動的窗 $[t-\tau,t]$）、`DelayBelt`（輸送帶：帶上的曲線就是狀態）、`RingCavity`、`HISTORY_COLOR`、`PAST_COLOR`、`NOW_COLOR`。第 18 章（1.94.0）加 `ImageFrame`（像素座標的影像框：`.image`、`.overlay`、`.rc2p`）、`NumGrid`（數字方格：像素、卷積核）、`spec_curve`（長頻譜，minmax 抽樣）、`Butterfly`（radix-2 蝴蝶圖）、`image_rgba`、`mask_rgba`、`SIGNAL_COLOR`、`SPEC_COLOR`、`MASK_COLOR`、`EDGE_COLOR`。第 20 章（1.96.0）加 `NeuronUnit`（圖 20.1 的神經元：輸入、權重、Σ、φ、偏差、輸出；`set_weights` 依號上色、依大小加粗）、`NetDiagram`（前饋網路，可加偏差節點；`set_weights`、`set_activity`）、`RecurrentNet`（全連接的回饋網路，可加自回饋圈；`set_state`、`ring`）、`PatternGrid`（±1 圖樣，81 格不用 Tex；`set_state` 就地改）、`NEURON_COLOR`、`POS_COLOR`、`NEG_COLOR`、`TARGET_COLOR`、`ON_COLOR`、`OFF_COLOR`。第 21 章（1.98.0）加 `SpikeStrips`（疊放的時間序列，圖 21.6(b)–21.8(b)、23.3(b)：`trace` 用 minmax 抽樣、`bands`、`bit_texts`、`seg_lines`、`cursor`）、`OscCircuit`（振子電路圖：輸入、振子、輸出、常數輸入節點，興奮箭頭與抑制 ⊣、弧線、`set_on`）、`IN_COLOR`、`OUT_COLOR`、`IDLE_COLOR`。
 
 ### 4.2z8 `combkit.dde_core`、`combkit.milling_core`（Python＋numpy／scipy）與 `combkit.draw.mdraw`（ManimGL）
 
-時滯微分方程與銑削顫振（正本在 `C:\mypython\manim\projects\milling_dde\codes\utils\`，用 `tools/sync_from_milling_dde.py` 同步；原始程式來自使用者提供的 milling_and_DDE.zip）。
+時滯微分方程與銑削顫振（正本在 `manim\projects\milling_dde\codes\utils\`，用 `tools/sync_from_milling_dde.py` 同步；原始程式來自使用者提供的 milling_and_DDE.zip）。
 - `dde_core`：`dde_rk4(f, tau, T, phi)`（RK4，延遲中點用三次 Hermite）、`dde_rk4_varlag`（隨時間／狀態的時滯）、`malthus_steps_exact`（步進法精確解）、`malthus_roots`（$\lambda_k=W_k(r\tau)/\tau$）、`freedman_kuang_tau0`、`neutral_solve`、`hutchinson`、`hutchinson_cycle`、`sirs_tau_c`（4.62）、`si_tau_star`（16.1）、`screen_numbers`、`check`。
 - `milling_core`：`PAR`（Insperger 2002 的參數）、`specific_force`、`mean_specific_force`、`max_mu_milling`（半離散化的乘子）、`sd_wcrit`、`stability_map`、`analytic_turning_lobes`、`mathieu_trace`、`delayed_mathieu_count`、`simulate`（非線性時域，max(0,·)）、`pd_depth_hill`（慢）、`chatter_frequencies`、`screen_numbers`、`check`（約 30 秒）。
 - `draw.mdraw`：`Plot`（ManimGL 的 Axes 一定從 0 畫軸，`Plot` 內部平移，範圍可不含 0）、`ComplexPlane`（單位圓）、`Cutter`（端銑刀俯視，角度從 +y 順時針）、`workpiece`、`source_tag`。
@@ -604,6 +612,12 @@ Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018�
 ### 4.2z11g `combkit.dg_core`（Python＋numpy／sympy）
 
 來自 tu_dg 專案（Tu《Differential Geometry》第 1–2 章 → 動畫 G0101–G1202），由 `tools/sync_from_tu_dg.py` 同步；`draw/tdraw.py` 也改由這支工具同步（多了 `wire_surface`、`k_mesh`、`k_color`、`Frame3D.set_frame`）。慣例同書：形狀算子 $L(X)=-D_XN$；$\langle R(X,Y)Y,X\rangle$ 的號使球面 $K>0$。`Curve`（$\kappa$、$\tau$、Frenet）、`Surface`（`E,F,G`、`e,f,g`、`L`、`K`、`H`），具體曲面 `torus`、`sphere`、`cylinder`、`saddle`、`monkey`、`hyperboloid`、`ellipsoid`、`pseudosphere`、`catenoid`、`helicoid`、`X_alpha`（懸鏈面到螺旋面的等距形變；不能把書上兩個參數式直接相加）；`christoffel`、`Conn`、`K_intrinsic`、`sectional`、`gauss_sectional`；`d1`、`wedge`、`omega12`、`K_coframe`、`curvature_forms`、`frame_forms`。
+
+第 3 章（Geodesics，§13–§17 → 動畫 G1301–G1708，2026-11-03）加在 `dg_core` 檔尾：Christoffel（sympy／差分）、測地方程 RK4、沿曲線平行移動（座標、框架 (14.11)、R³ 投影三種）、球面 `Exp`／Jacobian、半平面 `hp_geodesic_through`、`hp_arc`、`hp_dist`、`hp_circle`、`hp_triangle`、`hp_area_poly`、有號與無號測地曲率、角度函數（atan2＋unwrap）、矩陣指數、`Ad`、`so(3)` 內積、旋轉面／環面／橢球的 K 與 Gauss–Bonnet 數值積分；`check_ch3()` 116 項自我測試。`draw/tdraw.py` 多了 `DGScene`（讀類別屬性 `say_pad`）、`HalfPlane`、`sphere_outline`、`lat_circle`、`sph_curve`、`sph_arrow`、`sph_dot`、`AngleDial`、`MatGrid`、`CommSquare`。注意：`HalfPlane.scale` 是數字屬性，蓋掉了 `Mobject.scale()`，所以 `FadeIn(H)` 會出錯，請包成 `VGroup(H)`。
+
+第 4 章（Tools from Algebra and Topology，§18–§21 → 動畫 G1801–G2110，2026-11-04）加在 `dg_core` 檔尾（讀本 H1–H37）：張量積的矩陣與 Kronecker 模型、對偶基底、$\mathbb Z/m\otimes\mathbb Z/n$（Smith 標準形）、$\varepsilon_{ijk}$ 方塊、張量代數與外代數的維數、楔積座標（Plücker）`wedge_coords`、配對 `pair_det`（沒有 $k!$）、洗牌和、$I-pp^T$ 子叢、Möbius 截面與拉回、轉移函數的對偶／$\wedge$／$\otimes$／Hom、向量值形式的求值與外微分、$\mathfrak{gl}(2)$ 值形式的括號、ax+b 群的 Maurer–Cartan、曲率 $R(X,Y)$、極座標度量、括號 vs 撓率；`check_ch4()` 117 項。新增 `draw/artkit.py`（使用者要求「越漂亮越好」的美術底層）：深藍漸層背景圖、`begin` 標題卡（英文標題可用 `<sup>`）、`glow`、`panel`、`chip`、`heat`、`ArtScene`（`clear_stage` 保留背景），以及 `TensorGrid`、`WedgePara`／`WedgePara3D`／`ParaBox3D`、`CommTriangle`／`CommSquareArt`（唯一箭頭發光）、`Tower`＋`ash`、`CubeLattice`、`ClockDial`、`MobiusWire`、`MatTile`、`SignTable`、`covector_stripes`。注意：`weave()` 之後那塊元件會被拆出場景（updater 不跑，要再 `add`）；`FadeIn(m, scale=s)` 的起始大小是 $1/s$。
+
+第 5 章（Vector Bundles and Characteristic Classes，§22–§26 → 動畫 G2201–G2606，2026-11-04）加在 `dg_core` 檔尾（讀本 J1–J42）：外代數係數類 `XForm`、換框架 $a^{-1}\Omega a$、兩個 Bianchi 恆等式、Gauss 方程模型與 Ricci／純量曲率、緯線平行移動與和樂（RK4）、不變多項式 $f_k$、$\Sigma_k$ 與 Newton 恆等式、transgression 與 Chern–Simons、Pfaffian（`pf`、`perfect_matchings`、`pf_terms`）、Pontrjagin 號規（`pont_std` 通行慣例、`pont_tu` 書 (24.1)）、Whitney、長橢球／環面／虧格曲面的曲率積分、$\mathbb{CP}^1$ 重言線叢、Chern 類、示性數表、$L$ 多項式與簽名、Todd 與 Riemann–Roch；`check_ch5()` 122 項。`draw/artkit.py` 加：`CurvMatrix`＋`CoeffBars`（曲率色塊與係數條，斜對稱模式、偶數條、Pf 條）、`BianchiTriangle`／`BianchiOctahedron`、`HomotopyCylinder`／`PantsCobordism`、`PullbackTower`＋`glow_paths`、`HeatSurface`（自己拼面片、深度排序，不用 `Surface`）、`HeightField`、`Counter`、`CharGrid`、`ChordDiagram`、`EvenTower`、`kheat`。注意：元件 `copy()` 之後別再呼叫它的方法（`CurvMatrix` 例外）；`morph_to` 要在它的 `play` 前一刻呼叫；`HeatSurface` 一個 `play` 最多動兩個；`CoeffBars` 的負值條數字會壓到標籤。
 
 ### 4.2z11f `combkit.tu_appx`（Python＋numpy／sympy／scipy）
 
@@ -658,19 +672,41 @@ Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018�
 
 ### 4.2z9 `combkit.cs_core`（Python＋numpy）與 `combkit.draw.cdraw`（ManimGL）
 
-古典 Chern–Simons 理論（正本在 `C:\mypython\manim\projects\freed_cs\codes\utils\`，用 `tools/sync_from_freed_cs.py` 同步；依據 D. S. Freed, *Classical Chern–Simons Theory, Part 1*, 1992）。慣例：$\langle a\otimes b\rangle=-\frac{k}{8\pi^2}\mathrm{Tr}(ab)$、$\mathbb R^3$ 定向 $dx\wedge dy\wedge dz$、和樂 $h=\mathcal P\exp(-\int A)$。
+古典 Chern–Simons 理論（正本在 `manim\projects\freed_cs\codes\utils\`，用 `tools/sync_from_freed_cs.py` 同步；依據 D. S. Freed, *Classical Chern–Simons Theory, Part 1*, 1992）。慣例：$\langle a\otimes b\rangle=-\frac{k}{8\pi^2}\mathrm{Tr}(ab)$、$\mathbb R^3$ 定向 $dx\wedge dy\wedge dz$、和樂 $h=\mathcal P\exp(-\int A)$。
 - `cs_core`：`E`（$e_a=i\sigma_a$）、`inner`、`su2`／`coeffs`／`exp_su2`、`conj_angle`、`Ad`；微分形式 `d1`、`curvature`、`gauge`、`mc_form`、`tr3`、`cs_density`、`alpha_126`；`hedgehog`、`hedgehog_degree`（$-n$）、`filling_degree`、`path_action`（$k(3t^2-2t^3)\deg g$）、`helical_action`、`constant_action`、`torus_action_numeric`、`variation_numeric`；`cylinder_action`、`cylinder_gauge_shift`；`holonomy`、`holonomy_variation`（(4.21)）、`basepoint_derivative`、`cutoff_integral`（$-\tfrac16$）、`time_gauge`；`dim_closed`、`dim_based`、`dim_boundary`、`SURFACES`；`pillow_point`、`torus_omega`（$-2k$）、`loop_phase`；`moment_map_identity`、`pants_range`／`pants_sample`、`fricke`、`loop_curvature`（$k/\pi$）、`lens_cs_set`；`screen_numbers`、`check`（約 1 秒）。
 - `draw.cdraw`：`PhaseDial`（$\mathbb R/\mathbb Z$ 刻度盤：`point`、`dot`、`needle`、`spiral`）、`SurfaceSketch`／`surface_sketch(genus, tubes)`（曲面簡圖，管口橢圓＝邊界圓）。
 
 ### 4.2z12 `combkit.catalan_forms`（純 Python）與 `combkit.draw.catalan_art`（ManimGL）
 
 catart 的 12 張平面作品用的形狀資料：`triangle_faces`、`face_type`、`face_types`（三角形與形狀）、`segner_counts`、`narayana`、`peaks`、`dyck_heights`、`cell_counts`（每個菱形被幾條路徑蓋住）、`arc_depths`、`noncrossing_partitions`、`tamari_covers`、`tamari_ranks`、`tamari_layers`、`tree_flip`、`mondrian`（二元樹 → 矩形分割）、`polyominoes`、`block_layout`（把幾群格子排成直欄）。每一種物件都用公式或第二種方法核對個數（`python -m combkit.catalan_forms`）。
-`catalan_art` 是純色底的 `FlatPlate`（寫 `art()`，文字自動加在底部）、六個平面調色盤與 `tri_tile`、`mountain_tile`、`arc_tile`、`nc_tile`、`mondrian_tile`、`poly_tile`、`loom_image`。範例 `ex70`；完整作品在 `C:\mypython\manim\projects\catart`。
+`catalan_art` 是純色底的 `FlatPlate`（寫 `art()`，文字自動加在底部）、六個平面調色盤與 `tri_tile`、`mountain_tile`、`arc_tile`、`nc_tile`、`mondrian_tile`、`poly_tile`、`loom_image`。範例 `ex70`；完整作品在 `manim\projects\art\catart`。
 
 ### 4.2z13 `combkit.ring_numerals`（純 Python）與 `combkit.draw.numeral_art`（ManimGL）
 
 同心環數字：最內環是個位、每多一位往外加一環；每環 10 格，從正上方順時針塗 d 格代表 d。`digits`、`rings`、`unrings`、`ring_radii`、`glyph_radius`、`circle_width`、`circle_digit`、`pi_digits`、`pi_digits_spigot`、`pi_prefixes`、`fibonacci`、`catalans`、`fill_rows`（`python -m combkit.ring_numerals`）。
-`numeral_art` 的 `NumeralPlate` 只要設定 `terms`、`u`、`stops`，就排滿字形並加上 0–20 的計數鑰匙；另有 `glyph`、`glyph_layout`、`key_layout`、`place_colors`。v2 的 `ArcPlate` 是單色、沒有刻度的版本：每環一條圓頭弧線（`arc_glyph`、`arc_stroke`），0 是一個圓點。onlycircle 的 `CirclePlate` 是純同心圓：幾位數就幾個完整的圓，數字越大圓框越粗，沒有中心點（`circle_glyph`）。範例 `ex71`、`ex72`、`ex75`；完整作品與解碼驗證在 `C:\mypython\manim\projects\ringnum`。
+`numeral_art` 的 `NumeralPlate` 只要設定 `terms`、`u`、`stops`，就排滿字形並加上 0–20 的計數鑰匙；另有 `glyph`、`glyph_layout`、`key_layout`、`place_colors`。v2 的 `ArcPlate` 是單色、沒有刻度的版本：每環一條圓頭弧線（`arc_glyph`、`arc_stroke`），0 是一個圓點。onlycircle 的 `CirclePlate` 是純同心圓：幾位數就幾個完整的圓，數字越大圓框越粗，沒有中心點（`circle_glyph`）。範例 `ex71`、`ex72`、`ex75`；完整作品與解碼驗證在 `manim\projects\art\ringnum`。
+
+### 4.2z14 `combkit.topo_letters`（numpy＋scipy＋contourpy）與 `combkit.draw.topo_font`（ManimGL）
+
+拓撲字體：52 個字母（A–Z、a–z）的骨架 `STROKES`，粗字母到骨架的連續形變收縮。at_cells 的 `retract` 用最近點，在凹角不連續；這裡沿邊界走一圈，最近點跳動的地方改沿骨架走過交點，粗字母就是邊界 → 骨架的 mapping cylinder。`fibres`、`best_fibres`、`at_time`、`check_fibres`、`graph_betti`、`tube_betti`、`degrees`、`crossings`、`extent`、`word_layout`、`letters_dict`、`HOMOTOPY`（`python -m combkit.topo_letters`，約 30 秒）。
+`topo_font` 的 `fibre_bundle` 畫纖維、`solid` 畫收縮到時間 t 的粗字母、`skeleton` 畫骨架，`line_of`、`line_fit` 排一行字，`Placed` 把字母放到畫面上。範例 `ex77`；完整作品與字母存檔在 `manim\projects\art\topofont`。
+`draw/topo_gif.py`（只要 numpy＋PIL，不需要 ManimGL）把收縮做成循環 GIF：`RetractFrames(word).frame(t)`、`loop_times`（停、收縮、停、長回來）、`save_gif`、`ring_colors`；相鄰兩條纖維夾出的四邊形依邊界位置上色。範例 `ex82`；Nyamutsu、Nyamortis 兩支 GIF 在 topofont 的 `gifs\`。
+
+### 4.2z15 `combkit.gifsite`（純 Python＋ffmpeg）與 `combkit.draw.gif_base`（ManimGL）
+
+循環 GIF 學習頁（hatcher_at 第 0 章 GIF 網頁，1.78.0）。`gif_base`：`GifScene` 有主時鐘 u（0 → 1 走 `T` 秒），畫面全是 u 的函數，所以循環沒有接縫；寫 `build()`，用 `draw(f)`（每格重畫）、`track(mob, f)`（更新現有物件）、`label`、`tex`、`readout`、`show_in(mob, a, b)`，節奏用 `ramp`、`tent`、`win`。`gifsite`：`make_gif(mp4, gif, width=640, fps=15)`、`contact_sheet(mp4s, png, frac, tile, cell)`（檢查用）、`page(title, intro, sections, out, foot, links=…)`（單一 `index.html`，CSS／JS 內嵌、不連外；每張卡片有「先想／看哪裡／領悟」，點圖放大，左右鍵換張，瀏覽器記住已讀的解說；`links` 放在導覽列最前面，例如其他章）、`home(title, intro, chapters, out)`（多章總目錄）。1.81.0 起 `GifScene.visible_when(mob, cond)`：條件不成立時把物件移出畫面，不動它的不透明度（空心、半透明的填色才保得住）。1.86.0 起 `page(..., lang="en")`、`home(..., lang="en")` 換成英文介面（Think first／Watch／Insight），卡片可加 `derive=[步驟…]`（在解說後面編號列出推導）；`home` 的 intro 可放 `(文字, 網址)` 變成連結；英文版用 `gif_dir` 指回中文版的 GIF。
+
+### 4.2z16 `combkit.sjt`（純 Python）與 `combkit.draw.sjt_draw`（ManimGL）
+
+Steinhaus–Johnson–Trotter 演算法（plain changes，sjt_perm 專案，1.85.0）。`sjt`：四種產生法 `sjt`（遞迴）、`sjt_greedy`、`johnson_next`／`sjt_johnson`（奇偶決定方向）、`even_states`／`sjt_even`（方向箭頭），自我測試核對四者相同（n ≤ 7）；`swap_index`、`moved_value`、`moves_by_value`（m 號動 (m−1)·(m−1)! 次）、`is_hamiltonian_cycle`、`rank`／`unrank`、`parity`、`inversions`、`inversion_vector`、`factorial_number`、`reflected_gray`（＝SJT 的逆序向量序列）、`same_parity_list`、`even_scan_cost`、`inverse`、`permutohedron_vertices/edges`、`project`（投影到和 (1,…,1) 垂直的座標）、`bell_violations`、`particle_orders`、`max_particle_orders`、`heap`（`python -m combkit.sjt`）。`sjt_draw`：`PermRow`（方塊或鐘）＋`swap_anim`、`arrows_for`（Even 的箭頭）、`perm_mob`／`perm_column`／`perm_grid`（依值上色的數字）、`ringing_lines`（某個鐘的折線）、`perm_wheel`（輪狀圖）、`hedron_points/edges/path/labels`（n = 3 六邊形、n = 4 截角八面體與 Hamilton 圈）、`digit_boxes`。範例 `ex83`；8 支影片與費曼式導讀在 `manim\projects\sjt_perm`。
+
+### 4.2z16b 第二輯：`combkit.perm_hedron`、`heap_perm`、`fy_shuffle`、`hamilton`（純 Python＋numpy）與 `combkit.draw.perm2_draw`（ManimGL）
+
+sjt_perm 第二輯（2026-11-05，1.97.0），四個模組都已和 SageMath 對照（Sage 的結果在 `combkit/data/*_sage.json`，`check()` 讀它；沒有 json 時印「Sage 未對照」）。`perm_hedron`（PH）：排列多面體的頂點、邊、`edge_places`（邊的位置對＝顏色）、`ordered_partitions`／`face_vertices`（面＝有序分割）、`T(n,k)` = k!·S(n,k)、`ordered_bell`、`facets`、`rado_inside`、`zonotope_vertices`（錦標賽得分）、`lattice_gens`（A*_{n−1}）、`tile_index`、`act`。`heap_perm`（HP）：`heap_recursive`、`heap_iterative`、`heap_swaps`、`nonadjacent_swaps`、`is_prefix`、證明版 `heap_loopk`（奇數不變、偶數右轉一格）、`loopk_swaps`（維基「常見錯誤」表）。`fy_shuffle`（FY）：`original_steps`、`durstenfeld_steps`（維基兩個紙筆例子）、`shuffle_dist(n, variant)`（down／up／兩種反方向／sattolo／naive 的精確分布）、`position_matrix`、`modulo_counts`、`reject_expected_tries`、`max_list_len`（PRNG 位元表）、`pivot_position_dist`、`coin_flip_possible`。`hamilton`（HM）：`ham_cycles`／`ham_cycle`／`ham_path`、`count_ham_paths_digraph`、`platonic`、`dodeca_hamilton`、`herschel`、`petersen`（Sage 的邊與座標）、`bipartition`、`knight_graph`／`knight_tour`、`cayley_s4`、`line_graph`、`dirac`、`ore`、`closure`（Bondy–Chvátal）、`rahman_kaykobad`、`tournaments`、`ham_cycle_polynomial`。`perm2_draw`（P2）：`LetterRow`＋`letter_swap_anim`、`hedron_edges_by_place(n, pts, view)`（截角八面體 6 色）、`hexagon_tiles`、`GraphView`＋`cycle_overlay`、`solid_edges`（正多面體線框與 Hamilton 圈）、`Board`＋`knight_path`、`bars`、`heatmap`。範例 `ex85`；12 支影片與四份導讀在 sjt_perm。
+
+### 4.2z17 `combkit.smash`（Python＋numpy）與 `combkit.draw.smash_draw`（ManimGL）
+
+粉碎積 X∧Y = (X×Y)/(X∨Y)（smash_prod 專案，1.87.0）。`smash`：有基點的有限集合（`smash_class`、`smash_set`、`smash_size` = (|X|−1)(|Y|−1)+1、`wedge_size`、`swap_map`、`assoc_map`、`unit_map`、`maps_star`、`curry`／`uncurry`、`adjunction_counts`、`flat_domain_smash`）；幾何（`sq_to_sphere`：I²/∂I² → S² 的顯式公式、`sq_to_disk`、`torus_to_sphere`、`injectivity_gap`、`collapse_point`（正方形壓掉 X∨Y 變成花瓣）、`collapse_components`（基點在角、邊、中心 → 1、2、4 塊））；胞腔與同調（沿用 `at_cells`、`at_homology`：`sphere_smash`、`reduced_chi`、`smash_chain`、`smash_groups`（約化同調）、`reduced_kunneth`，例如 ℝP²∧ℝP² 的 0, 0, ℤ₂, ℤ₂）（`python -m combkit.smash`）。`smash_draw`：`PointGrid`＋`collapse_dots_anim`、`collapse_square(t, base)`、環面 → 正方形 → 圓盤 → 球的四段（`torus_stage`、`unroll_stage`、`square_disk_stage`、`wrap_stage`，View3D 線框）。範例 `ex84`；8 支影片與費曼式導讀在 `manim\projects\smash_prod`。
 
 ### 4.3 `combkit.tikz`（純 Python）
 
@@ -699,7 +735,71 @@ catart 的 12 張平面作品用的形狀資料：`triangle_faces`、`face_type`
 | `schubert_draw` | Fulton 第 9–10 章：`CellMatrixMob`（列梯形矩陣，`.stars()`、`.ones()`）、`BoxDiagramMob`（方框裡的 Young 圖）、`HasseMob`（Bruhat 序的 Hasse 圖）、`PipeDreamMob`、`poly_tex`、`word_tex`。注意：`Tex(color=)` 在這版無效，同一個 play 不要同時動畫父物件與子物件 |
 | `raney_draw` | 整數序列的 Raney 引理用：`IntPathMob`（每步改變高度 $x_j$ 的路徑，`.vertex(j)`、`.y_of(h)`）、`level_line`、`step_tiles`（數字方塊列）、`readings_row`（各種循環讀法排成一列、基線對齊，標 ✓/✗ 或正點數）、`CardMob`（摸牌遊戲的牌）、`draws_badge`；Raney (1960) 用：`symbol_color`、`word_tiles`（字的方塊列，可切開字列）、`WordTreeMob`（前序的字畫成平面樹，節點依元數上色，可寫標籤）、`forest_mob`、`rank_walk`（秩路徑）、`chu_walk`（倒過來讀的 Chu 路徑）；顏色規則同 Chu 講義（符號 $j$ ↔ $j$ 點群組） |
 | `fulton_draw` | Fulton 第 2–4 章用：`tableau_mob`（填好數的 Young 圖）、`SkewMob`（斜表／有洞的表）、`WordMob`（字母方塊，`.apply_move` 播放一步 Knuth 變換）、`word_tex`、`TwoRowArray`（雙列陣列）、`BallMatrixMob`（矩陣球）、版面檢查 `assert_in_frame`、`assert_apart` |
+| `sand_art` | 沙堆的恆等元的平面藝術（sandart）：`height_rgb`、`nearest_site`、`lattice_png`（三角格的六邊形胞、蜂巢格的三角形胞）、`SandPlate.grid`、四個調色盤（需要 `sand_forms`、`hedge_art`） |
+| `braid_art` | 辮與結的平面藝術（braidart）：`tube`（管子；外圈只切開真正在後面的管子）、`ribbon`（有缺口的平面緞帶）、`dots`（很多小圓點）、`seifert_rgb`（閉合辮子的 Seifert 曲面俯視圖）、`BraidPlate.ras_panel`、四個調色盤（需要 `braid_forms`、`sand_art`） |
+| `wigner_art` | 角動量的織錦的平面藝術（wignerart）：`signed_rgb`（有號的值分階成雙色）、`WignerPlate.signed`（用 cells 畫有號的地圖）、四個調色盤（需要 `wigner_forms`、`braid_art`） |
+| `spin_art` | 自旋玻璃的超度量樹的平面藝術（spinart）：`band_rgb`（連續值分階漸變）、`SpinPlate.data`（數值結果的 .pkl 快取）、四個調色盤（需要 `spin_forms`、`wigner_art`） |
+| `cover_art` | 覆疊空間的花窗的平面藝術（coverart）：`pil_canvas`／`pil_save`（大量線段用 Pillow 畫）、`disk_geodesic`、`schreier_mob`（小的 Schreier 圖）、`CoverPlate.pil`、四個調色盤（需要 `cover_forms`、`spin_art`） |
+| `tree_art` | Butcher 樹林的平面藝術（treeart）：`tree_mob`（有根樹，根在下）、`tree_size`、`circles_mob`（巢狀圓）、`TreePlate`、四個調色盤（需要 `tree_forms`、`cover_art`） |
+| `chladni_art` | 對稱的節線的平面藝術（chladniart）：`sand_rgb`（節線畫成沙）、`lattice_field`（三角格的值內插到像素）、`ChladniPlate`、四個調色盤（需要 `chladni_forms`、`tree_art`） |
+| `pers_art` | 持續同調的條碼的平面藝術（persart）：`cloud_mob`、`barcode_mob`（每一維一塊、依長度排序、可限制條數）、`PersPlate`、四個調色盤（需要 `pers_forms`、`chladni_art`） |
+| `tiling_art` | 北極圈的平面藝術（tilingart）：`pil_polys`（很多多邊形用 Pillow 畫）、`TilingPlate.polys`、四個調色盤（需要 `tiling_forms`、`pers_art`） |
+| `mod_art` | 模形式的色相圖的平面藝術（modart）：`disk_build`、`half_build`（圓盤與上半平面的相位圖）、`ModPlate`、四個調色盤（需要 `mod_forms`、`tiling_art`） |
+| `ell_art` | 有限域上的橢圓曲線的平面藝術（ellipart）：`ramp_rgb`、`ramp_hex`、`bezier`、`spring_layout`、`EllPlate`（`dots`、`segs`，用 PIL 畫點與線段）、四個調色盤（需要 `ell_forms`、`mod_art`） |
+| `prime_art` | 素數的星空的平面藝術（primeart）：`hexagon`、`pil_area`（階梯函數的面積圖）、`PrimePlate`（`area`、`text`）、四個調色盤（需要 `prime_forms`、`ell_art`） |
+| `root_art` | 根系與 Weyl 群的平面藝術（rootart）：`hasse_layout`（分層圖的重心法排序）、`RootPlate`（`young`、`glyph`）、四個調色盤（需要 `root_forms`、`prime_art`） |
+| `gasket_art` | Apollonius 墊片與 Ford 圓的平面藝術（gasketart）：`pil_circles`（依半徑排序的填色圓，超大圓用多邊形截斷）、`GasketPlate`（`circles`）、四個調色盤（需要 `gasket_forms`、`root_art`） |
+| `group_art` | 小群的肖像的平面藝術（groupart）：`stress_layout`、`best_projection`、`cycle_layout`（循環圖：核心子群上的透鏡與花瓣）、`table_colors`、`radial_tree`、`cyclo_label`、`GroupPlate`（`donut`）、四個調色盤（需要 `group_forms`、`gasket_art`） |
+| `design_art` | 有限幾何與組合設計的平面藝術（designart）：`circle_points`、`arc3`（過三點的圓弧）、`DesignPlate`（`tri`）、四個調色盤（需要 `design_forms`、`group_art`） |
+| `ising_art` | 二維 Ising 模型的平面藝術（isingart）：`spin_rgb`、`cluster_rgb`（FK 叢集上色）、`dual_walls`（疇壁與輪廓）、`IsingPlate`、四個調色盤（需要 `ising_forms`、`design_art`） |
+| `quasi_art` | 準晶與非週期鋪磚的平面藝術（quasiart）：`band_rgb_cyclic`、`QuasiPlate`、四個調色盤（需要 `quasi_forms`、`ising_art`） |
+| `poly_art` | 多面體與四維正多胞體的平面藝術（polyart）：`rot3`、`shrink`、`shaded_faces`、`PolyPlate`（`solids`、`wires`、`tubes`）、四個調色盤（需要 `poly_forms`、`quasi_art`） |
+| `graph_art` | 有名的圖的平面藝術（graphart）：`normalize`、`arc_points`、`GraphPlate`（`graph`）、四個調色盤（需要 `graph_forms`、`poly_art`） |
+| `class_art` | 類數與二次型的平面藝術（classart）：`dots_png`、`splat_png`、`density_rgb`、`disk_lines`、`ClassPlate`（`dots`、`splat`）、四個調色盤（需要 `class_forms`、`graph_art`） |
+| `little_art` | 多項式的根與特徵值的平面藝術（littleart）：`count_png`、`ridge`、`LittlePlate`（`counts`）、四個調色盤（需要 `little_forms`、`class_art`） |
+| `lattice_art` | 格與球堆積的平面藝術（latticeart）：`LatticePlate`（`discs` 把很多圓盤畫進點陣圖）、四個調色盤（需要 `lattice_forms`、`little_art`） |
+| `klein_art` | Indra 的珍珠的平面藝術（kleinart）：`KleinPlate`（`segments`、`rings`、`cpoints`）、四個調色盤（需要 `klein_forms`、`lattice_art`） |
+| `billi_art` | 撞球軌跡的平面藝術（billiart）：`BilliPlate`（`paths`：同一畫框的底圖、多邊形、圓、折線、點一次畫進一張點陣圖；`field`）、`trail_counts`、四個調色盤（需要 `billi_forms`、`klein_art`） |
+| `automa_art` | 細胞自動機的平面藝術（automaart）：`AutomaPlate`（`bitmap`：整數陣列 → 每格一色，可留格縫）、`cell_frame`、四個調色盤（需要 `automa_forms`、`billi_art`） |
+| `amoe_art` | 變形蟲與熱帶曲線的平面藝術（amoeart）：`AmoePlate`、`density_rgb`（取樣計數 → 直方圖等化色階）、`trop_items`（熱帶曲線 → 折線）、四個調色盤（需要 `amoe_forms`、`automa_art`） |
+| `orbit_art` | 多體舞蹈的平面藝術（orbitart）：`OrbitPlate`、`fade_items`（軌跡從淡到濃、從細到粗）、四個調色盤（需要 `orbit_forms`、`amoe_art`） |
+| `apostol_art` | Apostol 第 2 章的平面藝術（apostolart）：`ApostolPlate`、`box_frame`（等比例畫框）、`bubble_circles`（遺傳有限集合畫成套疊泡泡）、`quad_curve`、`arrow_head`、`clip_disc`、`digit_ramp`、四個調色盤 SETS_NIGHT、SETS_PLUM、SETS_VELLUM、SETS_MIST；第二批加 `semi_arch`、`band_image`、TOPO_TEAL、TOPO_LINEN（需要 `apostol_forms`、`orbit_art`；第二批的數學在 `topo_forms`）；第三批加 `cobweb_path`、`ramp_items`、`level_image`、LIMIT_INK、LIMIT_PAPER（第三批的數學在 `limit_forms`）；第四批加 `clip_rect`、`seg_in_box`、DERIV_DUSK、DERIV_CREAM（第四批的數學在 `deriv_forms`）；第五批加 `rect`、`bow_tie`、`polyline_len`、BV_SLATE、BV_SAND（第五批的數學在 `bv_forms`） |
+| `bubble_droste` | 對話氣泡無限嵌套：`make`、`Pic`、`Droste`（`auto`、`render`、`frame`、`loop_window`、`fixed_point`）、`save_gif`、`save_gif_small`、`demo_pics`、`check`（只用 numpy、scipy、Pillow） |
+| `punk_pal` | 6 種龐克演示用調色盤（`PUNK_CYBER` … `PUNK_BRONZE`，登記進 `art_kit.PAL`）、`PUNK`、`PUNK_CARDS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `flag_pal` | 6 個亞洲國旗演示用調色盤（`FLAG_JAPAN` … `FLAG_MONGOLIA`，登記進 `art_kit.PAL`）、`FLAG`、`FLAG_CARDS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `bang_dream_pal` | BanG Dream! 10 位角色便服與舞台服 20 個＋兩人混色 20 個調色盤（`BD_SAKIKO_STAGE`、`BD_MIX_TOMORI_ANON` 等，登記進 `art_kit.PAL`）、`BD`、`BD_OUTFITS`、`BD_MIX`、`BD_MIXES`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `swatch_pal` | 12 張配色卡與 18 張圖的 30 個調色盤（`RUSTIC_EARTHLINE` 等，登記進 `art_kit.PAL`）、`SW`、`SW_CARDS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `retro_slide` | 古早教學錄影帶／字幕機幻燈片風格：`retro_style`（任何 `art_kit.PAL` → 底／字／填色／線框／強調色，亮底自動反轉）、`soften`、`project`、`cg_text`、`glow`、`scanlines`、`vignette`、`perspective_grid`、`grid_sun`、`depth_numerals`、`RetroSlide`（Scene 混入：`PAL`、`type_in` 打字機、`RECOLOR` 換色、不被 ChuScene 的 `clear_stage` 淡掉）、`retro_recolor`（`hue=True`：其他飽和色換成色相最近的主色）、`hue_nearest`、`track`（`max_grow`）、`patch_text`、`patch_colors`、`font_has`、`glyph_fallback`、`install_glyph_fallback`（Text 缺字自動改用 Cambria）、`bloom_filter`、`bg_threshold`（霓虹發光後製）、`bokeh`（散景背景，`BOKEH = 圓光數`）、`RetroCaptions`（ChuScene 系的大字幕混入：預設標楷體 42 號、自動斷行、鏡頭拉遠空出底部）、`caption_lines`、`MUTE`（保留色相只降飽和）、`vhs_filter`、`vhs_post`、`check` |
+| `p2_pal` | Portal 2 八張代表地圖的調色盤（`P2_VAULT` 等，登記進 `art_kit.PAL`）、`P2`、`P2_MAPS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `bm_pal` | 黑山（Black Mesa）19 個主線章節的調色盤（`BM_INBOUND` 等，登記進 `art_kit.PAL`）、`BM`、`BM_CHAPTERS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `hk_pal` | 空洞騎士（Hollow Knight）19 個區域的調色盤（`HK_ABYSS` 等，登記進 `art_kit.PAL`）、`HK`、`HK_AREAS`、`check`、`swatch_sheet`（需要 `rain_pal`；`orbit_art` 不含，要另外 import） |
+| `rain_pal` | 雨世界（Rain World）區域地圖的 20 個調色盤（`RW_OUTSKIRTS` 等，登記進 `art_kit.PAL`）、`RAIN`（`RAIN1`、`RAIN2`）、`RAIN_REGIONS`、`contrast`、`swatch_sheet`、`region_map`（`orbit_art` 會一起 import） |
+| `hachimen` | 吉祥物「八面君」：`Hachimen`（截角八面體身體＋卡通眼睛、嘴、臉頰、腳；`yaw`、`pitch`、`cx`、`cy`、`grow`、`squash`、`blink`、`lx`、`ly`、`smile`、`mouth`、`cheek` 都是 ValueTracker；`add_driver`）、`bubble`、`ease_out_back`（需要 `perm_art`、`rain_pal`） |
+| `manta` | 會拍翅的魟魚（假 3D）：`Manta`（翼展 u 的斷面網格、拍翅 Δy = 0.36|u|^1.6 sin(ωt − 1.2|u|)、背面剔除＋依深度排序＋平面著色＋水霧；`heading`、`pitch`、`bank`、`px`、`py`、`pz`、`cam_yaw`、`cam_pitch`、`cx`、`cy`、`grow`、`amp`、`speed` 都是 ValueTracker；`add_driver`）、`Seawater`（漸層水色＋光束＋漂浮粒子）、`manta_rings`、`flap_dy`、`check` |
+| `font_art` | 新字型測試桌布（源樣明體、源起明體、Fira Math，SIL OFL）：`glyph`（fontTools 直接讀字型檔的輪廓，EL 特細與 TC 丹版也拿得到；`anchor` = em／bbox／none；`stroke` > 0 只描邊）、`fira`、`advance`、`glyph_row`、`hz`（Pango Text，字重 L 以上）、`vglyph`（直排字形）、`ftex_cjk`（公式裡排中文）、`image_mob`、`ftex`（Tex 改用 Fira Math：xelatex＋unicode-math）、`FontPlate`（中文標題＋英文副標＋字型出處）；資料在 `combkit.font_forms` |
+| `back_art` | 後室（Backrooms）桌布：畫面除了底色全是字。`BackPlate`（沿用 `FontPlate`，徑向漸層底色，標題「Level N · 名稱」，右上 BACKROOMS · LEVEL · CLASS）、`stamp`、`dim_caption`；調色盤 BR_LOBBY、BR_CONCRETE、BR_ASPHALT、BR_DEEP（深）、BR_PLAN、BR_POOL（淺）；程序生成在 `combkit.back_forms` |
+| `back_gif`（combkit 根目錄，不需要 manimlib） | 後室三個 level 各一段 5 秒無縫循環 GIF（1280×720，Pillow 直接用同樣的字型檔畫字）：`level0`、`level11`、`level37`（t ∈ [0, 1)）、`frames`、`save_gif`（全域調色盤、不抖色）、`make(level, out_dir=)`（另寫 < 5 MB 的 `_small.gif`：先減色再縮邊長）、`check`（t = 0 與 t = 1 逐像素相同） |
+| `back_more`（combkit 根目錄，不需要 manimlib） | 後室第三批：Level 3、5、8、9、12–19 各兩張 4K（13–36）＋一段 5 秒循環 GIF。`Canvas`（Pillow，和 ManimGL 同一套畫面座標；`put` 一律用遮罩貼字，透明度才算數）、`corridor`（一點透視走廊，可彎、可往前走）、`boundary_loops`（格子集合的邊界 → 封閉迴路）、`braid_maze`（有環也有死路）、`gear_layout`（齒距相同的齒輪鏈）、`PLATES`、`GIFS`、`draw(n, t, W, H, flat)`、`make_gif(level, out_dir=)`；12 個新調色盤 BR_ELECTRIC … BR_INN 在 `back_forms.BR_PAL` |
+| `back_film`（combkit 根目錄，Pillow＋numpy＋ffmpeg） | 後室 Level 0–9 合成影片（1.188.0；1.190.0 起通用零件改用 `film_kit`）：`bar(k)`（80 BPM 的小節線）、`LV`（起點、相位、哪幾圈有事件、攝影機關鍵格）、`TRANS`＋`TR_FN`（9 種轉場）、`tl(level, T)`（循環位置；不要事件時給 t + 1）、`event_times`／`shown_events`（逐格掃出事件時刻）、`view`（裁切縮放，z < 1 也行）、`frame(i)`、`render_video`（分段平行算圖再接）、`build_mix`／`master`（numpy 混音、等功率聲道、−16 LUFS）、`mux`、`check` |
+| `film_kit`（combkit 根目錄，Pillow＋numpy＋ffmpeg，scipy 用於濾波與母帶） | 逐格算圖、和音樂對拍的短片通用零件（1.190.0，從 `back_film` 拆出）：`Beats`（BPM → 落在整格上的小節線、`on_beat`）、`loop_pos`（循環拉長、某幾圈關掉事件）、`scan_events`（逐格掃出事件的開始與結束）、`Screen`（輸出大小、以 720p 為準的像素倍率 `P`）、`KeyCam`／`clamp_cam`／`shake`／`view`／`to_screen`／`pan_of`、9 種轉場 `portal_zoom`、`slide`＋`floor_slab`、`glitch`、`burn`＋`burn_field`、`door`、`lights_out`、`flood`、`sink`＋`make_bubbles`、`iris`，另有 `ripple`、`flash`、`chroma_split`、`vignette`、`grain`、`bottom_scrim`；`text_mask`、`stamp`；`render_chunks`（分段平行 libx264 再 concat）、`encode`、`mux`、`next_version`；`load_audio`、`seg`、`fades`、`loop_to`、`filt`、`reverb`、`noise`、`env_arr`、`onset_grains`、`Mix`（等功率聲像、`hard_cut`）、`master`（ebur128 → 目標 LUFS＋軟限幅）、`file_onsets`；`srt`（檢查不重疊）。`python -m combkit.film_kit` 只做自我測試 |
+| `sil_text`（combkit 根目錄，Pillow） | 透明背景的剪影 PNG → 4K「文字剪影＋文字邊緣」：`fill_cells`（格子覆蓋率 ≥ 0.5 放字）、`contour_path`（skimage 外輪廓依弧長取樣＋切線角）、`stream`（關鍵字 → 字塊，英數字兩個一格）、`plate`、`palette_for`（BD_* 調色盤，只用對比 ≥ 3:1 的色）、`check` |
+| `sil_gif`（combkit 根目錄，Pillow） | 同一套剪影的 5 秒無縫循環 GIF 三版：`flow`（關鍵字流過剪影、輪廓上的字反向繞行）、`rain`（關鍵字雨，落進剪影的字亮起）、`blink`（每個詞各自明滅）；`make`、`check` |
+| `bunny` | 球形兔子（荷蘭兔花色，假 3D）：`Bunny`（11 顆橢球、花紋函數 `body_pattern`／`head_pattern`、藏在別的部位裡的面不畫、背面剔除＋深度排序、包覆式光照、地板倒影與接觸陰影；`yaw`、`head_yaw`、`head_pitch`、`blink`、`ears`、`squash`、`hop`、`breath`、`twitch`、`cam_yaw`、`cam_pitch`、`cx`、`cy` 都是 ValueTracker）、`Room`（牆、踢腳板、地板）、`check`（需要 `manta` 的旋轉與顏色小工具） |
+| `hedge_art` | Chern–Simons 刺蝟的平面藝術（hedgeart）：`signed_bands`、`arrow`、`tube_splat`（z-buffer 的管子）、三個調色盤（需要 `hedge_forms`、`shuffle_art`） |
+| `shuffle_art` | 洗牌的偏差的平面藝術（shuffleart）：`log_bands`、`diverging`、`cell_rgb`、`smooth_step`、`circle_pts`、三個調色盤（需要 `shuffle_forms`、`neuro_art`） |
+| `neuro_art` | 神經的節拍的平面藝術（neuroart）：`direction_bands`、`strip_rgb`、`hist_bands`、`pixel_digit`、三個調色盤（需要 `neuro_forms`、`lobe_art`） |
+| `lobe_art` | 切削穩定葉的平面藝術（lobeart）：`smooth_bands`（粗格點放大後分階）、`nearest_up`、`stack_rgb`、`ridge_poly`（稜線疊圖）、三個調色盤（需要 `lobe_forms`、`cycle_art`） |
+| `cycle_art` | 極限環套娃的平面藝術（cycleart）：`Frame`（相平面 ↔ 畫面、4K 超取樣點陣）、`fit_frame`、`region_rgb`、`band_field`、`smooth_up`、`dashed`、`ring_mob`、三個調色盤（需要 `cycle_forms`、`geo_art`） |
+| `geo_art` | 測地線之花的平面藝術（geoart）：`Raster`（z-buffer 點陣）、`splat_surface`、`sphere_hits`、`disk_points`、`runs`、`chart_runs`、`shade_rgb`、`view`、`mask_outside`、三個調色盤（需要 `geo_forms`、`perm_art`） |
+| `perm_art` | 排列多面體的平面藝術（permart）：`PermPlate`、`flat2`、`solid_faces`、`shade`、`seg`、`polyline`、三個調色盤（需要 `perm_forms`、`chaos_art`） |
+| `chaos_art` | 混沌與碎形的平面藝術（chaosart）：`ChaosPlate`、`tone`、`equalize`、`density_png`、`tinted_png`、`rgb_png`、`curve`、三個調色盤（需要 `chaos_forms`、`ring_art`） |
+| `ring_art` | 環形道路塞車的平面藝術（jamcode）：`RingPlate`、`px`、`colorize`（分階色帶）、`field_png`、`polar_png`、六個調色盤（需要 `ring_barcode`、`catalan_art`） |
 | `catalan_art` | 卡塔蘭物件的平面藝術（catart）：純色底的 `FlatPlate`、六個平面調色盤、三角剖分／山形／半圓／不交叉分割／矩形分割／多連方的圖塊、`loom_image`（需要 `catalan_forms`） |
+| `topo_font` | 拓撲字體（topofont）：`FontPlate`、`Placed`、`fibre_bundle`、`solid`、`skeleton`、`line_of`、`line_fit`（需要 `topo_letters`） |
+| `topo_gif` | 拓撲字體的收縮動畫 GIF：`RetractFrames`、`loop_times`、`save_gif`、`ring_colors`（numpy＋PIL，不需要 ManimGL） |
+| `poster_kit` | 現代主義海報：`PosterPlate`（直式畫面、設計稿像素座標）、`disc`、`shape`、`font_glyph`、`item`、`mask_plate`（一層的黑底白遮罩）、`outline`、`aspect`（需要 fontTools） |
+| （純 numpy）`chroma` | 色差與逐層疊色：`Canvas(bg, shape).add(mask, color, amount, angle, opacity, blend)`（一次只要一層的遮罩，層數不限）、`composite`、`channel_shift`、`radial`（鏡頭式放射狀色差）、`BLENDS`（normal、multiply、screen）、`to_uint8`；`python -m combkit.chroma` 自我測試 |
+| （純 numpy）`poster_layout` | 海報的隨機版面：`letters`（zigzag／scatter／line）、`circles`、`stream(seed, k)`（每層自己的亂數流）、`pick`、`inside`、`disc_inside`、`overlap`；`python -m combkit.poster_layout` 自我測試 |
 | `numeral_art` | 同心環數字的桌布（ringnum）：`NumeralPlate`、`ArcPlate`、`CirclePlate`、`glyph`、`arc_glyph`、`circle_glyph`、`glyph_layout`、`key_layout`、`place_colors`（需要 `ring_numerals`） |
 | `young_art` | Young 表的藝術桌布（youngart）：匯入 `art_kit` 與 `young_extras` 的一切，再加 `YPlate`（右上角 PLATE NN · CHAPTER I…X／APPENDIX A、B，改 `PARTS` 可換書）、`cell_center`／`cell_squares`／`tab_squares`（英式方格，逐格上色）、`outline_pts`（分割外框；`[1:-1]` 只剩外側階梯，可當等高線）、`perm_pts`、`rot3`／`proj`（3D 正交投影與深度）、`turn3d(items, view, angle)`（動畫：登記好的 3D 折線每格重新投影，1.26.0）、`shape_of`。注意：`ramp()` 回傳顏色物件，給 `lerp_hex` 前要 `rgb_to_hex(color_to_rgb(c))`；空的點串列不要交給 `dots`／`glow_dots` |
 | `formulas` | 常用公式的 Tex：卡塔蘭數、廣義公式、生成函數方程、遞迴式 |
@@ -711,6 +811,839 @@ catart 的 12 張平面作品用的形狀資料：`triangle_faces`、`face_type`
 | `at_draw` | Hatcher《Algebraic Topology》（hatcher_at，第 0 章起）：投影線框 `surface_wireframe`、`torus_wireframe`、`sphere_wireframe`、`mobius_wireframe`、`rolled_square`（正方形 → 圓柱 → 環面）、`disk_sphere_wireframe`（$D^2$ 收口成 $S^2$）、`cylinder_wireframe`、`polyhedron`、`cube_tetra_wireframe`（$I*I$）、`cone_wireframe`、`house_two_rooms`、`torus_with_disks`；`GluingPolygon`（邊字、箭頭、頂點類上色）、`GraphDiagram`（壓掉生成樹 `set_collapse`）、`ThickStrokes`（粗字母縮成細字母 `set_t`）、`TwoHoleRetraction`、`antipodal_circle`、`bead`／`necklace`／`bead_string`／`balloon`／`bouquet`、`BeadsOnCircle`（`set_slide`）、`attach_degree_figure`、`ChiCounter`（右上角的 $\chi$ 計數器，`change()`）；不用 `Surface`／`Sphere`（這台的 wgpu 會出錯） 第 1 章加：空間曲線投影（連結的圓、Borromean、環面紐結，交叉處留缺口）、螺旋線與提升、`CoverGraph`（覆疊圖，`set_project` 投影到 8 字）、`figure_eight`、`perm_arrows`、分形樹、路徑的積與 V 形正方形、長方形網格、字的方塊列、`Pi1Badge`（右上角的 $\pi_1$ 牌子）（第 0 章的元件不變） 第 2 章加：`ChainGraph`、`DeltaSquare`、`OrientedSimplex`、`MatrixMob`（Smith 標準形步驟）、`CDGrid`（`exact_row`、`five_lemma`、`ses_grid` 追圖）、稜柱、重心細分、立方體面黏合、透鏡、角球面、虧格 $g$ 曲面、`CircleComplex`、`HBadge`（右上角的 $H_*$ 牌子） 第 3 章加：上鏈的邊值與落差、橫截弧／等高線、對偶的鏈複形（箭頭反轉）、前面／後面上色的單形、杯積表、多項式環的梯子、`PascalMod2`、沿路徑移動並翻面的定向小圓箭頭、對偶胞腔（立方體 ↔ 八面體）、帶正負號的三角形、`ConedPolygon`、相交形式矩陣、`CohBadge`（右上角的 $H^*$ 牌子） 第 4 章加：`PiBadge`、`PiTable`（$\pi_i(S^n)$ 表）、長正合序列梯子、Hopf 纖維與巢狀環面、Postnikov 塔、Bott 鐘、穩定莖點圖、Pascal mod $p$、Adem 圖等 第 3 章附加主題加：胞腔叉積格子、Bockstein 格子、望遠鏡、$p$ 進剩餘樹、權重條、$SO(n)$ 胞腔梯子等 附錄加：實數線胞腔、耳環、PA.4 領口、Dowker 格子、二進方塊、錐嵌入、有限空間、映射柱收縮、單純集格路徑等 |
 
 ---
+
+### 4.2z18 `combkit.hopf`（Python＋numpy＋sympy）與 `combkit.draw.hopf_draw`（ManimGL）
+
+Hopf 代數（hopf_alg 專案，1.88.0）。`hopf`：有限維 Hopf 代數 `FinHopf`（結構常數 mu、delta、unit、eps、S；`mul`、`comul`、`mul2`、`axioms`（結合、單位、餘結合、餘單位、雙代數、對極）、`conv`（捲積 ∇∘(F⊗G)∘Δ）、`solve_antipode`（解線性方程組，秩 = d² 表示唯一）、`dual`、`is_comm`／`is_cocomm`、`S_order`、`antihom_S`、`group_likes`、`primitives`、`is_hopf_sub`、`terms`）；例子 `group_algebra`／`function_algebra`（`cyclic(n)`、`S3()`）、`sweedler`（H4，S 的階 4）、`taft(n)`（維數 n²、S 的階 2n）、`set_group_check`、`wiki_connecting_axiom`（S = 0 也滿足維基那條式子）；多項式與特徵 p（`binom_coproduct`、`exp_grouplike`、`char_p_frobenius`）、張量代數（`shuffle_delta`、`T_antipode`、`words_check`、`commutator_primitive`）、對稱函數（`e_list`、`h_list`、`p_list`、`alphabet_split_check`、`eh_identity`、`antipode_h`：S(h_k) = (−1)^k e_k）、Lie 群上同調（`POINCARE`、`poincare`、`graded_square_coeff`、`hopf_theorem_check`、`connected_counterexample`）、表示（`sweedler_rep`、`tensor_rep`、`dual_rep`、`evaluation_checks`：M*⊗M → K 是模同態、M⊗M* → K 不是）、弱 Hopf（`matrix_groupoid`、`weak_checks`）（`python -m combkit.hopf`）。`hopf_draw`：弦圖元件（由下往上讀）`wire`、`merge`（∇）、`split`（Δ）、`unit_node`、`counit_node`、`sbox`、`crossing`、`straight`，現成的 `diagram_assoc/coassoc/unit/bialgebra/antipode/convolution`；`el_tex`／`tensor_tex`（由向量寫出 Tex）、`mult_table`、`coeff_grid`、`pascal`、`poincare_bars`；顏色 ∇ 藍 `ALG`、Δ 橘 `COALG`、S 粉紅 `ANTI`、η／ε 綠 `UNITC`。範例 `ex85`；10 支影片、費曼式導讀與 GIF 學習頁在 `manim\projects\hopf_alg`。
+
+### 4.2z19 `combkit.ring_barcode`（Python＋numpy）與 `combkit.draw.ring_art`（ManimGL）
+
+jamcode 的 12 張平面作品：把 `ring_ovm` 的環形道路模擬畫成時空色帶與條碼。`sim`（有快取的模擬，順便 `validate` 檢查沒有撞車）、
+`speed_field`（(H, W) 車速陣列：欄＝時間、列＝路上位置；`frame` 換到跟著波走的座標 x − ct，`times` 可給對數時間軸）、`deviation_field`（v − v0）、
+`world_lines`、`phase_path`（車頭距—車速軌跡）、`jam_count`、`density_sweep`（L = 230 m 放 16..30 輛：穩定度指標 2(τ+τ_r)V'(s0) > 1 ⇔ 塞車 ⇔ N ≥ 21）、
+`morning(seed)`（88 輛車、隨機起點）、`MAIN`、`BIG`（220 輛）、`COARSE`（無延遲、塞車團 6 → 3 合併）、`numbers()`（畫面上的每個數字：波速不論車數與起點都是 −18.5 km/h）
+（`python -m combkit.ring_barcode`）。
+`ring_art` 的 `RingPlate`（catalan_art 的 `FlatPlate` 加 `image`、`cache`）、`px`（畫面單位 → 4K 像素）、`colorize`（可分階的平面色帶）、`field_png`、`polar_png`（時間 → 半徑、位置 → 角度）、
+六個調色盤 ASPHALT、SIGNAL、TAILLIGHT、CHALK、SODIUM、DUSK。範例 `ex90`；完整作品在 `manim\projects\art\jamcode`。
+
+### 4.2z20 `combkit.chaos_forms`（Python＋numpy）與 `combkit.draw.chaos_art`（ManimGL）
+
+chaosart 的 12 張平面作品：Lynch 第 8、14–17 章的混沌與碎形（計算都交給 `ds_maps`、`ds_chaos`）。`hist2d`（點集 → 計數格）、`bif_density`（分岔圖的密度，每欄好幾個參數）、`lyap_columns`（每欄的 Lyapunov 指數）、`henon_hist`／`henon_multi`（同一條 Hénon 軌道分批走上億步，一次數好幾個放大框）、`ifs_hist`（IFS 混沌遊戲分批）、`bulb_centre(q, p)`（心臟線上 p/q 泡泡的中心，Newton 求 $f_c^q(0)=0$）、`julia_phase`（Julia 集內部依落入週期的相位上色）、`julia_c`、`koch_island`、`levy`、`attractor`（Lorenz、Rössler、Chua）、`numbers()`（Feigenbaum δ、λ(4) = ln 2、週期 3 窗 1 + √8、相似維數、多重碎形的 α 範圍、Lorenz 的 λ₁、SFR 的 Kaplan–Yorke 維數）；`check()` 讀 `data/chaos_forms_sage.json`（SageMath 對照）（`python -m combkit.chaos_forms`）。
+`chaos_art` 的 `ChaosPlate`（`RingPlate`）、`tone`（log 密度）、`equalize`（直方圖等化，分階時每階面積相近）、`density_png`、`tinted_png`（每欄自己的顏色）、`rgb_png`、`curve`，調色盤 FOREST、PAPER、ABYSS。範例 `ex95`；完整作品在 `manim\projects\art\chaosart`。
+
+### 4.2z21 `combkit.perm_forms`（Python＋numpy／scipy）與 `combkit.draw.perm_art`（ManimGL）
+
+permart 的 12 張平面作品：排列多面體（頂點、邊沿用 `sjt`、`perm_hedron`、`heap_perm`）。`proj`（到和 (1, …, 1) 垂直的正交座標）、`hull_faces`（凸包 → 面，共面的三角形合併）、`fvector`（任何維數）、`rot`、`solid`（截角八面體）、`facet_subset`（每一面 ↔ 子集 S）、`axis_class`（7 種方向）、`hex_tiles`、`honeycomb`（A₃* 平移）、`covolume`、`walk`（sjt／heap／lex，換成頂點）、`steps`（每步是邊還是弦）、`barcode`、`coxeter`（Coxeter 平面投影）、`weak_order`（弱序的哈斯圖）、`mahonian`、`fubini_grid`（75 個有序分割）、`zonotope_steps`（線段 [e_i, e_j] 依序做 Minkowski 和）、`net`（展開圖：隨機生成樹、不重疊、最填滿畫框）、`hook_walk`（均勻標準楊表）、`edelman_greene`（階梯形楊表 → w₀ 的約化字）、`sorting_network`、`wiring`、`reduced_word_count`、`stanley`；`numbers()`、`check()` 讀 `data/perm_forms_sage.json`（SageMath 對照）（`python -m combkit.perm_forms`）。
+`perm_art` 的 `PermPlate`（`RingPlate`）、`flat2`、`solid_faces`（朝向觀者的面，由遠到近）、`shade`（依朝向分階變淡）、`seg`、`polyline`，調色盤 PLUM、SLATE、CORAL（也帶進 `chaos_art` 的調色盤）。範例 `ex97`；完整作品在 `manim\projects\art\permart`。
+
+### 4.2z22 `combkit.geo_forms`（Python＋numpy）與 `combkit.draw.geo_art`（ManimGL）
+
+geoart 的 12 張平面作品：測地線之花（`dg_core` 的函數當第二種算法）。`Rev`（度量 E(u) du² + G(u) dv² 的旋轉面：`fan` 一次積一整把測地線、`clairaut`、`embed`、`normal`、`velocity3`）、`torus`、`sphere`、`pseudosphere`、`catenoid`、`zoll`（Zoll 曲面 (1 + h(cos r))² dr² + sin² r dθ²，每條測地線閉合、長 2π）、`zoll_period`、`zoll_embed_margin`、`Ellipsoid`（三軸橢球，在 ℝ³ 裡積分）、`conj_neighbors`（相鄰測地線的差變號 → 第一共軛點）、`jacobi_t1`（J'' + KJ = 0）、`cusp_count`、`hp_ray`（半平面的精確測地線）、`pseudo_ray`、`hyp_triangle`、`disk_fold`（Poincaré 圓盤的三面鏡摺疊）、`sphere_fan`、`holonomy`、`transport_angle`、`transport_frame_angle`、`ico_vertices`、`h3_walls`、`sphere_fold`、`h3_order`、`h3_mirrors`、`ico_coloring`、`torus_conj`、`ellipsoid_conj`；`numbers()`、`check()` 讀 `data/geo_forms_sage.json`（SageMath 對照）（`python -m combkit.geo_forms`）。
+`geo_art` 的 `Raster`（4K z-buffer 點陣、超取樣、快取）、`splat_surface`（參數曲面取樣到點陣）、`sphere_hits`、`disk_points`（逐像素）、`runs`（ℝ³ 曲線沒被擋住的段，碎段丟掉）、`chart_runs`、`shade_rgb`、`rgbs`、`mix`、`view`、`project`、`mask_outside`、`GeoPlate`，調色盤 INDIGO、SAND、OLIVE（也帶進 `perm_art` 以前的調色盤）。範例 `ex101`；完整作品在 `manim\projects\art\geoart`。
+
+### 4.2z23 `combkit.cycle_forms`（Python＋numpy＋numba）與 `combkit.draw.cycle_art`（ManimGL）
+
+cycleart 的 12 張平面作品：極限環套娃（計算都交給 `ds_lcbif`、`ds_hilbert`：Lynch 第 10、11 章）。`nest_coeffs`（Liénard 的 F，Melnikov 函數 ∝ Π (r² − r_j²)）、`nest_eps`、`nest`（ẋ = y − εF(x)、ẏ = −x 的五個環）、`polar_r`、`star_ok`、`ring_index`（點在幾個環裡面）、`hilbert_cells`、`formula_ok`（表 11.1 對 p. 290 的公式）、`relax`、`waves`（μ = 0.2…20 一週期的 x(t)）、`sphere_flow`（球面上一批點同時往前流，numba 平行）、`ex2_fate`、`ex2_disk`（例 11.2 的圓盤去向格，快取）、`ex2_curves`、`ex2_extra`、`quad3`、`quad3_cycles`、`quad3_d`、`homoclinic`、`fold_point`、`fold_rings`、`eyes`、`eyes_melnikov`、`divergence`、`disp_sys`、`disp_map`（(a3, c) 平面的位移 d(c)，快取）、`disp_cycles`、`disp_thresh`；`numbers()`、`check()` 讀 `data/cycle_forms_sage.json`（SageMath 對照）（`python -m combkit.cycle_forms`）。
+`cycle_art` 的 `Frame`（畫面長方形 ↔ 相平面的 box；`grid` 給 4K 超取樣格點、`png` 縮小存檔）、`fit_frame`、`region_rgb`、`band_field`、`smooth_up`、`dashed`（虛線折線）、`ring_mob`、`CyclePlate`，調色盤 PEONY、TEAL、COPPER（也帶進 `geo_art` 以前的調色盤與畫法）。範例 `ex102`；完整作品在 `manim\projects\art\cycleart`。
+
+### 4.2z24 `combkit.lobe_forms`（Python＋numpy）與 `combkit.draw.lobe_art`（ManimGL）
+
+lobeart 的 12 張平面作品：切削穩定葉（計算都交給 `milling_core`、`dde_core`：milling_dde 專案）。`lobe_map`（(w, Ω) 格的主導乘子 |μ|、arg μ、類別 0 穩定／1 Hopf／2 flip／3 fold，快取）、`ridge`、`ridge_whi`、`RIDGE_AD`、`k1_full`、`turning_lobes`、`chatter_freq`、`sims`（穩定、Hopf、flip 三點的時域模擬，快取）、`mult_loci`、`mathieu_grid`（Mathieu 單值矩陣的跡，整個格子一起用 RK4 積）、`mathieu_map`、`dmathieu_map`（時滯 Mathieu 的不穩定乘子個數，快取）、`lambert_loci`、`hutch_loop`；`numbers()`、`check()` 讀 `data/lobe_forms_sage.json`（SageMath 對照）（`python -m combkit.lobe_forms`）。
+`lobe_art` 的 `smooth_bands`、`nearest_up`、`stack_rgb`、`ridge_poly`、`LobePlate`，調色盤 STEEL、OCHRE、SLATEBLUE（也帶進 `cycle_art` 以前的調色盤與畫法）。範例 `ex103`；完整作品在 `manim\projects\art\lobeart`。
+
+### 4.2z25 `combkit.neuro_forms`（Python＋numpy／scipy）與 `combkit.draw.neuro_art`（ManimGL）
+
+neuroart 的 12 張平面作品：神經的節拍（計算都交給 `ds_oscill`、`ds_neural`：Lynch 第 20、21 章）。`HH_I`、`hh_runs`（40 個常數電流的 V(t) 與放電時刻，快取）、`hh_loops`（持續放電的 (V, n) 環）、`fhn_hopf`、`fhn_field`、`fhn_C`、`fhn_cycles`、`adder`、`multiplier`（振子邏輯的 u(t) 與位元）、`jj_run`、`mem_loops`、`recall_seed`、`recall_frames`、`hop_landscape`、`hop_paths`、`nm_bif`（神經模組只改 b1 的分岔圖，快取）；`numbers()`、`check()` 讀 `data/neuro_forms_sage.json`（SageMath 對照）（`python -m combkit.neuro_forms`）。
+`neuro_art` 的 `direction_bands`（向量場方向角分階）、`strip_rgb`、`hist_bands`（點雲密度分階）、`pixel_digit`（9×9 像素數字）、`NeuroPlate`，調色盤 NEURON、SYNAPSE、AXON（也帶進 `lobe_art` 以前的調色盤與畫法）。範例 `ex104`；完整作品在 `manim\projects\art\neuroart`。
+
+### 4.2z26 `combkit.shuffle_forms`（Python＋numpy）與 `combkit.draw.shuffle_art`（ManimGL）
+
+shuffleart 的 12 張平面作品：洗牌的偏差（天真洗牌與 Sattolo 的列舉沿用 `fy_shuffle`）。位置表 P[a][b]（原位置 a 的牌落在 b 的機率）都用「一張牌的位置是馬可夫鏈」精確算，`num=float` 或 `num=Fraction`：`naive_matrix`、`fy_matrix`、`naive_counts`（n^n 種骰子落在 n! 個排列的次數）、`mod_rows`（取模的偏差）、`bubble_matrix`、`insertion_matrix`、`merge_matrix`、`quick_matrix`（比較函數換成公平硬幣；`coin_sort`、`coin_sort_enum` 走遍所有硬幣序列）、`riffle_matrix`、`riffle_enum`（GSR）、`eulerian`、`rising_dist`、`riffle_tv`、`tv_map`（Bayer–Diaconis，精確分數）、`riffle_perm_dist`、`overhand_matrix`、`overhand_enum`、`faro_out`、`faro_in`、`cycles`、`order`、`weave`、`sattolo_cycles`、`crossings`、`mpow`；`numbers()`、`check()` 讀 `data/shuffle_forms_sage.json`（SageMath 對照）（`python -m combkit.shuffle_forms`，約 4 秒）。
+`shuffle_art` 的 `log_bands`（比值取 log2 分階）、`diverging`（偏少……均勻……偏多的顏色）、`cell_rgb`（格子點陣，有縫）、`smooth_step`（S 形連線）、`circle_pts`、`ShufflePlate`（`raster`、`cells`、`curve`），調色盤 FELT、PAPER、CASINO（也帶進 `neuro_art` 以前的調色盤與畫法）。範例 `ex105`；完整作品在 `manim\projects\art\shuffleart`。
+
+### 4.2z27 `combkit.hedge_forms`（Python＋numpy）與 `combkit.draw.hedge_art`（ManimGL）
+
+hedgeart 的 12 張平面作品：Chern–Simons 刺蝟（慣例與小計算沿用 `cs_core`：freed_cs 專案）。SU(2) 元素存成單位四元數、全部向量化：`qmul`、`qconj`、`qmat`、`profile`、`profile_inv`（f = nπ(1 − P(r))，預設 P = 3r² − 2r³，`prof="lin"` 是 cs_core 的 P = r）、`hedge_q`、`field_q`（刺蝟的乘積）、`spines`、`density`（纏繞密度 det(v₁, v₂, v₃)/(2π²)）、`density_radial`、`degree3d`（格點積分的映射度）、`hopf`、`fiber_base`、`fiber_curves`（Hopf 纖維的原像，解析）、`fiber_points`、`linking`（Gauss 環繞數）、`lens_values`（L(p, 1) 的 CS 值 n²/p mod 1）、`fricke`、`pants_density`、`hol_path`（圓上聯絡的水平截面，RK4）、`stereo`；`numbers()`、`check()` 讀 `data/hedge_forms_sage.json`（SageMath 對照）（`python -m combkit.hedge_forms`，約 2 分鐘）。
+`hedge_art` 的 `signed_bands`（有號的值分階）、`arrow`（刺）、`tube_splat`（3 維曲線畫成會互相遮住的管子，用 `geo_art.Raster` 的 z-buffer）、`HedgePlate`，調色盤 QUILL、VELLUM、AURORA（也帶進 `shuffle_art` 以前的調色盤與畫法）。範例 `ex106`；完整作品在 `manim\projects\art\hedgeart`。
+
+### 4.2z28 `combkit.sand_forms`（Python＋numpy）與 `combkit.draw.sand_art`（ManimGL）
+
+sandart 的 12 張平面作品：沙堆的恆等元（Abelian sandpile；方格的慣例和 SageMath 的 `sandpiles.Grid` 相同：格子外是匯）。`stabilize`（每一輪讓所有 ≥ 4 的格子一起倒 ⌊z/4⌋ 次，只在有在倒的格子附近的窗口裡算；`odo=True` 一併回傳 odometer）、`add`、`c_max`、`identity`（(k − (k)°)°）、`burning`、`burn`（燃燒演算法：是否遞迴、每格在第幾輪倒）、`inverse`、`center_pile`（無限格子上中心放 N 粒：方格、三角格、蜂巢格）、`tri_stabilize`、`hex_stabilize`、`lattice_xy`、`lcg_sites`（和 Sage 腳本相同的線性同餘亂數）、`avalanches`（一次加一粒：每次崩塌的倒塌次數、面積、最大幾次的足跡）、`log_hist`、`laplacian`、`det_exact`（Bareiss）、`order_formula`、`group_orders`、`invariant_factors`（讀 Sage 的 json）；`numbers()`、`check()` 讀 `data/sand_forms_sage.json`（SageMath 對照）（`python -m combkit.sand_forms`，約 35 秒）。
+`sand_art` 的 `height_rgb`、`nearest_site`（像素 → 最近的格點）、`lattice_png`（三角格、蜂巢格的 Voronoi 胞點陣）、`SandPlate`（`grid`），調色盤 DUNE、BASALT、CORAL、GLACIER（也帶進 `hedge_art` 以前的調色盤與畫法）。範例 `ex107`；完整作品在 `manim\projects\art\sandart`。
+
+### 4.2z29 `combkit.braid_forms`（Python＋numpy）與 `combkit.draw.braid_art`（ManimGL）
+
+braidart 的 12 張平面作品：辮與結（辮子字詞 i = σ_i、−i = σ_i⁻¹，慣例和 SageMath 的 `BraidGroup`、`Link` 相同；σ_i 是正交叉）。`knot_table`、`knot`（KnotInfo 的 3–12 交叉 2977 個質結的辮子字詞，`data/knot_table.json`）、`perm`、`cycles`、`components`、`burau`（精確的 Laurent 多項式矩陣，reduced 與否都和 Sage 逐項相同）、`pm_entry`、`alexander`（det(I − ρ̃)·(1 − t)/(1 − tⁿ)，單位根上數值求值再 FFT 還原）、`bracket_A`、`jones_2`（Kauffman 括號在 Temperley–Lieb 基底上逐個交叉展開；Jones 的次方存成 2 × t 的次方）、`torus_alexander`、`torus_jones_2`、`braid_pd`（閉合辮子的 PD 碼與各分量的邊）、`pd_signs`、`pd_jones_2`（括號的邊界收縮法）、`pd_alexander`（Wirtinger 的 Fox 矩陣）、`arcs`、`fox`（p 著色）、`columns`、`braid_layout`、`braid_curves`、`open_strands`、`annulus`（環形畫法，位置 1 在最外圈，不是鏡像）、`curve_pd`（空間閉曲線投影後找交叉、建 PD）、`linking_numbers`、`gauss_linking`、`lissajous`、`torus_curve`、`borromean`、`view`、`identify`、`lissajous_name`；`check()` 讀 `data/braid_forms_sage.json`（SageMath 對照）（`python -m combkit.braid_forms`，約 25 秒）。
+`braid_art` 的 `tube`（`hedge_art.tube_splat` 的改版：外圈的深度再降 `rim_drop`，不切到同一條管子相鄰的段落）、`ribbon`、`dots`、`seifert_rgb`、`BraidPlate`（`ras_panel`），調色盤 LOOM、LINEN、TWILL、SILK（也帶進 `sand_art` 以前的調色盤與畫法）。範例 `ex108`；完整作品在 `manim\projects\art\braidart`。
+
+### 4.2z30 `combkit.wigner_forms`（Python＋numpy）與 `combkit.draw.wigner_art`（ManimGL）
+
+wignerart 的 12 張平面作品：角動量的織錦（慣例和 SageMath 的 `wigner_3j`、`wigner_6j`、`wigner_9j`、`clebsch_gordan` 相同；角動量可以是半整數，內部換成兩倍的整數）。`w3j_exact`、`w3j`、`w6j_exact`、`w6j`、`cg_exact`、`cg`（精確值是 (正負號, 平方的 Fraction)）、`w9j`、`map3j`、`map3j_j`、`map6j`、`cg_matrix`（分塊對角的正交矩陣）、`racah_matrix`、`ls_jj`、`jy`、`wigner_d`（exp(−iβJ_y) 的特徵分解）、`wigner_d_racah`（mpmath 的 Racah 和）、`tetra`、`ponzano_regge`、`pr_curve`；`check()` 讀 `data/wigner_forms_sage.json`（SageMath 對照）（`python -m combkit.wigner_forms`，約 1 秒）。
+`wigner_art` 的 `signed_rgb`、`WignerPlate`（`signed`），調色盤 VELVET、IVORY、ENAMEL、PORCELAIN（也帶進 `braid_art` 以前的調色盤與畫法）。範例 `ex109`；完整作品在 `manim\projects\art\wignerart`。
+
+### 4.2z31 `combkit.spin_forms`（Python＋numpy／scipy）與 `combkit.draw.spin_art`（ManimGL）
+
+spinart 的 12 張平面作品：自旋玻璃的超度量樹（Sherrington–Kirkpatrick 模型 H = −Σ_{i<j} J_ij σ_i σ_j，J_ij ~ N(0, 1/N)）。`lcg_uniform`、`sk_couplings`（和 Sage 腳本相同的 LCG + Box–Muller）、`spins`、`energies`（分成兩半的矩陣形式）、`flat`、`gray`、`fields`、`local_minima`（分塊）、`descent`（最陡下降的盆地）、`barrier_tree`（能障樹；`fold=True` 把 σ 和 −σ 視為同一個）、`fwht`、`popcount`、`overlap_dist`（P_J(q)，XOR 卷積）、`thermo`、`glauber_gap`（熱浴 Glauber 的譜隙，稀疏矩陣）、`gauss`（E_z f(az + b)）、`rs_q`、`at_line`、`rs_thermo`、`rsb1`、`rsb1_eq`、`ground_energy`、`ground_states`、`brute`；`check()` 讀 `data/spin_forms_sage.json`（SageMath 對照）（`python -m combkit.spin_forms`，約 2 秒）。
+`spin_art` 的 `band_rgb`、`SpinPlate`（`data`），調色盤 OBSIDIAN、QUARTZ、CINDER、MIST（也帶進 `wigner_art` 以前的調色盤與畫法）。範例 `ex110`；完整作品在 `manim\projects\art\spinart`。
+
+### 4.2z32 `combkit.cover_forms`（Python＋numpy）與 `combkit.draw.cover_art`（ManimGL＋Pillow）
+
+coverart 的 12 張平面作品：覆疊空間的花窗（8 字形的基本群 F₂ = ⟨a, b⟩；n 葉連通覆疊 ↔ 可遞的排列對）。`inv`、`canon`（從基點 BFS 的標準形）、`covers`、`covers_unbased`、`hall`、`tree_points`（群作用的等距嵌入）、`tree_layout`（組合式畫法）、`geodesic`、`psl_schreier`、`fold`（Stallings 摺疊）、`index_of`、`farey_triangles`、`to_disk`、`to_half`、`reduce_modular`（向量化）、`cusp_class`、`cusp_classes`、`sublattices`、`sigma`；`check()` 讀 `data/cover_forms_sage.json`（SageMath／GAP 對照）（`python -m combkit.cover_forms`，約 4 秒）。
+`cover_art` 的 `pil_canvas`、`pil_save`、`disk_geodesic`、`schreier_mob`、`CoverPlate`（`pil`），調色盤 FRESCO、CRYPT、LEAD、VITRAIL（也帶進 `spin_art` 以前的調色盤與畫法）。範例 `ex111`；完整作品在 `manim\projects\art\coverart`。
+
+### 4.2z33 `combkit.tree_forms`（純 Python＋numpy）與 `combkit.draw.tree_art`（ManimGL）
+
+treeart 的 12 張平面作品：Butcher 樹林（有根樹用巢狀 tuple 表示，標準字串 `key` 和 Sage 腳本相同）。`key`、`normal`、`trees`、`depth`、`count_trees`（Cayley 的遞迴）、`order`、`gamma`、`sigma`、`alpha`、`METHODS`（12 個 Butcher 表，分數）、`EXPLICIT`、`psi`、`phi`、`method_order`、`cuts`（Connes–Kreimer 的可容許切法）、`stability`（R(z) 的分子與分母）、`r_eval`、`layout`；`check()` 讀 `data/tree_forms_sage.json`（SageMath 對照）（`python -m combkit.tree_forms`，約 1 秒）。
+`tree_art` 的 `tree_mob`、`tree_size`、`circles_mob`、`TreePlate`，調色盤 MOSS、BIRCH、CANOPY、LICHEN（也帶進 `cover_art` 以前的調色盤與畫法）。範例 `ex112`；完整作品在 `manim\projects\art\treeart`。
+
+### 4.2z34 `combkit.chladni_forms`（Python＋numpy／scipy）與 `combkit.draw.chladni_art`（ManimGL）
+
+chladniart 的 12 張平面作品：對稱的節線（膜的 Laplace 特徵函數）。`square_mode`、`chladni`、`circle_mode`、`bessel_zero`、`tri_lattice_domain`、`lattice_modes`（三角格的圖 Laplacian，Dirichlet）、`group_action`、`CHAR_D4`、`CHAR_D6`、`CHAR_D3`、`classify`（投影算子）、`eigenspaces`、`lattice_classified`、`symmetric_member`、`d4_classify`、`chain_modes`、`ring_modes`、`nodal_domains`、`r2`；`check()` 讀 `data/chladni_forms_sage.json`（SageMath 對照）（`python -m combkit.chladni_forms`，約 2 秒）。
+`chladni_art` 的 `sand_rgb`、`lattice_field`、`ChladniPlate`，調色盤 VIOLIN、ROSIN、MAPLE、HORN（也帶進 `tree_art` 以前的調色盤與畫法）。範例 `ex113`；完整作品在 `manim\projects\art\chladniart`。
+
+### 4.2z35 `combkit.pers_forms`（Python＋numpy）與 `combkit.draw.pers_art`（ManimGL）
+
+persart 的 12 張平面作品：持續同調的條碼。`lcg`、`circle`、`figure8`、`torus`、`klein`、`sphere`、`three_circles`、`maxmin`、`rips`、`persistence`（Z/2 係數，欄用 Python 整數當位元集合，clearing）、`betti`、`sublevel`、`random_walk`、`clouds`；`check()` 讀 `data/pers_forms_sage.json`（SageMath 對照）（`python -m combkit.pers_forms`，約 12 秒）。
+`pers_art` 的 `cloud_mob`、`barcode_mob`、`PersPlate`，調色盤 GRAPHITE、NEWSPRINT、NIGHTFALL、PUMICE（也帶進 `chladni_art` 以前的調色盤與畫法）。範例 `ex114`；完整作品在 `manim\projects\art\persart`。
+
+### 4.2z36 `combkit.tiling_forms`（Python＋numpy）與 `combkit.draw.tiling_art`（ManimGL＋Pillow）
+
+tilingart 的 12 張平面作品：北極圈。`aztec`（domino shuffling，均勻）、`aztec_grid`、`frozen`、`aztec_count`、`kasteleyn_aztec`、`rect_count`（Kasteleyn 的乘積公式，mpmath）、`plane_partition`（monotone coupling from the past，均勻）、`macmahon`、`lozenges`、`arctic`；`check()` 讀 `data/tiling_forms_sage.json`（SageMath 對照），另含均勻性的卡方檢定（`python -m combkit.tiling_forms`，約 45 秒）。
+`tiling_art` 的 `pil_polys`、`TilingPlate`（`polys`），調色盤 AZULEJO、PARQUET、INLAY、TESSERA（也帶進 `pers_art` 以前的調色盤與畫法）。範例 `ex115`；完整作品在 `manim\projects\art\tilingart`。
+
+### 4.2z37 `combkit.basic_topo`（純 Python）
+
+來自 armstrong_bt 專案（Armstrong《Basic Topology》書前＋第 1 章 → 動畫 B001、B101–B110），由 `tools/sync_from_armstrong_bt.py` 同步（原檔 `codes/utils/bt_intro.py`）。多面體 `POLYS`（五種正多面體、house、L 形柱、挖空的立方體 χ = 4、方框 χ = 0、兩個立方體只碰一點 χ = 3）與 `Poly.euler()`、`is_polyhedron()`；von Staudt 的證明 `spanning_tree`、`dual_graph`、`staudt`、`find_cycle`、`CUBE_SCHLEGEL`；Legendre 的球面面積 `face_angles`、`sph_area_girard`、`sph_area_solid`、`legendre`；同胚 `hom_f`、`stereo`、`wrap`；曲面 `surface(handles, mobius)`、`SURFACE_LIST`、`mobius_cut`；不變量 `cut_components`、`cut_points`、`winding`、`ANNULUS_LOOPS`；正多面體 `regular_solutions`；`check()` 讀 `data/basic_topo_sage.json`（SageMath 10.9：f-vector、單純複形的 χ 與同調、Γ 是否為樹、曲面與連通和、正多面體方程、球面面積）（`python -m combkit.basic_topo`）。畫圖沿用 `draw/at_draw.py`。範例 `ex116`；完整動畫在 `manim\projects\armstrong_bt`。
+
+第 2 章 Continuity 的數學是 `combkit.basic_cont`（同一支工具同步，原檔 `codes/utils/bt_cont.py`；需要 numpy）：有限拓撲 `all_topologies`、`count_topologies`（1、4、29、355）、`count_preorders`（第二種算法）、`count_t0`、`count_t0_iso`（1、2、5、16）、`closure`、`interior`、`frontier`、`limit_points`、`count_continuous`；`wrap_preimage`、`stereo`（任意維）、`cone_extend`（引理 2.10）、`ball_to_cube`、`logistic`／`logit`；Peano 三角形曲線 `peano_points`、`peano_f`、`sup_gap`、`cover_gap`；三種距離 `d1`、`d2`、`d3`、`urysohn`（引理 2.14）、`tietze`／`tietze_example`（照書的證明逐步做）、`geom_sum`；`check()` 讀 `data/basic_cont_sage.json`（SageMath：Posets 計數、Stirling 數 × 有標號偏序集 = 有標號預序、等比級數、logistic 與球極投影的反函數）。範例 `ex120`。
+
+第 3 章 Compactness and connectedness 的數學是 `combkit.basic_compact`（同一支工具同步，原檔 `codes/utils/bt_compact.py`）：書上的 [0,1] 開覆蓋與 10 段極小子覆蓋 `BOOK_SUB`、`covers`、`is_minimal`、`must_keep`；Heine–Borel 的「往前爬」`creep` 與二分 `bisect_bad`；`bound_cover`；`lebesgue_number`；管子引理 `tube`（63 個開矩形 → 4 條 → 12 個）、`check_cover_2d`；`components_minus`、`bisect_root`、`sine_zeros`、`concat_path`、`grid_path_components`、`to_sphere`；`check()` 讀 `data/basic_compact_sage.json`（SageMath：RealSet 的聯集與子覆蓋、連通塊數、多項式的實根、極限）。範例 `ex138`。
+
+第 4 章 Identification spaces 的數學是 `combkit.basic_ident`（同一支工具同步，原檔 `codes/utils/bt_ident.py`）：Möbius 帶的分割 `mobius_partner`／`mobius_point`、有限空間的粘合拓撲 `quotient_topology`、`torus_classes`、錐 `cone_point`、`ball_to_sphere`；粘合引理的反例與圖 4.2 的弧；方格胞腔複形 `cube_complex`、`cube_surface`、Z₂ 商 `quotient`、捏點 `collapse`、整數 Smith 標準形的 `homology`（環面的三個 Z₂ 作用 → 球面、環面、Klein 瓶；P²、透鏡空間 `lens_complex`）；四元數 `quat_to_rot`（SO(3) ≅ P³）、O(2) 的關係；無理流 `flow_segments`、`closest_returns`、`gap_lengths`；平面晶體群的 Dirichlet 區域 `dirichlet`（精確有理數）；P² 與 Klein 瓶的嵌入 `p2_recover`、`kb_injective`；`check()` 讀 `data/basic_ident_sage.json`（SageMath：ChainComplex 的同調對內建曲面、四元數代數、理想的極小素理想、√2 的連分數、Polyhedron）。範例 `ex140`。
+
+第 5 章 The fundamental group 的數學是 `combkit.basic_fund`（同一支工具同步，原檔 `codes/utils/bt_fund.py`）：同倫（直線、球面、p. 89 例 3 的 `ex3_F`）、迴圈乘法與重新參數化 `REPARAM_ASSOC`／`REPARAM_E`／`REPARAM_INV`、定理 5.17 的 `thm517_H`；圓的路徑提升 `lift_uv`（書上的 U、V 分段法）與 `lift_unwrap`、`degree`、同倫提升 `lift_homotopy`；Klein 瓶的仿射生成元 `klein_relations`、`lens_free`、`sphere_pieces`；形變收縮 `retract_G`、笨蛋帽 `dunce_homology`、`strip_boundary_components`（圓柱 2、Möbius 1）；Brouwer `cos_fixed`、`brouwer_fixed`、`retraction_point`；多邊形的奇偶 `crossings`／`winding_poly`；代數基本定理 `fta_winding`；`check()` 讀 `data/basic_fund_sage.json`（SageMath：內建複形的 fundamental_group、Klein 瓶表現的交換化、多項式的根、find_root、符號積分）。範例 `ex144`。
+
+第 6 章 Triangulations 的數學是 `combkit.basic_tri`（同一支工具同步，原檔 `codes/utils/bt_tri.py`）：單純複形 `closure`、`f_vector`、`euler`、`is_surface`、`boundary_edges`；四面體、Möbius 帶、圓柱、3 × 3 格子的環面與 Klein 瓶、錐、`p2_from_mobius`、`double_torus`；整數 Smith 標準形的 `homology`；重心重分 `barycentric`、`sd_counts`、`sd_geometric`（mesh 與界 (2/3)ᵐ）；單純逼近 `approx_list`（p. 129 例 6.8：K、K¹ 沒有，K² 有 32 個，其中不遞減的 6 個）、`circle_star_m`；邊群 `maximal_tree`、`presentation`（G(K, L)）、`abelianize`；八面體對蹠作用的商 `octa_quotients`、問題 28 的條件 `prob28_ok`、矩曲線 `moment_curve`；`aerial_count`、`schreier_rank`；`check()` 讀 `data/basic_tri_sage.json`（SageMath：SimplicialComplex 的同調與 fundamental_group、barycentric_subdivision、FreeGroup 表現的交換化、平面圖判定、行列式）。範例 `ex148`。
+
+第 7 章 Surfaces 的數學是 `combkit.basic_surf`（同一支工具同步，原檔 `codes/utils/bt_surf.py`；import `basic_tri`）：組合曲面 `surface_report`（閉的或有邊界）；定向 `orient`（卡住時回傳三角形的圈）、`induced`、`orientation_signs`、`mobius_witness`；對偶圖 `dual_graph`、`dual_numbers`（χ(K) = χ(T) + χ(Γ)）、`TN_split`；快速重心重分 `sd`、`sd2`；加厚 `thicken`、`thicken_type`（圓盤／圓柱／Möbius 帶）、`star_chain`（引理 7.10）；`separates`、`fundamental_cycles`、手術 `surgery`、`reduce_to_sphere`（推論 7.12）、`klein_curves`（問題 17）、`classify`；曲面符號 `word_H`、`word_M`、`word_Hr`、`word_Mr`、`word_info`（V、E、χ、可定向、邊界圓、種類）、`pi1_ab`、`free_rank`、多邊形模型 `polygon_model`；連通和 `connected_sum`、`H_complex`、`M_complex`；無固定點作用的商 `free_quotient`（環面 → Klein 瓶）。`check()` 讀 `data/basic_surf_sage.json`（SageMath：同調、Euler 示性數、is_pseudomanifold、SurfaceOfGenus、FreeGroup 交換化、fundamental_group）。範例 `ex155`。
+
+第 8 章 Simplicial homology 的數學是 `combkit.basic_homol`（同一支工具同步，原檔 `codes/utils/bt_homol.py`；import `basic_tri`、`basic_surf`）：有向單形與鏈 `osimp`、`chain`、`add`、`bd`（∂∂ = 0）、`cycle_of`；整數 Smith 標準形含變換 `smith_full`、`solve_int`、`is_boundary`、`homologous`；例子 `FIG85`、`fundamental_cycle`、錐的 `cone_d`、`ab_vs_H1`（H₁ = π₁ 交換化）、`dunce_hat`、`mobius_center`、`holed`、`projective(n)`（Pⁿ）、有理 `betti`；鏈映射 `chain_map`、`HEX_TO_TRI`（z ↦ z² 給 2 倍）；星形重分 `stellar`、`chi_map`、`theta_map`、`bary_by_stellar`；接近的單純映射之間的鏈同倫 `chain_homotopy`、`close_pair`。`check()` 讀 `data/basic_homol_sage.json`（SageMath：同調、fundamental_group、smith_form 判斷是不是邊界、stellar_subdivision、barycentric_subdivision）。範例 `ex156`。
+
+來自 apostol_ma 專案（Apostol《Mathematical Analysis》2e 書前＋第 1 章 The Real and Complex Number Systems → 動畫 A001、A101–A112），由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.real_complex`（原檔 `codes/utils/ma_numbers.py`）：公理記分板 `BOARD`（ℤ、ℤ₅、ℚ、ℝ、ℂ、ℝ* × 公理 1–10，含理由）、`zmod_orders`（ℤ₅ 的 120 種排序沒有一種滿足公理 7）、ℝ* 的 `ext_add`／`ext_mul`；定理 1.6 的減法 `sub_gcd`、`ext_gcd`、`euclid_rect`；`e_trap`（e 無理的夾擠）、`pell_seq`、`q_hole`（ℚ 的洞）；`digits`（定理 1.20，兩種定義、任意進位、√m 精確）、`digits_greedy`、`nested`、`factorial_base`；`cs_parts`（Cauchy–Schwarz 的拋物線與 Lagrange 差）；數對 `Pair`、主輻角 `arg`、`n12`（定理 1.48）、`Log`、`cpow`、`roots`、`ccos`、`acos_two`、偽序 `pseudo_order`；`stereo`、`cap_height`（Riemann 球）；`demoivre`、`P_coeffs`、`cot_sums`、`basel_bounds`（π²/6 的夾擠）；書前 `DEPS`、`prerequisites`、`longest_chains`；`card_values(code)`。`check()` 讀 `data/real_complex_sage.json`（SageMath 10.9：factor、xgcd、continued_fraction、RealField、GF(5)、solve、PolynomialRing、CC、QQbar、DiGraph，34 項）（`python -m combkit.real_complex`）。畫圖 `combkit.draw.real_complex_draw`（原檔 `codes/utils/ma_draw.py`）：`AxiomBoard`、`RealLine`、`ZoomLadder`、`EuclidRect`、`cs_parabola`、`cplane`／`cvec`／`angle_arc`、`roots_circle`、`log_ladder`、`ExpStrip`（e^z 把帶子捲成平面）、`RiemannSphere`、`DepGraph`。範例 `ex157`；完整動畫在 `manim\projects\apostol_ma`。
+
+第 2 章 Some Basic Notions of Set Theory（apostol_ma 動畫 A201–A208）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.set_notions`（原檔 `codes/utils/ma_sets.py`）：有序對的五種寫法在 $V_2$、$V_3$ 上的撞號數 `PAIR_TABLE`（Kuratowski、Wiener 不撞；$\{a,\{b\}\}$ 撞 1 次）、`kur_parts`、`cart`；圖 2.1 的四個關係 `FIG21`、`vline_hits`、`is_function`；習題 2.2 的性質表 `REL22_TABLE`；`sector_image`（$z^2$ 扇形）；習題 2.3 的合成 `EX23`、`cubic_converse`；習題 2.5 的 Venn 8 塊 `ex25_regions`、`img_sq`／`pre_sq`、`ex223`（$f(T)=2$）；`injections`、`Z_list`；定理 2.16 的 `thm216_k`、定理 2.18 的 `f23`／`f23_inv`／`f23_range`、蛇形編號 `snake`／`snake_inv`；定理 2.26 的 `disjointify`、`MULT235`；$\mathbf{Q}^+$ 的 `qplus_list`／`qplus_index`（用 $\varphi$）；代數數按高度 `alg_heights`；對角線 `diag_rows`／`diag_y`、`flip01_rows`、`cantor_D`；主線 `DEF_LADDER`、`COUNT_BOARD`；`card_values(code)`。`check()` 讀 `data/set_notions_sage.json`（SageMath 10.9：factor、solve、propcalc 的 is_tautology、primes_first_n、euler_phi、Set、PolynomialRing(ZZ).roots(AA)、RealField、falling_factorial、Subsets，23 項）（`python -m combkit.set_notions`）。畫圖 `combkit.draw.set_notions_draw`（原檔 `codes/utils/ma_sets_draw.py`）：`set_box`（集合＝盒子）、`DefLadder`（定義階梯）、`CountBoard`（可數性記分板）、`ArrowMap`、`RelationPlot`／`vline`／`vline_hits`、`MirrorPlot`（對 $y=x$ 翻轉）、`sector_pair`、`Venn2`／`Venn3`（布林運算切塊）、`CheckTable`、`PairGrid`（$2^m3^n$／蛇形／分數）、`DigitTable`（對角線）。範例 `ex167`。
+
+第 3 章 Elements of Point Set Topology（apostol_ma 動畫 A301–A308）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.point_topology`（原檔 `codes/utils/ma_topo.py`；import `set_notions`）：範數 `dot`／`norm`／`norm1`／`norminf`；區間的有限聯集 `Interval`、`IntervalSet`（`interior`、`closure`、`boundary`、`is_open`、`is_closed`、`components`、`component_of`、`max_radius`；`iv`、`ivset` 用字串造）；$\bigcap(-1/n,1/n)$ 的 `kick_out_n`；開集結構定理的「號碼最小的有理數」`first_rational`、`R303_FIRST`；聚點 `ball_count`、習題 3.2 的 `EX32`；二分法 `bisect_track_1d`（$\sin n$）、`bisect_track_2d`（$(\cos n,\sin 2n)$）；Cantor 集 `cantor_level`、`ternary`；定理 3.27 的有理球 `simplest_between`、`rational_ball`（$(\sqrt2,\pi/3)$、$r=1/2$ → $y=(7/5,1)$、$q=1/5$）；習題 3.18 的 `disk_t_range`；覆蓋 `cover_15`、`greedy_subcover`（[0,1] 要 7 把）、`heine_borel_Q`；度量 `metric(kind)`、`ball_outline`（l1、l2、linf、ell4、lp）；主線 `TOPO_BOARD`（10 個集合 × 開、閉、有界、聚點集、緊）；`card_values(code)`。`check()` 讀 `data/point_topology_sage.json`（SageMath 10.9：vector 的 norm、RealSet 的 is_open／closure／boundary／difference、RR 的 sin、RealIntervalField.simplest_rational、solve 不等式、integrate、ceil）（`python -m combkit.point_topology`）。畫圖 `combkit.draw.point_topology_draw`（原檔 `codes/utils/ma_topo_draw.py`）：`TopoBoard`（拓撲記分板）、`draw_ivset`、`point_set`、`probe1d`／`probe2d`（球探針）、`color_by_ball`、`bisect_bars`、`nested_squares`、`umbrella`／`umbrellas`（覆蓋的傘）、`cantor_bars`、`nested_intervals`、`rational_ball_fig`（圖 3.2）、`metric_balls`、`metric_label`。範例 `ex169`。
+
+第 4 章 Limits and Continuity（apostol_ma 動畫 A401–A408）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.limits_continuity`（原檔 `codes/utils/ma_limits.py`；import `point_topology`）：數列 `seq401`、`n_for_eps`（$1+(-1)^n/n$ 的 $\varepsilon$–$N$）、定理 4.4 的 `sqrt2_q`；$(1+\sqrt2)^n$ 的 `pell`、`RATIOS`、`cauchy_N`；`delta_rule_sq`、`best_delta_sq`（$x^2$ 在 2）、`along_line`（$\frac{xy}{x^2+y^2}$）、習題 4.17 的 `ex417_gap`；逆像 `preimage_sq`、`image_sq_sym`；$x^3-x$ 的極值、$e^{2\pi ix}$ 的 $2\sin\frac\pi n$；主線 `KEEP_BOARD`（6 個性質 × 逆像、正像、同胚）；Bolzano 勘根 `bisect_root`、`ROOT_TRACK`（$x^3-x-1$）；`local_delta`（$\frac1x$ 的 $\frac{\varepsilon p^2}{1+\varepsilon p}$）、習題 4.68(b) 的 `newton_iter`、`COS_ITER`、`DOTTIE`；五個不連續例子 `FIVE`、`one_sided`、跳躍函數 `jump_F`；`card_values(code)`。`check()` 讀 `data/limits_continuity_sage.json`（SageMath 10.9：continued_fraction、limit（含 dir）、solve、RealSet、find_local_maximum、find_root、RealIntervalField.simplest_rational）（`python -m combkit.limits_continuity`）。畫圖 `combkit.draw.limits_continuity_draw`（原檔 `codes/utils/ma_limits_draw.py`）：`plot_axes`（range 起點須是 step 的整數倍）、`curve`、`hole`、`solid`、`EpsDeltaStage`（ε–δ 遊戲台：`band`、`window`、`verdict`）、`SeqTail`、`KeepBoard`、`pullback`、`cobweb`、`sine_curve`、`step_graph`。範例 `ex173`。
+
+第 5 章 Derivatives（apostol_ma 動畫 A501–A508）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.derivatives`（原檔 `codes/utils/ma_deriv.py`；純 Python）：`sec_slope`、`R501`（$x^2$ 在 1 的割線斜率 $3,\tfrac52,\tfrac{21}{10},\tfrac{201}{100}$、$f^*=x+1$、圖 5.1、$\lvert x\rvert$）；`R502`（積的恆等式在 $x=2$、連鎖律 24、Leibniz）；`R503`、`FIG52`（$x^{1/3}$、$\sqrt x$ 的差商、圖 5.2 的單側導數表）、`wiggle`（$x+2x^2\sin\frac1x$：$w'(0)=1$ 但附近有 $w'=-1$）；`R504`（$x^3-3x$、Rolle 的 $x^3-x$）；`R505`（$x^3$ 在 $[0,2]$ 的 $c=\frac2{\sqrt3}$、習題 5.11 的 $\theta$、習題 5.12 的陷阱 $c=\frac{3+\sqrt{33}}{12}$）；`h2`、`h2_d`、`R506`（$x^2\sin\frac1x$ 與 Darboux）；`TAYLOR_E`、`TAYLOR_X1`、`sin_taylor`、`flat`（$e^{-1/x^2}$）；`f514`、`u_ex`、`v_ex`、`ex_quot`、`R508`（偏導與 Cauchy–Riemann 的反例）；主線 `DIFF_BOARD`（7 個函數 × 在 0 連續、$f'(0)$、$f'$ 在 0 連續）；`card_values(code)`。`check()` 讀 `data/derivatives_sage.json`（SageMath 10.9：limit（含 dir）、diff、solve、taylor、find_root、複數 I）（`python -m combkit.derivatives`）。畫圖 `combkit.draw.derivatives_draw`（原檔 `codes/utils/ma_deriv_draw.py`；import `limits_continuity_draw`）：`SecantLens`（割線放大鏡：`secant`、`tangent`、`zoom_box`）、`zoom_box`（x、y 同比例的放大框）、`line_through`、`tangent_at_param`、`DiffBoard`。範例 `ex175`。
+
+第 6 章 Functions of Bounded Variation and Rectifiable Curves（apostol_ma 動畫 A601–A606）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.bounded_variation`（原檔 `codes/utils/ma_bv.py`；numpy、scipy）：`var_sum`（分割上的 $\sum\lvert\Delta f_k\rvert$）、`poly_len`（內接折線長）、`var_by_crit`（在 $f'$ 的零點切開求總變差，習題 6.3）；`jumpy`、`jumpy_left`、`jump_at`、`jump_points`（在 $1-2^{-k}$ 跳 $2^{-k}$ 的遞增函數）、`R601`（定理 6.1 的 $y_k$ 與伸縮和、定理 6.2 的 $S_m$）、`RATS`、`rat_stair`（每個有理數都跳）；`SIN_PARTS`、`SIN_SUMS`（$\sin$ 的分割和 $0,0,2,2\sqrt3,4$）、`xcos`、`harmonic_sum`、`H`（例 1：分割和＝調和數）、`x2cos`、`x2cos_variation`（$x^2\cos\frac1x$ 的總變差 $\approx0.9312$，兩法）、`sqrtsin`（習題 6.1(b)）；`R603`（$x^3-3x$ 的 $V=12=6+6$、加點 $4\to\frac{27}4$、$\sin\pm\cos$、$\sin\cos$、$\frac1{2+\sin x}$）；`sin_V`、`sin_D`、`sin_p`、`sin_n`、`jump_sin`、`jump_sin_V`（Jordan 分解、正負變差、$V$ 隨 $f$ 跳）；`R605`、`LOOP`（正 $n$ 邊形、自交曲線 $(t^2-1,t^3-t)$ 的折線與弧長 $7.2378$）；`pause_phase`、`pause_s`、`cusp_s`、`cusp_s_inv`、`CUSP_L`、`R606`（停頓的路徑、$(t^2,t^3)$ 的弧長參數、習題 6.10 的對稱化）；主線 `BV_BOARD`（7 個函數 × 在 $[0,1]$ 連續、$f'$ 有界、有界變差）；`card_values(code)`。`check()` 讀 `data/bounded_variation_sage.json`（SageMath 10.9：sum、solve、limit、integrate、numerical_integral、find_root；Sage 沒有總變差函數，用臨界點化簡分割和）（`python -m combkit.bounded_variation`）。畫圖 `combkit.draw.bounded_variation_draw`（原檔 `codes/utils/ma_bv_draw.py`；import `limits_continuity_draw`）：`VariationMeter`（變差計：`partition`、`meter`、`meter_line`、`fit_meter`）、`jump_graph`、`BVBoard`、`PathPlot`（`polygon`、`dot`、`point`）、`time_line`。範例 `ex179`。
+
+第 7 章 The Riemann–Stieltjes Integral（apostol_ma 動畫 A701–A710）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.riemann_stieltjes`（原檔 `codes/utils/ma_rs.py`；numpy、scipy；借用 `bounded_variation`）：`uniform`、`tags`（左／右／中點取點）、`rs_sum`（$S(P,f,\alpha)$，Fraction 時精確）、`darboux`、`bounds_mono`、`bounds_crit`（上和、下和）；`floor_`、`saw`、`sq`、`cube`、`ident`；`R701`（$\int_0^1x\,d(x^2)=\frac23$ 的左右中點和、線性與可加性）；`R702`（分部積分 $\frac35+\frac25=1$、換變數、合併分割）；`step3`、`f703`、`alpha0`、`f_book2`、`floor_plus`、`R703`（定理 7.8、7.9、7.11、7.12：階梯積分子與 $\int_0^4x^2\,d[x]=30$）；`H`、`euler_I`、`primes_upto`、`prime_pi`、`theta`、`pi_over_t`、`R704`（Euler 求和、$1-\gamma$、Stirling、$\vartheta(x)$）；`sinpi`、`R705`（上下和夾住 $\frac2\pi$、Dirichlet 函數）；`R706`（Riemann 條件、跳躍積分子、上下和不唯一）；`stair26`、`F26`、`heav`、`R707`（存在性、定義 7.1 與範數定義的差別，習題 7.3）；`F708`、`F_floor2`、`g734`、`g734_d`、`R708`（均值定理、Bonnet、$F(x)=\int_a^xf\,d\alpha$、第二基本定理）；`gauss_f`、`gauss_g`、`R709`（帶參數的積分、$\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2$、Fubini $\frac{13}3$、習題 7.25）；`thomae`、`thomae_sup`、`thomae_upper`、`farey_len`、`R710`（測度零的覆蓋、Cantor 集、Thomae 的上和、複數值積分 $2\pi i$）；主線 `RS_ROWS`、`RS_COLS`、`RS_BOARD`、`RS_STAGES`（8 對 $(f,\alpha)$ × 4 欄的「積分存在嗎」記分板）；`card_values(code)`。`check()` 讀 `data/riemann_stieltjes_sage.json`（SageMath 10.9：integrate、diff、sum、limit、harmonic_number、euler_gamma、prime_pi、numerical_integral、euler_phi；Sage 沒有 Riemann–Stieltjes 積分函數，有限分割的和用 QQ 精確相加，可微積分子用定理 7.8 化成 integrate）（`python -m combkit.riemann_stieltjes`）。畫圖 `combkit.draw.riemann_stieltjes_draw`（原檔 `codes/utils/ma_rs_draw.py`；import `bounded_variation_draw`、`limits_continuity_draw`）：`StieltjesStrips`（α 尺：上面是 $x$ 的尺、橫軸是 $u=\alpha(x)$；`strips`（取點／上和／下和）、`marks`、`u_pt`、`r_pt`、`area_under`、`area_left`）、`SumMeter`（數值刻度：`mark`、`bar`、`target_line`）、`RSBoard`（`fill_now`、`fill_anim`、`cell_box`、`row_box`、`col_box`、`reason`）、`step_graph`（跳點上左極限、右極限、函數值各自畫，函數值不必等於任何一邊的極限）、`saw_graph`、`rational_dots`、`cover_intervals`、`cantor_bars`。範例 `ex184`。
+
+第 8 章 Infinite Series and Infinite Products（apostol_ma 動畫 A801–A810）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.infinite_series`（原檔 `codes/utils/ma_series.py`；mpmath）：`partial`、`H`、`Hf`、`cesaro`；`R801`（$(-1)^n(1+\frac1n)$ 的尾端 sup／inf、$n^2\sin^2\frac{n\pi}2$、習題 8.7、$\cos n$ 的紀錄高點、習題 8.13 $\to\sqrt3$、費氏比與 Cassini）；`R802`（伸縮、調和級數的段和 $\ge\frac12$、Grandi、習題 8.17）；`R803`（交錯調和的部分和與誤差、兩兩一組、$s_{2n}=x_n$、正部負部、習題 8.19）；`R804`（幾何、比較、積分判別 $d_n\searrow\gamma$、$C(2)$、$C(\frac12)$ 與習題 8.8、$\sum\frac1{n\log n}$ 的常數 $B$、Kempner $<90$）；`R805`（$\frac{n!}{n^n}$ 的比 $\to\frac1e$、習題 8.5、比值失效根值有效的 $2^{(-1)^n-n}$）；`R806`（Abel 分部求和、$\sum e^{ik}$ 的部分和落在圓上、$\sum\frac{\sin n}n=\frac{\pi-1}2$、(10)–(16) 的數值核對）；`R807`（$\frac{\pi^2}{12}$ 的重排、習題 8.18(c)、Riemann 的貪婪重排、奇偶子級數）；`R808`（$\frac{pq}{p^2+q^2}$、累次和 $-1$ 與 $1$、$2^{-m}3^{-n}$ 的排法、習題 8.28、8.29(c)、8.31）；`R809`（Cauchy 乘積、Mertens、習題 8.32、Dirichlet 乘積 $\zeta(2)^2$、Cesàro）；`R810`（無窮乘積、習題 8.39、8.42、8.43、Euler 乘積、習題 8.46）；函數 `ex1`、`ex813`、`fib`、`altharm_terms`、`d_n`、`kempner_block`、`nfact_ratio`、`odd2`、`abel_identity`、`unit_walk`、`walk_circle`、`alt_sq`、`rearr_pq`、`riemann_greedy`、`f_pq`、`f_iter`、`f_geo`、`arrangement_sums`、`diag_order`、`square_order`、`cauchy`、`d_div`、`prod_partial`；主線 `SE_ROWS`、`SE_COLS`、`SE_BOARD`、`SE_STAGES`（8 個級數 × 項 → 0、部分和有界、收斂、絕對收斂）；`card_values(code)`。`check()` 讀 `data/infinite_series_sage.json`（SageMath 10.9：sum（含無窮和）、product、limit、harmonic_number、zeta、number_of_divisors、fibonacci、primes_first_n、mpmath.jtheta；Sage 自己算出 $\sum\frac{\sin n}n=\frac\pi2-\frac12$）（`python -m combkit.infinite_series`）。畫圖 `combkit.draw.infinite_series_draw`（原檔 `codes/utils/ma_series_draw.py`；import `limits_continuity_draw`、`real_complex_draw`）：`SumWalk`（部分和軌跡：`dots`、`hops`、`stems`、`level`、`band`、`envelope`、`n_mark`；y 範圍要含 0）、`SeriesBoard`（`fill_now`、`fill_anim`、`cell_box`、`row_box`、`col_box`、`reason`）、`DoubleGrid`（`fill`、`values`、`path`、`highlight`、`diagonal`、`square`、`shell`、`hyperbola`）、`unit_walk`、`walk_circle`、`staircase`、`pos_neg_line`。範例 `ex185`。
+
+第 9 章 Sequences of Functions（apostol_ma 動畫 A901–A910）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.function_sequences`（原檔 `codes/utils/ma_funcseq.py`；mpmath、scipy）：`quad`、`sup_gap`；`R901`（三個反例：$\frac{x^{2n}}{1+x^{2n}}$、$\int n^2x(1-x)^n=\frac{n^2}{(n+1)(n+2)}$、$f_n'(0)=\sqrt n$）；`R902`（sup 距離：$x^n$、習題 9.5、9.6）；`R903`（$M$ 判別法、Schoenberg 的 $\phi$、$(\frac58,\frac38)$ 的 $c=\frac{512}{729}$）；`R904`（$\int x^n$、習題 9.10 的 $c$ 表、習題 9.18）；`R905`（習題 9.14、9.15、$\sum\frac{e^{inx}}n$ 的界、Gibbs 的 $\mathrm{Si}(\pi)$）；`R906`（打字機 $I_n$、尖峰、習題 9.26、9.28）；`R907`（$\sum\frac{z^n}n$ 在 $i$ 的和、$(2+(-1)^n)^n$ 的半徑 $\frac13$）；`R908`（$\frac1{1-z}$ 在 $\frac12$ 重新展開、Bernoulli 數、費氏生成函數）；`R909`（$e$ 的 Taylor 餘項、$e^{-1/x^2}$、Bernstein 界、二項係數與 $x=1$ 的部分和）；`R910`（Abel：$\log2$、Grandi、Tauber 的例子、習題 9.36）；函數 `ex1`、`ex2`、`ex3`、`phi`、`f12`、`curve_points`、`c_of`、`e910`、`e914`、`e914_d`、`sawtooth_partial`、`typewriter`、`osc_coef`、`bernoulli_list`、`exp_remainder`、`binom`；主線 `FS_ROWS`、`FS_COLS`、`FS_BOARD`、`FS_STAGES`（7 個例子 × 逐點、均勻、均方、極限連續、積分可交換、導數可交換）；`card_values(code)`。`check()` 讀 `data/function_sequences_sage.json`（SageMath 10.9：integrate、limit、solve、find_local_maximum、sin_integral、bernoulli、binomial、numerical_integral；Schoenberg 的 $\phi$ 在 Sage 裡用 QQ 另寫一次）（`python -m combkit.function_sequences`）。畫圖 `combkit.draw.function_sequences_draw`（原檔 `codes/utils/ma_funcseq_draw.py`；import `limits_continuity_draw`、`real_complex_draw`）：`Tube`（ε 管子：`graph`、`band`、`sup_gap`；y 範圍要含 0）、`SwapBoard`（`fill_now`、`fill_anim`、`cell_box`、`row_box`、`col_box`、`reason`）、`DiskView`（收斂圓盤：`boundary_marks`、`partial_path`）、`schoenberg`（取樣點自動加密，N ≤ 4）、`typewriter_mark`、`spike_bar`。範例 `ex186`。
+
+第 10 章 The Lebesgue Integral（apostol_ma 動畫 A1001–A1010）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.lebesgue_integral`（原檔 `codes/utils/ma_lebesgue.py`；mpmath、scipy）：`quad`、`step_lower`（下方階梯）；`R1001`（$x^2$、$1/\sqrt x$ 的階梯積分、定理 10.2）；`R1002`（$\sin$ 的 $f^\pm$、Dirichlet）；`R1003`（$x^s$ 的截斷、Levi 級數 $\frac{\pi^2}6$）；`R1004`（$(1-x/n)^n$ 的控制收斂）；`R1005`（$\frac1{1+x^2}$、$(-1)^n/n$ 階梯、$\frac{\sin x}x$）；`R1006`（$\Gamma$ 的值、$\zeta(s)\Gamma(s)$）；`R1007`（$\int_0^\infty e^{-xy}\frac{\sin x}x=\frac\pi2-\arctan y$）；`R1008`（$\Gamma'(1)=-\gamma$、$\mathrm{Si}(n)\to\frac\pi2$）；`R1009`（交換次序的 $\log2$、可數可加、Cantor 與胖 Cantor）；`R1010`（$L$ 與 $L^2$ 的反例、Cauchy–Schwarz、鋸齒波的 $L^2$ Cauchy 數列）；函數 `trunc_int`、`dct_seq`、`altstep`、`altstep_int`、`si`、`abs_sinc_int`、`F_sinc`、`saw_partial`；主線 `LB_ROWS`、`LB_COLS`、`LB_BOARD`、`LB_STAGES`（8 個函數 × 瑕積分 $\int f$、瑕積分 $\int\lvert f\rvert$、Lebesgue、$L^2$）；`card_values(code)`。`check()` 讀 `data/lebesgue_integral_sage.json`（SageMath 10.9：integrate（含無窮區間與參數）、sum、gamma、psi、numerical_integral）（`python -m combkit.lebesgue_integral`）。畫圖 `combkit.draw.lebesgue_integral_draw`（原檔 `codes/utils/ma_lebesgue_draw.py`；import `limits_continuity_draw`、`real_complex_draw`）：`StepLadder`（階梯梯子：`curve`、`steps`）、`IntBoard`（`fill_now`、`fill_anim`、`cell_box`、`row_box`、`col_box`、`reason`）、`DomPlot`（控制帶：`band`、`graph`）、`pos_neg`、`cantor_line`、`cover_bars`。範例 `ex187`。
+
+第 11 章 Fourier Series and Fourier Integrals（apostol_ma 動畫 A1101–A1110）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.fourier_series`（原檔 `codes/utils/ma_fourier.py`；numpy、mpmath、scipy）：`quad`、`si`、`saw`、`square`、`saw_b`、`square_b`、`partial`、`fejer`、`dirichlet_kernel`、`fejer_kernel`、`gibbs_max`、`weier_g`、`cos_coeffs`、`tri`、`theta`；`R1101`（鋸齒波係數、$\lVert f-s_n\rVert^2$）；`R1102`（Parseval 與 $\zeta(2)$、$\sum_{\text{奇}}\frac1{n^2}$）；`R1103`（Riemann–Lebesgue）；`R1104`（$D_n$、$\int_0^\pi D_n=\frac\pi2$）；`R1105`（方波在 $\frac\pi2$、跳躍點、Gibbs）；`R1106`（Fejér 核、$\max\sigma_n<1$、逐項積分）；`R1107`（$\lvert x\rvert$ 的 Weierstrass 逼近、複數形式）；`R1108`（Fourier 積分重建）；`R1109`（摺積、Beta）；`R1110`（theta 變換式、$\coth$）；主線 `FO_ROWS`、`FO_COLS`、`FO_BOARD`、`FO_STAGES`（5 個情境 × Jordan、Dini、$s_n$ 收斂、$\sigma_n$ 收斂）；`card_values(code)`。`check()` 讀 `data/fourier_series_sage.json`（SageMath 10.9：integrate、sum、sin_integral、coth、gamma、mpmath.jtheta）（`python -m combkit.fourier_series`）。畫圖 `combkit.draw.fourier_series_draw`（原檔 `codes/utils/ma_fourier_draw.py`；import `limits_continuity_draw`、`real_complex_draw`）：`SynthPlot`（合成圖：`graph`、`partial`、`fejer`；自動標 $\pm\pi$）、`Spectrum`（頻譜條）、`KernelPlot`（`dirichlet`、`fejer`、`area`）、`FOBoard`、`TransformPair`（`lgraph`、`rgraph`）。範例 `ex188`。
+
+第 12 章 Multivariable Differential Calculus（apostol_ma 動畫 A1201–A1208）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.multivariable_calculus`（原檔 `codes/utils/ma_multivar.py`；numpy、scipy）：`grad`、`jac`、`dirq`、`matmul`、`matvec`、範例函數 `f_axes`、`f_parab`、`f_wiggle`、`f_mixed`、`f_norm2`、`f_xe`、`f_sq`、`si`；`R1201`（$\lVert\mathbf x\rVert^2$ 的方向導數）；`R1202`（軸上 $x+y$、$\frac{xy^2}{x^2+y^4}$）；`R1203`（$xe^y$ 的梯度、誤差 $E(\mathbf v)$）；`R1204`（矩陣乘積、$z^2$ 的 Jacobian、Cauchy–Riemann）；`R1205`（極座標連鎖律）；`R1206`（積分號下微分、圓上的均值定理）；`R1207`（伸縮和、混合偏導、$\frac{h^2-k^2}{h^2+k^2}$）；`R1208`（$e^x\cos y$ 的 Taylor）；主線 `MV_ROWS`、`MV_COLS`、`MV_BOARD`、`MV_STAGES`（5 個函數 × 偏導都存在、方向導數都存在、連續、可微、偏導連續、$D_{1,2}f=D_{2,1}f$）；`card_values(code)`。`check()` 讀 `data/multivariable_calculus_sage.json`（SageMath 10.9：diff、limit、jacobian、matrix、sin_integral、find_root、taylor）（`python -m combkit.multivariable_calculus`）。畫圖 `combkit.draw.multivariable_calculus_draw`（原檔 `codes/utils/ma_multivar_draw.py`；import `limits_continuity_draw`、`real_complex_draw`；等高線用 contourpy）：`FieldPlane`（`heat` 色塊圖、`contours` 等高線、`arrow`、`ray`、`param`、`dot`）、`SliceGraph`（切片圖）、`WarpPair`（網格變形）、`MatBox`（矩陣，亮出列、行）、`MVBoard`、`stair_path`、`delta_rect`。範例 `ex189`。
+
+第 13 章 Implicit Functions and Extremum Problems（apostol_ma 動畫 A1301–A1307）同樣由 `tools/sync_from_apostol_ma.py` 同步。數學 `combkit.implicit_extremum`（原檔 `codes/utils/ma_implicit.py`；numpy）：`det2`、`det3`、`cramer`、`jac`、`jdet`、`newton`、`hess`、`classify`、`minors`、`poly_area`、範例函數 `f_sq`、`f_exp`、`f_fold`、`f_polar`、`g_polar`、`F_circle`、`F_quint`、`g_quint`、`f_book`、`f_cubic`、`e8a`–`e8d`、`q_ell`；`R1301`（Cramer、$J=\lvert f'\rvert^2$、面積倍率）；`R1302`（Thm 13.2 的 $m$、$e^z$、摺疊）；`R1303`（極座標的反函數）；`R1304`（圓、$y^5+y=x$、兩方程一參數）；`R1305`（Thm 13.8 的四例、$(y-x^2)(y-2x^2)$）；`R1306`（$x^3-3x+y^3-3y$ 的駐點分類、習題 13.8、$\Delta_k$）；`R1307`（橢圓半軸、習題 13.9、三維半軸）；`card_values(code)`。`check()` 讀 `data/implicit_extremum_sage.json`（SageMath 10.9：solve、jacobian、det、find_root、factor、hessian、eigenvalues、charpoly）（`python -m combkit.implicit_extremum`）。畫圖 `combkit.draw.implicit_extremum_draw`（原檔 `codes/utils/ma_implicit_draw.py`；import `multivariable_calculus_draw`、`limits_continuity_draw`、`real_complex_draw`）：`rect_lines`、`map_lines`、`circle_pts`、`ball_image`（Thm 13.2 的圖）、`InfoTable`、`kind_mark`、`block_lines`、`lagrange_pic`、`quad_levels`、`graph_panel`。範例 `ex191`。
+
+### 4.2z73 `combkit.draw.etu_art`、`combkit.draw.plakat`（ManimGL 的 art_kit 環境）
+
+etudiant 五個子計畫的藝術桌布（`art\kacart`、`delayart`、`hatcherart`、`landauart`、`rpsart`，各 16 張 4K，2026-11-16）共用的基底。
+`EtuPlate`（沿用 `OrbitPlate`：純色底、`paths`、`field`）把底部標題換成使用者給的 BD Plakatbau 字型（`plakat.py`：註冊字型、修正這款字型在 ManimGL 的離群控制點、
+`code_badge`、`credit_line`；字型只有英數字與空白，`title` 不可有標點；字型檔不隨 combkit 散布，找不到時退回正黑體），右下照舊是 `sub_tex`；
+另有 `tex`、`fit`、`plakat_text`。右下角公式和標題同高置中；太高時（分式、上下限）縮到 `SUB_TOP − SUB_BOTTOM` 並往上移，底部不低於 `SUB_BOTTOM`（1.172.1 起）。五個系列都直接接在 `etu_art` 之上（鏈在 orbit_art 之後分成五支）。`plakat.py` 的正本在 `etudiant\shared\plakat.py`（這份只改了字型的絕對路徑）。
+
+### 4.2z74 `combkit.kac_forms` 與 `combkit.draw.kac_art`（kacart，子計畫 kac_telegraph）
+
+醉漢與電報的 16 張：光錐裡的固執漫步、(1−p)^{n−1}、前向機率天際線、格點到連續的一階收斂、F 與 G 的時空場、後向 F± 與前向 ρ±、琴弦到墨水、cos 遇上 cosh、Poisson 時鐘、
+Kac 公式蒙地卡羅、×67 的代價、點源的 Goldstein 尾流、尖峰與熱核、均方位移的兩條漸近線、Laplace 部分和的蛛網、二維解變負。數學建在 `combkit.kac` 之上；`check()` 讀
+`sage_check/kac_forms_sage.json`（SageMath 對照）。調色盤 KAC_BRASS、KAC_CABLE（深）、KAC_TAPE、KAC_FOG（淺）。範例 `ex162`。
+
+### 4.2z75 `combkit.delay_forms` 與 `combkit.draw.delay_art`（delayart，子計畫 dde_delay）
+
+時滯方程的 16 張：同一個 x(0) 的多種未來、狀態是一段窗、步進法的多項式帶、遲滯型與中立型的光滑化、四種時滯、一串水槽（Erlang→時滯 SI）、Lambert W 的分支、根只往右穿、
+Hutchinson 極限環與週期／τ、繁榮與崩潰的時鐘、SIR 的時滯放哪裡、暫時免疫的場（τ_c = 4.6157）、存活因子（τ* = 16.09）、ε–δ、中立型的根梯、Freedman–Kuang 圖。
+數學建在 `combkit.dde_core`（2026-11-16 起 dde_rk4 在歷史不連續時也是四階）之上；`check()` 讀 `sage_check/delay_forms_sage.json` 與子計畫的 `dde_sage.json`；快取在 `combkit/cache/`。
+調色盤 DLY_SLATE、DLY_INDIGO（深）、DLY_PAPER、DLY_FROST（淺）。範例 `ex162`。
+
+### 4.2z76 `combkit.hatcher_forms` 與 `combkit.draw.hatcher_art`（hatcherart，子計畫 hatcher_ch01）
+
+研究生 Hatcher 第 0–1 章演示的 16 張：粗 O 到細 O、梳子空間（7807 齒；6／98／1561 段）、多邊形邊字與 H₁、球面的胞腔（v − e + f = 2）、Hopf 纖維、項鍊、提升到螺旋、
+代數基本定理的繞數、Borsuk–Ulam 的天氣、模群的樹（442）、紐結與連環（36／18／138 ≠ 216）、夏威夷耳環、樹與覆蓋（秩 8）、三次式的單值群、M₁₁ → M₃、BS(1,2) 的 Bass–Serre 樹。
+數學建在 `combkit.hcore` 之上；`check()` 讀 `sage_check/hatcher_forms_sage.json`。調色盤 HAT_SLATE、HAT_INDIGO（深）、HAT_VELLUM、HAT_FROST（淺）。範例 `ex162`。
+
+### 4.2z77 `combkit.landau_forms` 與 `combkit.draw.landau_art`（landauart，子計畫 landau_qhe）
+
+磁場裡的量子的 16 張：等時的迴旋軌道、機械與正則動量、E×B 擺線、Hermite 疊層、長條疊成圓斑、Hofstadter 蝴蝶（α = j/499，間隙依 Hall 電導上色；和 Sage 的 Harper 特徵值對照）、
+最低能階的圓環、最低能階的零點（晶格與葵花）、GaAs 扇形與鋸齒、霍爾平台（示意模型）、通量管與繞數、AB 環能譜與條紋、磁單極的兩塊補丁、單極圓錐、Bloch 球的進動、氫的 Zeeman 扇形。
+數學建在 `combkit.landau` 之上；`check()` 讀 `sage_check/landau_forms_sage.json`；蝴蝶快取在 `combkit/cache/`（第一次約 20 秒）。調色盤 LAN_AURORA、LAN_FLUX（深）、LAN_VELLUM、LAN_FROST（淺）。範例 `ex162`。
+
+### 4.2z78 `combkit.rps_forms` 與 `combkit.draw.rps_art`（rpsart，子計畫 rps_delay）
+
+猜拳與環境的 16 張：靜態猜拳的閉軌、會動的裁判（論文 Fig. 1、2）、看不見的圍欄（3.507）、沒有 μ 的圍欄（n = 4，−786.4）、把三角形攤平、Liouville 細絲、一再回來、多樣性下限、
+兩個頻率（152 → 4.8）、各物種自己的裁判、慢一拍（V0–V5）、小延遲棘輪、特徵根雲（τ_c = 5.64）、右半平面的根數、兩種命運、√t 棘輪。數學建在 `combkit.rps` 之上（長模擬讀 `data/rps_*.npz`）；
+`check()` 讀 `sage_check/rps_forms_sage.json`（約 45 秒）。調色盤 RPS_TERRA、RPS_DUSK（深）、RPS_PAPER、RPS_LINEN（淺）。範例 `ex162`。
+
+### 4.2z70 `combkit.landau`（Python＋numpy／scipy／sympy）與 `combkit.draw.landau_draw`（ManimGL）
+
+來自 etudiant 專案的子計畫 landau_qhe（研究生的 Tong《Solid State Physics》第 1 章導讀 → 動畫 L01–L08），由 `tools/sync_from_etudiant.py` 同步。數學（ħ = m = q = 1，SI 常數另列）：迴旋軌道 `cyclotron`、正則動量、格點規範與波包、Landau 規範能階 `landau_psi`／`potential_k`（有限差分對角化）、長條疊加、環面格點簡併（NΦ = 2..14）、對稱規範 LLL 圓環與全純函數、GaAs 扇形與費米能鋸齒、示意的 QHE 平台模型、AB 環能譜與雙狹縫、Dirac 量子化與單極補丁、Saha 圓錐、自旋進動、g 因子 QED 級數、氫 n = 2 Zeeman；`check()` 已和 SageMath 對照（`data/landau_sage.json`；約 30 秒；`packet.npz`、`torus.npz` 快取不隨 combkit 附帶，會自動重算）。畫圖：調色盤「極光迴旋」（CLASSIC 金、PSI 綠松、AFIELD 紫、SYMG 冰藍、BFLUX 玫瑰、LEVEL 霜白、FERMI 橘；背景 #0B1220）、`plane_axes`、`curve`、`arrow_field`、`level_ladder`、`heat_image`、`phase_image`、`bloch_sphere`、`cone`。範例 `ex159`。
+
+### 4.2z71 `combkit.rps`（Python＋numpy／scipy／sympy）與 `combkit.draw.rps_draw`（ManimGL）
+
+來自 etudiant 專案的子計畫 rps_delay（研究生的 arXiv:1710.11249 報告：猜拳＋環境回饋，再加上延遲 → 動畫 G01–G08），由 `tools/sync_from_etudiant.py` 同步。數學：收益矩陣 `payoff`／`payoff_w`、式 (1) `rhs_xw`、守恆量 `D`／`H`、自然座標 Π 與 ∇·g = 0、高精度解 `solve`、延遲版本 V1–V5 `simulate`（Hermite-RK4 與逐段法）、命題一的 H′ 公式、小延遲棘輪律、特徵方程 Λ² − pΛ + μe^{−Λτ/n} = 0 的根與穿越計數、`tau_c`、兩種命運；長時間模擬讀 `data/rps_*.npz`（約 0.9 MB，`python -m combkit.rps --build` 可重做）；`check()` 已和 SageMath 對照（`sage_check/rps_sage.json`；約 20 秒）。畫圖：調色盤「赤陶裁判」（S1–S5 物種、ENV 薰衣草＝環境、HCON 象牙＝守恆量；背景 #1B1A17）、`simplex`、`simplex_path`、`payoff_grid`、`wall_plot`、`root_axes`、`history_tape`（`log_axes`／`line_axes` 在範圍不含 0 時軸線位置不對，見 rps_delay 的 G06 `plot_axes`）。範例 `ex160`。
+
+### 4.2z72 `combkit.hcore`（Python＋numpy／sympy）與 `combkit.draw.hcore_draw`（ManimGL）
+
+來自 etudiant 專案的子計畫 hatcher_ch01（研究生的 58 個 Hatcher 第 0–1 章 matplotlib 演示 → 動畫 H01–H08），由 `tools/sync_from_etudiant.py` 同步。數學：梳子空間的段數、多邊形曲面 `polygon_surface`（聯集–查找／BFS）、χ、Smith 標準形與阿貝爾化、Delaunay 的 v − e + f、Hopf 映射與環扣數、FTA 繞數、Borsuk–Ulam、PSL₂(ℤ) 與 Farey、Hom 計數與 Frobenius 公式、Wirtinger 表現、F₂ 的子群計數 `subgroup_count`（可遞置換對／M. Hall 遞迴：1, 3, 13, 71）、Schreier 秩、單值群；`check()` 已和 SageMath 對照（`sage_check/hcore_sage.json`；約 5 秒）。畫圖：調色盤「黑板與粉筆」（a 珊瑚、b 天藍、移動琥珀、覆蓋薰衣草、不動薄荷；背景 #12201B）、`polygon_word`、`square_word`、`cover_graph`、`curve3d`／`project`、`torus_wire`、`tree_mob`。範例 `ex161`。
+
+### 4.2z39 `combkit.kac`（Python＋numpy／scipy／sympy）與 `combkit.draw.kac_draw`（ManimGL）
+
+來自 etudiant 專案的子計畫 kac_telegraph（研究生整理的 Kac 1974〈A stochastic model related to the telegrapher's equation〉→ 動畫 K01–K08），由 `tools/sync_from_kac_telegraph.py` 同步。數學：離散遞迴（後向 `recursion`＝前向 `forward_probs`）、電報乘數 `telegraph_multiplier`、點源解 `green`＋原子 `atom_weight`、Kac 公式蒙地卡羅 `kac_mc`、隨機化時間 `randomized_time`、動差 `mu_n_exact`（sympy 部分分式反 Laplace）、Laplace (45) `laplace_g`、二維 `tele2d_radial`（會變負）；`check()` 已和 SageMath 對照（`data/kac_sage.json`）。畫圖：調色盤「電報黃銅」（RIGHT 琥珀、LEFT 青綠、TELE 象牙、HEAT 淡紫、WAVE 霧藍、CONE 珊瑚；背景 #14181F）、`cone_axes`、`cone_lines`、`curve`、`particle`。範例 `ex158`。
+
+### 4.2z38 `combkit.mod_forms`（Python＋numpy）與 `combkit.draw.mod_art`（ManimGL）
+
+modart 的 12 張平面作品：模形式的色相圖。`sigma`、`eisenstein`、`delta`、`j_coeffs`、`partitions`、`reduce`（化約到基本區域，並追蹤 λ 的 Möbius 作用）、`evaluate`（E_k、Δ、j、λ）、`invariant`、`weight`、`to_disk`、`to_half`、`domain_rgb`、`cm_points`；`check()` 讀 `data/mod_forms_sage.json`（SageMath 對照）（`python -m combkit.mod_forms`，約 1 秒）。
+`mod_art` 的 `disk_build`、`half_build`、`ModPlate`，調色盤 LAPIS、OPAL、CINNABAR、IRIS（也帶進 `tiling_art` 以前的調色盤與畫法）。範例 `ex117`；完整作品在 `manim\projects\art\modart`。
+
+### 4.2z39 `combkit.ell_forms`（Python＋numpy）與 `combkit.draw.ell_art`（ManimGL）
+
+ellipart 的 12 張平面作品：有限域上的橢圓曲線。`legendre_table`、`count`、`count_all`、`points`、`add`、`mul`、`order`、`structure`、`generator`、`cyclic_walk`、`ap_list`、`hurwitz`、`trace_hist`、`multiples_Q`、`real_curve`、`supersingular_graph`、`supersingular_count`；`check()` 讀 `data/ell_forms_sage.json`（SageMath 對照）（`python -m combkit.ell_forms`，約 3 秒）。
+`ell_art` 的 `ramp_rgb`、`ramp_hex`、`bezier`、`spring_layout`、`EllPlate`，調色盤 GARNET、CELADON、MALACHITE、SAFFRON（也帶進 `mod_art` 以前的調色盤與畫法）。範例 `ex118`；完整作品在 `manim\projects\art\ellipart`。
+
+### 4.2z40 `combkit.prime_forms`（Python＋numpy）與 `combkit.draw.prime_art`（ManimGL）
+
+primeart 的 12 張平面作品：素數的星空。`sieve`、`primes`、`prime_pi`、`li`、`gaussian_primes`、`eisenstein_primes`、`ulam`、`race`、`goldbach`、`singular_series`、`gaps`、`record_gaps`、`last_digits`、`zeta_zeros`、`psi`、`psi_explicit`、`unfolded_spacings`；`check()` 讀 `data/prime_forms_sage.json`（SageMath 對照）與 `data/prime_zeta_zeros.json`（ζ 零點的快取）（`python -m combkit.prime_forms`，約 3 秒，篩法要約 150 MB）。
+`prime_art` 的 `hexagon`、`pil_area`、`PrimePlate`，調色盤 COMET、ZENITH、MAGNOLIA、CHAMOIS（也帶進 `ell_art` 以前的調色盤與畫法）。範例 `ex119`；完整作品在 `manim\projects\art\primeart`。
+
+### 4.2z41 `combkit.root_forms`（Python＋numpy）與 `combkit.draw.root_art`（ManimGL）
+
+rootart 的 12 張平面作品：根系與 Weyl 群。`simple_roots`、`roots`、`positive`、`heights`、`cartan`、`cartan_inverse`、`coxeter_plane`、`exponents`、`height_exponents`、`weyl_order`、`weyl_group`、`bruhat_covers`、`sphere_length`、`alcove_length`、`alcove_counts`、`bott_counts`、`fundamental_weights`、`freudenthal`、`weyl_dimension`、`plane2`、`tableaux`、`f_op`、`crystal_edges`；`check()` 讀 `data/root_forms_sage.json`（SageMath 對照）（`python -m combkit.root_forms`，約 1 秒）。
+`root_art` 的 `hasse_layout`、`RootPlate`，調色盤 SAPPHIRE、ONYX、TOPAZ、PEARL（也帶進 `prime_art` 以前的調色盤與畫法）。範例 `ex120`；完整作品在 `manim\projects\art\rootart`。
+
+### 4.2z42 `combkit.gasket_forms`（Python＋numpy）與 `combkit.draw.gasket_art`（ManimGL）
+
+gasketart 的 12 張平面作品：Apollonius 墊片與 Ford 圓。`root_config`、`gasket`、`curvatures`、`tree`、`descartes`、`root_quadruples`、`reduced_forms_pm`、`pappus`、`arbelos_gasket`、`sphere_caps`、`invert`、`ford`、`farey_parents`、`cf`、`convergents`、`pi_fraction`；`check()` 讀 `data/gasket_forms_sage.json`（SageMath 對照）（`python -m combkit.gasket_forms`，約 1 秒）。
+`gasket_art` 的 `pil_circles`、`GasketPlate`，調色盤 LAGOON、HARBOR、DAWN、SHELL（也帶進 `root_art` 以前的調色盤與畫法）。範例 `ex122`；完整作品在 `manim\projects\art\gasketart`。
+
+### 4.2z43 `combkit.group_forms`（Python＋numpy）與 `combkit.draw.group_art`（ManimGL）
+
+groupart 的 12 張平面作品：小群的肖像。`Group`、`cyclic`、`metacyclic`、`dihedral`、`dicyclic`、`semidirect`、`direct`、`from_perms`、`from_matrices`、`catalog`、`orders`、`classes`、`center`、`generated`、`subgroups`、`is_normal`、`subgroup_classes`、`maximal_cyclic`、`square_map`、`coset_order`、`character_table`、`regular_gens`、`write_gap_input`；`check()` 讀 `data/group_forms_sage.json`（Sage 裡的 GAP：IdGroup、共軛類、子群、特徵標表、NumberSmallGroups）（`python -m combkit.group_forms`，約 1 秒）。
+`group_art` 的 `stress_layout`、`best_projection`、`cycle_layout`、`table_colors`、`radial_tree`、`cyclo_label`、`GroupPlate`，調色盤 CARMINE、SPRUCE、FLAX、CREAM（也帶進 `gasket_art` 以前的調色盤與畫法）。範例 `ex123`；完整作品在 `manim\projects\art\groupart`。
+
+### 4.2z44 `combkit.design_forms`（Python＋numpy）與 `combkit.draw.design_art`（ManimGL）
+
+designart 的 12 張平面作品：有限幾何與組合設計。`GF`、`field`、`singer`、`plane_blocks`、`is_difference_set`、`mols`、`mols_product`、`graeco`、`is_latin`、`orthogonal`、`pg32_lines`、`sts`、`is_sts`、`kirkman`、`hadamard`、`is_hadamard`、`walsh`、`golay_octads`、`doily`、`gq_ok`、`paley_graph`、`write_sage_input`；`check()` 讀 `data/design_forms_sage.json`（Sage 的設計函數檢驗本模組的構造，json 記了輸入的 SHA-256）（`python -m combkit.design_forms`，約 1 秒）。
+`design_art` 的 `circle_points`、`arc3`、`DesignPlate`，調色盤 PRIMER、BLUEPRINT、SORBET、NAVY（也帶進 `group_art` 以前的調色盤與畫法）。範例 `ex124`；完整作品在 `manim\projects\art\designart`。
+
+### 4.2z45 `combkit.ising_forms`（Python＋numpy、scipy、mpmath）與 `combkit.draw.ising_art`（ManimGL）
+
+isingart 的 12 張平面作品：二維 Ising 模型。`sw_step`、`sw_run`、`cached_sw`、`quench`、`dos`、`dos_list`、`logZ_from_dos`、`kaufman_logZ`、`onsager_f`、`onsager_u`、`onsager_c`、`onsager_m`、`exact_c`、`fisher_zeros`、`lee_yang_zeros`、`mccoy_wu`、`diag_corr`、`binder`；`check()` 讀 `data/ising_forms_sage.json`（SageMath 對照）（`python -m combkit.ising_forms`，約 15 秒；8 × 8 的態密度約 6 秒）。`cached_sw` 與 `binder` 的快取在 `combkit/cache/`。
+`ising_art` 的 `spin_rgb`、`cluster_rgb`、`dual_walls`、`IsingPlate`，調色盤 MAGNET、FROST、KILN、SLEET（也帶進 `design_art` 以前的調色盤與畫法）。範例 `ex125`；完整作品在 `manim\projects\art\isingart`。
+
+### 4.2z46 `combkit.quasi_forms`（Python＋numpy）與 `combkit.draw.quasi_art`（ManimGL）
+
+quasiart 的 12 張平面作品：準晶與非週期鋪磚。`directions`、`multigrid`、`penrose`、`ammann`、`tile_kind`、`vertices`、`vertex_types`、`perp`、`diffraction`、`robinson`、`substitution`、`rudin_shapiro`、`word`、`floor_k_alpha`、`fibonacci_cp`、`complexity`、`waves`、`fib`；`check()` 讀 `data/quasi_forms_sage.json`（SageMath 對照）（`python -m combkit.quasi_forms`，約 1 秒）。
+`quasi_art` 的 `band_rgb_cyclic`、`QuasiPlate`，調色盤 GILT、PEACOCK、ALABASTER、TERRAZZO（也帶進 `ising_art` 以前的調色盤與畫法）。範例 `ex126`；完整作品在 `manim\projects\art\quasiart`。
+
+### 4.2z47 `combkit.poly_forms`（Python＋numpy、scipy）與 `combkit.draw.poly_art`（ManimGL）
+
+polyart 的 12 張平面作品：多面體的影子。`hull`、`face_levels`、`f_vector`、`min_edges`、`simplex`、`cube`、`cross`、`cell24`、`cell600`、`cell120`、`duoprism`、`coxeter_plane`、`petrie`、`family_petrie`、`family_f`、`schlegel`、`schlegel_limit`、`qmul`、`hopf_decagons`、`hopf_map`、`stereo`、`mirrors`、`wythoff`、`snub`、`solid`、`vertex_config`、`uniform`、`unfold_search`、`place_tree`、`nets`、`generators`、`zonohedron`、`steinitz_points`、`slice4`、`slices`；`check()` 讀 `data/poly_forms_sage.json`（SageMath 對照；扭稜十二面體另見 `data/poly_snub_sage.json`），展開圖的樹在 `data/poly_nets.json`（`python -m combkit.poly_forms`，約 2 秒）。
+`poly_art` 的 `rot3`、`shrink`、`shaded_faces`、`PolyPlate`（`solids` 畫多個有分階明暗的凸多面體、`wires` 依深度畫線段與點、`tubes` 畫有遮擋縫的管子），調色盤 VERDIGRIS、SEPIA、CERAMIC、GOUACHE（也帶進 `quasi_art` 以前的調色盤與畫法）。範例 `ex127`；完整作品在 `manim\projects\art\polyart`。
+
+### 4.2z48 `combkit.graph_forms`（Python＋numpy、networkx）與 `combkit.draw.graph_art`（ManimGL）
+
+graphart 的 12 張平面作品：名圖譜。`graph`、`adjacency`、`neighbors`、`complement`、`circulant`、`lcf`、`gp`、`kneser`、`petersen`、`coxeter`、`tietze`、`hoffman_singleton`、`clebsch`、`shrikhande`、`rook`、`paley`、`schlafli`、`flower_snark`、`golay`、`octads`、`s3622`、`higman_sims`、`gf16_ramsey`、`named`、`distances`、`girth`、`diameter`、`spectrum`、`srg_params`、`local_graph`、`aut_order`、`aut_orbits`、`chromatic_poly`、`atlas7`、`chromatic_roots7`、`clique_number`、`independence_number`、`colorable`、`chromatic_number`、`lovasz_coloring`、`edge_color_search`、`edge_coloring`、`layout_*`；`check()` 讀 `data/graph_forms_sage.json`（SageMath 對照）與 `data/graph_named.json`（取自 Sage 圖庫的 8 個圖）（`python -m combkit.graph_forms`，約 3 秒；`--full` 另算 Tutte 12 籠的 |Aut|，約 75 秒）。
+`graph_art` 的 `normalize`、`arc_points`、`GraphPlate`（`graph` 把邊與頂點一次畫進點陣圖），調色盤 INKWELL、CHARCOAL、MARZIPAN、WHEAT（也帶進 `poly_art` 以前的調色盤與畫法）。範例 `ex128`；完整作品在 `manim\projects\art\graphart`。
+
+### 4.2z49 `combkit.class_forms`（Python＋numpy）與 `combkit.draw.class_art`（ManimGL）
+
+classart 的 12 張平面作品：類數與二次型。`class_numbers`、`squarefree`、`fundamental`、`omega`、`primes`、`reduce_form`、`compose`、`inverse`、`reduced_forms`、`class_group`、`invariants`、`cayley_layout`、`small_class_lists`、`idoneal`、`topograph`、`river_edges`、`cf_period`、`periods`、`r3`、`hurwitz12`、`heegner_orbit`、`duke_points`、`duke_cells`、`kronecker`、`prime_classes`、`cohen_lenstra`、`divisibility_curve`、`euler_rows`、`lucky_run`；`check()` 讀 `data/class_forms_sage.json`（SageMath／PARI 對照，含 D ≤ 10⁶ 全部 303 968 個類數）（`python -m combkit.class_forms`，約 30 秒）。
+`class_art` 的 `dots_png`、`splat_png`（numpy 蓋小圓盤，幾百萬點也快）、`density_rgb`、`disk_lines`（圓盤上模群基本區域的邊）、`ClassPlate`，調色盤 AMBER、COBALT、PARCHMENT、MULBERRY（也帶進 `graph_art` 以前的調色盤與畫法）。範例 `ex129`；完整作品在 `manim\projects\art\classart`。
+
+### 4.2z50 `combkit.little_forms`（Python＋numpy、mpmath）與 `combkit.draw.little_art`（ManimGL）
+
+littleart 的 12 張平面作品：根之美。`poly_roots`、`coef_batches`、`hist_add`、`root_hist`、`dragon`、`bohemian`、`ginibre`、`eks_real`、`hermite_functions`、`gue_density`、`semicircle`、`mp_density`、`narayana_moment`、`wishart`、`random_poly_roots`、`real_root_count`、`kac_expected_real`、`surmise`、`spacings`、`szego_roots`、`szego_curve`、`erfc_zeros`、`has_rational_root`、`is_irreducible_numeric`、`algebraic_numbers`、`match_mult`；`check()` 讀 `data/little_forms_sage.json`（SageMath 對照）（`python -m combkit.little_forms`，約 50 秒）。
+`little_art` 的 `count_png`（計數格直方圖等化上色）、`ridge`（山脊線）、`LittlePlate`，調色盤 NEBULA、SABLE、BONE、POLLEN（也帶進 `class_art` 以前的調色盤與畫法）。範例 `ex130`；完整作品在 `manim\projects\art\littleart`。
+
+### 4.2z51 `combkit.kin_bump`（Python＋numpy、scipy）與 `combkit.draw.kin_draw`（ManimGL）
+
+Tong《Kinetic Theory》第 1 章 Things Bumping Into Other Things（`manim\projects\tong_kinetic\codes\utils\` 是正本，用 `tools/sync_from_tong_kinetic.py` 複製過來）。`maxwell`、`mean_speed`、`rms_speed`、`rel_speed_rms`、`mean_rel_speed`、`mean_free_path(n, d, dim, moving)`、`relaxation_time`、`survival`、`tau_at_T`、`walk_exact`／`walk_gauss`（(1.4)）、`diffusion_kernel`、`rms_displacement`、`eta_kinetic`／`eta_angle_quad`、`kappa_kinetic`、`diffusion_estimates`、`summary()`（室溫氮氣的全部數字）、`HardDisks`（二維等質量硬球、週期邊界、事件驅動；自由路徑／自由時間、事件快照 `positions_at`、染色球折線 `tagged_segments`、MSD 與速度自相關）、`disk_sim`／`disk_stats`／`disk_theory`（Enskog 的 χ 與 Chapman–Enskog 的 D）；`check()` 讀 `sage_check/kin_bump_sage.json`（SageMath 對照）（`python -m combkit.kin_bump`，約 8 秒）。
+`kin_draw` 的 `Box`、`disks_group`、`disks_updater`、`collisions_between`、`wrapped_path`、`sweep_strip`、`cylinder_sketch`、`plates`、`velocity_profile`、`flying_molecule`、`layer_line`、`temperature_band`。範例 `ex131`。
+
+### 4.2z52 `combkit.lattice_forms`（Python＋numpy、scipy）與 `combkit.draw.lattice_art`（ManimGL）
+
+latticeart 的 12 張平面作品：格與球堆積。`gauss_reduce`、`tau_of`、`voronoi_2d`、`gso`、`gso_log2`、`gso_log2_fast`、`lll`、`is_lll_reduced`、`hnf`、`knapsack_basis`、`cartan`、`short_vectors`、`theta`、`sigma`、`leech_theta`、`leech_min_vectors`、`leech_pair_table`、`center_density`、`kissing`、`r2_counts`、`gauss_circle`、`visible`、`voronoi_3d`、`f_vector3`、`stacking`；`check()` 讀 `data/lattice_forms_sage.json`（SageMath 對照）（`python -m combkit.lattice_forms`，約 4 秒）。
+`lattice_art` 的 `LatticePlate`（`discs`），調色盤 GRANITE、CORNFLOWER、TOFFEE、GLAZE（也帶進 `little_art` 以前的調色盤與畫法）。範例 `ex132`；完整作品在 `manim\projects\art\latticeart`。
+
+### 4.2z53 `combkit.klein_forms`（Python＋numpy、mpmath）與 `combkit.draw.klein_art`（ManimGL）
+
+kleinart 的 12 張平面作品：Indra 的珍珠。`mobius`、`mat`、`inv`、`tr`、`circle_image`、`fixed_points`、`pair_circles`、`schottky`、`schottky_n`、`tiles`、`fuchsian_kissing`、`loxodromic_chain`、`grandma`、`gens_of`、`word_matrix`、`limit_curve`、`maskit`、`riley`、`riley_word`、`riley_poly`、`farey_list`、`farey_traces`、`farey_words`、`maskit_trace_polys`、`maskit_cusps`、`compute_cusps`、`riley_roots`、`flow`；`check()` 讀 `data/klein_forms_sage.json`（SageMath 對照）與 `data/klein_cusps.json`（q ≤ 60 的 Maskit 尖點，逐一驗證）（`python -m combkit.klein_forms`，約 4 秒）。
+`klein_art` 的 `KleinPlate`（`segments` 畫極限集的線段、`rings` 畫很多圓並可遮掉圓盤外、`cpoints`），調色盤 MOONSTONE、LACQUER、INDRA、TWILIGHT（也帶進 `lattice_art` 以前的調色盤與畫法）。範例 `ex133`；完整作品在 `manim\projects\art\kleinart`。
+
+### 4.2z52b `combkit.kin_boltz`（Python＋numpy、scipy）與 `combkit.draw.kin_draw2`（ManimGL）
+
+Tong《Kinetic Theory》第 2 章前半（§2.1–2.3；tong_kinetic K201–K207，正本在 `manim\projects\tong_kinetic\codes\utils\`，用 `tools/sync_from_tong_kinetic.py` 複製）。`summary_a()`（300 K 氬：nd³、τ、τ_coll）、`fn_norm`、`square`／`flow`／`blob_frames`／`shoelace_area`／`jacobian_det`（諧振子、單擺、阻尼）、`elastic_collision`、`invariants`、`db_ratio`、`b_of_theta`、`dsigma_domega`、`scatter_mc`、`broadwell_exact`／`broadwell_ode`／`H_broadwell`、`md_relax`（二維硬球的粗粒化 H 與峰度 → 2N/(N+1)）、`md_reverse`（Loschmidt 反演）、`kac_ring`／`kac_stosszahl`；`check()` 讀 `sage_check/kin_boltz_sage.json`（SageMath 對照）（`python -m combkit.kin_boltz`，約 2 秒）。依賴同資料夾的 `kin_bump`。
+`kin_draw2` 的 `phase_axes`、`blob`、`separatrix`、`ladder`、`scissors`、`velocity_arrow`、`collision_diagram`、`in_out`、`broadwell_cross`／`broadwell_update`、`scatter_geometry`、`kac_ring_mob`／`kac_recolor`。範例 `ex132`。
+
+### 4.2z54 `combkit.billi_forms`（Python＋numpy、scipy）與 `combkit.draw.billi_art`（ManimGL）
+
+billiart 的 12 張平面作品：撞球軌跡。`reflect`、`poly_hit`、`poly_orbit`、`fold`、`square_fold`、`feet`、`fagnano`、`ell_next`、`ell_orbit`、`joachimsthal`、`caustic_dir`、`winding`、`poncelet_polygon`、`poncelet_lambda`、`ellipse_map`、`stadium_hit`、`stadium_orbit`、`stadium_point`、`stadium_s`、`stadium_map`、`lyapunov`、`lattice_pt`、`lorentz_orbit`、`outer_map`、`outer_periods`、`outer_periods_grid`、`pent_to_regular`；`check()` 讀 `data/billi_forms_sage.json`（SageMath 對照：Cayley 判準的根、橢圓的精確有理軌跡與 Joachimsthal 量、Fagnano 的反射律、Q(√5) 裡外撞球的週期）（`python -m combkit.billi_forms`，約 1 秒）。
+`billi_art` 的 `BilliPlate.paths(fr, name, items, polys, rings, dots, base, top)` 把同一畫框的東西一次畫進同一張點陣圖（分開畫的話後畫的不透明底會蓋掉先畫的），調色盤 BAIZE、CUESTICK、CUSHION、MAHOGANY（也帶進 `klein_art` 以前的調色盤與畫法）。範例 `ex134`；完整作品在 `manim\projects\art\billiart`。
+
+### 4.2z55 `combkit.automa_forms`（Python＋numpy）與 `combkit.draw.automa_art`（ManimGL）
+
+automaart 的 12 張平面作品：細胞自動機。`eca`、`eca_seed`、`pascal_mod`、`rule110_random`、`shift_match`、`rule110_ether`、`rule110_particles`、`rule184_flux`、`rle`、`parse`、`PATTERNS`、`life_step`、`life_step_set`、`place`、`oscillation`、`life_history`、`ant`、`highway`、`cyclic`；`check()` 讀 `data/automa_forms_sage.json`（SageMath 對照：256 條規則的時空圖、Rule 30 的中間行、Pascal mod p）（`python -m combkit.automa_forms`，約 12 秒）。
+`automa_art` 的 `AutomaPlate.bitmap(fr, name, A, cols, gap)` 把整數陣列畫成方格（gap > 0 留底色的縫），`cell_frame(c, shape, h)` 給方格是正方形的畫框，調色盤 PHOSPHOR、RISO、HEDDLE、CIRCUIT（也帶進 `billi_art` 以前的調色盤與畫法）。範例 `ex135`；完整作品在 `manim\projects\art\automaart`。
+
+### 4.2z56 `combkit.amoe_forms`（Python＋numpy、scipy）與 `combkit.draw.amoe_art`（ManimGL）
+
+amoeart 的 12 張平面作品：變形蟲與熱帶曲線。`conic`、`cubic`、`diamond`、`harnack`、`patchwork`、`amoeba_points`、`amoeba_counts`、`line_bounds`、`coamoeba_points`、`ronkin`、`ronkin_grid`、`ronkin_direct`、`ronkin_grad`、`newton`、`lattice_points`、`polygon_area2`、`subdivision`、`tropical_curve`、`tropical_eval`、`balanced`、`degree_rays`、`spine`、`stable_intersection`；`check()` 讀 `data/amoe_forms_sage.json`（SageMath 對照：`tropical_variety()` 的頂點、`Polyhedron` 的格點與面積、直線變形蟲的面積 π²/2、mpmath 二維積分的 Ronkin 值）（`python -m combkit.amoe_forms`，約 1 秒）。
+`amoe_art` 的 `density_rgb`、`trop_items`，調色盤 MEMBRANE、AGAR、SPORE、PETRI（也帶進 `automa_art` 以前的調色盤與畫法）。範例 `ex136`；完整作品在 `manim\projects\art\amoeart`。
+
+### 4.2z57 `combkit.orbit_forms`（Python＋numpy、scipy）與 `combkit.draw.orbit_art`（ManimGL）
+
+orbitart 的 12 張平面作品：多體舞蹈。`nbody_rhs`、`nbody`、`flow_end`、`energy`、`angmom`、`fig8_state`、`suvakov_state`、`refine_periodic`、`zoo_refined`、`circular_velocities`、`lagrange_state`、`euler_ratio`、`euler_quintic`、`euler_state`、`cr3bp_rhs`、`omega`、`jacobi`、`lagrange_points`、`cr3bp`、`lyapunov_orbit`、`lyapunov_family`、`kepler`、`hodograph`、`kepler_numeric`、`power_rhs`、`power_orbit`、`apsidal`、`apsidal_numeric`、`pythag`、`binary_energy`；`check()` 讀 `data/orbit_forms_sage.json`（SageMath 對照：Euler 的間距比、L1–L3 與它們的 Jacobi 常數、Routh 值）與 `data/orbit_zoo.json`（修正後的 12 條週期三體軌道，逐條重新積分驗證）（`python -m combkit.orbit_forms`，約 25 秒）。
+`orbit_art` 的 `fade_items`，調色盤 ORRERY、ALMAGEST、ZODIAC、PERIGEE（也帶進 `amoe_art` 以前的調色盤與畫法）。範例 `ex137`；完整作品在 `manim\projects\art\orbitart`。
+
+### 4.2z58 `combkit.kin_hydro`（Python＋numpy、scipy）與 `combkit.draw.kin_draw3`（ManimGL）
+
+Tong《Kinetic Theory》第 2 章後半（§2.4–2.6；tong_kinetic K208–K212，正本在 `manim\projects\tong_kinetic\codes\utils\`，用 `tools/sync_from_tong_kinetic.py` 複製）。`maxwell_moment`（解析／quad／蒙地卡羅：3、15、105）、`mixed_moment_quad`、`heat_moment`、`pressure_tensor`、`invariant_table`、`euler_matrix`、`sound_speed`／`newton_sound`／`adiabatic_T`、`bgk_decay`、`rta_eta`／`rta_kappa`（與 `_quad` 第二法；κ 一律 SI，Tong 的 κ 多一個 m）、`ce_hard_sphere`、`prandtl`、`compare_ch1`（氬四欄表：第 1 章／鬆弛時間／C–E／實測）、`ns_matrix`／`ns_modes`／`ns_modes_pert`（(2.76)(2.77)）、`attenuation_length`、`shear_decay`／`shear_fd`、`summary_b()`；`check()` 讀 `sage_check/kin_hydro_sage.json`（SageMath 對照）（`python -m combkit.kin_hydro`）。依賴同資料夾的 `kin_bump`、`kin_boltz`。
+`kin_draw3` 的 `sieve`／`fall_off`（守恆律的篩子）、`parcel`、`stripes`／`stripes_update`／`wave_values`（密度條紋）、`decay_wave`、`skew_curve`（δf 示意）、`staircase`／`drop_note`（四層階梯）。範例 `ex133`。
+
+### 4.2z59 `combkit.kin_stoch`（Python＋numpy、scipy）與 `combkit.draw.kin_draw4`（ManimGL）
+
+Tong《Kinetic Theory》第 3 章（§3.1 Langevin、§3.2 Fokker–Planck；tong_kinetic K301–K310，正本在 `manim\projects\tong_kinetic\codes\utils\`，用 `tools/sync_from_tong_kinetic.py` 複製）。`bead`（Stokes γ、D = k_BT/γ、τ_v = m/γ、沉降、N_A 反推；主例 `BEAD_WATER`、`BEAD_AR`、`PERRIN`）、`msd_ou`／`msd_ou_quad`（OU 均方位移交接，Tong 符號）、`vel_corr`、`ou_paths`（精確 OU 一步）、`brownian_paths`、`msd_sim`、`white_noise`、`gauss_moment`／`wick_pairings`、`noise_moments`、`Z_discrete`／`Z_mc`、`ew_sim`／`ew_width2`（Edwards–Wilkinson 界面）、`tracer_sim`／`tracer_equipartition`／`tracer_predicted`（二維硬球中的重粒子；小盒子總動量為 0 的等分配修正）、`summary_a()`；第二輪：`heat_moments`、`km_moments`／`km_sample`（Kramers–Moyal）、`fp_operator`／`fp_evolve`（有限體積 FP）、`mehler_trap`、`trap_numbers`、`sediment`、`kramers_rate`／`mfpt_exact`／`mfpt_mp`／`escape_sim`／`escape_paths`、`velocity_kernel`、`underdamped_cloud`（Kramers 方程粒子法）、`mean_x_exact`／`mean_x_smol`、`fp_spectrum_fd`／`schrod_spectrum_fd`、`U_harm`／`osc_kernel`／`path_prefactor_check`、`jacobian_slices`、`stationary_is`／`stationary_stats`／`ito_strat_sim`（Itô 對 Stratonovich）、`summary_b()`、`check_b()`；`check()` 讀 `sage_check/kin_stoch_sage.json`（SageMath 對照）（`python -m combkit.kin_stoch`）。依賴同資料夾的 `kin_bump`。
+`kin_draw4` 的 `kicked_bead`／`kick_arrows`、`tracer_disks`／`tracer_move`、`path_bundle`／`envelope`、`cloud`、`noise_bars`、`pairing_arcs`（Wick 配對弧）、`interface`、`tau_marker`；第二輪 `curve_on`／`density_fill`、`ck_fan`（Chapman–Kolmogorov 中途站）、`sediment_column`、`phase_cloud`／`phase_cloud_update`、`level_ladder`、`tri_matrix`、`step_rule`。範例 `ex139`。
+
+### 4.2z59b `combkit.kin_resp`（Python＋numpy、scipy）與 `combkit.draw.kin_draw5`（ManimGL）
+
+Tong《Kinetic Theory》第 4 章（Linear Response；tong_kinetic K401–K409，正本在 `manim\projects\tong_kinetic\codes\utils\`，用 `tools/sync_from_tong_kinetic.py` 複製）。約定：f(ω) = ∫dt e^{+iωt} f(t)；量子用標準號 H_source = −φO、χ = +iθ⟨[O(t), O]⟩（和 Tong 差一個負號）。`chi_osc`／`chi_t`／`chi_t_fourier`／`chi_t_residue`（阻尼振子三法）、`poles`／`pole_track`、`osc_extrema`（Fig. 11、12）、`lorentz_parts`（Fig. 9、10）、`kk_re_from_im`／`kk_im_from_re`／`kk_fft`（Kramers–Kronig）、`sum_rule`／`f_sum`、`chi_debye`、`chi_trap`／`trap_response`（第 3 章光鑷小球的兩個極點）、`power_formula`／`power_ode`／`power_trap`、`chi_JJ`／`chi_rhoJ`、`kubo_spectral`／`kubo_time`／`kubo_osc`／`random_system`／`spectral_lines`、`nB`、`psd_trap`／`psd_exact`／`psd_sim`／`fit_corner`（FDT：光鑷週期圖與擬合）、`quantum_table`、`green_kubo_D`、`drude`／`drude_numbers`／`drude_fsum`、`summary()`；`check()` 讀 `sage_check/kin_resp_sage.json`（SageMath 對照）（`python -m combkit.kin_resp`）。依賴同資料夾的 `kin_bump`、`kin_stoch`。
+`kin_draw5` 的 `complex_plane`、`pole_mark`、`contour`、`chi_panels`、`kick_train`、`spikes`、`chapter_map`。範例 `ex146`。
+
+### 4.2z60 `combkit.draw.rain_pal`（ManimGL 的 art_kit 環境；色票表與 region_map 只用 numpy、Pillow）
+
+以《Rain World》（雨世界）各區域地圖為靈感的 20 個調色盤（第一批 `RAIN1`：原作 12 區裡的 10 區，1.149.0；第二批 `RAIN2`：原作剩下的 2 區＋Downpour 3 區＋Watcher 5 區，1.150.0），登記進 `art_kit.PAL`，任何 Plate 寫 `pal = "RW_…"` 就能用（`from combkit.draw.orbit_art import *` 已經含這個模組）：
+
+| 調色盤 | 區域 | 底 | 主色 |
+|---|---|---|---|
+| `RW_OUTSKIRTS` | Outskirts 郊區 | 深綠黑 | 青綠 |
+| `RW_INDUSTRIAL` | Industrial Complex 工業區 | 深青黑 | 淡青 |
+| `RW_DRAINAGE` | Drainage System 排水系統 | 深紫黑 | 洋紫 |
+| `RW_GARBAGE` | Garbage Wastes 垃圾廢地 | 深橄欖黑 | 黃綠 |
+| `RW_SHORELINE` | Shoreline 海岸線 | 深灰綠 | 米白、灰綠 |
+| `RW_CITADEL` | Shaded Citadel 陰暗城堡 | 炭灰 | 靛藍、灰 |
+| `RW_PEBBLES` | Five Pebbles 五顆卵石 | 炭灰 | 螢光綠、洋紅 |
+| `RW_CHIMNEY` | Chimney Canopy 煙囪樹冠 | 深褐紅 | 鏽橘 |
+| `RW_SKY` | Sky Islands 天空之島 | 淺桃（亮底） | 深褐、赭 |
+| `RW_SUBTERRANEAN` | Subterranean 地底 | 深酒紅 | 檸檬黃 |
+| `RW_FARM` | Farm Arrays 農場陣列 | 深藍黑 | 鋼藍 |
+| `RW_EXTERIOR` | The Exterior 外部 | 深褐 | 琥珀、深紅 |
+| `RW_ROT` | The Rot 腐爛（Downpour） | 深紫黑 | 紫、青 |
+| `RW_RUBICON` | Rubicon 盧比孔（Downpour） | 深紅 | 橘 |
+| `RW_MOON` | Looks to the Moon 望月（Downpour） | 深靛 | 檸檬黃、靛藍、灰綠 |
+| `RW_SIGNAL` | Signal Spires 信號尖塔（Watcher） | 深莓 | 粉紅 |
+| `RW_STORMY` | Stormy Coast 風暴海岸（Watcher） | 深靛紫 | 藍紫 |
+| `RW_CORAL` | Coral Caves 珊瑚洞穴（Watcher） | 深海藍 | 亮藍 |
+| `RW_URBAN` | Ancient Urban 古城（Watcher） | 淡黃（亮底） | 深橄欖、土黃 |
+| `RW_DECAY` | Decaying Tunnels 腐朽隧道（Watcher） | 深灰紫 | 灰紫 |
+
+顏色的來源：2026-11-10 在 https://rainworld.miraheze.org/wiki/Regions 的各區域地圖（300 px 縮圖）上逐像素統計（每個色版 3 位元分箱、去掉透明底），取出現最多的顏色，記在 `RAIN_REGIONS[名稱]["sampled"]`；地圖上沒有、為了對比而自訂的點綴色記在 `["accents"]`。格式和其他調色盤一樣：`bg`（中心、邊緣兩色的徑向漸層）、`c`（7 色，由強到弱）、`ink`、`light`。
+`check()` 驗證：20 個名稱、字色與底的對比 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1、每個調色盤至少兩個主色落在地圖統計到的色箱裡（`python -m combkit.draw.rain_pal`）。`swatch_sheet(out)` 不經 manimgl 畫 1920×1080 的色票表；`region_map(seed)` 產生程序化的區域地圖（大小不一的房間、短通道、回路、庇護所與閘門；不是遊戲裡的地圖）。範例 `ex141`（第一批）、`ex142`（第二批與 20 個的總色票表）。
+
+### 4.2z62 `combkit.draw.hk_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+以《Hollow Knight》（空洞騎士）各區域地圖為靈感的 19 個調色盤（https://hollowknight.fandom.com/wiki/Category:Areas_(Hollow_Knight) 的 19 區），登記進 `art_kit.PAL`。`orbit_art` 不含這個模組，要另外 `from combkit.draw import hk_pal`，之後 Plate 寫 `pal = "HK_…"` 就能用：
+
+| 調色盤 | 區域 | 底 | 主色 |
+|---|---|---|---|
+| `HK_ABYSS` | Abyss 深淵 | 黑 | 白、灰（點綴淡紫） |
+| `HK_BASIN` | Ancient Basin 遠古盆地 | 黑 | 灰、白（點綴金） |
+| `HK_TEARS` | City of Tears 淚水之城 | 深藍黑 | 灰藍紫（點綴雨藍、燈金） |
+| `HK_COLOSSEUM` | Colosseum of Fools 愚人競技場 | 暖黑 | 暖灰（點綴火橘、血紅） |
+| `HK_CRYSTAL` | Crystal Peak 水晶山峰 | 深紫黑 | 灰紫（點綴水晶粉、冰青） |
+| `HK_DEEPNEST` | Deepnest 深巢 | 深藍黑 | 冷灰（點綴蛋黃、暗紅） |
+| `HK_DIRTMOUTH` | Dirtmouth 德特茅斯 | 深灰藍 | 灰、白（點綴燈黃） |
+| `HK_FOG` | Fog Canyon 霧之峽谷 | 深紫褐 | 淡粉紫（點綴水母青） |
+| `HK_CROSSROADS` | Forgotten Crossroads 遺忘十字路 | 深灰藍 | 灰藍（點綴感染橘） |
+| `HK_FUNGAL` | Fungal Wastes 真菌荒地 | 深橄欖黑 | 米黃綠（點綴菇橘、酸青） |
+| `HK_GODHOME` | Godhome 神居（截圖） | 淡金（亮底） | 深褐、赭 |
+| `HK_GREENPATH` | Greenpath 蒼綠之徑 | 深綠黑 | 灰綠（點綴葉綠） |
+| `HK_HIVE` | Hive 蜂巢 | 深褐黑 | 米黃（點綴蜜黃、橘） |
+| `HK_CLIFFS` | Howling Cliffs 嚎叫懸崖 | 炭黑 | 灰、白（點綴風藍） |
+| `HK_EDGE` | Kingdom's Edge 王國邊緣 | 暖黑 | 灰米（點綴灰燼橘） |
+| `HK_GARDENS` | Queen's Gardens 王后花園 | 深綠黑 | 灰綠（點綴花粉紅） |
+| `HK_RESTING` | Resting Grounds 安息之地 | 深褐 | 灰粉褐（點綴夢藍） |
+| `HK_WATERWAYS` | Royal Waterways 皇家水道 | 深青黑 | 灰青（點綴黃綠） |
+| `HK_PALACE` | White Palace 白色宮殿（截圖） | 淡藍白（亮底） | 深藍灰（點綴金） |
+
+顏色的來源：2026-11-10 在各區域 wiki 頁面的乾淨版地圖（`… Map Clean.png`，600 px 寬）上逐像素統計（每個色版 3 位元分箱；地圖幾乎是純黑底，所以另外只統計有色調的像素），取出現最多的顏色，記在 `HK_AREAS[名稱]["sampled"]`；地圖上沒有、為了對比而自訂的點綴色記在 `["accents"]`。Godhome 與 White Palace 不在遊戲地圖上，改用 wiki 截圖（`["source"] == "screenshot"`），所以是亮底。遊戲地圖的區域色是很淡的灰調，深淵、遠古盆地、嚎叫懸崖幾乎是純灰階，所以這批比雨世界素得多。
+`check()` 驗證：19 個名稱、字色與底的對比 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1、點綴色都在 `c` 裡、每個調色盤至少兩個主色落在統計到的色箱裡（`python -m combkit.draw.hk_pal`）。`swatch_sheet(out)` 不經 manimgl 畫色票表；`contrast`、`region_map` 從 `rain_pal` 借來。範例 `ex145`。
+
+### 4.2z63 `combkit.draw.bm_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+以《Black Mesa》（黑山）19 個主線章節為靈感的 19 個調色盤，顏色取自 Steam 指南〈Black Mesa Map List (With pictures)〉（https://steamcommunity.com/sharedfiles/filedetails/?id=1920599249）每張地圖的遊戲截圖，登記進 `art_kit.PAL`。`orbit_art` 不含這個模組，要另外 `from combkit.draw import bm_pal`，之後 Plate 寫 `pal = "BM_…"` 就能用。全部是深底：
+
+| 調色盤 | 章 | 主色 |
+|---|---|---|
+| `BM_INBOUND` | 01 Black Mesa Inbound | 灰、螢光綠、木褐 |
+| `BM_ANOMALOUS` | 02 Anomalous Materials | 實驗室天藍（點綴暖橘） |
+| `BM_UNFORESEEN` | 03 Unforeseen Consequences | 火橘、暗褐 |
+| `BM_OFFICE` | 04 Office Complex | 灰綠（點綴警報紅） |
+| `BM_HOSTILES` | 05 "We Got Hostiles!" | 燈光橘、杏 |
+| `BM_BLASTPIT` | 06 Blast Pit | 酸綠、鏽褐 |
+| `BM_POWERUP` | 07 Power Up | 紅、白 |
+| `BM_RAIL` | 08 On A Rail | 沙褐（深藍夜色底） |
+| `BM_APPREHENSION` | 09 Apprehension | 白、銅褐 |
+| `BM_RESIDUE` | 10 Residue Processing | 琥珀、黃褐 |
+| `BM_ETHICS` | 11 Questionable Ethics | 米褐、淡藍（點綴實驗室綠） |
+| `BM_SURFACE` | 12 Surface Tension | 天藍、峽谷紅褐 |
+| `BM_FORGET` | 13 "Forget About Freeman!" | 塵土金褐 |
+| `BM_LAMBDA` | 14 Lambda Core | 灰、深藍、綠 |
+| `BM_XEN` | 15 Xen | 青藍（深靛底，點綴紫、黃綠） |
+| `BM_GONARCH` | 16 Gonarch's Lair | 洞穴橘褐 |
+| `BM_INTERLOPER` | 17 Interloper | 紅、紫 |
+| `BM_NIHILANTH` | 18 Nihilanth | 金、黃褐（點綴紫） |
+| `BM_ENDGAME` | 19 Endgame | 淡黃、灰 |
+
+顏色的來源：2026-11-10 在指南裡每張地圖的截圖（共 77 張，縮成 480 寬）上逐像素統計，同一章的截圖合在一起（每個色版 3 位元分箱；另外分別統計有色調的像素與亮的像素），取出現最多的顏色，記在 `BM_CHAPTERS[名稱]["sampled"]`；`["maps"]` 是該章的地圖檔名，`["zh"]` 是自譯的章名。來源是 3D 場景的截圖、不是俯視地圖，畫面多半是暗褐與暗灰，所以底色取暗色、主色取亮像素；太暗分不開的換成同色相較亮的顏色，和自訂的點綴色一起記在 `["accents"]`。指南裡的第 8.5 章（第 8 章的加長版）、片尾、12 張多人地圖沒有做。
+`check()` 驗證：19 個名稱、各章地圖數（3, 2, 5, …, 1，共 77）、字色與底的對比 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1、點綴色都在 `c` 裡、每個調色盤至少兩個主色落在統計到的色箱裡（`python -m combkit.draw.bm_pal`）。`swatch_sheet(out)` 不經 manimgl 畫色票表；`contrast`、`region_map` 從 `rain_pal` 借來。範例 `ex147`。
+
+### 4.2z64 `combkit.draw.p2_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+以《Portal 2》8 張風格各不相同的代表地圖為靈感的 8 個調色盤，顏色取自 Valve Developer Community〈List of Portal 2 Map Resources〉（https://developer.valvesoftware.com/wiki/List_of_Portal_2_Map_Resources）每張地圖附的截圖，登記進 `art_kit.PAL`。頁面上有 96 張地圖，只挑風格最不一樣的 8 張。`orbit_art` 不含這個模組，要另外 `from combkit.draw import p2_pal`，之後 Plate 寫 `pal = "P2_…"` 就能用：
+
+| 調色盤 | 地圖（章） | 風格 | 主色 |
+|---|---|---|---|
+| `P2_VAULT` | `sp_a1_intro1`（1） | 休眠艙（旅館房間） | 米黃、卡其（點綴燈光金、盆栽綠） |
+| `P2_OVERGROWN` | `sp_a1_intro3`（1） | 長滿植物的廢墟測試間 | 灰褐、苔綠 |
+| `P2_CLEAN` | `sp_a2_triple_laser`（4） | 修好的白色測試間，**亮底** | 雷射紅、深灰、青（點綴傳送門藍） |
+| `P2_FACTORY` | `sp_a2_bts4`（5） | 幕後的砲塔工廠 | 鋼藍、灰（點綴黃燈、警示紅橘） |
+| `P2_SHAFT` | `sp_a3_transition01`（6） | 地底舊設施的豎井 | 藍灰、燈光褐黃 |
+| `P2_SEVENTIES` | `sp_a3_speed_ramp`（7） | 1970 年代的舊測試間 | 橄欖褐、淡黃（點綴推進凝膠橘、彈跳凝膠藍） |
+| `P2_WHEATLEY` | `sp_a4_tb_intro`（8） | Wheatley 的測試間 | 亮藍、灰藍（點綴牽引光束青、橘） |
+| `P2_COOP` | `mp_coop_tbeam_drill`（合作第 4 關） | 合作模式的牽引光束測試間 | 深藍、白（點綴合作橘） |
+
+顏色的來源：2026-11-10 在每張地圖的截圖（1920×1080，縮成 480 寬）上逐像素統計（每個色版 3 位元分箱；另外分別統計有色調的像素、亮的像素、鮮豔的像素），取出現最多的顏色，記在 `P2_MAPS[名稱]["sampled"]`；`["map"]` 是地圖檔名，`["chapter"]`、`["chapter_title"]` 是單人戰役的章（合作模式寫 `"coop 4"`），`["zh"]` 是自己取的中文風格名。截圖以灰為主，雷射、傳送門、燈光這些鮮豔的顏色只佔不到 1%，所以底色取暗色（白色測試間例外，做成亮底），主色取亮像素；換亮過的顏色和自訂的點綴色一起記在 `["accents"]`。
+`check()` 驗證：8 個名稱、8 張不同地圖、只有 `P2_CLEAN` 是亮底、字色與底的對比 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1、點綴色都在 `c` 裡、每個調色盤至少兩個主色落在統計到的色箱裡（`python -m combkit.draw.p2_pal`）。`swatch_sheet(out)` 不經 manimgl 畫色票表；`contrast`、`region_map` 從 `rain_pal` 借來。範例 `ex149`。
+
+### 4.2z65 `combkit.draw.swatch_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+使用者 2026-11-10 給的 12 張配色卡（兩批）與 5 張圖（第三批）、2026-11-22 的 5 張圖（第四批）、2026-11-23 的 5 張圖（第五批）與 3 張古早教學錄影帶截圖（第六批）做成的 30 個調色盤，登記進 `art_kit.PAL`。第四批：`MIR_ORBITAL`（Dmitriev 書封：深青藍底、黃軌域、青、綠）、`GAUSS_MEASURE`（Da Prato 書封：奶油底，**亮底**，紅、橘紅、橘黃）、`PERSISTENT_BEADS`（Postol 書封：墨綠底、芥末、鏽紅、銅）、`FLORA_CARD`（花卉明信片：深藍底、芥黃、白、灰藍；圖上只有 4 色，補暗藍與白字）、`SUNNY_YOLK`（荷包蛋插畫：暖棕底、蛋黃、琥珀、焦糖、蛋白）。第五批：`DONT_PANIC`（銀河便車指南書盒：黑底、青綠、橘、紫、藍、米白）、`CITY_MEADOW`（藍天草地城市：只有 4 色，補深藍底）、`STAR_BUNNY`（紫兔插畫：奶油底，**亮底**，紫、深紫、黃星）、`GLOW_FLOCK`（羊群繪畫：墨綠底、灰青、羊毛白、橄欖；黑羊和底分不開，記在 tones）、`DUSK_HIGHWAY`（黃昏公路照片：暗角底、橘雲、紅尾燈、青綠、淡綠字）。第六批：`RETRO_GRID`（倒數片頭：黑紅底、暗紅格線、地平線紅日、粉白數字；照片偏暗，補一個 CRT 亮紅 `#D8401A` 當主色）、`CONGRUENT_SLIDE`（全等三角形字幕：墨綠黑底、灰白字、卡其實心三角形）、`CIRCUMCIRCLE`（外心字幕：墨綠黑底、淡黃綠字、橄欖色邊；三角形的暗綠填色和底分不開，記在 tones）；這種畫面的風格見 4.2z91 `retro_slide`。第三批沒有色碼：`SABI_SEIJI`（日本傳統色卡：鉄青磁、薄柿、灰桜、白練、礪茶，**亮底**）、`SEAL_SCROLL`（書法帖：墨底、金黃紙色當字、朱印紅）、`PINK_HOT_SPRING`（粉紅溫泉截圖：補的深紫底、粉紅、橘、青、紫）、`CORE_CHAMBER`（深藍大廳截圖：深藍底、白紫光、紅符紋）、`VIOLET_LAKE`（紫色湖岸截圖：深靛底、粉紅字、六階紫）的色碼是從圖上取樣（K-means 與依色相挑像素的中位數），名稱是自己取的。卡上的色碼原封不動地用；每張卡只有 2–5 個顏色，不夠的才自己補（底色的暗邊、對比不夠時的字色），補上的記在 `SW_CARDS[名稱]["derived"]`，卡上的原色記在 `["given"]`。`orbit_art` 不含這個模組，要另外 `from combkit.draw import swatch_pal`：
+
+| 調色盤 | 配色卡 | 底 | 主色 |
+|---|---|---|---|
+| `RUSTIC_EARTHLINE` | AWSMCOLOR Rustic Earthline | 深可可 `#3E211E` | 駝色、鏽紅、橄欖灰 |
+| `WASABI_PLUM` | AWSMCOLOR Wasabi Green / Soft Lemon / Plum Noir | 梅紫 `#4A1F3D` | 芥末綠、檸檬黃 |
+| `SUNBOUND_MAJESTY` | AWSMCOLOR Sunbound Majesty | 帝王紫 `#69326E` | 向日葵黃、夕陽橘、含羞草米 |
+| `RUSTIC_INDULGENCE` | AWSMCOLOR Rustic Indulgence | **亮底**香檳米 `#E7E6C2` | 辣椒紅、可可褐、開心果綠 |
+| `MAGMA_MIST` | AWSMCOLOR Magma Mist | 深青 `#0A372F` | 岩漿橘、杏黃、孔雀青 |
+| `COSMIC_BLAZE` | AWSMCOLOR Cosmic Violet and Solar Blaze | 宇宙紫 `#400086` | 太陽橘（字色淡橘是補的） |
+| `ROUGE_GLAM` | roxystar〈Rouge Glam Color Palette〉 | 黑 | 粉紅、洋紅、正紅、香檳 |
+| `ROUGE_MAXIMUM` | nathtp〈Rouge maximum〉 | 補的深紅黑 | 五種紅 |
+| `FAM` | fauxdirt〈FAM palette〉 | 卡上的深紫 `#280932`→深藍 `#040839` | 紅（字色淡紫是補的；另兩個深紫藍太接近底，記在 `tones`） |
+| `THOUROTTE` | nathtp〈Thourotte〉 | 卡上的近黑 `#190F10` | 黃、青綠、寶藍、深青 |
+| `CALM_AUTUMN` | asiira〈Calm autumn〉 | 補的深綠 | 杏黃、芥黃、駝色、灰綠、薄荷 |
+| `FAIRY_KEI` | hibigyaruo〈fairy kei 2〉 | 補的灰紫（卡上全是粉彩，放亮底看不見） | 五種粉彩 |
+
+`check()` 驗證：卡上每個顏色都用到（`tones` 例外，且必須真的和底色分不開）、沒有卡外又沒登記的顏色、只有 `RUSTIC_INDULGENCE`、`SABI_SEIJI`、`GAUSS_MEASURE`、`STAR_BUNNY` 是亮底、字色與底的對比 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1（`python -m combkit.draw.swatch_pal`）。`swatch_sheet(out)` 不經 manimgl 畫色票表。範例 `ex150`。
+
+### 4.2z91 `combkit.draw.retro_slide`（ManimGL；後製要 ffmpeg 4.3 以上）
+
+1980 年代教學錄影帶、字幕機（character generator）畫面的風格，任何 `art_kit.PAL` 調色盤都能套。風格分析（取樣自使用者 2026-11-23 給的 3 張截圖）：
+
+1. 底色不是純黑，是帶色偏的墨綠黑、黑紅；最亮的字也不是純白，是米白、淡黃綠（錄影帶的黑位抬高、白位壓低）。
+2. 字幕機字體：等寬、筆畫粗細一致；字距很寬（約半個字寬），行距約兩倍，靠左排；字的邊緣有一點光暈。
+3. 圖形極簡：細而等寬的線框，加上單一平塗的實心色，沒有漸層和陰影；字可以直接疊在圖上。
+4. 片頭：紅色透視地板格線消失在地平線，地平線上一個帶格線的紅日；斜體數字由遠到近排成一列，越遠越小、越暗。
+5. 動態：字一個一個打出來（打字機＋游標），場景用硬切換。
+6. 訊號瑕疵：低解析度造成的模糊、色度滲到旁邊、雜訊、掃描線、四角暗、亮度輕微閃爍。
+
+重現分兩層：
+
+- 場景裡：
+  - `retro_style(pal)` 把調色盤「錄影帶化」（降飽和、往底色混一點），對到 `bg`、`edge`、`text`、`fill`、`line`、`accent`、`dim` 這幾個角色；亮底調色盤會反轉成暗底。
+  - `cg_text` 用 Consolas 排字（這台電腦的 Pango 載不到 Lucida Console 和 OCR A）。整行先用一個 Text 排好，保留基線，再依欄位把每個字往右推，做出寬字距。
+  - `glow` 疊幾層越來越粗、越來越淡的描邊當光暈。
+  - `RetroSlide` 混入 Scene 時，會在最上層加掃描線、暗角（numpy 畫的 RGBA 圖）和閃爍。
+  - `type_in` 是打字機效果（`ShowIncreasingSubsets`＋方塊游標）。
+  - 片頭用 `perspective_grid`（`project`：X = f·x/z，Y = 地平線 − f·h/z）、`grid_sun`、`depth_numerals`（大小 ∝ 1/z，加上距離霧）。
+- 渲染後：`vhs_post`（或 `python -m combkit.draw.retro_slide post 影片.mp4 [強度]`）用 ffmpeg 加質感：
+  - 縮小再放大，做出模糊；
+  - `chromashift` 做色滲；
+  - `noise` 加雜訊；
+  - `eq` 抬黑位、壓飽和；
+  - `vignette` 加暗角。
+
+  輸出寫成 `<名字>_vhs.mp4`，不覆蓋已有的檔案。
+
+把現成的場景改成這種風格（不改原檔）：
+  - 寫一個子類別 `class X(RetroSlide, 原場景)`，設 `RECOLOR = {}`。之後 add 進場景的東西，白色和 ManimGL 灰階常數會按亮度換成底色與字色之間的顏色；dict 裡列的顏色照 dict 換。只換「剛好是這些常數」的顏色，所以重複套用不會越換越暗。
+  - 場景用到的顏色常數，用 `patch_colors(st, 各模組…, cmap=, names=, hue=)` 換掉：連 `from manimlib import *` 帶進各模組的 WHITE、GREY_B、YELLOW 等也一起換，所以每格重畫的 `always_redraw` 物件也是新顏色。
+  - `HUE = True` 時，沒列到的飽和色（3D 曲面的明暗、程式算出來的顏色）換成調色盤裡色相最近的主色，明暗照原色縮放。
+  - `patch_text(styles, scene_base, 場景模組)` 把中文字函數換成加寬字距的版本（`track`：第 k 欄往右推 k·extra）。改現成場景時加 `max_grow=1.0`：加寬後縮回原來的總寬，原本的版面檢查（`assert_in_frame`）才不會失敗。
+  - 字幕改成打字機式出現、硬切換。
+  - `RetroSlide` 會讓 ChuScene 的 `clear_stage`、`fade_all` 跳過底色與掃描線。
+  - 實例：`smash_prod/codes/scenes/k01_toy_retro.py`（K01 → `K01ToyRetro.mp4`、`K01ToyRetro_vhs.mp4`）。
+  - 實例：`smash_prod/codes/full_demo_retro.py`（八幕連續播放 → `FullDemoRetro.mp4`，調色盤 `DONT_PANIC`）。
+  - `MUTE = (desat, mix)`：沒列到的飽和色保留色相，只降飽和、往底色混。顏色帶有意思、不能合併時用；和 `HUE` 二選一。
+  - `RetroCaptions`（放在 `RetroSlide` 前面）：
+    - 字幕的 `wait ≥ 1` 時會多停 `say_pad` 秒（tu_dg 的 DGScene 慣例；沒有這個屬性就是 0），所以長度和原版一樣；
+    - 字幕用 `caption_lines` 排：預設標楷體 `DFKai-SB` 42 號，太長就在標點或中間斷行，最多 `CAPTION_LINES` 行；
+    - 一個字一個字打出來；
+    - `CONTENT = (原下緣, 原上緣, 新下緣)`：鏡頭拉遠並往下移，空出底部放大字幕（ChuScene 的內容原本在 y∈[-3.0, 3.2]）；`to_default_state` 也照這個比例。
+  - 霓虹發光：
+    - `python -m combkit.draw.retro_slide post 影片.mp4 0.6 1.2`：第 3 個數字是發光強度。
+    - 先做 bloom（`bloom_filter`）：
+      - 每個色版扣掉門檻（`bg_threshold` 從影片底色自動估：第 90 百分位 + 0.10），所以底色不會跟著亮；
+      - 放大 1.5–4 倍，不會全部變白；
+      - 三圈模糊（約 2、6、16 像素）用 screen 疊回；
+    - 再加錄影帶效果；發光模式不抬黑位，背景保持深色。
+    - 場景裡設 `BOKEH = 18` 可以加淡淡的散景圓光。
+    - 實例：`tu_dg/codes/retro_demo.py`（scene_list 每一幕都有 `<類別>Retro`，調色盤 `NOCTURNE`）。`retro_all.py`：一條執行緒依序渲染、另一條同時做發光錄影帶後製，最後把各幕的 `_vhs` 接成各章連續播放（不重新渲染）。
+  - 實例：`armstrong_bt/codes/demo_retro.py`（書前與第 1–8 章的連續播放 → `ChNDemoRetro.mp4`，調色盤 `CIRCUMCIRCLE`，字幕用標楷體，其他字用芫荽 Iansui：`manim_config.text.font` 與 `styles.CJK_FONT` 都改成 `"Iansui"`）。
+  - `RetroSlide` 的調色盤角色存在 `self.retro_st`（`self.st` 只是簡寫）：有些場景自己用 `self.st`。
+
+`check()` 驗證以下幾件事（`python -m combkit.draw.retro_slide`）：
+  - 每個調色盤都對得到暗底角色；
+  - 這 3 個調色盤的字和底對比至少 4.5:1；
+  - 透視投影與濾鏡字串正確；
+  - 換色：白色換成字色，再套一次不變；
+  - 加寬字距後的寬度正確。
+
+範例 `ex190`。
+
+### 4.2z69 `combkit.draw.bubble_droste`（numpy＋scipy＋Pillow，不需要 manimgl）
+
+兩張「想事情」的圖互相塞進對方的對話氣泡，A 的氣泡裡有 B、B 的氣泡裡有 A，無限嵌套（德羅斯特效應）。出自 `projects/art/bubbleloop`。
+輸入是兩張正方形 RGBA 圖，**氣泡內部要是透明的**（alpha 當遮罩）；`Pic(路徑或 PIL Image)` 會建 mipmap 金字塔、找出最大透明塊（氣泡）的重心。
+
+- 放法：客圖以相似變換放進主圖的氣泡，客圖座標 = `P + (主圖座標 − 氣泡重心) / S`。`S` 是縮放比，`P` 是客圖上對準氣泡中心的點。`P` 要選得讓客圖的右、下邊落在氣泡外，不然會看到一條硬邊。
+- 每一層都直接從原圖的金字塔取樣，套幾十層也不會糊；小於一個像素就停。
+- `Droste.render(window, size, start)` 畫任意視窗；整張圖的視窗就是靜止圖。
+- 循環 GIF：A→B→A 兩層合成一個縮放 S² 的相似變換，有固定點 F。`loop_window()` 找最大的視窗 W*，讓縮完一輪的視窗整個落在「看得穿兩層氣泡」的地方；`frame(t)` 的視窗是 `F + S^(2t)(W* − F)`，t = 1 時和第一幀完全一樣。固定點必須在氣泡裡（`P` 離氣泡中心太遠時 W* 會是 0）。
+- `save_gif` 從 8 幀拼圖取共用 256 色調色盤（兩個角色的顏色都要有，不然後半段會變色）。
+- **任意兩張圖一行做完：** `make(甲, 乙, 輸出資料夾)` 輸出 `still_a.png`、`still_b.png`、`loop.gif`（往裡放大）、`loop_out.gif`（往外拉遠），以及壓到 5 MB 以下的 `loop_small.gif`、`loop_out_small.gif`（`save_gif_small`：幀數不變，邊長從 640 起每次縮 12% 直到夠小；`big=False` 只做小版）。
+  - `anchor` 不給時用 `Droste.auto` 自動選：客圖的右、下邊要落在氣泡外；在這個前提下 P 盡量往下，讓臉露最多，同時兩個方向的循環視窗都要 ≥ 0.55 倍圖寬。
+
+`check()` 用 `demo_pics()` 合成的兩張圖驗證：固定點、循環首尾一致、循環視窗不退化、自動選的參數也能循環（`python -m combkit.draw.bubble_droste`）。範例 `ex154`。
+
+### 4.2z68 `combkit.draw.punk_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+6 種龐克美學的演示用調色盤，登記進 `art_kit.PAL`；`orbit_art` 不含，要另外 `from combkit.draw import punk_pal`。
+
+| 名稱 | 風格 | 底／字色 | 主色 |
+|---|---|---|---|
+| `PUNK_CYBER` | cyberpunk 賽博 | 午夜紫黑／冰白 | 霓虹粉、電光青、紫外、警示黃 |
+| `PUNK_STEAM` | steampunk 蒸汽 | 煤煙棕／羊皮紙 | 黃銅、紅銅、銅綠、舊紙 |
+| `PUNK_ATOM` | atompunk 原子時代 | 奶油紙（唯一的亮底）／鉻灰 | 番茄紅、原子藍綠、芥末、太空藍 |
+| `PUNK_DIESEL` | dieselpunk 柴油 | 槍鐵灰／象牙 | Art Deco 金、軍綠、鏽紅、鋼藍灰 |
+| `PUNK_TAO` | taopunk 道家 | 墨綠／宣紙 | 硃砂、玉綠、符金、天青 |
+| `PUNK_BRONZE` | bronzepunk 青銅 | 深褐／骨白 | 青銅、鏽綠、金、陶土紅 |
+
+沒有官方色，是依各風格常見的材質與色調配的；每個顏色的名稱記在 `PUNK_CARDS[名稱]["colors"]`。`check()` 驗證：每個顏色都有名稱、字色 ≥ 7:1、每個主色和底 ≥ 3:1（`python -m combkit.draw.punk_pal`）。範例 `ex153`。
+
+### 4.2z67 `combkit.draw.flag_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+6 個亞洲國家國旗配色做成的演示用調色盤 `FLAG_JAPAN`、`FLAG_KOREA`、`FLAG_TAIWAN`、`FLAG_INDIA`、`FLAG_THAILAND`、`FLAG_MONGOLIA`，登記進 `art_kit.PAL`；`orbit_art` 不含，要另外 `from combkit.draw import flag_pal`。
+
+官方色碼記在 `FLAG_CARDS[名稱]["official"]`。為了在深底上看得清楚、彼此和諧，官方色可以調亮或降彩度（`["adjusted"]`，例如台灣旗的 `#FE0000` → `#F0414A`、`#000095` → `#7C8CF5`），並加該國的傳統色當輔助色（`["aux"]`，例如日本的藍、抹茶、金茶，韓國五方色的黃與青瓷，台灣的梅花粉，印度的孔雀藍綠，泰國的寺廟金與薰衣草紫，蒙古的草原綠）。`FLAG_JAPAN` 是唯一的亮底（和紙白底、墨字），其餘是深底，多半是旗上的藍加深；泰國直接用官方藍 `#2D2A4A` 當底。
+`check()` 驗證：每個官方色都用到（直接用或調整後用）、調色盤只有官方／調整／輔助／補的顏色、字色 ≥ 7:1、每個主色和底 ≥ 3:1（演示用，比其他調色盤模組嚴）（`python -m combkit.draw.flag_pal`）。範例 `ex152`。
+
+### 4.2z66 `combkit.draw.bang_dream_pal`（ManimGL 的 art_kit 環境；色票表只用 Pillow）
+
+BanG Dream!（MyGO!!!!!、Ave Mujica）10 位角色各兩套衣服（便服 `CASUAL`、舞台服 `STAGE`）的 20 個調色盤 `BD_<角色>_<衣服>`，登記進 `art_kit.PAL`。色碼來自使用者自己從官方立繪取的色（K-means）：`manim\..\workspy813\huma\off\立繪\palette\palette.md` 與 `bandori_palette.json`，原封不動地記在 `BD_OUTFITS[名稱]["parts"]`（hair、eye、cloth_1…）。`orbit_art` 不含這個模組，要另外 `from combkit.draw import bang_dream_pal`。
+
+角色：Ave Mujica 的 `SAKIKO`、`UIKA`、`MUTSUMI`、`UMIRI`、`NYAMU`；MyGO!!!!! 的 `TOMORI`、`ANON`、`RANA`、`SOYO`、`TAKI`。
+
+排法（每個都一樣，見模組說明）：底用卡上最暗的顏色（不夠暗就用頭髮同色相的深色）；字色用最亮的顏色（對比不夠就用頭髮同色相的淡色）；其餘依對比排，頭髮夠亮就排第一。補上的顏色記在 `["derived"]`；和底分不開的記在 `["tones"]`，不放進調色盤（Sakiko 舞台服的 `#202020`、Mutsumi 與 Umiri 舞台服的深紅）。全部是深底。
+
+另有同一個樂團兩人一組的便服混色 20 個 `BD_MIX_<A>_<B>`（C(5,2) = 10 組 × 2 個樂團；名單 `BD_MIX`），取自同資料夾的 `mix.md` / `bandori_mix.json`：兩人的頭髮在前，再加最多 3 個對比大的眼睛或衣服顏色（使用者自己挑的）。底與字色規則同上，主色保留 `mix.md` 的順序；原色與出處記在 `BD_MIXES[名稱]["parts"]`（`[出處, 色碼]`）。
+`check()` 驗證：BD 與 BD_MIX 各 20 個名稱、混色的兩人同樂團且頭髮在前、每個色碼都用到（`tones` 例外，且必須真的和底分不開）、字色 ≥ 7:1、主色 ≥ 3:1、每個顏色 ≥ 1.25:1（`python -m combkit.draw.bang_dream_pal`）。範例 `ex151`。
+
+### 4.2z81 `combkit.draw.bunny`（ManimGL）
+
+球形兔子（荷蘭兔花色），和 `manta` 同一套假 3D：每個部位是一顆橢球的經緯網格，顏色由「球面方向 → 顏色」的花紋函數決定（建構時算一次），每格做座標轉換、剔除、排序、著色。
+
+```python
+room = Room()                                  # 牆、踢腳板、地板（牆腳跟著相機算）
+B = Bunny(room=room)                           # 自帶 updater：呼吸、鼻子一陣一陣地抽
+scene.add(room, B)
+scene.play(B.blink.animate.set_value(1), rate_func=there_and_back, run_time=0.24)
+scene.play(B.cam_yaw.animate.set_value(0.85), run_time=2)       # 繞過去看有多圓
+scene.play(B.squash.animate.set_value(0.55), run_time=0.35)     # 蹲扁（hop 是離地高度）
+```
+
+- 部位：身體、頭、兩隻耳朵（往後躺，`ears` 抬起）、兩隻前腳、兩顆眼睛（`blink` 壓扁）、兩個反光點、鼻子；嘴是貼在頭表面的三條線。
+- 埋在別的部位裡的面不畫（頭埋進身體的半邊、眼睛鼻子埋進頭的半邊），其餘背面剔除後由遠到近畫。
+- 平滑邊緣：花紋是有號場（`body_field`、`head_field`，> 0 灰），被等高線穿過的面用 `split_quad` 切成兩塊；部分埋進別的部位的面用 `clip_outside` 沿交界裁掉；倒影用一半密度的網格（`mirror_detail=0.5`）。
+- 地板倒影：世界座標 y → −y 再畫一次，顏色往地板色混、越往下越淡；另有接觸陰影（跳起來變小變淡）。
+- 蝙蝠耳朵：`Bunny(ears="bat")` 把兔耳換成蝙蝠的耳朵（`swivel` 是兩耳自動左右轉的幅度倍數，0 不轉）。每隻耳朵是一片很薄的封閉殼（`bat_ear_points`：耳根寬、外側邊比內側寬、耳根外側有缺口、耳尖尖而往外往後彎、內側沿邊緣往前捲成凹的），法向量由面直接算；花紋 `bat_field`：內側是淡粉灰的膜（`membrane`）、外側和邊緣灰（`batear`）；膜上 6 條橫紋是線段（只畫落在看得到的面上的段）；耳孔前面有一片小耳屏（tragus）。`ears` 追蹤器讓耳朵豎直、朝前。座標架見 `bat_frame`。
+- `check()`：蝙蝠耳朵（膜在內側正中、邊緣灰、左右耳互為鏡像、耳尖高出頭）、經緯網格、花紋左右對稱、鼻樑白、眼罩灰、下巴白、後腦灰、頭的前面突出身體（`python -m combkit.draw.bunny`）。純幾何與配色，SageMath 沒有對應的函數（不需 Sage 對照）。
+
+短片（720p，`BunnyBall`、蝙蝠耳朵版 `BatBunny`）在 `manim\projects\art\bunny`；範例 `ex165`。
+
+### 4.2z79 `combkit.draw.manta`（ManimGL）
+
+會拍翅的魟魚。這台的 ManimGL（wgpu）碰到 `Surface`、`Sphere` 就出錯，所以網格、投影、排序、著色全部用 numpy 自己算，畫成一片片 2D 多邊形（畫家演算法）。
+網格與拍翅公式改寫自 Noniv/abyssal-garden（MIT 授權）的 `world.js meshManta` 與 `shaders.js vsManta`。
+
+```python
+sea = Seawater()                                       # 背景：漸層圖、光束、往上漂的粒子（Group）
+M = Manta(size=2.7, center=(0, 0.35), heading=1.05, cam_yaw=0, cam_pitch=0.55)
+scene.add(sea, M)                                      # 兩個都自帶 updater，時間自己走
+scene.play(M.cam_yaw.animate.set_value(-1.15), run_time=4)     # 相機繞到側面
+M.add_driver(lambda m: m.bank.set_value(0.1 * np.sin(0.55 * m.t.get_value())))   # 輕輕側傾
+```
+
+- 網格：翼展 u ∈ [−1, 1] 切 `nu`+1 個斷面（預設 40），每圈 `m` 個點（預設 12）；模型座標翼展沿 x、上 +y、鼻 +z。
+- 拍翅：`flap_dy(u, t) = 0.36·|u|^1.6·sin(ωt − 1.2|u|) − 0.1·sin(ωt)`，整圈一起移動；尾巴左右擺、兩片頭鰭跟著小幅擺。
+- 著色：上背深色、肩上淺斑、腹面白、腹面翼緣深色；光從上方來，腹面另加由下往上的散射光；遠處混進水色。
+- 可動的 tracker：`heading`、`pitch`、`bank`（姿態）、`px`、`py`、`pz`（世界位置）、`cam_yaw`、`cam_pitch`（相機）、`cx`、`cy`（畫面中心）、`grow`、`amp`（拍翅幅度倍數）、`speed`（時間倍速）、`t`（`auto=False` 時自己推）。
+- `check()`：網格左右對稱、中間最厚翼尖最薄、翼尖擺幅 0.36、翼尖比 u = 0.5 晚 1.2·0.5/ω、上背的法向量朝外（`python -m combkit.draw.manta`）。純幾何，SageMath 沒有對應的函數（不需 Sage 對照）。
+
+14 秒短片（720p）在 `manim\projects\art\manta`；範例 `ex163`。
+
+### 4.2z80 `combkit.font_forms` 與 `combkit.draw.font_art`（fontart，新字型測試）
+
+使用者 2026-11-16 安裝的三套 SIL OFL 字型做的 10 張 4K 測試桌布（`manim\projects\art\fontart`）：七種字重、月版與丹版、直排的〈登鸛雀樓〉、卡塔蘭數、
+π 的對數螺旋、注音符號輪、巴斯卡三角的奇偶、Fira Math 符號牆、「龍」的七層輪廓、字型樣本。
+
+- 字型：源樣明體 `GenYoMin2-<字重>.ttc`、源起明體 `GenKiMin2-<字重>.ttc`（字重 EL L R M SB B H；每個 ttc 有 4 個字面 0 TW 月版、1 TC 丹版、2 JP、3 PJP）、
+  Fira Math 0.3.4 `FiraMath-Regular.otf`。字型檔不隨 combkit 散布，要先安裝到 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`（`font_forms.FONT_DIR`）。
+- 為什麼要 `glyph`：Pango（ManimGL 的 `Text`）會把 EL（usWeightClass 250）退成 L，matplotlib 也只讀得到 ttc 的第一個字面；`glyph` 用 fontTools 讀輪廓，
+  任何字重、任何字面都拿得到。`Text(font="GenYoMin2 TC")` 這類 Pango 寫法仍可用在多字的說明。
+- `ftex`：`Tex(..., template="empty_ctex", additional_preamble=r"\usepackage{amsmath}\usepackage{unicode-math}\setmathfont{Fira Math}")`。
+- `font_forms`：`font_path`、`glyph_outline`、`has_glyph`、`weight_class`、`ink_fraction`、`glyph_diff`（兩個字面的點陣差）、`pi_digits`（mpmath）、
+  `catalan`、`dyck_paths`、`pascal_rows`、`BOPOMOFO`（37 個）、`MOON_CINNABAR`（月版、丹版差最多的 24 個常用字）、`fonts_installed`。
+- `check()`：字重的 usWeightClass 與墨量嚴格遞增、24 個字兩版真的不同而「永」相同、注音 37 個都有字形；π 的前 1000 位、C_0..C_30、巴斯卡三角前 32 列和
+  SageMath 對照（`sage_check/font_forms_sage.json`），Lucas 定理另外核對奇偶。沒裝字型的電腦只驗數學（`python -m combkit.font_forms`）。
+- 第二批（11–17，1.175.0）：字集覆蓋、源起明體的斷筆、直排標點、台羅與白話字、日文比例寬與韓文、Fira Math 進階排版、4K 字級階梯。新增：
+  `font_art.glyph(..., gname=)`（直接給字形名稱）、`vglyph`（GSUB 'vert' 直排字形）、`ftex_cjk`（Fira Math 公式裡用 xeCJK 排源樣明體）、`image_mob`；
+  `font_forms.BLOCKS`、`coverage`、`block_chars`、`vert_map`、`vert_name`、`run_advance`、`diff_rgba`（兩個字面的差異點陣）、`glyph_outline_name`。
+  `check()` 加驗：韓文 2350 個、方音符號 28 個、Ext H 只有 2 個；11 個括號類標點有直排字形，置中的，。、；：！？沒有（台灣寫法不需要）；
+  PJP 的伊呂波比 JP 窄（21.53 對 23 em）；源起與源樣差最多的「既污銬嗨」在 1000 px 差 2000 像素以上，「永」幾乎相同；台羅、白話字的附加符號都有字形。
+- 同步：`python tools/sync_from_fontart.py`。範例 `ex164`。
+
+### 4.2z82 `combkit.back_forms` 與 `combkit.draw.back_art`（backroomart，後室桌布）
+
+使用者 2026-11-16 要的 6 張 4K「純文字和程式」後室桌布（`manim\projects\art\backroomart`），Level 0、11、37 各兩張，
+設定出自 Backrooms Wiki 中文站（CC BY-SA）：Level 0 的字構成的透視走廊（牆「嗡」、地毯「濕」、天花板「□」與「光」）、會繞回來的平面圖；
+Level 11 越往右越不一致的天際線、被不均勻引力扭曲的街區；Level 37 的瓷磚與水波、以墨量排序的字元灰階畫出的深水區。
+
+- `back_forms`（純 Python＋numpy）：`divide`（遞迴切分；`through_row` 那一列的直牆一律留門）、`plan_chars`（牆 → 方框字元，端點用半段 ╴╵╶╷）、
+  `cell_graph`（外框沒有牆，左右上下接回來）、`components`、`room_ids`、`skyline`、`lens`（引力位移與放大率 1/|det J|，解析 Jacobian）、
+  `ripples`、`ink_order`（依字的墨量排序，用 `font_forms` 的點陣）。
+- `check()`：房間剛好鋪滿格子、穿越列沒有直牆、房間編號不重複、方框字元和四個方向的牆一致、`lens` 的 Jacobian 和數值微分一致、
+  波紋在 r = 2π/k 的值；第 2 張平面圖的格子圖（1078 點、1750 邊）連通、環數 673 和 SageMath 對照（`sage_check/back_forms_sage.json`，
+  `Graph.connected_components`）（`python -m combkit.back_forms`，不需要字型）。
+- 經驗：4K 上方框字元用 H 字重（R 的線只有 em 的 4%，960 預覽會斷成虛線）；大量的字（3000–6000 個）每個都是一個 VMobject，4K 一張約 5–25 秒（960 預覽反而要 20–60 秒，時間花在建構物件）。
+- GIF（1.178.0）：`combkit.back_gif` 用 Pillow 畫同樣的字（每格 0.3–0.5 秒；ManimGL 每格要重建幾千個物件太慢），三段的運動週期都正好 5 秒：Level 0 走廊每 5 秒前進一個燈距（排列以 7 排為週期）、Level 11 四個質量繞小圓、Level 37 波紋相位走 2π。GIF 用單色底（256 色畫漸層會有色階）。`python -m combkit.back_gif --check`（沒裝字型時跳過）。
+- 第二批（1.179.0）：Level 1、2、4、6、7、10 各一張 4K、各一段 GIF。`back_forms` 加 `pipe_mask`（起點偏北、隨機轉彎的管線，`check()` 驗每段兩端對得上、北邊比較密）、`DBL`（雙線方框字元）與調色盤 BR_GARAGE、BR_PIPE、BR_OFFICE、BR_DARK、BR_ABYSS、BR_WHEAT；`back_art` 加 `stamp_rot`（字的方向表示重力等）；`back_gif` 共 9 段，`put_rot` 用快取的旋轉遮罩貼字。`python -m combkit.back_gif` 不帶參數只做檢查（1.178.0 的版本會產生 GIF：自我測試逐一 `python -m` 時曾在 combkit 裡寫出 `wallpapers/`）。
+- 第三批（1.184.0）：`combkit.back_more` 畫 Level 3、5、8、9、12、13、14、15、16、17、18、19 各兩張 4K 與一段 GIF。每個畫面是一個 f(cv, t)：桌布是 t = 0 畫在 3840×2160 漸層底，GIF 是同一個函式在 1280×720 單色底畫 100 格。注意 Pillow 9.4 的 `ImageDraw.text()` 畫在 RGB 圖上會忽略 fill 的透明度（`back_gif` 前 9 段 GIF 沒旋轉的字因此都是不透明的），`Canvas.put` 改成先畫遮罩再貼。`check()`：每段 GIF t = 0 與 t = 1 逐像素相同、24 張用到的字都在源樣明體裡、`boundary_loops` 的邊數與度數、`braid_maze` 的邊數與環；迷宮與邊界圖的點數、邊數、連通分量、環數、Euler 性和 SageMath 的 `Graph` 對照（`sage_check/back_more_sage.json`）。`python -m combkit.back_more` 只做檢查；產生檔案要給 `make_gif(level, out_dir=...)`。
+- Level 0–9 合成影片（1.188.0）：`combkit.back_film`。
+  - **畫面：** 每個 level 的 GIF 函式先畫在 1600×900，再由攝影機（關鍵格、smootherstep、對數縮放）裁到 1280×720。
+  - **轉場：** 9 種，`TR_FN`：noclip、descend、glitch、burn、door、lightsout、flood、sink、iris。
+  - **時間表：** 對齊兩首 80 BPM 背景音樂的小節線（`bar(k)`）。循環拉長成 6 秒（2 小節），相位讓事件落在拍點上；不要事件的那幾圈傳 `t + 1`。
+  - **音效：** `event_times(level, 事件)` 逐格掃出事件時刻，`build_mix()` 照它放音效（numpy 混音、等功率聲道、ebur128 正規化到 −16 LUFS）。
+  - **檢查：** `python -m combkit.back_film` 只檢查時間表，斷言以下幾件事：
+    - 小節線落在整數格。
+    - 事件＝預定拍點。
+    - 燈管音效的起音和表一致。
+  - **出片：** 要給 `render_video()`、`make_audio()`、`mux()`。輸出在模組旁的 `..\video\`，在 combkit 裡跑會寫到 combkit 底下，請在 backroomart 用。
+- 通用零件（1.190.0）：`combkit.film_kit`。`back_film` 只留後室專用的部分（關卡表、場景、事件旗標、每個轉場接哪兩關、音效編排），其餘都呼叫 `film_kit`；拆開前後重算 61 格 720p、12 格 4K、兩軌混音、音效表與字幕，逐位元相同。
+  - **轉場的介面：** 進度 `p` 0 → 1；要「那一格的另一關」時傳 callable（`door`、`lights_out` 只在用到時才算）；`portal_zoom` 傳 `view_a(z)`、`view_b(z)`（不同縮放下的畫面）。
+  - **範例：** `ex171_film_kit.py`：10 張程序畫的卡用 9 種轉場接起來，120 BPM 的拍點喀聲、轉場的咻聲、結尾 `hard_cut`，720p 60 秒（`--sheet` 只出接觸表）。
+- 同步：`python tools/sync_from_backroomart.py`。範例 `ex166`。
+
+### 4.2z83 `combkit.sil_text` 與 `combkit.sil_gif`（bandsilart，團員的文字剪影）
+
+MyGO!!!!!／Ave Mujica 十位團員 24 套立繪（`manim\projects\art\bandsilart`，2026-11-16）：
+- 24 張 4K 文字剪影＋邊緣，以及 72 段 5 秒 GIF（三版 × 24）。
+- 剪影 PNG 由 workspy813 的「AM論文建議」工作階段產生（`huma\off\立繪\make_silhouette.py`）。
+- 關鍵字是同一工作階段從原作資料整理的種子詞（動畫台詞、pixiv、訪談、PV，不含二創語料），複製成 `data/bandsil_keywords.json`。每組前面加團員本名，低信心的詞不放進畫面。
+
+說明：
+- 調色盤用 `draw/bang_dream_pal` 的 BD_<角色>_CASUAL／STAGE（讀 `data/palettes.json`，不需要 manimlib）。
+- `check()`：24 套、十人齊全、關鍵字都有字形、調色盤對比 ≥ 3:1；方塊測試的格數與周長；`sil_gif` 三版 t = 0 與 t = 1 逐像素相同。
+- 剪影素材和字型不隨 combkit 散布，沒有時 `check()` 略過。
+- 指令列預設輸出到 `combkit/wallpapers/`，在 combkit 裡請改用 `plate(member, outfit, path, out)`／`make` 自己給路徑。
+- `sil_bare`：去背版 GIF（透明背景、畫布只框住人物、格子 10 px、關鍵字讀 `data/bandsil_keywords_x2.json`）。GIF 沒有半透明，所以「淡」用把顏色往深底色調暗表示；寫檔前先去掉預乘，邊緣不發黑；`check()` 一樣驗三版首尾相同。
+- 同步：`python tools/sync_from_bandsilart.py`。
+
+### 4.2z84 `combkit.apostol_forms` 與 `combkit.draw.apostol_art`（apostolart，Apostol 第 2 章的 10 張 4K 桌布）
+
+使用者 2026-11-17 在 apostol_ma 第 2 章完成後要的 10 張 4K 平面作品（`manim\projects\art\apostolart`），依章節順序：遺傳有限集合（Ackermann 編號 0–31，Kuratowski 對）、
+{1,…,5} 的 52 個等價關係、{1,2,3} 到自己的 27 個函數、y = x³ − a x 和它的逆關係、五個全等橢圓的 Venn 圖、𝒫({1,…,6}) 的 Hasse 圖、
+Sacks 螺線上依最小質因數拆成互斥的層（定理 2.23 的手法）、ℤ⁺×ℤ⁺ 的蛇形編號、高度 ≤ 11 的代數數（定理 2.20）、√k 的對角線表（定理 2.17）。
+
+- `apostol_forms`（純 Python＋numpy、scipy）：`ack_decode`／`ack_encode`／`ack_depth`、`kur_code`、`KUR`、`set_partitions`、`equiv_matrix`、`maps`、
+  `MIRROR_A`、`mirror_points`（交點的公式解）、`VENN5`、`venn5_codes`、`venn5_ellipse`、`venn5_regions`、`hasse6`（6 個向量的和；長度 1, 1.1, 1.3, 1.3, 1.1, 1 才不會有頂點重合）、
+  `spf`、`sacks`、`layers`、`polys_of_height`（Apostol 的高度 n + Σ|a_k|）、`alg_roots`、`new_real_counts`、`sqrt_digits`、`loom_rows`、`loom_y`、`snake`、`snake_inv`。
+- `check()`：每一項都有第二種算法（V_k 逐層冪集、暴力數可遞關係、9 次多項式的根數、暴力列舉多項式、mpmath 開方、兩種解析度下 32 個碼都出現），
+  並讀 `sage_check/apostol_forms_sage.json`（SageMath 10.9：SetPartitions、FiniteSetMaps、AA 裡的根、posets.BooleanLattice、prime_divisors、IntegerVectors、euler_phi、RealField，11 項）（`python -m combkit.apostol_forms`，約 3 秒）。
+- 經驗：五個全等橢圓（5 次旋轉對稱）的 Venn 圖，「每塊連通」用像素驗不出來——連通塊數隨格點解析度變（900、2400、3200 結果不同），五輪參數搜尋都找不到穩定的；`check()` 只斷言 32 個碼都出現（900 與 2400 兩種格點），05 張改出 v2 收回「each one connected」。
+- 同步：`python tools/sync_from_apostolart.py`。範例 `ex168`。
+
+### 4.2z85 `combkit.topo_forms`（apostolart 第二批，Apostol 第 3 章的 10 張 4K 桌布）
+
+同一天在 apostol_ma 第 3 章（點集拓撲）之後加的第二批 10 張（`manim\projects\art\apostolart`，編號 11–20）：ℓᵖ 單位球族（p = 1/2 … ∞，p < 1 不是範數）、
+胖 Cantor 集補集的成分區間（定理 3.11）、P = {(1/m, 1/n)} 的導集逐層、{nα mod 1} 的三間隔圓環、Bolzano–Weierstrass 的四分法、Cantor 塵與 Cantor 交集定理、
+Lindelöf 的有理球、(0,1) 沒有有限子覆蓋 vs [0,1] 的 7 個區間、六種度量的球、3 進度量的球。
+
+- `topo_forms`（純 Python＋numpy、mpmath）：`LP_P`、`lp_outline`、`lp_area`（4Γ(1+1/p)²/Γ(1+2/p)）、`lp_area_num`、`lp_e1e2`；`svc_remaining`、`svc_components`、`simplest_between`；
+  `harm_isolation`、`harm_isolation_formula`；`orbit_gaps`、`gap_exponents`（每段都是 αʲ）、`orbit_ngaps`；`bw_points`、`bw_track`；`cantor_bars`、`cantor_squares`、`base3`；
+  `lindelof_balls`、`lindelof_counts`、`lin_margin`、`lin_covered`；`union_cover`、`greedy_subcover`、`min_subcover`、`covers_closed`、`HB_COVER`；
+  `metric_dist`（l2、l1、linf、ell、sncf（法國鐵路）、discrete）、`ball_area`、`ball_area_grid`；`vp`、`padic_dist`、`padic_pos`、`padic_discs`。
+- `check()`：每一項都有第二種算法（mpmath 積分、暴力最近距離、mpmath 50 位間隔、mpmath 30 位逐點數、純 Python 整數分桶、BFS 最少覆蓋、格點面積、強三角不等式暴力），
+  並讀 `sage_check/topo_forms_sage.json`（SageMath 10.9：gamma、RealSet、RealIntervalField.simplest_rational、RealField、QQ、integrate、Qp(3)、valuation，15 項）（`python -m combkit.topo_forms`，約 40 秒）。
+- 畫法（`draw/apostol_art.py` 檔尾新增）：`semi_arch`（區間上的拱門）、`band_image`（距離圖分層塗色，給 `paths(base=)`）、調色盤 TOPO_TEAL、TOPO_LINEN。
+- 經驗：樣板載入 tipa，`\|` 會讓公式默默編譯失敗（拿到上一個公式），範數一律寫 `\lVert … \rVert`。
+- 同步：`python tools/sync_from_apostolart.py`。範例 `ex170`。
+
+### 4.2z87 `combkit.limit_forms`（apostolart 第三批，Apostol 第 4 章的 10 張 4K 桌布）
+
+apostol_ma 第 4 章（極限與連續）之後加的第三批 10 張（`manim\projects\art\apostolart`，編號 21–30）：√2 的 Pell 漸近分數逐列放大（ℚ 的洞）、$x^2$ 在 2 的 ε–δ 盒子套疊、沿直線的極限（$\frac{xy}{x^2+y^2}$ 與習題 4.11(b)）、Thomae 函數（習題 4.16）、$\lvert z^2-1\rvert$ 的逆像分層、$e^{2\pi ix}$ 把 $[0,1)$ 捲成圓、介值定理的水平線、拓撲學家的正弦曲線（照書上圖 4.5 用水平線段）、習題 4.68(b) 與 $\cos x$ 的蛛網圖、可數跳躍的遞增函數。
+
+- `limit_forms`（純 Python＋numpy、mpmath）：`pell`、`ratios`、`cauchy_N`、`sqrt2_ticks`；`best_delta`、`rule_delta`；`f_xy`、`line_limit`、`f_411b`；`thomae_points`、`count_above`、`qmin_near`；`cassini`、`band_components`、`cassini_oval`、`cassini_ball_image`；`wrap_arc`、`circ_gap`；`p27`、`crossings`、`last_crossing`；`sine_zeros`、`sine_length`；`newton_iter`、`cos_iter`、`DOTTIE`、`cos_steps`。
+- `check()`：每一項都有第二種算法，並讀 `sage_check/limit_forms_sage.json`（SageMath 10.9，19 項）（`python -m combkit.limit_forms`）。
+- 畫法（`draw/apostol_art.py` 檔尾新增）：`cobweb_path`、`ramp_items`（折線沿色帶漸變）、`level_image`（函數值分層塗色，給 `paths(base=)`）、調色盤 LIMIT_INK、LIMIT_PAPER。
+- 同步：`python tools/sync_from_apostolart.py`。範例 `ex176`。
+
+### 4.2z88 `combkit.deriv_forms`（apostolart 第四批，Apostol 第 5 章的 10 張 4K 桌布）
+
+apostol_ma 第 5 章（導數）之後加的第四批 10 張（`manim\projects\art\apostolart`，編號 31–40）：$x^3$ 的割線收斂到切線與定理 5.2 的 $f^*$、四個函數在原點放大（$x^2$、$\lvert x\rvert$、$x^{1/3}$、$x\sin\frac1x$）、$x^2\sin\frac1x$ 的導數不連續但有介值性（習題 5.5(c)、定理 5.16）、Takagi 函數（書外）、Rolle 的根夾根、均值定理的 $\theta$、習題 5.12 的尖點與習題 5.13 的中點、$\log(1+x)$ 的 Taylor 多項式與 Lagrange 界、向量值函數沒有均值定理（圓與擺線的速度圖）、Cauchy–Riemann 必要不充分（$z^2$ 的保角網格；書上例子的差商是一個圓）。
+
+- `deriv_forms`（純 Python＋numpy、scipy、mpmath）：`sec31`、`fstar31`；`gap_sq`、`gap_cbrt`、`xsin_peaks`；`h33`、`dh33`、`level_solutions`；`takagi`、`takagi_q`、`takagi_dyadic`；`poly35`、`dpoly`、`droots35`；`theta`；`f512`、`g512`、`T_CUSP`、`cusp37`；`log_taylor`、`log_err`、`log_bound`；`circle_v`、`cycloid`、`cycloid_v`、`mean_velocity`；`ex_u`、`ex_v`、`ex_quot`、`QUOT_CENTER`、`QUOT_RADIUS`、`quot_abs_range`。
+- `check()`：每一項都有第二種算法，並讀 `sage_check/deriv_forms_sage.json`（SageMath 10.9，19 項）（`python -m combkit.deriv_forms`）。
+- 畫法（`draw/apostol_art.py` 檔尾新增）：`clip_rect`（折線留下矩形裡的各段）、`seg_in_box`（過一點、給定斜率的直線在框裡的那段）、調色盤 DERIV_DUSK、DERIV_CREAM。
+- 同步：`python tools/sync_from_apostolart.py`。範例 `ex177`。
+
+### 4.2z89 `combkit.bv_forms`（apostolart 第五批，Apostol 第 6 章的 10 張 4K 桌布）
+
+apostol_ma 第 6 章（有界變差函數與可求長曲線）之後加的第五批 10 張（`manim\projects\art\apostolart`，編號 41–50）：每個二進分數 $k/2^j$ 跳 $3^{-j}$ 的遞增函數（跳躍平移到 $y$ 軸互不重疊，定理 6.1、6.2）、$T_6$ 在 $[-\frac9{10},1]$ 的二分分割和只升不降、$x\cos\frac{\pi}{2x}$ 的調和數與 $x^2\cos\frac1x$ 的 $V\approx0.9312$（§6.3 例 1、2）、$\sin x+\frac12\sin3x=V-D$ 與正負變差（定理 6.12、6.13、習題 6.7）、可加性與 $V$ 跟著 $f$ 跳（定理 6.11、6.14）、五尖點內擺線的內接折線逼近 $L=32$（定義 6.16、定理 6.17）、Koch 雪花不可求長、心臟線的弧長參數（定理 6.19、習題 6.9）、斜率 $\pm3$ 的雙錐（定理 6.6）、同一個寬度的四個區域對稱化成同一個 $S_0$（習題 6.10）。
+
+- `bv_forms`（純 Python＋numpy、scipy；借用 `bounded_variation` 的 `xcos`、`x2cos`、`H`、`x2cos_variation`）：`J41`、`f41`、`f41_left`、`dyadics41`、`jump41`、`s41_count`、`graph41`；`T6`、`part42`、`sigma42`、`V42`；`harm43`、`X2COS_V`、`x2cos_V_from`；`f44`、`V44`、`D44`、`p44`、`n44`、`V44_TOTAL`；`f45`、`f45_left`、`V45`、`V45_left`；`hypo46`、`poly46`、`L46`、`VX46`、`VY46`；`koch47`、`LEN47`；`card48`、`s48`、`s48_inv`、`T_EQ48`、`T_ARC48`；`f49`、`df49`、`V49`、`sigma49`；`MIDS50`、`shape50`、`perim50`、`PERIM0`。
+- `check()`：每一項都有第二種算法，並讀 `sage_check/bv_forms_sage.json`（SageMath 10.9，20 項；Sage 沒有總變差函數，用 `numerical_integral` 或零點切開的精確和）（`python -m combkit.bv_forms`）。
+- 畫法（`draw/apostol_art.py` 檔尾新增）：`rect`、`bow_tie`（雙錐）、`polyline_len`、調色盤 BV_SLATE、BV_SAND。
+- 同步：`python tools/sync_from_apostolart.py`。範例 `ex180`。
+
+### 4.2z86 `combkit.attractor3d`（Python＋numpy／scipy，Halvorsen 與 Thomas 吸引子的發光 GIF）
+
+不需要 ManimGL：點雲直接變成影像。`SYSTEMS`（`halvorsen` a = 1.4、`thomas` b = 0.208186，各帶 `f`、`jac`、步長、起點；`f(X, **p)` 接受任何 (..., 3) 陣列）、`rk4`／`rk4_step`（整批粒子一起走）、`on_attractor`（先走過暫態）、`cloud`（(M, 3) 點雲）、`lyapunov`（Benettin–QR，切向量與狀態同一個 RK4；`per=True` 回傳每條軌道的譜）、`symmetrize`（補上 (x,y,z) → (y,z,x) 的兩個像：繞 (1,1,1) 轉 120° 恰好是這個置換，所以旋轉動畫首尾逐像素相接；Thomas 另可加 −P）、`rot`、`Camera(axis, tilt, phi, side, roll)`（物體繞 axis 轉 phi，視線傾 tilt）、`render`（加權 `bincount` 直方圖、超取樣、1 − e^{−g·acc/ref} 色調、兩層高斯光暈、景深淡出；固定 `ref` 讓逐格亮度一致）、`speed_t`（顏色依速度 |f|，在置換下不變）、`palette`（ember、ice、aurora）、`background`、`screen`（螢幕混合）、`to_gif`（取幾格建全域調色盤＋Floyd–Steinberg）、`to_gif_small`（同格數縮到 < 5 MB）。
+`check()`：Jacobian = 中央差分、f(σX) = σf(X)、散度 = −3a／−3b、原點特徵值 (−a−8, 4−a, 4−a)、Thomas 對 X → −X 對稱、symmetrize 後 phi 與 phi + 120° 的投影相同、Lyapunov 和 = 散度（Halvorsen λ ≈ (0.68, 0, −4.87)；Thomas b = 0.18 λ ≈ (0.042, 0, −0.58)；b = 0.208186 只有 λ₁ ≈ 0.01，b = 0.15 落在週期窗口）（`python -m combkit.attractor3d`，約 40 秒）。
+範例 `ex172`；完整的 5 段 GIF（兩個吸引子的 120° 旋轉、半徑 0.001 的點群散開與 log 擴散 vs e^{λ₁t}、Thomas 的 b 掃描與 λ₁(b)）在 `C:\MyFortran\math_proj\attractors`（`make_attractor_gifs.py`）。
+理論（1.200.0 起，對應 `attractors_note.tex`）：`circ_eigs`（循環矩陣特徵值 c0 + c1ω^k + c2ω^{2k}）、`equilibria`（隨機起點 fsolve＋去重；Thomas 預設在吸收立方體 [−1/b, 1/b]³ 裡找）、`halvorsen_diag`（對角線平衡點 s* = −(a+8) 與兩組特徵值、平板界 −3(a+8) ≤ x+y+z ≤ 0）、`thomas_hopf`（tan s = −s/2 ⇒ b_H = 0.328990）、`kaplan_yorke`、`thomas_scan`（一整批 b 同時 RK4：x 的局部極大值＝分岔圖、λ1(b)）。`check()` 另外斷言 Halvorsen 2 個平衡點、Thomas b = 0.5／0.3 有 3／15 個、Hopf 處特徵值實部 0、λ1(0.18) > 0 > λ1(0.35)。
+
+### 4.2z90 `combkit.lever_spring`（Python＋numpy／scipy，槓桿＋彈簧的精確非線性模型與理論）
+
+槓桿繞 O 轉，掛點 P = (x cosθ, x sinθ) 走圓周，彈簧另一端固定在 Q = (x, −H)，不做小角度近似：ℓ² = x² + R² − 2xR cos(θ − θ_b)、V = ½k(ℓ − ℓ0)² + τg sinθ。`Lever(I, x, k, H, tau_g)`（`ell`、`dell`、`V`、`dV`、`rhs`、`torque_vector`（r × F 獨立檢查）、`simulate`（DOP853）、`turning_points`、`period`（θ = c + r sin u 去端點奇異，端點用極限值）、`landmarks`（θ*、θ_b、θ_top、ℓmin、ℓmax、R））；`V_gen`／`dV_gen`／`d2ell`（任意 ℓ0、τg）；τg = 0 的隱藏結構：`theta_min_closed`（ℓ(θ_min) = 2ℓ0 − ℓ(θ0) 的封閉式）、`period_ell`／`genus2_roots`（週期 = genus-2 超橢圓曲線 y² = (ℓ² − ℓmin²)(ℓmax² − ℓ²)(A² − (ℓ − ℓ0)²) 上 ℓ dℓ/y 的週期）、`crit_amplitude`（越過位壘的 θ_c）、`saddle_rate`（λ_s = √(k(ℓ0 − ℓmin)xR/(Iℓmin))，週期 ≈ −ln ΔE/λ_s）；`bifurcation_set`（V' = V'' = 0 對 (ℓ0, τg) 線性 ⇒ 以 θ 為參數的封閉式）、`cusps`、`n_equilibria`（可整批）；`homoclinic`、`melnikov_Fc`（θ'' = −V' − γθ' + F cos Ωt 的 F_c = γK/|∫θ̇ sin Ωt|）、`forced_lyap`（一整批 F 的 RK4＋變分方程 → λ1 與 Poincaré 截面）。
+`check()`：ℓ = |PQ|、導數 = 差分、−V' = r × F、V''(0) = kx²（線性頻率與 H、τg 無關）、週期 = 數值積分；OQ 對稱軸、θ_min 封閉式、ℓ 積分 = θ 積分、θ⁴ 係數 x²/(8H)、T/T_lin ≈ 1 + θ0²/4、H → ∞ 的 (2/π)K(sin²θ0)、不對稱 x(1−cosθ0)²/(H cosθ0)；週期對 −ln ΔE 的斜率 = 1/λ_s；分岔集合上 V' = V'' = 0、H/x = 2 的尖點 (ℓmin, 0)、(ℓmax, 0)、(1.25, −1.25)；H/x = 1 的 K = 1.177019、F_c(γ = 0.05, Ω = 0.8) = 0.02843、λ1(F_c/2) = −γ/2、λ1(0.13) ≈ 0.09（`python -m combkit.lever_spring`，約 40 秒）。
+範例 `ex181`；GIF、理論筆記 `lever_note.tex/.pdf`（genus 2、尖點突變、Melnikov）在 `C:\MyFortran\math_proj\lever_spring`。
+
+### 4.2z61 `combkit.draw.hachimen`（ManimGL）
+
+這套計畫自己的吉祥物「八面君」（原創角色；3Blue1Brown 的 Pi 生物不在 manim 函式庫裡）。身體是 permart 的排列多面體 Π₄（`perm_forms.solid()`：24 頂點、36 稜、14 面，已和 SageMath 對照），六邊形面用調色盤的 `c[0]`、正方形面用 `c[1]`，依朝向分階加深（`perm_art.shade`）；眼睛、嘴、臉頰、腳是永遠朝向觀者的平面部件。
+
+```python
+H = Hachimen("RW_CORAL", size=2.0, center=(-2.4, -0.5))     # 任何 art_kit.PAL 的調色盤
+scene.add(H)                                                   # 自帶 updater
+scene.play(H.blink.animate.set_value(1), rate_func=there_and_back, run_time=0.3)
+H.add_driver(lambda h: (h.lx.set_value(orb.get_x()), h.ly.set_value(orb.get_y())))   # 眼睛跟著光球
+```
+
+可動的 tracker：`yaw`、`pitch`（轉身）、`cx`、`cy`（位置）、`grow`（冒出來）、`squash`（蹲下／拉長）、`blink`（1 閉眼、< 0 睜大）、`lx`、`ly`（看哪裡）、`smile`（−1…1）、`mouth`（0…1）、`cheek`（臉紅）。嘴與瞳孔的顏色和身體對比不到 3:1 時自動加深。`bubble(text, at, pal)` 是對話泡泡，`ease_out_back` 是冒出來用的速率函數。`check()`：f-向量 (24, 36, 14)、6 正方形＋8 六邊形、任意轉角都看得到 3–7 個面（`python -m combkit.draw.hachimen`）。
+三支 5 秒短片（Hello／Look／Spin，RW_CORAL／RW_SIGNAL／RW_SKY，720p）在 `manim\projects\art\hachimen`；範例 `ex143`。
+
+### Pulsating Active Matter（pulsating_am 專案，1.193.0；字幕檔 1.196.0；英文字幕 1.197.0）
+
+Zhang & Fodor, *Pulsating Active Matter*, PRL 131, 238302 (2023) 的八幕動畫（P01–P08）用的模組，由 `tools/sync_from_pulsating_am.py` 從 `pulsating_am\codes\utils\` 同步（只改 import 與數據位置）。數據與快取的位置讀環境變數 `PAM_DATA`（預設 `manim\projects\pulsating_am\codes\data`）。
+
+- 數學 `combkit.pulsating`（原檔 `pam.py`；numpy＋numba）：`Params`／`params(ρ0, ε)`（本系列自訂的參數，ρ0 ≥ 1.65 自動 dt = 10⁻³）、`sigma`、`U`、`dU`；整片模擬 `init_state`、`run`（cell list、Euler–Maruyama、平行；回傳 φ、r、ν 時間序列與幀）、`rates`／`rates_brute`（核對用）；解析小例子 `kuramoto_pair`、`adler_period`；流體式 (7) 的均勻解 `hydro_homog`、`Hydro`、`hydro_F`、`hydro_state`（D／CW／CCW／A）、二維擬譜解 `hydro_run`；缺陷 `defects`（相位場）、`particle_field`／`particle_defects`（粒子畫面粗粒化）。`python -m combkit.pulsating` 自我測試（cell list＝暴力法、∂θU 有限差分、Kuramoto、Adler、均勻解＝直接積分、粒子缺陷）。**Sage 未對照**（解析部分可補；模擬部分 Sage 沒有對應函數）。
+- 點陣 `combkit.pulsating_raster`（Pillow）：`phase_rgb`（OKLab 6 錨點循環色環）、`particles`（超取樣、週期邊界、可拉近）、`color_wheel`。
+- 音效 `combkit.pulsating_sound`（pydub＋ManimGL `add_sound`）：28 個 taira-komori 音效 key；`cue`、`cue_series`、`beats`、`phase_hits`、`bed`、`at_progress`；`PAM_SFX=0` 關掉。
+- 配音 `combkit.pulsating_voice`（edge-tts，裝在 conda 環境 `tts`）：`say`（字幕出現同時念、念完才換下一句）、`wait_voice`、`say_len`、`read_math`（$…$ 轉中文念法）；`PAM_VOICE=0` 關掉；`LOG` 設成 list 時記下每句的時間（1.196.0）；edge-tts 執行檔的位置可用環境變數 `EDGE_TTS` 指定（1.197.0）。
+- 字幕檔 `combkit.pulsating_subs`（1.196.0）：`dry_run(場景類別)` 空跑場景（時間照真的 render 一格 1/30 秒往前走，所以和成品影片一致；不畫圖、不寫檔、不解碼影片）→ 每句 `say` 的開始時間、配音長度、字幕原文；`srt(lines)` 寫成 SRT（念完後多留 0.35 秒，不超過下一句）；`tex2text`／`caption_text`（`$\dot\theta=\omega-K\cos\theta$` → θ̇ = ω − K cos θ，轉不了就報錯）；`voice_offsets(影片, lines)` 用配音互相關核對時間。import manimlib 之前先把 `sys.argv` 設成成品的品質旗標（例如 `-m`）。pulsating_am 的八幕＋PamDemo_v2 用它做出 191 句的字幕檔，核對誤差 ≤ 15 毫秒。1.197.0：`srt(lines, texts=[...])` 換成別的語言（時間不變），`wrap(英文, 42)` 在空白處折成兩行、破折號與等號不放行首——pulsating_am 的英文字幕 `<影片名>.en.srt` 就是這樣做的。範例 `ex178`。
+- 畫圖 `combkit.draw.pulsating_draw`：調色盤（`DRIVE`、`REPEL`、`SYNC`、`NOISE`、`HYDRO`、`GOOD`、`WAVE`、`REGION`）、`phase_hex`；`clip`（粒子 mp4：幀間內插、另開行程平行畫、快取）、`hydro_clip`、`still`、`clip_info`、`video`（ManimGL 的 `VideoMobject`）；`phase_wheel`、`wheel_pointer`、`breathing_disc`；`why()`（和論文不同的小測試結果）。範例 `ex174`。
+
+### 自動配音 `combkit.voice`（1.201.0；pydub＋ManimGL `add_sound`，語音用 edge-tts 或 Windows 內建語音）
+
+把旁白寫在場景程式裡，渲染時自動合成語音、混進影片，動畫長度配合語音，渲染完在影片旁寫出同名 `.srt`。
+和 `pulsating_voice`（pulsating_am 專用、配 `ChuScene.say`）不同，這個可以用在任何 ManimGL 場景；念法轉換沿用 `pulsating_voice.read_math`。
+
+```python
+from combkit.voice import VoiceMixin
+class Demo(VoiceMixin, Scene):          # 或 from combkit.voice import VoiceScene
+    SUBTITLE = True                      # 畫面底部顯示字幕
+    def construct(self):
+        with self.voice("先畫一個圓。") as v:                  # 開始念；v.duration＝這句幾秒
+            self.play(ShowCreation(c), run_time=v.duration)
+        with self.voice("圓的方程式是 $x^2+y^2=4$。"):        # $...$ 自動轉中文念法；離開 with 時等到念完
+            self.play(Write(eq))
+        with self.voice("面積是 $\pi r^2$", speak="面積是 pi r 平方"):   # 念法和字幕不同時用 speak=
+            ...
+        self.say("念完才往下。")
+```
+
+- `v.left()`：這句還剩幾秒（給接下來的動畫當 `run_time`）。下一句一定等上一句念完（加 0.35 秒留白），不會疊在一起。
+- 引擎 `ENGINE`：`"auto"`（預設，先 edge-tts，沒網路就改用 Windows 內建的 Microsoft Hanhan）、`"edge"`、`"sapi"`。聲音 `VOICE`（預設 `zh-TW-HsiaoChenNeural`；`zh-TW-YunJheNeural` 男聲）、語速 `RATE`（預設 `"-5%"`）。
+- edge-tts 裝在 conda 環境 `tts`（不進 base），執行檔位置用環境變數 `EDGE_TTS` 指定；要連網，文字會送到微軟。
+- 快取：`voice_cache\`（目前資料夾；環境變數 `COMBKIT_VOICE_CACHE` 可改），同一句只合成一次，重新渲染不需要網路。
+- `COMBKIT_VOICE=0`：不合成、不放聲音，每句長度用字數估（排版試跑用）。
+- `check()` 離線驗念法、字幕、時間安排與 SRT（`python -X utf8 -m combkit.voice`；加 `--net` 另外真的用 edge 與 sapi 各合成一句）。範例 `ex182`。
+
+### 楔和 `combkit.wedge_sum`（1.217.0；Python＋numpy）與 `combkit.draw.wedge_sum_draw`（ManimGL）
+
+wedge_sum 專案（使用者的〈Wedge sum〉費曼式講義 → 10 幕動畫 W01–W10，配色 DONT_PANIC）。原檔 `wedge_sum/codes/utils/wedge.py`、`wedge_draw.py`，用 `tools/sync_from_wedge_sum.py` 同步。
+- `combkit.wedge_sum`：線段兩種黏法（`glue_segments`、`cut_pieces`：2 vs 3 塊）；單純複形 `MODELS`（S¹、S²、7 頂點環面、6 頂點 ℝP²）、`wedge_facets`、`f_vector`、`chi`、`groups`（χ 與同調可加）；字與樹（`reduced_words`、`count_reduced` = 2r(2r−1)^{n−1}、`ball_size` = 2·3ⁿ−1、`tree_pos`、`tree_words`、`lift_path`、`SANOV_*`）；子群（`hall_counts`、`subgroup_counts`：1, 3, 13, 71, 461；`INDEX2`、`INDEX3`、`schreier_rank`）；方格圖（`grid`、`grid_tree`、`non_tree`、`bad_square`、`simple_cycles`：4×4 有 213 個、`spanning_tree_count`：100352）；捏赤道（`loop_k`、`sum_loop`、`winding`、`s2_degree`、`equator_complex`、`equator_relative`）；`torus_cw`、`wedge_s1s1s2_cw`；`smash_reduced`（ℝP²∧ℝP²：0, 0, ℤ₂, ℤ₂）；耳環（`missed_circles`：ε = 0.013 → 153、`earring_circle`、`comm_word`、`kill`）；`torus_wedge_torus`、`torus_sum_torus`（χ −1 vs −2）。`check()` 411 項，讀 `data/wedge_sum_sage.json`（SageMath 10.9 對照：同調、f 向量、生成樹、簡單迴圈、子群個數、Sanov、smash）。`python -m combkit.wedge_sum`。
+- 畫圖 `combkit.draw.wedge_sum_draw`：顏色常數 `A_C`、`B_C`、`HI_C`、`BAD_C`、`OK_C`、`TREE_C`、`VIO_C`、`MUTED`；`pointed_circle`、`petal_pts`、`rose`、`tree_point`、`cayley_tree`、`lift_mob`、`grid_mob`、`color_tree`、`pinch_pts`、`sphere2d`、`earring`、`matrix_tex`、`torus_square`。範例 `ex192`。
+
+### Motion Prompt 動態效果 `combkit.draw.motion_fx`（1.221.0；ManimGL）
+
+[Motion Prompt](https://showheyohtaki.github.io/motion-prompt/)（MIT License (c) 2026 Shohei Ohtaki）是 240 個動態效果的命名圖庫，每個效果附時間、緩動、幅度的規格和 Canvas 2D 程式。Claude Code 技能裝在 `~/.claude/skills/motion-prompt/`：`node ~/.claude/skills/motion-prompt/scripts/motion-prompt.mjs search 文字 登場`、`get 129`、`pick`（開圖庫讓人勾選）。
+ManimGL 不能直接跑 Canvas 程式，所以用原作 porting.md 說的「搬數字」：時間、緩動曲線、距離（原作卡片 539 px 寬，`PX` 換成畫面單位）、放大倍率照規格，畫法換成 ManimGL 物件。原作每個效果都是時間 u 的純函數，正好寫成 `Animation`（u = α × run_time）。
+- `Scramble(word, font, font_size, bars=True)`（#129）：亂碼由左到右在 0.45 + 0.18i 秒鎖定成 word；鎖定瞬間黃色 0.22 秒、放大 1 + 0.2e^(−14t)；下方小橫槓（已鎖定藍、下一個黃）。可先 `.mobject.move_to(...)` 再播。
+- `CountUp(decimal, target)`（#007）：DecimalNumber 依 target·(1 − (1 − p)^4) 衝上去，落定變黃並回彈 1 + 0.07e^(−7t)cos 15t。
+- `ImpactDrop(mob, frame=self.frame)`（#024）：三次加速落到原位（下落時縱向拉長 1.12 倍）、落地以底邊為錨壓扁 22%、整個畫面衰減搖晃 1.1 秒（x 15 px、y 11 px、轉 0.02 rad，e^(−5t)）；結束時鏡頭歸位。
+- `Pulse(mob, beats=2)`（#125）：「撲通」雙拍（+26%、+15%，高斯脈衝）＋兩圈外擴的輪廓；`heart(size, color)` 畫心形。
+- 第二批（1.222.0，walk017 lec03 恐怖動畫用）：`Glitch(mob, steps)`（#023 向量版：紅青錯位影子、2–4 條橫帶裡的子物件左右位移、三條色條，每 0.14 秒一格）；`glitch_frames(rgba, steps)`（#023 點陣圖版，給精靈圖）＋ `rgba_gif(frames, path)`（存成 Sprite 用的透明 GIF）；`LineDraw(vmob, erase=False)`（#004 修剪路徑、三次緩入緩出、筆尖黃點；erase=True 從起點擦掉）；`Stagger(bars, gap=0.12)`（#002 backOut s = 2.6）；`Blinds(opening=True, color=)`（#138 七條橫帶從上緣打開／關上；ManimGL 沒有裁切遮罩，用底色遮板代替）；`boil(vmob)`／`stop_boil(vmob)`（#136 每 0.1 秒所有點抖 ±3.5 px，錨點之間內插，線不會變鋸齒）。`CountUp` 改成左邊對齊。
+- `check()` 驗規格數值。範例 `ex195`、`ex196`。要加別的效果：用技能 `get <編號>` 讀規格，照同樣的方式寫成 `Animation`，保留原作第一行的 MIT 出處註解。
+
+### 假 3D 像素圖 `combkit.sprite_stack`（1.219.0；numpy＋Pillow）與 `combkit.draw.sprite_stack_draw`（ManimGL）
+
+sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、垂直壓成 0.75、往上抬 1 px，疊起來就是任何角度都銳利的假 3D 像素圖。
+**來源：** `combkit/sprite_stack.py` 的前半幾乎原封不動取自 Daniel White 的 [sprite-stacking](https://github.com/danielwh2/sprite-stacking)（commit 6fecdfd，**MIT 授權**，全文在 `combkit/sprite_stack_LICENSE.txt`）的 `views_to_slices.py`；互動檢視器樣板 `combkit/sprite_stack_viewer.html` 也是原作的。後半是 combkit 的補充。
+- 原作的部分：`remove_background`、`find_views`（自動認出 TOP／SIDE／FRONT／BACK）、`strip_outline`、`carve`（visual hull；`round_=True` 把每層裁成橢圓）、`views_to_slices`（4 視圖圖 → 體積 `[z, y, x, rgba]`）、`render_stack_image`（某個角度的 1 倍像素圖，含地面陰影與外框）、`thin_runs`（1 px 細柱會閃的警告）、`compute_normals`、`detect_emissive`、`build_html_viewer`（單檔 HTML：轉盤、場景、天氣、日夜、16 方向匯出）。命令列：`python -m combkit.sprite_stack views.png slices.png --slices 36 --round --preview check.png --html viewer.html`。
+- combkit 的補充：`outlined`、`make_sheet`（原生像素的四視圖 → 白底一列的 4 視圖圖；切片數用 SIDE 高度＋2）、`save_strip`／`load_strip`（寬度不是切片數整數倍就報錯）、`turntable_frames`、`save_turntable_gif`（超過 5 MB 另存 `_small.gif`）、示範物件 `lighthouse_views`、`dutch_rabbit_views`、`demo_volume(name)`。`python -m combkit.sprite_stack`（不給參數）跑自我測試：原作 tests/check.py 的五項＋補充的六項。
+- 畫圖 `combkit.draw.sprite_stack_draw`：`turntable_gif(vol, frames=72)`（透明底 1 倍像素 GIF，快取在 `combkit/draw/cache/sprite_stack/`）、`StackSprite(vol, height=…)`——繼承 ManimGL 1.7.2 內建的 `Sprite`（最近鄰取樣，放多大都銳利），`set_angle(度)`、`get_angle()`、`.animate.set_angle(360)`、`spin(度每秒)`。`python -m combkit.draw.sprite_stack_draw` 檢查 GIF 的格數、透明區與顏色。範例 `ex193`。
+- 畫四視圖的要點：TOP 往下看、物件前方朝下；SIDE 前方朝左；視圖裡**不要畫光影**（轉起來變成跟著轉的暗線，交給 `shade`）；同一處的顏色在各視圖要一致；細部至少 2 px；凹洞雕不出來；圓的東西加 `round_=True`。
+
+### 莫比烏斯天使 `combkit.mobius_angel`（1.220.0；numpy＋Pillow）
+
+用公式做的莫比烏斯帶，體素化成 `sprite_stack` 的體積格式，再用同一個渲染器轉。起因：使用者給了一張 AI 畫的「莫比烏斯天使」四視圖；直接用 `sprite_stack` 從四視圖雕刻（visual hull）只會得到一個厚環，扭轉做不出來，所以改用公式。
+- 曲面：$P(u,v)=C(u)+v\,w\,b(u)$，中心線 $C$ 是直立的橢圓（`rx`、`rz`），$b=\cos	heta\,r+\sin	heta\,e_y$。`twist_angle(u, k)`：`k=None` 是平均扭轉 $	heta=\pi/2+u/2$；`k>0` 用兩個 tanh 做成平滑台階，把半圈扭轉擠在 $u=0$ 附近 $\pm k$（整圈其餘部分帶子平躺，從正面看像一個 O）；正規化後 $	heta(2\pi)-	heta(0)=\pi$ 精確成立。`twist_at` 是扭轉中心偏離頂端的角度。
+- `mobius_frame`、`mobius_point`；`voxelize(points, colours, depth_key)`（通用：曲面取樣點 → 體積 `[z, y, x, rgba]`，同一體素取 depth_key 最大的點）；`angel_texture`（米白、金邊、金色羽葉、8 隻眼睛；正面底部大眼、背面底部金菱形；扭轉處的紫色是曲面上**一塊連續的區域**，越過接縫從朝正面的那面接到朝背面的那面——只有一個面，所以這樣上色是一致的）；`mobius_angel_volume(k=0.45, twist_at=0.55, …)`（預設約 105 × 25 × 85 體素；光從正上方來，繞 z 轉時光影不動）。
+- `ortho_views(vol)`（TOP／SIDE／FRONT／BACK 正投影）、`view_sheet(views, path)`（深藍底、分隔線、標字的四視圖圖）。配色常數 `NAVY`、`CREAM`、`GOLD`、`GOLD_D`、`GOLD_L`、`PURPLE`、`SCLERA`、`IRIS`、`PUPIL`。
+- `python -m combkit.mobius_angel`：一個面、一條邊（$P(u+2\pi,v)=P(u,-v)$）、一圈正好轉半圈、集中扭轉的平躺區；正視圖中央是洞、紫色正面右上／背面頂端偏左、大眼只在正面底部、菱形在背面底部、側面下半很薄（平均扭轉則不然）。範例 `ex194`。
+- 深色背景上轉盤請關掉陰影：`save_turntable_gif(vol, …, bg=NAVY, shadow=False)`、`StackSprite(vol, shadow=False)`（陰影是淺灰藍）。
+
+### Gillis 的兩種走路 `combkit.gillis_turn`、`combkit.gillis_bias`（1.202.0；Python＋numpy／scipy／mpmath）與 `combkit.draw.gillis_turn_draw`、`combkit.draw.gillis_bias_draw`（ManimGL）
+
+由 `tools/sync_from_gillis_walk.py` 從 gillis_walk 專案（`manim\projects\gillis_walk`）同步；gillis_walk 的 `codes\utils\` 是正本，改那邊再同步。
+
+- `combkit.gillis_turn`（原檔 `codes/utils/gillis.py`）：Gillis 1960〈A random walk problem〉——方格上每步必須左轉或右轉，右轉機率 $p=(1+a)/2$。`exact_A`、`first_return`（暴力列舉的精確分數）、`renewal_F`、`float_A`、`q_poly`、`eq1`（式 (1) 的 $A_{4n}$）、`eq1_float`、`A4`（$(1+3a^2)/4$）、`a0_formula`（$a=0$：$(\binom{2n}{n}/4^n)^2$）、`kappa`（擴散減慢 $(1-a^2)/(1+a^2)$）、`signs_corr`；生成函數 `G_solve`、`G1_eq9`（補上原文漏印的 $\cos\theta_2$）、`H_eq10`、`R_quad`、`R_lines`、`R_series`、`R_ellipk`（完全橢圓積分閉式）；`nicholson`、`addition`、`darboux`、`asym13`；動畫用 `monte_carlo`、`dist`、`turn_path`、`return_paths`、`return_prob`；補充 `srw_dist`、`srw_A`、`rot45`、`cos_moment`、`geom_avg`、`U_series`、`renewal4`、`survival`、`trunc_mean`、`nbw_*`（不可回頭可直走）、`turn3_*`（三維必轉 90°）、`srw3_return`（Pólya 0.340537）、`crossover_limit`、`crossover_table`、`eq1_mp`、`crossover_err`；`summary`、`check`（208 項，讀 `data/gillis_turn_sage.json`）、`slow_check`（`--slow`，約 3 分鐘）。`python -m combkit.gillis_turn`。
+- `combkit.gillis_bias`（原檔 `codes/utils/gillis56.py`）：Gillis 1956〈Centrally biased discrete random walk〉——在 $i\ne0$ 往外 $\tfrac12(1-\varepsilon/|i|)$、往內 $\tfrac12(1+\varepsilon/|i|)$；$\gamma_N$＝第 $2N$ 步在原點。`gamma_exact`（精確分數 DP）、`gamma_dp`、`gamma_hyper`（式 (1.5) 兩個超幾何級數相除）、`gamma_riccati`、`gamma_riccati_full`、`B_integral`、`B_series`、`c_const`（$\gamma_N\sim c(\varepsilon)N^{\varepsilon-1/2}$）、`c2_coef`、`gamma_asym`、`c_const_raw`；$d$ 維 `eps_crit`（$(d-2)/(2d)$）、`gamma_d`、`gamma_d_asym`、`gamma_d_exact`、`gamma_d_brute`、`Kd_const`、`U_sum`（回家機率）；`thm2_seq`、`simulate`；動畫用 `path1d`、`dist_abs`、`bessel_abs_density`、`axis_split`；`check()` 168 項，讀 `data/gillis_bias_sage.json`。`python -m combkit.gillis_bias`。
+- 兩者都已和 SageMath 10.9 對照（gillis_walk 的 `codes\sage_check\gillis_sage.py`、`gillis56_sage.py`；結果 json 複製到 `combkit\data\`）。
+- 畫圖 `combkit.draw.gillis_turn_draw`（原檔 `gillis_draw.py`；借 `lattice_draw`、`walk_draw`）：顏色 `WALKER`、`RIGHT_C`、`LEFT_C`、`HOME`、`H_STEP`、`V_STEP`、`MUTED`；`walker`（三角形小車）、`home_marker`、`hv_path`、`turn_path_mob`、`turn_flash`、`four_starts`、`arrival_star`、`sign_tiles`、`cloud`（位置分布的熱度格）、`route_thumb`、`meter`、`legendre_curve`、`hline`、`mirror_line`、`erratum_box`（「原文印錯」）。
+- 畫圖 `combkit.draw.gillis_bias_draw`（原檔 `gillis56_draw.py`，英文動畫 B01–B08 用；顏色從 `gillis_turn_draw` 來）：`IN_C`（往內，綠）、`OUT_C`（往外，橘）、`AX1`、`AX2`、`PUSH_C`；`site_line`、`site_pt`、`hop`、`rule_arrows`、`zero_arrows`、`log_axes`、`log_curve`、`phase_axes`、`eps_c`、`phase_fill`（(d, ε) 相圖：常返綠、暫態橘、臨界曲線紅）。範例 `ex183`。
 
 ## 5. 範例（`examples/`）
 
@@ -768,18 +1701,143 @@ catart 的 12 張平面作品用的形狀資料：`triangle_faces`、`face_type`
 | `ex49_lynch_planar.py` | Lynch 例 3.9 畫相圖三步驟：`ds_core`／`ds_planar` 算出四個平衡點與類型（$(\tfrac65,\tfrac25)$ 穩定焦點 $\lambda=(-2\pm i\sqrt{11})/5$，兩種算法核對），`draw.ds_draw` 畫向量場、零斜線、平衡點記號、特徵向量直線、軌跡與跡–行列式地圖 | `manimgl ex49_lynch_planar.py LynchPlanarExample` |
 | `ex52_freed_cs_action.py` | Chern–Simons 作用量只定義到整數（Freed 1992）：`cs_core.hedgehog_degree(1)` 給刺蝟映射的映射度 $-1$，`path_action` 沿 $A_t=t\,g^{-1}dg$ 的作用量 $k(3t^2-2t^3)\deg g$（數值積分核對 $t=\tfrac12$），`draw.cdraw.PhaseDial` 上 $e^{2\pi iS}$ 繞 $k$ 圈回原點 | `manimgl ex52_freed_cs_action.py CSActionExample` |
 | `ex53_tu_wedge_charts.py` | 楔積就是行列式、$\mathbb RP^2$ 的座標卡（Tu 2e §3、§7）：`tu_core.wedge` 與洗牌公式 `wedge_shuffle` 相等，$e^1\wedge e^2(v,w)=\det[v\ w]=5$、交換變 $-5$（`draw.tdraw.parallelogram` 換色）；$[2:1:4]$ 在三張卡上是 $(0.5,2)$、$(2,4)$、$(0.5,0.25)$ | `manimgl ex53_tu_wedge_charts.py TuWedgeChartsExample` |
-| `ex51_lynch_species.py` | Lynch 第 4 章物種交互作用：`ds_species` 算出圖 4.1(b) 的鞍點 $R=(	frac23,	frac23)$（$\lambda=	frac23,-2$）與分界線 $y=x$、Lotka–Volterra 起點 $(1,2)$ 的週期 4.296（兩種算法），`draw.ds_draw` 畫可移動的零斜線（推 $b$，交點跑出第一象限）、守恆量的等高線、與相平面同步長出的族群時間圖 | `manimgl ex51_lynch_species.py LynchSpeciesExample` |
+| `ex51_lynch_species.py` | Lynch 第 4 章物種交互作用：`ds_species` 算出圖 4.1(b) 的鞍點 $R=(\tfrac23,\tfrac23)$（$\lambda=\tfrac23,-2$）與分界線 $y=x$、Lotka–Volterra 起點 $(1,2)$ 的週期 4.296（兩種算法），`draw.ds_draw` 畫可移動的零斜線（推 $b$，交點跑出第一象限）、守恆量的等高線、與相平面同步長出的族群時間圖 | `manimgl ex51_lynch_species.py LynchSpeciesExample` |
 | `ex54_lynch_limit.py` | Lynch 第 5 章極限環：`ds_limit` 算例 5.1 的斜率 $-2,+2,-6$、例 5.2 的四邊與週期 3.7375（截面 vs FFT）、鞍點指標 $-1$、Lindstedt–Poincaré 週期 6.306888，`draw.ds_draw` 畫一維相線、矩形與小橢圓的通量箭頭、挖洞的陷阱區域、指南針走一圈、誤差圖與 van der Pol 的包絡線 | `manimgl ex54_lynch_limit.py LynchLimitExample` |
 | `ex55_tu_bracket_flow.py` | Lie 括號＝流的不交換（Tu 2e §14）：`tu_ch3.lie_bracket` 給 $[\partial_x,x\partial_y]=\partial_y$，`flow_commutator` 沿 $X,Y,-X,-Y$ 走一圈差 $t^2\partial_y$ | `manimgl ex55_tu_bracket_flow.py TuBracketFlowExample` |
 | `ex67_tu_quaternion_rotation.py` | 單位四元數轉 $\mathbb R^3$（Tu 2e 附錄 E，本系列的例子）：`tu_appx.rot_matrix` 算繞對角線 $120^\circ$ 的輪換，$q$ 與 $-q$ 同一旋轉；用 `draw.tdraw.Frame3D` 畫 |
 | `ex68_lynch_delay.py` | Lynch 第 12 章：例 12.1 的步進法與滑動的窗（`HistoryPlot`、`DelayWindow`）；Mackey–Glass 的輸送帶（`DelayBelt`）；式 (12.7) 的根穿過虛軸（`EigenPlane`） | `manimgl ex68_lynch_delay.py LynchDelayExample` |
 | `ex69_lynch_maps.py` | Lynch 第 13 章：複根的兩隻手（`MultiplierDisk`、`PowerPair`）；生命週期圖與年齡長條（`LifeCycle`、`AgeBars`）走 50 年 | `manimgl ex69_lynch_maps.py LynchMapsExample` |
 | `ex76_lynch_complex_maps.py` | Lynch 第 15 章：倍率走一圈畫出心臟線（`MultiplierDisk`、`track_dot`）；$c$ 走，Julia 集跟著變（`FracImage`、`frac_flip`，像素圖不是證明） | `manimgl ex76_lynch_complex_maps.py LynchComplexMapsExample` |
+| `ex86_lynch_optical.py` | Lynch 第 16 章：光纖環（`FiberRing`）、一對倍率在盤上走（`MultiplierDisk(inner=B).track`，乘積 $B^2$）、S 形穩態曲線（`branch_curves`）與往上、往下掃的遲滯環 | `manimgl ex86_lynch_optical.py LynchOpticalExample` |
 | `ex74_dg_torus_curvature.py` | Tu DG：環面的 $K=\cos u/(2+\cos u)$，依 $K$ 上色的網格（`dg_core.torus`、`tdraw.k_mesh`） | `manimgl ex74_dg_torus_curvature.py DgTorusCurvatureExample` |
 | `ex73_lynch_nonlinear_maps.py` | Lynch 第 14 章：$T^3$ 的八個交點（`kink_curve`）；分岔圖揭開、倍率走出 $-1$（`ScatterImage`、`MultiplierDisk.track`） | `manimgl ex73_lynch_nonlinear_maps.py LynchNonlinearMapsExample` |
 | `ex70_catalan_art.py` | catart：42 種七邊形三角剖分（Segner 分欄、依形狀上色）與 42 棵二元樹的矩形構圖（`FlatPlate`、`tri_tile`、`mondrian_tile`） | `python ex70_catalan_art.py` |
 | `ex71_ring_numerals.py` | ringnum：用同心環數字寫出 Fibonacci 數列，底部附 0–20 的計數鑰匙（`NumeralPlate`） | `python ex71_ring_numerals.py` |
 | `ex72_ring_arcs.py` | ringnum v2：同一個數字系統的單色版，每環一條圓頭弧線、沒有刻度（`ArcPlate`） | `python ex72_ring_arcs.py` |
+| `ex80_poster_stack.py` | 多層隨機海報：隨機版面、每層遮罩、逐層疊色（透明度、變暗、色差）（`poster_layout`、`mask_plate`、`Canvas`） | `python ex80_poster_stack.py` |
+| `ex81_dg_hyperbolic_triangle.py` | Tu DG：Poincaré 半平面的測地三角形，內角和 2.8578、面積 `π − Σβ` = 0.2838（`dg_core.hp_arc`、`hp_triangle`、`hp_area_poly`） | `manimgl ex81_dg_hyperbolic_triangle.py DgHyperbolicTriangleExample` |
+| `ex87_dg_wedge_pairing.py` | Tu DG 第 4 章：外冪的配對＝像的有向面積 −4（`dg_core.pair_det`、`form_image`、`wedge_coords`；`draw.artkit` 的背景、標題卡、`TensorGrid`、`WedgePara`） | `manimgl ex87_dg_wedge_pairing.py DgWedgePairingExample` |
+| `ex88_dg_pfaffian_chords.py` | Tu DG 第 5 章：Pfaffian 的完美配對弦圖，6 − 10 + 12 ＝ 8，6 點 15 種配對 Pf ＝ 256（`dg_core.perfect_matchings`、`pf_terms`、`pf`；`draw.artkit` 的 `ChordDiagram`、`ChordDiagram.grid`） | `manimgl ex88_dg_pfaffian_chords.py DgPfaffianChordsExample` |
+| `ex91_lynch_image.py` | Lynch 第 18 章：Program 18a 的母圖一層一層套成 512×512 的多重碎形格子（`ImageFrame`＋`FrameFlip`）、例 4 的振幅譜（50 Hz 落在兩格中間只讀到 0.498）、$N=8$ 的蝴蝶圖（12 次乘法 vs 64） | `manimgl ex91_lynch_image.py LynchImageExample` |
+| `ex92_lynch_control.py` | Lynch 第 19 章：$\mu=4$ 的控制曲線 $C^2$（真正的範圍兩段，中間的垂直線是極點）、Hénon 的 OGY 三角形與兩組 $K$、Lorenz 主從同步的誤差與上界 $\lVert e(0)\rVert e^{-t}$（`LogBox`、`FlowBlocks`） | `manimgl ex92_lynch_control.py LynchControlExample` |
+| `ex93_lynch_neural.py` | Lynch 第 20 章：圖 20.1 的神經元（`NeuronUnit`）、線性 delta 律的誤差（$\eta=0.5$ 收斂、1.2 發散；$\eta_c=1.056$）、例 5 的 Hopfield（`RecurrentNet`）與 8 個能量 $-rac65$ 的不動點（`PatternGrid`）、(20.9) 的混沌吸引子與翻轉鞍點 $P_{11}$ |
+| `ex107_sand_art.py` | sandart：128 × 128 方格的沙堆群恆等元，與無限方格中心放 2^14 粒沙倒到穩定的圖案（`identity`、`burn`、`center_pile`、`SandPlate.grid`） | `python ex107_sand_art.py` |
+| `ex108_braid_art.py` | braidart：8_18 的閉合辮子依 Fox 3 著色上色，與 Lissajous 結 (3, 2, 7) = 5_2 的管子（`knot`、`braid_pd`、`fox`、`braid_layout`、`annulus`、`curve_pd`、`lissajous_name`、`ribbon`、`tube`） | `python ex108_braid_art.py` |
+| `ex109_wigner_art.py` | wignerart：3j 符號 (20 20 20; m1 m2 m3) 的地圖與 Wigner 小 d 矩陣 d^20(π/3)（`map3j`、`wigner_d`、`WignerPlate.signed`） | `python ex109_wigner_art.py` |
+| `ex110_spin_art.py` | spinart：SK 模型 N = 14 的能量地景（Gray 碼排列）與 T = 0.4 的重疊分佈 P_J(q)（`sk_couplings`、`energies`、`gray`、`overlap_dist`、`band_rgb`） | `python ex110_spin_art.py` |
+| `ex111_cover_art.py` | coverart：8 字形的 13 個有基點的 3 葉覆疊（Schreier 圖）與 PSL(2, ℤ) 在 P¹(F₁₃) 上的 Schreier 圖（`covers`、`hall`、`schreier_mob`、`psl_schreier`、`disk_geodesic`） | `python ex111_cover_art.py` |
+| `ex112_tree_art.py` | treeart：5 個頂點的 9 棵有根樹與 γ(t)，RK4 的階星（`trees`、`gamma`、`tree_mob`、`stability`、`r_eval`） | `python ex112_tree_art.py` |
+| `ex113_chladni_art.py` | chladniart：方板的 Chladni 圖形 φ₇₃ + φ₃₇ 與正六邊形板的一個 D₆ 模態（`chladni`、`sand_rgb`、`lattice_modes`、`lattice_classified`、`lattice_field`） | `python ex113_chladni_art.py` |
+| `ex114_pers_art.py` | persart：帶雜訊的圓與 8 字形的 Vietoris–Rips 條碼（`circle`、`figure8`、`persistence`、`cloud_mob`、`barcode_mob`） | `python ex114_pers_art.py` |
+| `ex115_tiling_art.py` | tilingart：order 60 的 Aztec 鑽石的隨機骨牌鋪磚，與 16³ 盒子裡的隨機平面分割（`aztec`、`aztec_grid`、`plane_partition`、`lozenges`、`TilingPlate.polys`） | `python ex115_tiling_art.py` |
+| `ex116_basic_topo.py` | armstrong_bt：von Staudt 證明歐拉公式——立方體的 Schlegel 圖上生成樹 T 與對偶樹 Γ，8 − (7 + 5) + 6 = 2（`staudt`、`CUBE_SCHLEGEL`） | `python tools/render_check.py examples/ex116_basic_topo.py BasicTopoStaudt --tile 480`（在 combkit\ 裡） |
+| `ex120_basic_cont.py` | armstrong_bt 第 2 章：Peano 三角形曲線 f₁ → f₄（2、8、32、128 段；`peano_points`、`sup_gap`） | `python tools/render_check.py examples/ex120_basic_cont.py BasicContPeano --tile 480`（在 combkit\ 裡） |
+| `ex138_basic_compact.py` | armstrong_bt 第 3 章：Heine–Borel 往前爬（8 段開覆蓋、7 步；`creep`） | `python tools/render_check.py examples/ex138_basic_compact.py BasicCompactCreep --tile 480`（在 combkit\ 裡） |
+| `ex140_basic_ident.py` | armstrong_bt 第 4 章：環面上的無理流（斜率 √2 vs 2/3；`flow_segments`） | `python tools/render_check.py examples/ex140_basic_ident.py BasicIdentFlow --tile 480`（在 combkit\ 裡） |
+| `ex147_bm_pal.py` | 黑山 19 個調色盤：色票表 `ex147_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex147_sheet.png`（借 ex141 的 `RegionMap`） | `python ex147_bm_pal.py` |
+| `ex145_hk_pal.py` | 空洞騎士 19 個調色盤：色票表 `ex145_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex145_sheet.png`（借 ex141 的 `RegionMap`） | `python ex145_hk_pal.py` |
+| `ex144_basic_fund.py` | armstrong_bt 第 5 章：圓上的路徑提升到 ℝ（2.5 圈、6 段；`lift_uv`） | `python tools/render_check.py examples/ex144_basic_fund.py BasicFundLift --tile 480`（在 combkit\ 裡） |
+| `ex154_bubble_droste.py` | 兩張合成圖互相塞進對方的氣泡：靜止圖 `ex154_still.png`、無縫循環 GIF `ex154_loop.gif` | `python ex154_bubble_droste.py` |
+| `ex153_punk_pal.py` | 6 個龐克調色盤：色票表 `ex153_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex153_sheet.png`（借 ex141 的 `RegionMap`） | `python ex153_punk_pal.py` |
+| `ex152_flag_pal.py` | 6 個國旗調色盤：色票表 `ex152_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex152_sheet.png`（借 ex141 的 `RegionMap`） | `python ex152_flag_pal.py` |
+| `ex151_bang_dream_pal.py` | BanG Dream 40 個調色盤：色票表 `ex151_swatches.png`、`ex151_mix_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex151_sheet.png`、`ex151_mix_sheet.png`（借 ex141 的 `RegionMap`） | `python ex151_bang_dream_pal.py` |
+| `ex150_swatch_pal.py` | 27 個配色卡與圖片的調色盤：色票表 `ex150_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex150_sheet.png`（借 ex141 的 `RegionMap`） | `python ex150_swatch_pal.py` |
+| `ex149_p2_pal.py` | Portal 2 八個調色盤：色票表 `ex149_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖與接觸表 `ex149_sheet.png`（借 ex141 的 `RegionMap`） | `python ex149_p2_pal.py` |
+| `ex148_basic_tri.py` | armstrong_bt 第 6 章：正三角形的重心重分 K⁰ → K³（mesh 1 → 0.21；`sd_geometric`） | `python tools/render_check.py examples/ex148_basic_tri.py BasicTriSubdiv --tile 480`（在 combkit\ 裡） |
+| `ex155_basic_surf.py` | armstrong_bt 第 7 章：雙環面的八邊形 aba⁻¹b⁻¹cdc⁻¹d⁻¹、頂點粘成一點、χ = −2（`word_info`） | `python tools/render_check.py examples/ex155_basic_surf.py BasicSurfOctagon --tile 480`（在 combkit\ 裡） |
+| `ex156_basic_homol.py` | armstrong_bt 第 8 章：環面格子上對角圈 ~ z₁ + z₂，差是 9 個三角形的邊界（`is_boundary`） | `python tools/render_check.py examples/ex156_basic_homol.py BasicHomolTorus --tile 480`（在 combkit\ 裡） |
+| `ex157_real_complex.py` | apostol_ma 第 1 章：數線放大鏡夾出 √2（1 → 1.4 → 1.41 → 1.414）＋ℚ 卡在完備性的記分板（`digits`、`ZoomLadder`、`AxiomBoard`） | `python tools/render_check.py examples/ex157_real_complex.py RealComplexZoom --tile 480`（在 combkit\ 裡） |
+| `ex158_kac_telegraph.py` | etudiant／kac_telegraph：從一點出發的 Kac 粒子＝兩根原子 $e^{-at}/2$（珊瑚）＋連續尾流（象牙，Goldstein 1951），$t=0.4\to3$；先 assert 總質量 1 |
+| `ex159_landau_qhe.py` | etudiant／landau_qhe：五個速率的迴旋圓同時回家（金）＋ Landau 能階梯 $(n+\tfrac12)\hbar\omega_B$；先 assert 週期與有限差分能量 |
+| `ex160_rps_delay.py` | etudiant／rps_delay：猜拳＋環境回饋的物種與環境軌道（單體三角形）＋守恆量 $H$ 的水平線；先 assert $H$ 相對變動 $<10^{-9}$ |
+| `ex161_hatcher_covers.py` | etudiant／hatcher_ch01：$S^1\vee S^1$ 的 3 葉覆蓋＝可遞置換對（紅 a、藍 b）＋ $F_2$ 指數 $n$ 子群數 1、3、13、71；先 assert 兩種算法一致 |
+| `ex162_etudiant_art.py` | etudiant 五個藝術計畫（kacart、delayart、hatcherart、landauart、rpsart）各一張小樣：固執漫步、Lambert W 的分支、指數 3 的覆蓋、最低 Landau 能階的圓環、會動的裁判；標題用 BD Plakatbau；每張先 assert |
+| `ex163_manta.py` | 會拍翅的魟魚：從上方、側面、下方各看一隻，翅膀停在拍翅的不同時刻；先 assert 翼尖擺幅、相位延遲、背面剔除的比例（`Manta`、`Seawater`） | `python ex163_manta.py` |
+| `ex165_bunny.py` | 球形兔子：正面、側面、上方，再加一張蝙蝠耳朵版（`ears="bat"`）；先 assert 蝙蝠耳朵的橫紋都在、耳尖高出頭頂，以及 每個角度都畫得出東西、倒影面數和本體相當、閉眼時眼睛高度剩 7%（`Bunny`、`Room`） | `python ex165_bunny.py` |
+| `ex166_back_art.py` | 後室 Level 0 的小平面圖：遞迴切分的房間、方框字元的牆、不重複的房間編號、一直往右走會繞回來的那一列；先 assert 房間鋪滿、穿越列沒有直牆、連通 | `python ex166_back_art.py` |
+| `ex167_set_notions.py` | apostol_ma 第 2 章：定理 2.17 的對角線（8 個數 → $y=0.22111111\ldots$）＋$\mathbf{Z}^+\times\mathbf{Z}^+$ 的蛇形編號（`DigitTable`、`PairGrid`、`diag_y`、`snake`） | `python tools/render_check.py examples/ex167_set_notions.py SetNotionsDiagonal --tile 480`（在 combkit\ 裡） |
+| `ex168_apostol_art.py` | apostolart：五個全等橢圓的 Venn 圖（`venn5_codes`、`venn5_regions` 斷言 32 塊都在且連通）與 52 個等價關係的矩陣（`set_partitions`、`equiv_matrix`） | `python ex168_apostol_art.py` |
+| `ex169_point_topology.py` | apostol_ma 第 3 章：Heine–Borel 的 7 把傘與縮成空集的 $A-S_m$（`greedy_subcover`、`heine_borel_Q`、`umbrellas`）＋四種度量的單位球（`metric_balls`） | `python tools/render_check.py examples/ex169_point_topology.py PointTopologyUmbrellas --tile 480`（在 combkit\ 裡） |
+| `ex173_limits_continuity.py` | apostol_ma 第 4 章：ε–δ 遊戲台（$x^2$ 在 2，$\delta=\min(1,\varepsilon/5)$）＋習題 4.68(b) 收縮的蛛網圖（→ $\sqrt2$） | `python tools/render_check.py examples/ex173_limits_continuity.py LimitsEpsDelta --tile 480`（在 combkit\ 裡） |
+| `ex175_derivatives.py` | apostol_ma 第 5 章：割線放大鏡（$x^2$ 在 1 的割線 → 切線；$x^2$ 與 $\lvert x\rvert$ 的放大框）＋可微記分板（21 格） | `python tools/render_check.py examples/ex175_derivatives.py DerivativeLens --tile 480`（在 combkit\ 裡） |
+| `ex174_pulsating.py` | pulsating_am：一盒 600 顆會脹縮的粒子從亂相位同步（r 0.71 → 0.99）＋相位色環與會呼吸的粒子 | `python tools/render_check.py examples/ex174_pulsating.py PulsatingBox --tile 480`（在 combkit\ 裡） |
+| `ex170_apostol_topo_art.py` | apostolart 第二批：{nα mod 1} 的三間隔圓環（`orbit_gaps`、`gap_exponents`）與 Lindelöf 的有理球（`lindelof_balls`，各層 1, 11, 46, 139, 238, 516, 999 個） | `python ex170_apostol_topo_art.py`（在 examples\ 裡） |
+| `ex176_apostol_limit_art.py` | apostolart 第三批：$\lvert z^2-1\rvert$ 的逆像分層（`level_image`）與 $\cos x$ 的蛛網圖（`cobweb_path`、`ramp_items`，→ 0.7390851332…） | `python ex176_apostol_limit_art.py`（在 examples\ 裡） |
+| `ex177_apostol_deriv_art.py` | apostolart 第四批：習題 5.12 的曲線由 26 條切線包出（`seg_in_box`，尖點 $t^*\approx0.7287$）與 §5.16 例子的差商圓 $f(z)/z=\tfrac34(1+i)+\tfrac{\sqrt2}4e^{i(\pi/4-4\theta)}$（`clip_rect`、`ramp_items`）；輸出 `ex177_CuspEnvelope.png`、`ex177_QuotientCircle.png` |
+| `ex178_pulsating_subs.py` | 字幕檔：兩句字幕的小場景空跑一次（不畫圖），每句 `pulsating_voice.say` 的時間 → SRT；第二句 $\dot\theta=\omega-K\cos\theta$ 轉成「θ̇ = ω − K cos θ」；輸出 `ex178_subs.srt` | `python -X utf8 ex178_pulsating_subs.py` |
+| `ex179_bounded_variation.py` | apostol_ma 第 6 章：變差計（$\sin$ 的分割和 $2\to2\sqrt3\to4$，細分只升不降）＋有界變差記分板（21 格）＋自交曲線的內接折線（6 段 7.0854，弧長 7.2378） | `python tools/render_check.py examples/ex179_bounded_variation.py VariationMeterDemo --tile 480`（在 combkit\ 裡） |
+| `ex180_apostol_bv_art.py` | apostolart 第五批：Koch 雪花第 0–5 層的內接折線（長 $3(4/3)^k\to\infty$，`polyline_len`）與定理 6.6 的雙錐（`level_image` 數 7 個斜率 $\pm3$ 雙錐的重數，$V=\frac{16\sqrt2}3-\sqrt3\le6\pi$）；輸出 `ex180_KochPolygons.png`、`ex180_SlopeCones.png` | `python ex180_apostol_bv_art.py`（在 examples\ 裡） |
+| `ex171_film_kit.py` | `film_kit` 的 9 種轉場＋對拍混音：10 張程序畫的卡、120 BPM 拍點喀聲、轉場咻聲、`hard_cut`，720p 60 秒的 mp4＋接觸表（不需要 ManimGL、字型或音效檔） | `python ex171_film_kit.py [--sheet]`（在 examples\ 裡） |
+| `ex172_attractor3d.py` | `attractor3d`：Halvorsen 與 Thomas 的 Lyapunov 譜（assert 和 = 散度）、兩張發光點雲 PNG、Halvorsen 繞 (1,1,1) 轉 120° 的無縫 GIF（assert 首尾相同） | `python ex172_attractor3d.py`（在 examples\ 裡） |
+| `ex181_lever_spring.py` | `lever_spring`：T/T_lin 對振幅（H/x = 1, 2, 5、H → ∞ 的 (2/π)K、1 + θ0²/4；assert θ 積分 = genus-2 的 ℓ 積分、θ_min = 封閉式）＋ (ℓ0, τg) 平面的平衡點個數與分岔集合、3 個尖點；輸出 `ex181_LeverSpring.png`（不需要 ManimGL） | `python ex181_lever_spring.py`（在 examples\ 裡） |
+| `ex182_voice.py` | `voice`：自動配音的小場景（畫圓、點繞一圈、方程式、面積），五句旁白、底部字幕、動畫配合語音長度；輸出 `renders\VoiceDemo.mp4` 與 `VoiceDemo.srt` | `manimgl ex182_voice.py VoiceDemo -w -m` |
+| `ex183_gillis_bias.py` | gillis_walk（Gillis 1956）：格點 −4…4 上的向心偏置規則（原點左右 ½；在 ±2 往外 ½(1 − ε/2)、往內 ½(1 + ε/2)；assert ε = 1/3 的 γ_0…γ_6 精確 DP＝超幾何級數）＋ (d, ε) 相圖（臨界 ε = (d − 2)/(2d)，上方常返、下方暫態） | `python tools/render_check.py examples/ex183_gillis_bias.py GillisBiasDemo --tile 480`（在 combkit\ 裡） |
+| `ex184_riemann_stieltjes.py` | apostol_ma 第 7 章：α 尺（$f=x$、$\alpha=x^2$，中點和 $\frac{21}{32}$、上和 $\frac{25}{32}$、下和 $\frac{17}{32}$ 夾住 $\frac23$）＋階梯積分子 step3 的 α 尺＋「積分存在嗎」記分板（8 對 × 4 欄） | `python tools/render_check.py examples/ex184_riemann_stieltjes.py StieltjesRulerDemo --tile 480`（在 combkit\ 裡） |
+| `ex185_infinite_series.py` | apostol_ma 第 8 章：部分和軌跡（交錯調和夾住 $\log2$）＋單位圓上 $\sum e^{ik}$ 的部分和（落在一個圓上）＋「收斂嗎」記分板（8 × 4）＋二重格子（累次和 $-1$ 與 $1$ 的反例） | `python tools/render_check.py examples/ex185_infinite_series.py SeriesWalkDemo --tile 480`（在 combkit\ 裡） |
+| `ex186_function_sequences.py` | apostol_ma 第 9 章：ε 管子（$x/(1+nx^2)$ 的 sup 距離 $\frac1{2\sqrt n}$）＋Schoenberg 的空間填充曲線＋「交換極限嗎」記分板（7 × 6）＋收斂圓盤上 $\sum\frac{i^n}n$ 的部分和 | `python tools/render_check.py examples/ex186_function_sequences.py UniformTubeDemo --tile 480`（在 combkit\ 裡） |
+| `ex187_lebesgue_integral.py` | apostol_ma 第 10 章：階梯梯子（$1/\sqrt x$ 的下方階梯 $\to2$）＋控制帶（$(1-x/n)^n\le e^{-x}$）＋「可積嗎」記分板（8 × 4） | `python tools/render_check.py examples/ex187_lebesgue_integral.py StepLadderDemo --tile 480`（在 combkit\ 裡） |
+| `ex188_fourier_series.py` | apostol_ma 第 11 章：方波的部分和（Gibbs 尖角）對 Fejér 平均（沒有尖角）＋頻譜條＋Dirichlet 核對 Fejér 核＋「收斂嗎」記分板（5 × 4） | `python tools/render_check.py examples/ex188_fourier_series.py FourierSynthDemo --tile 480`（在 combkit\ 裡） |
+| `ex189_multivariable_calculus.py` | apostol_ma 第 12 章：$\frac{xy^2}{x^2+y^4}$ 的色塊圖（直線上都往 0、拋物線上恆 $\frac12$）＋$z^2$ 的網格變形對 Jacobian＋「可微嗎」記分板（5 × 6） | `python tools/render_check.py examples/ex189_multivariable_calculus.py MultivarDemo --tile 480`（在 combkit\ 裡） |
+| `ex190_retro_slide.py` | 古早教學錄影帶風格：`RetroCountdown`（紅色透視格線、格線紅日、倒數數字飛來）、`CongruentSlide`（打字機問句＋四個三角形）、`CircumcircleSlide`（中垂線與外接圓），`CongruentSlide_<調色盤>` 是同一張幻燈片換 8 種調色盤 | `manimgl ex190_retro_slide.py CongruentSlide -w -m`（在 examples\ 裡）；後製 `python -m combkit.draw.retro_slide post renders\CongruentSlide.mp4` |
+| `ex191_implicit_extremum.py` | apostol_ma 第 13 章：$z^2$ 的球與像含小球（Thm 13.2）＋$e^z$ 把長條捲成圓環＋$x^3-3x+y^3-3y$ 的駐點分類表＋橢圓上 $x^2+y^2$ 的 Lagrange 相切 | `python tools/render_check.py examples/ex191_implicit_extremum.py ImplicitDemo --tile 480`（在 combkit\ 裡） |
+| `ex192_wedge_sum.py` | wedge_sum（楔和）：8 字上的迴圈 aba⁻¹b⁻¹ 提升到 F₂ 的 Cayley 樹，終點不是起點 → ab ≠ ba（assert 半徑 n 的球 1, 5, 17, 53、Sanov 交換子 [[21, −8], [8, −3]]） | `python tools/render_check.py examples/ex192_wedge_sum.py WedgeSumExample --tile 480`（在 combkit\ 裡） |
+| `ex193_sprite_stack.py` | sprite stacking：燈塔的四視圖，雕成切片後在 ManimGL 裡轉（`StackSprite` 的 `.animate.set_angle(360)` 與 `spin`），旁邊一隻荷蘭兔反方向轉（assert 切片數、塔身是圓的、沒有 1 px 細柱） | `python tools/render_check.py examples/ex193_sprite_stack.py SpriteStackExample --tile 480`（在 combkit\ 裡） |
+| `ex194_mobius_angel.py` | 莫比烏斯天使：公式做的莫比烏斯帶體素化成像素圖，用 `StackSprite` 轉；左邊扭轉集中在右上、右邊扭轉平均，上方是四個正投影（assert 一圈轉半圈、只有一條邊、正視圖中央是洞） | `python tools/render_check.py examples/ex194_mobius_angel.py MobiusAngelExample --tile 480`（在 combkit\ 裡） |
+| `ex195_motion_fx.py` | Motion Prompt 效果搬進 ManimGL：標題解碼（#129）→ 公式板落下＋畫面震動（#024）→ ⟨\|X₁₀₀\|⟩ 衝到 7.96 定住（#007）→ 心跳（#125） | `python tools/render_check.py examples/ex195_motion_fx.py MotionFxExample --tile 480`（在 combkit\ 裡） |
+| `ex196_motion_fx2.py` | Motion Prompt 第二批：標題故障（#023）→ 鐘形畫出（#004）並顫動（#136）→ 長條依序長出（#002）→ 擦線 → 百葉窗關上（#138） | `python tools/render_check.py examples/ex196_motion_fx2.py MotionFx2Example --tile 480`（在 combkit\ 裡） |
+| `ex164_font_art.py` | 新字型測試：源樣明體七種字重的「龍」輪廓疊在一起、Fira Math 的卡塔蘭生成函數、π 的前 30 位、七種字重的「永」；先 assert usWeightClass、π、卡塔蘭數（沒裝字型時只跑 assert） | `python ex164_font_art.py` |
+| `ex117_mod_art.py` | modart：j 不變量在 Poincaré 圓盤上的相位圖，與 E₄ 在上半平面的相位圖（`evaluate`、`disk_build`、`half_build`） | `python ex117_mod_art.py` |
+| `ex118_ell_art.py` | ellipart：y² = x³ + x + 1 在 𝔽₁₀₀₉ 上的點（顏色 = kG 的 k），與 p = 83 的超奇異 2-同源圖（`cyclic_walk`、`supersingular_graph`、`EllPlate.dots`、`spring_layout`） | `python ex118_ell_art.py` |
+| `ex119_prime_art.py` | primeart：Gauss 質數的方陣與 Sacks 螺旋（`gaussian_primes`、`PrimePlate.cells`、`dots`） | `python ex119_prime_art.py` |
+| `ex120_root_art.py` | rootart：E₈ 的 240 個根在 Coxeter 平面上的投影，與 Ã₂ 的 alcove（`coxeter_plane`、`alcove_length`、`EllPlate.segs`） | `python ex120_root_art.py` |
+| `ex106_hedge_art.py` | hedgeart：n = 2 的刺蝟在 z = 0 平面上的刺，與 n = 1 的刺蝟接上 Hopf 映射後赤道 16 點的原像織成的環面（`spines`、`arrow`、`fiber_curves`、`tube_splat`） | `python ex106_hedge_art.py` |
+| `ex105_shuffle_art.py` | shuffleart：52 張牌天真洗牌的位置表（log2 分階的拼布）與連續 8 次完美 out-shuffle 的編織線（`naive_matrix`、`log_bands`、`cell_rgb`、`faro_out`、`weave`、`smooth_step`） | `python ex105_shuffle_art.py` |
+| `ex104_neuro_art.py` | neuroart：Hodgkin–Huxley 在 40 個常數電流下的放電條碼，與 Hopfield 網路從雜訊回想出數字 2 的 8 個瞬間（`hh_runs`、`recall_frames`、`pixel_digit`） | `python ex104_neuro_art.py` |
+| `ex103_lobe_art.py` | lobeart：順銑 a/D = 0.05 的穩定葉地圖（穩定區依 |μ| 分階、Hopf 與 flip 各一色、|μ| = 1 的邊界）與車削的 12 個解析穩定瓣（`lobe_map`、`smooth_up`、`nearest_up`、`turning_lobes`） | `python ex103_lobe_art.py` |
+| `ex102_cycle_art.py` | cycleart：五個一層套一層的 Liénard 極限環（環與環之間用 `ring_index` 分色，穩定實線、不穩定虛線）與 μ = 1…100 的 25 條鬆弛振盪（`nest`、`Frame`、`region_rgb`、`dashed`、`relax`） | `python ex102_cycle_art.py` |
+| `ex101_geo_art.py` | geoart：單位球從一點射出的大圓（球面依到 p 的距離分 12 圈、被擋住的線段不畫）與雙曲上半平面從 i 射出的測地線和測地圓（`sphere_fan`、`Raster`、`sphere_hits`、`runs`、`hp_ray`、`dg_core.hp_circle`） | `python ex101_geo_art.py` |
+| `ex100_rt_vicsek.py` | walk017：跑-轉＋Vicsek 混合模型（`rt_vicsek.RTVicsek`，旋鈕 $w$：對齊權重，翻滾機率 $(1-w)p_0$）的動畫：菌身依方向著色、翻滾時鞭毛散開，旁邊是 $\varphi(t)$ 與方向玫瑰圖；`stats` 子命令畫 $\varphi$／漲落／均方位移／群集分布對 $w$ 的統計圖；需要 ffmpeg | `python ex100_rt_vicsek.py anim 0.8`、`python ex100_rt_vicsek.py stats` |
+| `ex121_rt_trap.py` | walk017 延伸篇三（Angelani, arXiv:2303.03078：陷阱環境中的跑-轉運動）：安全區 $|x|<a$ 外有陷阱，20 顆紅藍粒子跑到卡住（`rt_trap_draw.trap_line`、`swarm_group`／`swarm_update`）；平均捕獲時間 (53) $1+0.25+1=2.25$（Sage 精確 9/4，模擬 2.242）、卡住位置 (50) 的直方圖對理論 | `manimgl ex121_rt_trap.py RtTrapExample` |
+| `ex122_gasket_art.py` | gasketart：(−1, 2, 2, 3) 的整數墊片與 Ford 圓（`gasket`、`root_config`、`ford`、`GasketPlate.circles`） | `python ex122_gasket_art.py` |
+| `ex123_group_art.py` | groupart：S₄ 依 V₄ 的陪集排列的乘法表，與 Q₈、D₄ 的循環圖（`catalog`、`coset_order`、`maximal_cyclic`、`cycle_layout`） | `python ex123_group_art.py` |
+| `ex124_design_art.py` | designart：PG(2, 7) 的循環關聯矩陣，與 GF(5) 的 4 個互相正交拉丁方（`singer`、`mols`、`orthogonal`） | `python ex124_design_art.py` |
+| `ex125_ising_art.py` | isingart：256 × 256 的自旋在 T_c（Swendsen–Wang），與 L = 2…8 環面的精確比熱（`sw_run`、`dos`、`exact_c`、`onsager_c`） | `python ex125_ising_art.py` |
+| `ex126_quasi_art.py` | quasiart：五重網格的 Penrose 菱形鋪磚，與五道平面波的干涉（`penrose`、`tile_kind`、`waves`） | `python ex126_quasi_art.py` |
+| `ex127_poly_art.py` | polyart：120 胞體投影到 H₄ 的 Coxeter 平面，與 Wythoff 萬花筒的 [5,3] 一組（`petrie`、`wythoff`、`solid`） | `python ex127_poly_art.py` |
+| `ex128_graph_art.py` | graphart：Hoffman–Singleton 圖的 5 重對稱畫法，與 Petersen 圖的 4 邊著色（`hoffman_singleton`、`layout_hs`、`edge_coloring`） | `python ex128_graph_art.py` |
+| `ex129_class_art.py` | classart：判別式 −23 的 Heegner 點軌道（依類上色），與 −3299 的類群 C₃ × C₉（`heegner_orbit`、`disk_lines`、`cayley_layout`） | `python ex129_class_art.py` |
+| `ex146_kin_resp.py` | tong_kinetic 第 4 章：阻尼振子的極點都在下半平面（因果）、上半平面的圍道；Re χ、Im χ 雙面板（Tong 圖 11、12），白點是只用 Im χ 的 Kramers–Kronig 主值積分算出的 Re χ | `manimgl ex146_kin_resp.py KinRespExample` |
+| `ex139_kin_stoch.py` | tong_kinetic 第 3 章前半：布朗軌跡束沿 ±sqrt(2Dt) 散開；OU 均方位移在雙對數圖上斜率 2 → 1，分界 τ_v = m/γ（水中 1 μm 小球 58 ns） | `manimgl ex139_kin_stoch.py KinStochExample` |
+| `ex133_kin_hydro.py` | tong_kinetic 第 2 章後半：密度條紋以聲速 322.6 m/s 往右跑（比平均速率 398.7 慢）；Navier–Stokes 的聲波邊跑邊衰減，1 MHz γ = 6188.5 s⁻¹，衰減長度 ∝ f⁻² | `manimgl ex133_kin_hydro.py KinHydroExample` |
+| `ex132_kin_boltz.py` | tong_kinetic 第 2 章前半：Broadwell 四方向箭頭的弛豫，H = −0.6502 → −1.3745；Kac 環 40 顆球 40 步回到全白（N = 500 時 Δ(10) = 0.136 對分子混沌 0.1074） | `manimgl ex132_kin_boltz.py KinBoltzExample` |
+| `ex131_kin_hard_disks.py` | tong_kinetic 第 1 章（Tong《Kinetic Theory》）：50 顆二維硬球的動畫、染色球的軌跡；平均自由路徑 0.3333 → 0.2357（$\sqrt2$）→ 0.2228（Enskog）對模擬 0.2236（`kin_draw.Box`、`disks_updater`、`wrapped_path`） | `manimgl ex131_kin_hard_disks.py KinHardDisksExample` |
+| `ex132_lattice_art.py` | latticeart：三維格的 Voronoi 胞（`voronoi_3d`、`poly_art` 的 `solids`），與六角格的殼層（`short_vectors`、`cartan`） | `python ex132_lattice_art.py` |
+| `ex133_klein_art.py` | kleinart：Schottky 群的珍珠（`schottky`、`tiles`），與祖母配方 t_a = t_b = 2 的 Apollonius 墊片（`grandma`、`limit_curve`） | `python ex133_klein_art.py` |
+| `ex134_billi_art.py` | billiart：轉數 2/7 的 Poncelet 星形（`poncelet_lambda`、`poncelet_polygon`）與體育場撞球（`stadium_orbit`） | `python ex134_billi_art.py` |
+| `ex135_automa_art.py` | automaart：Rule 30 從一格出發（`eca_seed`）與 Gosper 滑翔機槍 180 代（`life_history`、`PATTERNS`） | `python ex135_automa_art.py` |
+| `ex136_amoe_art.py` | amoeart：1 + z³ + w³ − 6zw 的變形蟲（`amoeba_counts`）與一條熱帶三次曲線（`tropical_curve`、`trop_items`） | `python ex136_amoe_art.py` |
+| `ex137_orbit_art.py` | orbitart：8 字形編舞（`fig8_state`、`nbody`、`fade_items`）與半長軸相同的 Kepler 橢圓（`kepler`） | `python ex137_orbit_art.py` |
+| `ex141_rain_pal.py` | 雨世界 10 個調色盤：色票表 `ex141_swatches.png`（`swatch_sheet`），每個調色盤一張程序產生的區域地圖（`region_map`）與接觸表 `ex141_sheet.png` | `python ex141_rain_pal.py` |
+| `ex142_rain_pal2.py` | 雨世界第二批 10 個調色盤：色票表 `ex142_swatches.png`、20 個的總色票表 `ex142_all_swatches.png`，每個調色盤一張程序產生的區域地圖與接觸表 `ex142_sheet.png`（借 ex141 的 `RegionMap`） | `python ex142_rain_pal2.py` |
+| `ex143_hachimen.py` | 吉祥物八面君的四種表情（開心、驚訝、想睡、苦惱），四個雨世界調色盤各一隻（`Hachimen`） | `python ex143_hachimen.py` |
+| `ex130_little_art.py` | littleart：z = 0.6 + 0.35i 的龍（Littlewood 根的局部樣子），與 e^z 部分和的零點和 Szegő 曲線（`dragon`、`hist_add`、`szego_roots`、`szego_curve`） | `python ex130_little_art.py` |
+| `ex99_rt_ecoli_gif.py` | walk017：大腸桿菌跑-轉的二維 GIF（講義 RunTumble1D 的規則搬到平面：隨機方向跑 1，濃度 $c=x$ 上升就多跑 $lpha\cos	heta$，再翻滾 0.2）：膠囊形菌身＋三根鞭毛（游泳時併成一束擺動、翻滾時散開）、軌跡尾巴、$lpha=0$ 對 $lpha=2$、2000 隻的位置分布；漂移 $v=rac{lpha/4}{1+lpha/\pi+0.2}$（$lpha=2$：0.2722，`check()` 蒙地卡羅核對）；純 numpy＋matplotlib | `python ex99_rt_ecoli_gif.py` |
+| `ex98_rt_chemotaxis_gif.py` | walk017：一維跑-轉趨化模型（照 UFL PHZ4710 講義 RunTumble1D：每步擲硬幣定方向，濃度 $c(x)=x$ 上升時多跑 $lpha\Delta c$）的 GIF：$lpha=0$ 對 $lpha=1$ 的粒子、位置分布、$\langle x
+angle$ 對 $t$、漂移 $v=lpha/(2+lpha)$（更新-報酬推導，$lpha=1$：$v=1/3$、變異數成長率 $32/27$；`check()` 用講義原始迴圈蒙地卡羅核對）；純 numpy＋matplotlib | `python ex98_rt_chemotaxis_gif.py` |
+| `ex97_perm_art.py` | permart：截角八面體的正面（面依子集 S ↔ 補集的方向上色、依朝向變淡）與 100 條線的隨機排序網路（均勻的階梯形楊表經 Edelman–Greene）（`solid`、`solid_faces`、`sorting_network`、`wiring`） | `python ex97_perm_art.py` |
+| `ex96_rnt_bowl.py` | walk017 延伸篇（跑-轉粒子，arXiv:2012.02900）：碗裡的紅藍粒子（`rnt_draw.bowl`、`particle_on_bowl`）、$D=0$ 的穩態 (G.4) 三種形狀（$\alpha=2$、$w=k=0.5,1,2$：$P(0)=0.7500,0.5000,0.3183$）、熵產生 $\frac{\alpha w^2}{D(k+\alpha)}=3.3333<\frac{w^2}D=5$ | `manimgl ex96_rnt_bowl.py RntBowlExample` |
+| `ex95_chaos_art.py` | chaosart：logistic 分岔圖的密度（直方圖等化後分 8 階）與 Douady 兔子（內部依週期 3 的相位上色）（`bif_density`、`bulb_centre`、`julia_phase`、`density_png`） | `python ex95_chaos_art.py` |
+| `ex94_lynch_oscill.py` | Lynch 第 21 章：FitzHugh–Nagumo 振子做的半加器（`OscCircuit`、`SpikeStrips`；$T\in(\frac9{20},\frac45)$、Program 21b 照印時 O1 永遠不振、改括號後 O1 = 0110、O2 = 0001）、乘法器的 16 列真值表、Josephson 結 κ = 1.4 的極限環（圖 21.9） |
+| `ex90_ring_barcode.py` | jamcode：22 輛車 540 秒的時空條碼（6 階色帶、塞車帶 −18.5 km/h 往後退），與 88 輛車隨機起點跟著波走時站成的 12 條黑槓（`ring_barcode.speed_field`、`ring_art.field_png`） | `python ex90_ring_barcode.py` |
+| `ex89_lynch_fractals.py` | Lynch 第 17 章：Koch 方形一階一階填進菱形（面積 $2-(5/9)^k$，`fill_poly`）、倒 Koch 方形（$(5/9)^k\to0$）、多重碎形 Cantor 集與習題 17.8 的 $f(\alpha)$（端點 0.6309 不是 0；`track_dot`） | `manimgl ex89_lynch_fractals.py LynchFractalsExample` |
+| `ex79_poster.py` | 現代主義海報：直式畫面、純色、大字母可超出畫面（`PosterPlate`、`font_glyph`） | `python ex79_poster.py` |
+| `ex82_topo_gif.py` | topofont 收縮動畫：粗字母沿纖維收縮回骨架再長回來，存成循環 GIF（`RetractFrames`、`save_gif`） | `python ex82_topo_gif.py` |
+| `ex85_perm_family.py` | sjt_perm 第二輯：六邊形鋪滿平面、Heap 與 SJT 的輪狀圖、十二面體的 Hamilton 圈、naive 洗牌的 4／5 次（`perm_hedron`、`heap_perm`、`hamilton`、`fy_shuffle`、`perm2_draw`） | `manimgl ex85_perm_family.py PermFamilyExample -w -l` |
+| `ex84_smash_square.py` | 粉碎積：有限集合的點陣壓掉 X∨Y 剩 7 個點；正方形的基點在角落、邊上、中心時壓成 1、2、4 片花瓣（`smash`、`PointGrid`、`collapse_square`） | `manimgl ex84_smash_square.py SmashSquareExample -w -l` |
+| `ex85_hopf_sweedler.py` | Hopf 代數：Sweedler 四維 Hopf 代數的乘法表、Δx = c⊗x + x⊗1、對極公理的弦圖，與對極的四步循環 x → −cx → −x → cx（`hopf`、`mult_table`、`diagram_antipode`） | `manimgl ex85_hopf_sweedler.py HopfSweedlerExample -w -l` |
+| `ex83_plain_changes.py` | Steinhaus–Johnson–Trotter：四個鐘每次只換相鄰兩個敲遍 24 種順序，再在六邊形上走 Hamilton 圈（`sjt`、`PermRow`、`swap_anim`、`hedron_path`） | `manimgl ex83_plain_changes.py PlainChangesExample -w -l` |
+| `ex77_topo_font.py` | topofont：粗字母沿纖維收縮回細骨架，先檢查同倫型與纖維不交叉（`FontPlate`、`fibre_bundle`） | `python ex77_topo_font.py` |
+| `ex78_gif_site.py` | 循環 GIF 學習頁：`GifScene` 兩幕（Möbius 帶縮成圓、玫瑰線）→ GIF → 離線 `index.html` | `python ex78_gif_site.py`（輸出 `runs/ex78_site/`） |
 | `ex75_only_circle.py` | ringnum onlycircle：純同心圓，圓的數目是位數、圓框粗細是數字（`CirclePlate`） | `python ex75_only_circle.py` |
 | `ex63_tu_bump_form.py` | 圓的 Mayer–Vietoris（Tu 2e §26.2）：`tu_ch7.dstar_form` 畫連接同態給的鼓包 1-形式，積分 $a-b$；用 `draw.tdraw.CircleCover`、`circle_graph` 畫 |
 | `ex61_tu_mobius_stokes.py` | Möbius 帶不可定向（Tu 2e §23）：`tu_ch6.mobius_edge_winding` 算邊界沿 $\tau_0$ 的積分 $4\pi\ne0$，與 Stokes 矛盾；用 `draw.tdraw.mobius_wire` 畫 |
@@ -806,11 +1864,16 @@ m jam}/\Delta t$ 給出同一個值；`draw.ring_draw` 的 RingRoad、CarSet、S
 | `python tests/run_selftests.py` | 純 Python 部分的自我測試；加 `--draw` 再檢查 `combkit.draw` 每個模組都能載入 |
 | `python tools/render_check.py <場景檔> <類別>` | 低畫質試渲染＋總覽圖（`runs/<類別>/sheet.png`）；`--frames 3,8` 另抽原尺寸畫面、`--hd` 輸出 1080p。每次在獨立資料夾、用獨立的公式快取與嚴格 LaTeX 模式，可以同時跑好幾個 |
 | `python tools/make_api.py` | 重新產生 `API.md` |
+| `python -X utf8 tools/make_palettes.py` | 重新產生 `PALETTES.md`、`PALETTES.png`、`data/palettes.json`（全部調色盤；加了新調色盤之後執行） |
 | `python tools/sync_from_walk017.py` | walk017 的 `codes/utils/walk1d.py`、`walk_draw.py`、`walk_gf.py`、`lattice_draw.py` 改過之後執行：複製成 `combkit/walk1d.py`、`combkit/walk_gf.py`、`combkit/draw/walk_draw.py`、`combkit/draw/lattice_draw.py`（加一行來源註記），再更新 `API.md` |
 | `python tools/sync_from_harter_sym.py` | harter_sym 的 `codes/utils/sym_mat.py`、`sym_abel.py`、`sym_nonabel.py`、`sym_oct.py`、`sym_rot.py`、`sym_prod.py`、`sym_coup.py`、`sym_dyn.py`、`sym_draw.py` 改過之後執行：複製成 `combkit/sym_mat.py`、`combkit/sym_abel.py`、`combkit/sym_nonabel.py`、`combkit/sym_oct.py`、`combkit/sym_rot.py`、`combkit/sym_prod.py`、`combkit/sym_coup.py`、`combkit/sym_dyn.py`、`combkit/draw/sym_draw.py`（加來源註記），再重做 `API.md` |
+| `python tools/sync_from_smash_prod.py` | smash_prod 的 `codes/utils/smash.py`、`smash_draw.py` 改過之後執行：複製成 `combkit/smash.py`、`combkit/draw/smash_draw.py`（開頭的 import 改成 combkit 的寫法），再更新 `API.md` |
+| `python tools/sync_from_wedge_sum.py` | wedge_sum 的 `codes/utils/wedge.py`、`wedge_draw.py` 改過之後執行：複製成 `combkit/wedge_sum.py`、`combkit/draw/wedge_sum_draw.py`，Sage json 複製到 `combkit/data/wedge_sum_sage.json` |
+| `python tools/sync_from_sjt_perm.py` | sjt_perm 的 `codes/utils/` 改過之後執行：`sjt`、`perm_hedron`、`heap_perm`、`fy_shuffle`、`hamilton` 複製成 `combkit/*.py`，`sjt_draw`、`perm2_draw` 複製成 `combkit/draw/*.py`（import 改成 combkit 的寫法），`codes/sage_check/*_sage.json` 複製到 `combkit/data/`，再更新 `API.md` |
+| `python tools/sync_from_hopf_alg.py` | hopf_alg 的 `codes/utils/hopf.py`、`hopf_draw.py` 改過之後執行：複製成 `combkit/hopf.py`、`combkit/draw/hopf_draw.py`（畫圖模組的 import 改成 combkit 的寫法），再更新 `API.md` |
 | `python tools/sync_from_catalan930.py` | catalan930 的 `codes/utils` 改過之後執行：只覆寫來自 catalan930 的那幾個檔案（它們請改 catalan930 那份再同步，不要在這裡直接改），其他計畫加進來的模組與 `__init__.py` 不會被動到；最後更新 `API.md` |
-| `python tools/make_zip.py` | 先跑自我測試，通過後打包成 `C:\mypython\manim\projects\combkit_v<版本>.zip`；同版本的 zip 已存在時不覆寫（要覆寫加 `--force`），所以舊版 zip 都會留著 |
-| `python tools/make_bundle.py` | 連同 ManimGL 一起打包（給新機器用）：`..\combkit_v<版本>_with_manimgl.zip`，內含 `manimgl\`（`C:\mypython\manim` 裡 git 追蹤的原始碼，commit fafa083）、`combkit\`、`docs\`（環境與交接、使用說明、新計畫起步指南）、`先讀我_README.md`、`install.bat`（裝固定版本的套件、`pip install --no-deps -e` 兩個套件、跑自我測試）、`requirements_pinned.txt`；先跑自我測試並確認 ManimGL 工作樹沒有修改，同名 zip 不覆寫 |
+| `python tools/make_zip.py` | 先跑自我測試，通過後打包成 `..\combkit_v<版本>.zip`；同版本的 zip 已存在時不覆寫（要覆寫加 `--force`），所以舊版 zip 都會留著 |
+| `python tools/make_bundle.py` | 連同 ManimGL 一起打包（給新機器用）：`..\combkit_v<版本>_with_manimgl.zip`，內含 `manimgl\`（`manim` 裡 git 追蹤的原始碼，commit fafa083）、`combkit\`、`docs\`（環境與交接、使用說明、新計畫起步指南）、`先讀我_README.md`、`install.bat`（裝固定版本的套件、`pip install --no-deps -e` 兩個套件、跑自我測試）、`requirements_pinned.txt`；先跑自我測試並確認 ManimGL 工作樹沒有修改，同名 zip 不覆寫 |
 
 `runs/` 是試渲染的工作資料夾，可以隨時刪掉。
 
@@ -818,7 +1881,7 @@ m jam}/\Delta t$ 給出同一個值；`draw.ring_draw` 的 RingRoad、CarSet、S
 
 ## 7. 在 catalan930 裡，所有程式怎麼分工
 
-catalan930（`C:\mypython\manim\projects\catalan930`）用的是同一批程式（放在 `codes/utils/`，import 名稱是 `utils.X`；
+catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `codes/utils/`，import 名稱是 `utils.X`；
 本工具包是它的複本，import 名稱改成 `combkit.X`）。
 
 | catalan930 的程式 | 做什麼 | 用到的模組 |
@@ -864,6 +1927,159 @@ catalan930（`C:\mypython\manim\projects\catalan930`）用的是同一批程式�
 ## 9. 版本、來源與授權
 
 - 版本號只寫在 `combkit/__init__.py` 的 `__version__`（`pyproject.toml` 會讀它）。
+- 1.222.0（2026-11-24）：`draw/motion_fx.py` 加 Motion Prompt 第二批 #023 Glitch／glitch_frames／rgba_gif、#004 LineDraw、#002 Stagger、#138 Blinds、#136 boil（walk017 LecNew lec03 恐怖動畫用）；CountUp 改左邊對齊；`examples/ex196_motion_fx2.py`。
+- 1.221.0（2026-11-24）：新增 `draw/motion_fx.py`（Motion Prompt 的 #129 Scramble、#007 CountUp、#024 ImpactDrop、#125 Pulse，MIT，照原規格搬數字）；`tests/run_selftests.py` 跑 `combkit.draw.motion_fx` 的檢查；`examples/ex195_motion_fx.py`。
+- 1.220.0（2026-11-24）：新增 `mobius_angel`（公式做的莫比烏斯帶 → 體素 → 像素圖；`voxelize`、`ortho_views`、`view_sheet`）；`tests/run_selftests.py` 的 EXPECT 加 `mobius_angel`；`examples/ex194_mobius_angel.py`。
+- 1.219.0（2026-11-24）：sprite stacking：新增 `sprite_stack`（取自 danielwh2/sprite-stacking，MIT；附 `sprite_stack_LICENSE.txt`、`sprite_stack_viewer.html`）、`draw/sprite_stack_draw.py`（`StackSprite`，用 ManimGL 內建的 `Sprite`）；`tests/run_selftests.py` 的 EXPECT 加 `sprite_stack`，並跑 `combkit.draw.sprite_stack_draw` 的檢查；`examples/ex193_sprite_stack.py`；`save_turntable_gif` 可傳 `shadow`、`outline` 等給 `turntable_frames`（深色底用 `shadow=False`）。
+- 1.218.0（2026-11-24）：`draw/retro_slide.py`：`RetroCaptions.say` 照 `say_pad` 加停留時間（tu_dg 的 DGScene 慣例），換成錄影帶版後影片長度和原版一致。實例：tu_dg 全部 119 幕與各章連續播放（`tu_dg/codes/retro_all.py`）。
+- 1.217.0（2026-11-23）：wedge_sum（楔和）：新增 `wedge_sum`（含 `data/wedge_sum_sage.json`，SageMath 對照）、`draw/wedge_sum_draw.py`；新增 `tools/sync_from_wedge_sum.py`；`tests/run_selftests.py` 的 EXPECT 加 `wedge_sum`；`examples/ex192_wedge_sum.py`。
+- 1.216.0（2026-11-23）：`draw/retro_slide.py` 霓虹發光：`bloom_filter`（三圈光暈、色版門檻、增益有上限）、`bg_threshold`（從影片底色估門檻）、`vhs_post(glow=)`／CLI 第 3 個數字、發光模式不抬黑位（`vhs_filter(lift=)`）；`bokeh` 散景背景（`RetroSlide.BOKEH`）；`check()` 加測 bloom 濾鏡。實例 `tu_dg/codes/retro_demo.py`。
+- 1.215.0（2026-11-23）：`draw/retro_slide.py`：`font_has`、`glyph_fallback`、`install_glyph_fallback`（標楷體、芫荽沒有的符號 ≤ ⇒ ℝ ∈ ① 等自動改用 Cambria；`RetroCaptions` 會自動裝）；場景自己寫的「淡出全部」不會再淡掉底色與掃描線（`play` 濾掉、結束後補回），換場時也不再拿下疊加層；斷行：中文句子裡的空白不算斷點、數學式前後和字中間一樣罰；`check()` 加測缺字。
+- 1.214.0（2026-11-23）：`draw/retro_slide.py`：`RetroCaptions`（大字幕混入，預設標楷體 42 號、自動斷行：優先斷在標點後、下一行不以標點開頭、避免孤字；鏡頭拉遠空出底部）、`caption_lines`、`MUTE`（保留色相只降飽和）、`vhs_post` 預設 crf 26（16 分鐘從 650 MB 降到約 8 MB）；調色盤角色改存 `self.retro_st`（場景自己的 `self.st` 不再衝突）；`check()` 加測斷行與 MUTE。實例 `armstrong_bt/codes/demo_retro.py`。
+- 1.213.0（2026-11-23）：apostol_ma 第 13 章（隱函數與極值）：新增 `implicit_extremum`（含 `data/implicit_extremum_sage.json`，SageMath 對照）、`draw/implicit_extremum_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `implicit_extremum`；`examples/ex191_implicit_extremum.py`。
+- 1.212.0（2026-11-23）：`draw/retro_slide.py` 可以把現成的場景改成字幕機風格：`RetroSlide.RECOLOR`（白灰與指定顏色換色，在 add 和 play 開始前換，所以 FadeIn 不會蓋回原色）、`HUE`／`hue_nearest`（其他飽和色換成色相最近的主色）、`track`、`patch_text`（中文加寬字距）、ChuScene 的 `clear_stage`／`fade_all` 不淡掉掃描線；`patch_colors`（模組命名空間裡的顏色常數一起換，always_redraw 也生效）、`track(max_grow=)`、換色結果快取；`retro_style` 多回傳 `accents`；`check()` 加測換色與字距。實例在 smash_prod：`scenes/k01_toy_retro.py`、`full_demo_retro.py`。
+- 1.211.0（2026-11-23）：`draw/swatch_pal.py` 第六批：從 3 張古早教學錄影帶截圖取樣，加 `RETRO_GRID`、`CONGRUENT_SLIDE`、`CIRCUMCIRCLE`，共 30 個；新增 `draw/retro_slide.py`（字幕機幻燈片風格，任何調色盤都能套，含 ffmpeg 錄影帶後製）；`tests/run_selftests.py` 加跑 `retro_slide`，`swatch_pal` 字串改成 30；`examples/ex190_retro_slide.py`。
+- 1.210.0（2026-11-23）：apostol_ma 第 12 章（多變數微分）：新增 `multivariable_calculus`（含 `data/multivariable_calculus_sage.json`，SageMath 對照）、`draw/multivariable_calculus_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `multivariable_calculus`；`examples/ex189_multivariable_calculus.py`。
+- 1.209.0（2026-11-23）：`draw/swatch_pal.py` 第五批：從使用者給的 5 張圖取樣，加 `DONT_PANIC`、`CITY_MEADOW`、`STAR_BUNNY`、`GLOW_FLOCK`、`DUSK_HIGHWAY`，共 27 個（不足 5 色的補到 5 色）；自我測試字串改成 27；`examples/ex150_batch5_swatches.png`；`PALETTES.md` 等重出。
+- 1.208.0（2026-11-22）：apostol_ma 第 11 章（Fourier 級數與 Fourier 積分）：新增 `fourier_series`（含 `data/fourier_series_sage.json`，SageMath 對照）、`draw/fourier_series_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `fourier_series`；`examples/ex188_fourier_series.py`。
+- 1.111.0（2026-11-08）：sandart（沙堆的恆等元的 12 張平面作品）：新增 `sand_forms`（含 `data/sand_forms_sage.json`，SageMath 對照）與 `draw/sand_art.py`；`examples/ex107_sand_art.py`。
+- 1.112.0（2026-11-08）：braidart（辮與結的 12 張平面作品）：新增 `braid_forms`（含 `data/knot_table.json`（KnotInfo 的結表）與 `data/braid_forms_sage.json`（SageMath 對照））與 `draw/braid_art.py`；`examples/ex108_braid_art.py`。
+- 1.113.0（2026-11-08）：wignerart（角動量的織錦的 12 張平面作品）：新增 `wigner_forms`（含 `data/wigner_forms_sage.json`，SageMath 對照）與 `draw/wigner_art.py`；`examples/ex109_wigner_art.py`。
+- 1.114.0（2026-11-08）：spinart（自旋玻璃的超度量樹的 12 張平面作品）：新增 `spin_forms`（含 `data/spin_forms_sage.json`，SageMath 對照）與 `draw/spin_art.py`；`examples/ex110_spin_art.py`。（1.113.0 的 zip 打包時 `spin_forms` 的草稿已在資料夾裡，所以也被包進去，但沒有登記；以本版為準。）
+- 1.115.0（2026-11-08）：coverart（覆疊空間的花窗的 12 張平面作品）：新增 `cover_forms`（含 `data/cover_forms_sage.json`，SageMath／GAP 對照）與 `draw/cover_art.py`；`examples/ex111_cover_art.py`。
+- 1.116.0（2026-11-08）：treeart（Butcher 樹林的 12 張平面作品）：新增 `tree_forms`（含 `data/tree_forms_sage.json`，SageMath 對照）與 `draw/tree_art.py`；`examples/ex112_tree_art.py`。
+- 1.117.0（2026-11-08）：chladniart（對稱的節線的 12 張平面作品）：新增 `chladni_forms`（含 `data/chladni_forms_sage.json`，SageMath 對照）與 `draw/chladni_art.py`；`examples/ex113_chladni_art.py`。
+- 1.118.0（2026-11-08）：persart（持續同調的條碼的 12 張平面作品）：新增 `pers_forms`（含 `data/pers_forms_sage.json`，SageMath 對照）與 `draw/pers_art.py`；`examples/ex114_pers_art.py`。
+- 1.119.0（2026-11-08）：tilingart（北極圈的 12 張平面作品）：新增 `tiling_forms`（含 `data/tiling_forms_sage.json`，SageMath 對照）與 `draw/tiling_art.py`；`examples/ex115_tiling_art.py`。
+- 1.120.0（2026-11-08）：armstrong_bt（Armstrong《Basic Topology》書前＋第 1 章）：新增 `basic_topo`（含 `data/basic_topo_sage.json`，SageMath 對照）、`tools/sync_from_armstrong_bt.py`；`examples/ex116_basic_topo.py`。
+- 1.121.0（2026-11-08）：modart（模形式的色相圖的 12 張平面作品）：新增 `mod_forms`（含 `data/mod_forms_sage.json`，SageMath 對照）與 `draw/mod_art.py`；`examples/ex117_mod_art.py`。
+- 1.122.0（2026-11-08）：ellipart（有限域上的橢圓曲線的 12 張平面作品）：新增 `ell_forms`（含 `data/ell_forms_sage.json`，SageMath 對照）與 `draw/ell_art.py`；`examples/ex118_ell_art.py`。
+- 1.123.0（2026-11-08）：primeart（素數的星空的 12 張平面作品）：新增 `prime_forms`（含 `data/prime_forms_sage.json`，SageMath 對照；`data/prime_zeta_zeros.json`）與 `draw/prime_art.py`；`examples/ex119_prime_art.py`。
+- 1.124.0（2026-11-09）：rootart（根系與 Weyl 群的 12 張平面作品）：新增 `root_forms`（含 `data/root_forms_sage.json`，SageMath 對照）與 `draw/root_art.py`；`examples/ex120_root_art.py`。
+- 1.125.0（2026-11-08）：armstrong_bt 第 2 章 Continuity：新增 `basic_cont`（含 `data/basic_cont_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex120_basic_cont.py`。
+- 1.126.0（2026-11-09）：walk017 延伸篇三「陷阱環境中的跑-轉運動」（Angelani, arXiv:2303.03078；動畫 A01–A08）：新增 `rt_trap`（一維跑-轉＋分段常數捕獲率：無限區的 Bessel 解 (17)(19)、穩態 (20)(50)(70)、MSD (32)、Laplace 域自解 `laplace_solve` 與原文係數 (47)(48)(65)–(69)、捕獲時間分佈 (52)(72)（de Hoog 反演；Talbot 在跳躍後會偏）、平均時間 (53) 與四種極限、小 $s$ 展開 (74)(75)、存活與截斷平均、精確輸運格點 `lattice_solve`、事件驅動蒙地卡羅、分數階次擴散 MSD (87)–(97) 與逆穩定從屬子模擬；`check()` 三法互核，讀 `data/rt_trap_sage.json` 和 SageMath 對照 24 項）與 `draw/rt_trap_draw.py`（陷阱數線、粒子群、雙對數框 `LogFrame`）；`tools/sync_from_walk017.py` 加這兩個檔；範例 `examples/ex121_rt_trap.py`。
+- 1.127.0（2026-11-09）：gasketart（Apollonius 墊片與 Ford 圓的 12 張平面作品）：新增 `gasket_forms`（含 `data/gasket_forms_sage.json`，SageMath 對照）與 `draw/gasket_art.py`；`examples/ex122_gasket_art.py`。
+- 1.128.0（2026-11-09）：groupart（小群的肖像的 12 張平面作品）：新增 `group_forms`（含 `data/group_forms_sage.json`，GAP 對照）與 `draw/group_art.py`；`examples/ex123_group_art.py`。
+- 1.129.0（2026-11-09）：designart（有限幾何與組合設計的 12 張平面作品）：新增 `design_forms`（含 `data/design_forms_sage.json`，SageMath 對照）與 `draw/design_art.py`；`examples/ex124_design_art.py`。
+- 1.130.0（2026-11-09）：isingart（二維 Ising 模型的 12 張平面作品）：新增 `ising_forms`（含 `data/ising_forms_sage.json`，SageMath 對照）與 `draw/ising_art.py`；`examples/ex125_ising_art.py`。
+- 1.131.0（2026-11-09）：quasiart（準晶與非週期鋪磚的 12 張平面作品）：新增 `quasi_forms`（含 `data/quasi_forms_sage.json`，SageMath 對照）與 `draw/quasi_art.py`；`examples/ex126_quasi_art.py`。
+- 1.132.0（2026-11-09）：polyart（多面體的影子的 12 張平面作品）：新增 `poly_forms`（含 `data/poly_forms_sage.json`、`data/poly_nets.json`，SageMath 對照）與 `draw/poly_art.py`；`examples/ex127_poly_art.py`。
+- 1.133.0（2026-11-09）：graphart（名圖譜的 12 張平面作品）：新增 `graph_forms`（含 `data/graph_forms_sage.json`、`data/graph_named.json`，SageMath 對照）與 `draw/graph_art.py`；`examples/ex128_graph_art.py`。同一版也加上 polyart 扭稜十二面體的部分 Sage 對照（`data/poly_snub_sage.json`：精確的扭稜點與邊長比；f-向量 Sage 算不動，未對照）。
+- 1.134.0（2026-11-09）：classart（類數與二次型的 12 張平面作品）：新增 `class_forms`（含 `data/class_forms_sage.json`，SageMath／PARI 對照）與 `draw/class_art.py`；`examples/ex129_class_art.py`。
+- 1.135.0（2026-11-09）：littleart（根之美的 12 張平面作品）：新增 `little_forms`（含 `data/little_forms_sage.json`，SageMath 對照）與 `draw/little_art.py`；`examples/ex130_little_art.py`。
+- 1.136.0（2026-11-09）：tong_kinetic 第 1 章（Tong《Kinetic Theory》；動畫 K101–K105）：新增 `kin_bump`（Maxwell–Boltzmann、平均自由路徑、鬆弛時間、隨機行走、輸運係數、二維事件驅動硬球；含 `sage_check/kin_bump_sage.json`，SageMath 對照）與 `draw/kin_draw.py`；`tools/sync_from_tong_kinetic.py`；`examples/ex131_kin_hard_disks.py`。
+- 1.137.0（2026-11-09）：latticeart（格與球堆積的 12 張平面作品）：新增 `lattice_forms`（含 `data/lattice_forms_sage.json`，SageMath 對照）與 `draw/lattice_art.py`；`examples/ex132_lattice_art.py`。
+- 1.138.0（2026-11-09）：kleinart（Indra 的珍珠的 12 張平面作品）：新增 `klein_forms`（含 `data/klein_forms_sage.json`、`data/klein_cusps.json`，SageMath 對照）與 `draw/klein_art.py`；`examples/ex133_klein_art.py`。
+- 1.139.0（2026-11-09）：tong_kinetic 第 2 章前半（動畫 K201–K207）：新增 `kin_boltz`（Liouville 相流、BBGKY 尺度、細節平衡、硬球散射、Broadwell、二維硬球 H(t) 與 Loschmidt 反演、Kac 環；含 `sage_check/kin_boltz_sage.json`，SageMath 對照）與 `draw/kin_draw2.py`；`sync_from_tong_kinetic.py` 把 `kin_draw*` 都放進 draw/；`examples/ex132_kin_boltz.py`。
+- 1.140.0（2026-11-09）：billiart（撞球軌跡的 12 張平面作品）：新增 `billi_forms`（含 `data/billi_forms_sage.json`，SageMath 對照）與 `draw/billi_art.py`；`examples/ex134_billi_art.py`。
+- 1.141.0（2026-11-09）：automaart（細胞自動機的 12 張平面作品）：新增 `automa_forms`（含 `data/automa_forms_sage.json`，SageMath 對照）與 `draw/automa_art.py`；`examples/ex135_automa_art.py`。
+- 1.142.0（2026-11-09）：amoeart（變形蟲與熱帶曲線的 12 張平面作品）：新增 `amoe_forms`（含 `data/amoe_forms_sage.json`，SageMath 對照）與 `draw/amoe_art.py`；`examples/ex136_amoe_art.py`。
+- 1.143.0（2026-11-09）：orbitart（多體舞蹈的 12 張平面作品）：新增 `orbit_forms`（含 `data/orbit_forms_sage.json`、`data/orbit_zoo.json`，SageMath 對照）與 `draw/orbit_art.py`；`examples/ex137_orbit_art.py`。
+- 1.144.0（2026-11-09）：tong_kinetic 第 2 章後半（動畫 K208–K212）：新增 `kin_hydro`（Maxwell 動差、Euler 矩陣與聲速、鬆弛時間近似、Chapman–Enskog、Prandtl 四欄表、Navier–Stokes 模態；含 `sage_check/kin_hydro_sage.json`，SageMath 對照）與 `draw/kin_draw3.py`；`examples/ex133_kin_hydro.py`；README 的 kin_boltz 小節改號 4.2z52b（和 lattice_forms 撞號）。
+- 1.146.0（2026-11-10）：tong_kinetic 第 3 章前半（動畫 K301–K305）：新增 `kin_stoch`（Langevin、OU 均方位移、Einstein 關係、白雜訊與 Wick、Z[J]、Edwards–Wilkinson、硬球重粒子；含 `sage_check/kin_stoch_sage.json`，SageMath 對照）與 `draw/kin_draw4.py`；`examples/ex139_kin_stoch.py`。
+- 1.147.0（2026-11-10）：armstrong_bt 第 4 章 Identification spaces：新增 `basic_ident`（含 `data/basic_ident_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex140_basic_ident.py`。
+- 1.148.0（2026-11-10）：tong_kinetic 第 3 章後半（動畫 K306–K310）：`kin_stoch` 加 Fokker–Planck、Kramers 逃逸、Kramers 方程、路徑積分、Itô／Stratonovich（`summary_b`、`check_b`；`sage_check/kin_stoch_sage.json` 加 21 個鍵）；`draw/kin_draw4.py` 加第二輪元件。
+- 1.149.0（2026-11-10）：新增 `draw/rain_pal.py`：雨世界（Rain World）區域地圖的 10 個調色盤 `RW_OUTSKIRTS` … `RW_SUBTERRANEAN`（顏色取自 wiki 地圖的像素統計），`orbit_art` 一起 import；`tests/run_selftests.py` 加跑 `python -m combkit.draw.rain_pal`；`examples/ex141_rain_pal.py`。
+- 1.150.0（2026-11-10）：`rain_pal` 第二批 10 個調色盤（`RAIN2`：`RW_FARM`、`RW_EXTERIOR`、`RW_ROT`、`RW_RUBICON`、`RW_MOON`、`RW_SIGNAL`、`RW_STORMY`、`RW_CORAL`、`RW_URBAN`、`RW_DECAY`，顏色同樣取自 wiki 地圖），`RAIN_REGIONS` 加 `game`，`swatch_sheet` 可指定 names；`examples/ex142_rain_pal2.py`。
+- 1.151.0（2026-11-10）：新增 `draw/hachimen.py`：吉祥物「八面君」（截角八面體身體、可動的表情與眼神、對話泡泡）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.hachimen`；`examples/ex143_hachimen.py`。短片在 `projects\art\hachimen`。
+- 1.152.0（2026-11-10）：armstrong_bt 第 5 章 The fundamental group：新增 `basic_fund`（含 `data/basic_fund_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex144_basic_fund.py`。
+- 1.153.0（2026-11-10）：新增 `PALETTES.md`（全部 173 個調色盤：底色、字色、主色、亮／暗、來源模組、用在哪些作品，以及在其他計畫裡怎麼用）、`PALETTES.png`（色票總表）、`data/palettes.json`；產生器 `tools/make_palettes.py`。
+- 1.156.0（2026-11-10）：新增 `draw/bm_pal.py`：黑山（Black Mesa）19 個主線章節的調色盤 `BM_INBOUND` … `BM_ENDGAME`（顏色取自 Steam 指南裡 77 張地圖截圖的像素統計）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.bm_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md`、`PALETTES.png`、`data/palettes.json` 重出；`examples/ex147_bm_pal.py`。
+- 1.166.0（2026-11-12）：`draw/bubble_droste.py` 加 `save_gif_small`，`make()` 另外輸出小於 5 MB 的 `*_small.gif`；`check()` 加驗小版真的壓到上限以下。
+- 1.167.0（2026-11-12）：armstrong_bt 第 7 章 Surfaces：新增 `basic_surf`（含 `data/basic_surf_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組並換掉模組之間的 import；`examples/ex155_basic_surf.py`。
+- 1.168.0（2026-11-13）：armstrong_bt 第 8 章 Simplicial homology：新增 `basic_homol`（含 `data/basic_homol_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex156_basic_homol.py`。
+- 1.207.0（2026-11-22）：apostol_ma 第 10 章（Lebesgue 積分）：新增 `lebesgue_integral`（含 `data/lebesgue_integral_sage.json`，SageMath 對照）、`draw/lebesgue_integral_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `lebesgue_integral`；`examples/ex187_lebesgue_integral.py`。
+- 1.206.0（2026-11-22）：`draw/swatch_pal.py` 第四批：從使用者給的 5 張圖（3 張書封、明信片、插畫）取樣，加 `MIR_ORBITAL`、`GAUSS_MEASURE`、`PERSISTENT_BEADS`、`FLORA_CARD`、`SUNNY_YOLK`，共 22 個（不足 5 色的補到 5 色）；自我測試字串改成 22；`examples/ex150_batch4_swatches.png`；`PALETTES.md` 等重出。
+- 1.205.0（2026-11-22）：apostol_ma 第 9 章（函數列）：新增 `function_sequences`（含 `data/function_sequences_sage.json`，SageMath 對照）、`draw/function_sequences_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `function_sequences`；`examples/ex186_function_sequences.py`。
+- 1.204.0（2026-11-21）：apostol_ma 第 8 章（無窮級數與無窮乘積）：新增 `infinite_series`（含 `data/infinite_series_sage.json`，SageMath 對照）、`draw/infinite_series_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `infinite_series`；`examples/ex185_infinite_series.py`。
+- 1.203.0（2026-11-21）：apostol_ma 第 7 章（Riemann–Stieltjes 積分）：新增 `riemann_stieltjes`（含 `data/riemann_stieltjes_sage.json`，SageMath 對照）、`draw/riemann_stieltjes_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `riemann_stieltjes`；`examples/ex184_riemann_stieltjes.py`。
+- 1.202.0（2026-11-21）：gillis_walk：新增 `gillis_turn`（Gillis 1960 轉彎走路，含 `data/gillis_turn_sage.json`）、`gillis_bias`（Gillis 1956 向心偏置走路，含 `data/gillis_bias_sage.json`；兩者已和 SageMath 對照）、`draw/gillis_turn_draw.py`、`draw/gillis_bias_draw.py`；新增 `tools/sync_from_gillis_walk.py`；`tests/run_selftests.py` 的 EXPECT 加兩個模組；`examples/ex183_gillis_bias.py`。
+- 1.201.0（2026-11-20）：新增 `voice`：任何 ManimGL 場景都能用的自動配音（`VoiceMixin`／`VoiceScene` 的 `voice()`、`say()`、`start_voice()`、`wait_voice()`；edge-tts 或 Windows 內建語音、快取、底部字幕、同名 .srt）；`examples/ex182_voice.py`。
+- 1.200.0（2026-11-19）：新增 `lever_spring`（槓桿＋彈簧的精確模型與理論：genus-2 週期、ℓ 空間封閉式、分岔集合與尖點、Melnikov、受迫 λ1）；`attractor3d` 加理論函式（`circ_eigs`、`equilibria`、`halvorsen_diag`、`thomas_hopf`、`kaplan_yorke`、`thomas_scan`）與對應的 `check()`；`tests/run_selftests.py` 的 EXPECT 加 `lever_spring`；`examples/ex181_lever_spring.py`。
+- 1.199.0（2026-11-19）：apostolart 第五批（Apostol 第 6 章的 10 張 4K 桌布，41–50）：新增 `bv_forms`（含 `sage_check/bv_forms_sage.json`，20 項）；`draw/apostol_art.py` 重新同步（檔尾加 `rect`、`bow_tie`、`polyline_len`、BV_SLATE、BV_SAND）；`tools/sync_from_apostolart.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `bv_forms`；`examples/ex180_apostol_bv_art.py`。
+- 1.198.0（2026-11-19）：apostol_ma 第 6 章（有界變差與可求長曲線）：新增 `bounded_variation`（含 `data/bounded_variation_sage.json`，SageMath 對照）、`draw/bounded_variation_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `bounded_variation`；`examples/ex179_bounded_variation.py`。
+- 1.197.0（2026-11-19）：pulsating_am 的英文字幕：`pulsating_subs.srt` 加 `texts`（換語言、時間不變）、新增 `wrap`（兩行平均折行）；`pulsating_voice.EDGE_TTS` 可用環境變數 `EDGE_TTS` 指定；由 `tools/sync_from_pulsating_am.py` 同步。
+- 1.196.0（2026-11-19）：pulsating_am 的字幕檔：新增 `pulsating_subs`（空跑場景記下每句 `pulsating_voice.say` 的時間——時間照真的 render 一格一格走、不畫圖不寫檔不解碼影片；`$...$` 轉 Unicode；寫 SRT；配音互相關核對時間）；`pulsating_voice.say` 加 `LOG`（設成 list 才記錄，平常不影響）；`tools/sync_from_pulsating_am.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `pulsating_subs`；`examples/ex178_pulsating_subs.py`。
+- 1.195.0（2026-11-18）：apostolart 第四批（Apostol 第 5 章的 10 張 4K 桌布，31–40）：新增 `deriv_forms`（含 `sage_check/deriv_forms_sage.json`，19 項）；`draw/apostol_art.py` 重新同步（檔尾加 `clip_rect`、`seg_in_box`、DERIV_DUSK、DERIV_CREAM）；`tools/sync_from_apostolart.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `deriv_forms`；`examples/ex177_apostol_deriv_art.py`。
+- 1.194.0（2026-11-18）：apostol_ma 第 5 章（導數）：新增 `derivatives`（含 `data/derivatives_sage.json`，SageMath 對照）、`draw/derivatives_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`examples/ex175_derivatives.py`。apostolart 第三批（Apostol 第 4 章的 10 張 4K 桌布，21–30）：新增 `limit_forms`（含 `sage_check/limit_forms_sage.json`，19 項）；`draw/apostol_art.py` 重新同步（檔尾加 `cobweb_path`、`ramp_items`、`level_image`、LIMIT_INK、LIMIT_PAPER）；`tools/sync_from_apostolart.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `limit_forms`、`derivatives`；`examples/ex176_apostol_limit_art.py`。
+- 1.193.0（2026-11-18）：pulsating_am（Pulsating Active Matter, PRL 2023）：新增 `pulsating`、`pulsating_raster`、`pulsating_sound`、`pulsating_voice`、`draw/pulsating_draw.py`；`tools/sync_from_pulsating_am.py`；`examples/ex174_pulsating.py`。
+- 1.192.0（2026-11-18）：apostol_ma 第 4 章（極限與連續）：新增 `limits_continuity`（含 `data/limits_continuity_sage.json`，SageMath 對照）、`draw/limits_continuity_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`examples/ex173_limits_continuity.py`。
+- 1.191.0（2026-11-18）：新增 `attractor3d`（Halvorsen、Thomas 吸引子：整批 RK4、Lyapunov 譜、發光點雲渲染、對稱化的無縫旋轉 GIF；不需要 ManimGL）；範例 `ex172_attractor3d`；`tests/run_selftests.py` 的 EXPECT 加 `attractor3d`。
+- 1.190.0（2026-11-18）：從 `back_film` 拆出通用的 `film_kit`（節拍格、循環與事件掃描、攝影機、9 種轉場、字、分段平行算圖、混音與母帶、SRT）；`back_film`、`back_srt` 改用它（輸出逐位元不變）；範例 `ex171_film_kit`；`tests/run_selftests.py` 檢查 `film_kit check ok`。
+- 1.189.0（2026-11-17）：`back_film` 加 4K（`set_res("4k")`／`--4k`：場景 4800×2700 → 3840×2160，所有像素尺寸乘 `PX = OW/1280`；`mux(檔名)`，聲音沿用 720p 的 mix.wav）；新增 `back_srt`（影片的 YouTube 字幕 SRT，時刻取自 back_film 的時間表；不帶參數只檢查，`write` 才寫檔）；`tests/run_selftests.py` 加跑 `python -m combkit.back_srt`。
+- 1.188.0（2026-11-17）：backroomart Level 0–9 合成影片：新增 `back_film`（攝影機、9 種轉場、音樂小節線時間表、事件逐格掃描後放音效、numpy 混音）；`tools/sync_from_backroomart.py` 加一組；`tests/run_selftests.py` 加跑 `python -m combkit.back_film`。
+- 1.187.0（2026-11-17）：apostolart 第二批（Apostol 第 3 章的 10 張 4K 桌布，11–20）：新增 `topo_forms`（含 `sage_check/topo_forms_sage.json`，SageMath 對照 15 項）；`draw/apostol_art.py` 重新同步（檔尾加 `semi_arch`、`band_image`、TOPO_TEAL、TOPO_LINEN）；`tools/sync_from_apostolart.py` 加一組；`tests/run_selftests.py` 的 EXPECT 加 `topo_forms`；`examples/ex170_apostol_topo_art.py`；順手修好 4.2z84 說明裡被跳脫字元弄壞的路徑。
+- 1.186.0（2026-11-17）：修正 `back_gif`：Pillow 的 `ImageDraw.text()` 畫在 RGB 圖上會忽略 fill 的透明度，沒有旋轉的字一律變成不透明；新增 `AlphaDraw`（先畫灰階遮罩再貼），所有 `ImageDraw.Draw(img, "RGBA")` 換成它。`make()` 加參數 `suffix`（預設 `"_v2"`），修正後的 GIF 另存成 `<名稱>_v2.gif`，不會跳過或覆寫舊檔。
+- 1.185.0（2026-11-17）：apostol_ma 第 3 章（點集拓撲）：新增 `point_topology`（含 `data/point_topology_sage.json`，SageMath 對照）、`draw/point_topology_draw.py`；`tools/sync_from_apostol_ma.py` 加一組；`examples/ex169_point_topology.py`；順手修好 1.182.0 說明裡被跳脫字元弄壞的 `\varphi`、`\times`。
+- 1.184.0（2026-11-17）：backroomart 第三批：新增 `back_more`（後室 Level 3、5、8、9、12–19 各兩張 4K＋一段 5 秒循環 GIF，Pillow；邊界迴路與辮狀迷宮的圖數據和 SageMath 對照，`sage_check/back_more_sage.json`）；`back_forms.BR_PAL` 加 12 個調色盤；`tools/sync_from_backroomart.py` 加一組；`tests/run_selftests.py` 加跑 `python -m combkit.back_more`。
+- 1.183.0（2026-11-17）：apostolart（Apostol 第 2 章的 10 張 4K 桌布）：新增 `apostol_forms`（含 `sage_check/apostol_forms_sage.json`，SageMath 對照 11 項）、`draw/apostol_art.py`（接在 `orbit_art` 之後）、`tools/sync_from_apostolart.py`；`examples/ex168_apostol_art.py`。
+- 1.182.0（2026-11-17）：apostol_ma 第 2 章（集合論）：新增 `set_notions`（含 `data/set_notions_sage.json`，SageMath 對照）、`draw/set_notions_draw.py`；`tools/sync_from_apostol_ma.py` 改成一般化的 import 替換；`examples/ex167_set_notions.py`。
+- 1.181.0（2026-11-16）：`draw/bunny.py` 加蝙蝠耳朵：`Bunny(ears="bat", swivel=1.0)`；新函數 `bat_frame`、`bat_ear_points`、`bat_field`、`bat_pattern`、`bat_width`、`bat_rib_dirs`，方法 `Bunny.bat_frame`、`Bunny.bat_ribs`；顏色 `batear`、`membrane`、`rib`（沿用兔子的灰與淡粉）；`check()` 多驗蝙蝠耳朵；`examples/ex165_bunny.py` 加第四張蝙蝠耳朵版，並把每張改成 640×360（原本 480×360 會把兔子壓成橢圓）。短片 `projects\art\bunny\videos\BatBunny.mp4`。
+- 1.180.0（2026-11-16）：新增 `sil_text`、`sil_gif`、`sil_bare`（剪影 PNG → 關鍵字文字剪影＋沿輪廓的文字邊緣 4K，及流動／如雨若下／閃爍三版 5 秒循環 GIF；`sil_bare` 是只留人物的透明背景版，關鍵字約兩倍、字更小；出自 `projects/art/bandsilart`）、`data/bandsil_keywords.json`、`data/bandsil_keywords_x2.json`、`tools/sync_from_bandsilart.py`；`tests/run_selftests.py` 加跑兩者的 check。
+- 1.179.0（2026-11-16）：backroomart 第二批：`back_forms.pipe_mask`、`DBL`、6 個 BR_* 調色盤；`draw/back_art.stamp_rot`；`back_gif` 加 Level 1、2、4、6、7、10 的循環 GIF 與 `put_rot`；修正：`python -m combkit.back_gif` 不帶參數不再產生 GIF。
+- 1.178.0（2026-11-16）：新增 `back_gif`（後室 Level 0、11、37 各一段 5 秒無縫循環 GIF，720p，Pillow；`make` 另寫 < 5 MB 的小版）；`BR_*` 調色盤移到 `back_forms.BR_PAL`（`draw/back_art.py` 從那裡登記）；`tests/run_selftests.py` 加跑 `python -m combkit.back_gif --check`。
+- 1.177.1（2026-11-16）：`draw/bunny.py` 花紋與交界改成平滑邊緣：花紋改為有號場（`body_field`、`head_field`），被等高線穿過的面用 `split_quad` 切成兩塊（含鞍點情形）；部分埋進別的部位的面用 `clip_outside`（Sutherland–Hodgman）沿交界裁掉，身體埋進頭的部分也裁；切出的每一塊用自己頂點的平均深度排序；眼睛、鼻子加深度偏移畫在頭的上層；倒影用一半密度網格（`mirror_detail`）；`check()` 多驗切塊面積守恆與裁切；`examples/ex165_bunny.py` 的倒影面數斷言隨之調整。短片 `projects\art\bunny\videos\BunnyBall_v3.mp4`。
+- 1.177.0（2026-11-16）：新增 `back_forms`、`draw/back_art.py`（後室桌布：Level 0、11、37 的字構成的走廊、平面圖、天際線、引力扭曲街區、泳池、墨量字元灰階；出自 `projects/art/backroomart`；Sage json 在 `sage_check/back_forms_sage.json`）、`tools/sync_from_backroomart.py`；`tests/run_selftests.py` 加跑 `python -m combkit.back_forms`；`examples/ex166_back_art.py`。
+- 1.176.0（2026-11-16）：新增 `draw/bunny.py`：球形兔子（荷蘭兔花色；11 顆橢球＋花紋函數＋地板倒影，會呼吸、抽鼻子、眨眼、轉頭、抬耳朵、蹲下彈跳）與房間 `Room`；`tests/run_selftests.py` 加跑 `python -m combkit.draw.bunny`；`examples/ex165_bunny.py`。短片在 `projects\art\bunny`。
+- 1.175.0（2026-11-16）：fontart 第二批（7 張 4K，11–17）：`draw/font_art.py` 加 `vglyph`、`ftex_cjk`、`image_mob`、`glyph(gname=)`；`font_forms` 加 `BLOCKS`、`coverage`、`block_chars`、`vert_map`、`vert_name`、`run_advance`、`diff_rgba`、`glyph_outline_name`，`check()` 加驗字集、直排、比例寬、斷筆。
+- 1.174.0（2026-11-16）：新增 `font_forms`、`draw/font_art.py`（源樣明體、源起明體、Fira Math 的輪廓與排版；出自 `projects/art/fontart` 的 10 張 4K 字型測試桌布；Sage json 在 `sage_check/font_forms_sage.json`）、`tools/sync_from_fontart.py`；`tests/run_selftests.py` 加跑 `python -m combkit.font_forms`；`examples/ex164_font_art.py`。
+- 1.173.0（2026-11-16）：新增 `draw/manta.py`：會拍翅的魟魚（假 3D 網格＋拍翅波＋背面剔除與深度排序＋水霧，改寫自 Noniv/abyssal-garden，MIT）與水下背景 `Seawater`；`tests/run_selftests.py` 加跑 `python -m combkit.draw.manta`；`examples/ex163_manta.py`。短片在 `projects\art\manta`。
+- 1.172.1（2026-11-16）：寫五個藝術計畫的導讀時發現的修正：`hcore.linking_crossings` 的正負號（多乘了一個 −1；改正後和 `linking_gauss` 同號，`check()` 改成帶號比；從 etudiant／hatcher_ch01 同步）；`draw/etu_art.py` 的 `EtuPlate.caption`：右下角公式太高時縮小並往上移（底部不低於 `SUB_BOTTOM = −3.88`、頂部不高於 `SUB_TOP = −3.26`；原本高的公式會碰到甚至超出畫面下緣）；`landau_forms`、`hatcher_forms`、`delay_forms` 等從各藝術計畫重新同步（新的核對與註解）。
+- 1.172.0（2026-11-16）：etudiant 五個子計畫的藝術桌布（各 16 張 4K）：新增 `draw/etu_art.py`、`draw/plakat.py`（BD Plakatbau 標題）、`kac_forms`／`draw/kac_art`、`delay_forms`／`draw/delay_art`、`hatcher_forms`／`draw/hatcher_art`、`landau_forms`／`draw/landau_art`、`rps_forms`／`draw/rps_art`（Sage json 在 `sage_check/`）、`tools/sync_from_etudiant_art.py`、`examples/ex162_etudiant_art.py`；`dde_core.dde_rk4` 在歷史於 0 不連續時 [τ−h, τ] 也用左導數（從 milling_dde 同步，四階）。
+- 1.171.1（2026-11-15）：修正 `dde_core.dde_rk4`（從 milling_dde 同步）：區間 [−h, 0] 的 Hermite 插值改用歷史的左極限與左導數（`left_history=True`，預設），歷史導數在 0 跳躍時回到四階（N′ = rN(t−τ) 的誤差從 r²h²/12 降到 < 1e-9）；舊行為保留為 `left_history=False`／`legacy_interpolation()`（只給 milling_dde 第 D 章的舊影片與導讀用）。
+- 1.171.0（2026-11-15）：etudiant 第二批（研究生網頁合輯）：新增 `landau`（含 `data/landau_sage.json`）、`rps`（含 `sage_check/rps_sage.json`、`data/rps_*.npz`）、`hcore`（含 `sage_check/hcore_sage.json`），都已和 SageMath 對照；`draw/landau_draw.py`、`draw/rps_draw.py`、`draw/hcore_draw.py`；`tools/sync_from_etudiant.py`；`examples/ex159_landau_qhe.py`、`ex160_rps_delay.py`、`ex161_hatcher_covers.py`。
+- 1.170.0（2026-11-14）：etudiant／kac_telegraph（Kac 1974 電報方程）：新增 `kac`（含 `data/kac_sage.json`，SageMath 對照）、`draw/kac_draw.py`、`tools/sync_from_kac_telegraph.py`；`examples/ex158_kac_telegraph.py`。
+- 1.169.0（2026-11-13）：apostol_ma（Apostol《Mathematical Analysis》2e 書前＋第 1 章）：新增 `real_complex`（含 `data/real_complex_sage.json`，SageMath 對照）、`draw/real_complex_draw.py`、`tools/sync_from_apostol_ma.py`；`examples/ex157_real_complex.py`。
+- 1.165.0（2026-11-12）：新增 `draw/bubble_droste.py`：兩張圖互相塞進對方的對話氣泡、無限嵌套的靜止圖與無縫循環 GIF（出自 `projects/art/bubbleloop`）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.bubble_droste`；`examples/ex154_bubble_droste.py`。
+- 1.164.0（2026-11-10）：`draw/swatch_pal.py` 第三批：從使用者給的 5 張圖取樣，加 `SABI_SEIJI`、`SEAL_SCROLL`、`PINK_HOT_SPRING`、`CORE_CHAMBER`、`VIOLET_LAKE`，共 17 個；自我測試字串改成 17；`examples/ex150_swatch_pal.py` 跟著改。
+- 1.163.0（2026-11-10）：新增 `draw/punk_pal.py`：cyberpunk、steampunk、atompunk、dieselpunk、taopunk、bronzepunk 6 個演示用調色盤 `PUNK_*`（每個主色和底 ≥ 3:1）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.punk_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md` 等重出；`examples/ex153_punk_pal.py`。
+- 1.162.0（2026-11-10）：新增 `draw/flag_pal.py`：日本、韓國、台灣、印度、泰國、蒙古 6 個國旗配色的演示用調色盤 `FLAG_*`（官方色＋調整＋輔助色，每個主色和底 ≥ 3:1）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.flag_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md` 等重出；`examples/ex152_flag_pal.py`。
+- 1.161.0（2026-11-10）：新增 `draw/bang_dream_pal.py`：BanG Dream!（MyGO!!!!!、Ave Mujica）10 位角色便服與舞台服的 20 個調色盤 `BD_SAKIKO_CASUAL` … `BD_TAKI_STAGE`（色碼取自使用者的立繪取色 palette.md），和同樂團兩人便服混色 20 個 `BD_MIX_*`（mix.md）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.bang_dream_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md` 等重出；`examples/ex151_bang_dream_pal.py`。
+- 1.160.0（2026-11-10）：`draw/swatch_pal.py` 加第二批 5 張配色卡（`ROUGE_MAXIMUM`、`FAM`、`THOUROTTE`、`CALM_AUTUMN`、`FAIRY_KEI`），共 12 個；`SW_CARDS` 加 `tones`（卡上和底色分不開、沒放進調色盤的顏色）；色票表改成 1920×1440；`PALETTES.md` 等重出。
+- 1.159.0（2026-11-10）：新增 `draw/swatch_pal.py`：使用者給的 7 張配色卡做成的調色盤 `RUSTIC_EARTHLINE` … `ROUGE_GLAM`（色碼照卡上的用；`RUSTIC_INDULGENCE` 是亮底）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.swatch_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md`、`PALETTES.png`、`data/palettes.json` 重出；`examples/ex150_swatch_pal.py`。
+- 1.158.0（2026-11-10）：新增 `draw/p2_pal.py`：Portal 2 八張風格不同的代表地圖的調色盤 `P2_VAULT` … `P2_COOP`（顏色取自 Valve 開發者 wiki 地圖截圖的像素統計；`P2_CLEAN` 是亮底）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.p2_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md`、`PALETTES.png`、`data/palettes.json` 重出；`examples/ex149_p2_pal.py`。
+- 1.157.0（2026-11-10）：armstrong_bt 第 6 章 Triangulations：新增 `basic_tri`（含 `data/basic_tri_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex148_basic_tri.py`。
+- 1.155.0（2026-11-10）：新增 `draw/hk_pal.py`：空洞騎士（Hollow Knight）19 個區域的調色盤 `HK_ABYSS` … `HK_PALACE`（顏色取自 wiki 各區域地圖的像素統計，Godhome、White Palace 取自截圖）；`tests/run_selftests.py` 加跑 `python -m combkit.draw.hk_pal`；`tools/make_palettes.py` 加說明，`PALETTES.md`、`PALETTES.png`、`data/palettes.json` 重出；`examples/ex145_hk_pal.py`。
+- 1.154.0（2026-11-10）：tong_kinetic 第 4 章 Linear Response（動畫 K401–K409，全書完成）：新增 `kin_resp`（回應函數、因果與極點、Kramers–Kronig、吸收、Kubo、FDT、Drude、Green–Kubo；含 `sage_check/kin_resp_sage.json`，SageMath 對照）與 `draw/kin_draw5.py`；`examples/ex146_kin_resp.py`。
+- 1.145.0（2026-11-10）：armstrong_bt 第 3 章 Compactness and connectedness：新增 `basic_compact`（含 `data/basic_compact_sage.json`，SageMath 對照）；`tools/sync_from_armstrong_bt.py` 加一組；`examples/ex138_basic_compact.py`。
+- 1.110.0（2026-11-08）：hedgeart（Chern–Simons 刺蝟的 12 張平面作品）：新增 `hedge_forms`（含 `data/hedge_forms_sage.json`，SageMath 對照）與 `draw/hedge_art.py`；`examples/ex106_hedge_art.py`。
+- 1.109.0（2026-11-08）：shuffleart（洗牌的偏差的 12 張平面作品）：新增 `shuffle_forms`（含 `data/shuffle_forms_sage.json`，SageMath 對照）與 `draw/shuffle_art.py`；`examples/ex105_shuffle_art.py`。
+- 1.108.0（2026-11-07）：neuroart（神經的節拍的 12 張平面作品）：新增 `neuro_forms`（含 `data/neuro_forms_sage.json`，SageMath 對照）與 `draw/neuro_art.py`；`examples/ex104_neuro_art.py`。
+- 1.107.0（2026-11-07）：lobeart（切削穩定葉的 12 張平面作品）：新增 `lobe_forms`（含 `data/lobe_forms_sage.json`，SageMath 對照）與 `draw/lobe_art.py`；`examples/ex103_lobe_art.py`。
+- 1.106.0（2026-11-07）：cycleart（極限環套娃的 12 張平面作品）：新增 `cycle_forms`（含 `data/cycle_forms_sage.json`，SageMath 對照）與 `draw/cycle_art.py`；`examples/ex102_cycle_art.py`。
+- 1.105.0（2026-11-07）：geoart（測地線之花的 12 張平面作品）：新增 `geo_forms`（含 `data/geo_forms_sage.json`，SageMath 對照）與 `draw/geo_art.py`；`examples/ex101_geo_art.py`。
+- 1.104.0（2026-11-06）：新增 `rt_vicsek`（跑-轉＋Vicsek 混合模型：週期盒子、鄰居對齊權重 $w$、翻滾機率 $(1-w)p_0$ 與翻滾時間；序參數、群集、均方位移；`check()` 用持續隨機行走 MSD 精確式與蒙地卡羅，Sage 沒有對應函數）；`tools/sync_from_walk017.py` 加這個檔；範例 `examples/ex100_rt_vicsek.py`；`tools/make_zip.py` 在 examples/ 也略過 `.npz`。
+- 1.103.0（2026-11-06）：範例 `examples/ex99_rt_ecoli_gif.py`（大腸桿菌跑-轉的二維 GIF，walk017 `codes/gifs/rt_ecoli_gif.py` 的副本）。
+- 1.102.0（2026-11-06）：範例 `examples/ex98_rt_chemotaxis_gif.py`（一維跑-轉趨化模型 GIF，walk017 `codes/gifs/rt_chemotaxis_gif.py` 的副本）；`tools/make_zip.py` 在 examples/ 也略過 `.gif`。
+- 1.101.0（2026-11-06）：permart（排列多面體的 12 張平面作品）：新增 `perm_forms`（含 `data/perm_forms_sage.json`，SageMath 對照）與 `draw/perm_art.py`；`examples/ex97_perm_art.py`。
+- 1.100.0（2026-11-06）：walk017 延伸篇「跑-轉粒子的場論與熵產生」（Garcia-Millan & Pruessner, arXiv:2012.02900；動畫 R01–R08）：新增 `rnt`（一維跑-轉粒子＋熱擴散＋諧振位能：短時傳播子 (24)、動差 (26)(27)(C)(D)、兩時相關 (F.3)（照印與更正）、穩態 Hermite 級數 (G.3)(G.7)（mpmath 高階）與 $D=0$ 的 (G.4)、熵產生 (36)–(38) 與 Schnakenberg 分解、穩態 FP 數值解、Euler–Maruyama＋Poisson 轉向模擬；`check()` 每個數字兩種以上算法，有 walk017 的 `sage_check/rnt_sage.json` 時再和 SageMath 對照）與 `draw/rnt_draw.py`（碗與紅藍粒子、時空軌跡帶、Hermite 梯子、直方圖對曲線、密度＋局部熵產生、原文筆誤框）；`tools/sync_from_walk017.py` 加這兩個檔；範例 `ex96_rnt_bowl.py`
+- 1.99.0（2026-11-06）：chaosart（混沌與碎形的 12 張平面作品）：新增 `chaos_forms`（含 `data/chaos_forms_sage.json`，SageMath 對照）與 `draw/chaos_art.py`；`examples/ex95_chaos_art.py`。
+- 1.98.3（2026-11-06）：walk017 講義勘誤：`walk_crit.gauss_moment` 加參數 `h`（有源高斯的原始動差：平均 $\hat T^{-1}h=(\frac23,\frac13)$，$\langle x_1x_2\rangle_h=\frac59$、$\langle x_1^2\rangle_h=\frac{10}9$、$\frac{112}{81}$、$\frac{268}{81}$；預設 $h=0$ 不變），`check()` 多用二重數值積分與 SageMath 符號積分（walk017 的 `sage_check/walk_crit_sage.json`，combkit 裡找不到時略過）核對；`walk_eps._persist_var` 的 $Q$ 改成和第 5 章相同的「同方向機率」（相關 $r=2Q-1$），全書回顧第 5 列改成 $Q=\frac34$（原寫 $Q=\frac12$，那是普通漫步、變異數 1000）
+- 1.98.2（2026-11-06）：lynch_ds 的 L0402、L1206 出 `_v2`：`ds_delay.card_values("lk")["ro"]` 改成照 (12.13)（N 前有 ½）線性化的弛豫週期 $2\pi/\sqrt{P/T-((1+P)/2T)^2}=89.08$（原本 $2\pi/\sqrt{2P/T}=62.8$ 是沒有 ½ 的寫法），新增 `peak`（有回授時功率譜最高峰的週期 56.2）；`check()` 改用 κ = 0 的 solve_ivp 峰距當第二法
+- 1.98.1（2026-11-06）：lynch_ds 寫詳解導讀時發現 `ds_poincare.section_area` 呼叫 numpy 1.23.5 沒有的 `np.trapezoid`（AttributeError；沒有場景與自我測試用到），改成沒有時退回 `np.trapz`（和 `ds_limit` 一樣）；E = 1/6 的截面面積 1.19999 ≈ 6/5
+- 1.98.0（2026-11-05）：lynch_ds 第 21 章 Binary Oscillator Computing（基礎模組，動畫 L2101–L2106 製作中）：新增 `ds_oscill`（Hodgkin–Huxley 與 Program 21a、閾值與 f–I、FitzHugh–Nagumo 的 Hopf 閾值 $C_T=0.5421$、習題 21.2、振子閾值邏輯 (21.7)–(21.11) 的 $T$ 窗、Program 21b（照印的括號讓 O1 永遠不振）、全加器、7 輸入計數器、2×2 乘法器、SR 正反器與雜訊、權重衰退、Josephson 結的鞍結、回捕電流與 $\beta^*$、I–V 遲滯、憶阻器；`check21` 讀 `sage_check/ds_oscill_sage.json`）、`draw/ds_draw.py` 第 21 章的 `SpikeStrips`、`OscCircuit`、`IN_COLOR`、`OUT_COLOR`、`IDLE_COLOR`、範例 `ex94_lynch_oscill.py`
+- 1.97.1（2026-11-05）：lynch_ds 第 20 章動畫 L2001–L2006 完成；`ds_neural` 的 `card20("bist")["low5"]` 改成 $b_1=-5$ 下支的穩態不動點（`_low5`：σ $-8.81$、tanh $-9.85$；原來的 σ $-8.77$ 是第 2 步的迭代值）。
+- 1.97.0（2026-11-05）：sjt_perm 第二輯（排列多面體、Heap、Fisher–Yates、Hamilton）：新增 `perm_hedron`、`heap_perm`、`fy_shuffle`、`hamilton`、`draw/perm2_draw.py`、`data/*_sage.json`（SageMath 對照）、`examples/ex85_perm_family.py`；`tools/sync_from_sjt_perm.py` 改為同步全部七個模組。
+- 1.96.0（2026-11-05）：lynch_ds 第 20 章 Neural Networks（基礎模組，動畫 L2001–L2006 製作中）：新增 `ds_neural`（激活函數與習題 20.1、感知器與 XOR、Program 20a、學習律是動態系統（$I-\eta R$）、反向傳播 vs 差分、例 2、XOR 的 2-2-1、連續 Hopfield 的 Lyapunov 函數與例 3、4、習題 20.5、離散 Hopfield 的能量、32 個狀態的 8 個不動點、120 種更新順序、同步 2 週期、81 個神經元的回憶、(20.9) 的混沌與習題 20.10 的 OGY、(20.10) 的遲滯（折點、Neimark–Sacker 失穩點、Program 20d 用 σ）、習題 20.8、20.9；書上 5 條更正全部 assert；**第一個和 SageMath 對照的 lynch_ds 模組**：`combkit/sage_check/ds_neural_sage.json`；`card20`、`check20`）；`draw/ds_draw.py` 加 `NeuronUnit`、`NetDiagram`、`RecurrentNet`、`PatternGrid`、`NEURON_COLOR`、`POS_COLOR`、`NEG_COLOR`、`TARGET_COLOR`、`ON_COLOR`、`OFF_COLOR`；`examples/ex93_lynch_neural.py`；`tools/sync_from_lynch_ds.py` 也複製 `codes/sage_check/*_sage.json`。
+- 1.95.0（2026-11-04）：lynch_ds 第 19 章 Chaos Control and Synchronization（基礎模組，動畫 L1901–L1906 製作中）：新增 `ds_control`（$\mu=4$ 的週期點、週期比例脈衝與 $C^p$ 的閉式與極點、Hénon 的 OGY 極點配置與三角形、控制區域與等待時間、習題 19.3–19.9、Pecora–Carroll 完全同步的誤差上界與三種驅動訊號的條件 Lyapunov 指數、廣義同步的 $g$ 掃描、盆地與 Lyapunov 條件；書上 6 條更正全部 assert；`card19`、`check19`）；`draw/ds_draw.py` 加 `ray_line`、`LogBox`、`FlowBlocks`、`kick_arrows`、`CONTROL_COLOR`、`KICK_COLOR`、`DRIVE_COLOR`、`RESPONSE_COLOR`、`AUX_COLOR`；`examples/ex92_lynch_control.py`。
+- 1.94.0（2026-11-04）：lynch_ds 第 18 章 Image Processing with Python（基礎模組，動畫 L1801–L1805 製作中）：新增 `ds_image`（多重碎形格子＝Kronecker 積、白色／綠色像素、二值化與 4／8 連通、定義 3 與自己的 radix-2 FFT、例 4 的頻率格子、例 5 的 Lyapunov 與正確頻率軸、習題 18.5–18.8、影像的理想／高斯低通與 Gibbs、Roberts／Sobel；書上 6 條更正全部 assert；`card18`、`check18`）；`draw/ds_draw.py` 加 `ImageFrame`、`NumGrid`、`spec_curve`、`Butterfly`、`image_rgba`、`mask_rgba`、`SIGNAL_COLOR`、`SPEC_COLOR`、`MASK_COLOR`、`EDGE_COLOR`；`examples/ex91_lynch_image.py`。順手修正 README 裡幾行被吃掉的反斜線（`\t`、`\a`）。
+- 1.93.0（2026-11-04）：jamcode（環形道路塞車的 12 張平面作品）：新增 `ring_barcode`（時空車速陣列、世界線、相平面軌跡、密度掃描、塞車團合併、12 個早晨；`numbers()` 與 `check()`）與 `draw/ring_art.py`（`RingPlate`、分階色帶、極座標圖、六個調色盤）；`examples/ex90_ring_barcode.py`。
+- 1.92.0（2026-11-04）：lynch_ds 第 17 章 Fractals and Multifractals（基礎模組，動畫 L1701–L1707 製作中）：`ds_maps` 加第 17 章（Cantor 集與三進位、Koch 曲線／方形／雪花／Lévy、混沌遊戲與 IFS、Pascal、相似維數與 Moran 方程、盒計數、例 17.3 的 Hénon、SFR 吸引子的 Kaplan–Yorke 維數、$\tau(q)$、$D_q$、$f(\alpha)$、Legendre、Chhabra 法；書上 6 條更正全部 assert；`card17`、`check17`）；`draw/ds_draw.py` 加 `fill_poly`、`poly_fill`、`squares`、`box_grid`、`interval_bars`、`interval_lines`、`measure_rgba`、`FRACTAL_COLOR`、`WEIGHT_COLOR`、`CELL_COLOR`；`examples/ex89_lynch_fractals.py`。
+- 1.91.0（2026-11-04）：tu_dg 第 5 章（Vector Bundles and Characteristic Classes）：`dg_core` 加換框架、Bianchi、Ricci／純量曲率、緯線和樂、不變多項式與 Newton、Chern–Weil、transgression、Pfaffian 與完美配對、Pontrjagin／Euler／Chern 類、Whitney、曲面曲率積分、示性數、簽名公式、Riemann–Roch（`check_ch5()` 122 項）；`draw/artkit.py` 加 13 個第 5 章元件；`tools/sync_from_tu_dg.py` 把函式裡延遲 import 的 `utils.dg_core` 改成 `combkit.dg_core`（`tdraw` 原本也有 3 處）；`examples/ex88_dg_pfaffian_chords.py`。
+- 1.90.0（2026-11-04）：tu_dg 第 4 章（Tools from Algebra and Topology）：`dg_core` 加張量積、外代數、配對、子叢／商叢／拉回／直和、向量值與 Lie 代數值形式、張量判準（`check_ch4()` 117 項）；新增 `draw/artkit.py`（背景、標題卡、光暈、面板與 13 個第 4 章元件），`tools/sync_from_tu_dg.py` 一併同步它；`examples/ex87_dg_wedge_pairing.py`。
+- 1.89.0（2026-11-04）：lynch_ds 第 16 章 Electromagnetic Waves and Optical Resonators（基礎模組，動畫 L1601–L1606 製作中）：新增 `ds_apps`（Maxwell 的 sympy 核對、SFR 映射、穩態與 S 形曲線、一對倍率（乘積 $B^2$）、表 16.1、第一／第二迭代法、吸引子與 Lyapunov；書上 8 條更正全部 assert；第 20、21 章往下加）；`draw/ds_draw.py` 加 `PhasorWave`、`FiberRing`、`branch_curves`、`UP_COLOR`、`DOWN_COLOR`；`examples/ex86_lynch_optical.py`。
+- 1.88.0（2026-11-03）：hopf_alg（Hopf 代數）：新增 `hopf`、`draw/hopf_draw.py`、`examples/ex85_hopf_sweedler.py`、`tools/sync_from_hopf_alg.py`。
+- 1.87.0（2026-11-03）：smash_prod（粉碎積）：新增 `smash`、`draw/smash_draw.py`、`examples/ex84_smash_square.py`、`tools/sync_from_smash_prod.py`。
+- 1.86.0（2026-11-03）：hatcher_at GIF 學習頁英文版：`gifsite.page`／`home` 加 `lang`、卡片欄位 `derive`（推導步驟）、`home` 的連結列。
+- 1.85.0（2026-11-03）：sjt_perm（Steinhaus–Johnson–Trotter 演算法）：新增 `sjt`、`draw/sjt_draw.py`、`examples/ex83_plain_changes.py`、`tools/sync_from_sjt_perm.py`。
+- 1.84.0（2026-11-03）：topofont 收縮動畫 GIF：新增 `draw/topo_gif.py`（numpy＋PIL）、`examples/ex82_topo_gif.py`。
+- 1.83.0（2026-11-03）：tu_dg 第 3 章（Geodesics）：`dg_core` 加測地線、平行移動、指數映射、半平面、測地曲率、Gauss–Bonnet；`draw/tdraw.py` 加 `DGScene`、`HalfPlane`、球面小工具、`AngleDial`、`MatGrid`、`CommSquare`；`examples/ex81_dg_hyperbolic_triangle.py`。
+- 1.82.0（2026-11-03）：多層隨機海報（nyamutsu）：新增 `poster_layout`；`chroma` 加 `Canvas`、每層透明度、`multiply`／`screen`；`draw/poster_kit.py` 加 `item`、`mask_plate`、`aspect`；`examples/ex80_poster_stack.py`。
+- 1.81.0（2026-11-03）：hatcher_at 第 1 章 GIF 學習頁：`gifsite.page` 加 `links`、新增 `gifsite.home`（總目錄）、`GifScene.visible_when`。
+- 1.80.0（2026-11-03）：色差（nyamutsu 海報的 chromatic aberration）：新增 `chroma`（文字、圓圈、全體可分別調整的做法見 `manim\projects\art\nyamutsu\codes\aberration.py`）。
+- 1.79.0（2026-11-03）：現代主義海報（nyamutsu）：新增 `draw/poster_kit.py`、`examples/ex79_poster.py`。
+- 1.78.0（2026-11-03）：hatcher_at 第 0 章 GIF 學習頁的底座 `draw/gif_base.py`、網頁產生器 `gifsite` 與範例 `ex78_gif_site.py`。
+- 1.77.0（2026-11-03）：topofont（拓撲字體，52 個字母與連續的形變收縮）：新增 `topo_letters`、`draw/topo_font.py`、`examples/ex77_topo_font.py`。
 - 1.76.0（2026-11-03）：lynch_ds 第 15 章 Complex Iterative Maps（基礎模組，動畫 L1501–L1506 製作中）：`ds_maps` 加第 15 章（$z^2+c$ 的不動點與倍率、週期 1／2／3 區、逃逸時間格點、反向迭代、牛頓法；書上 14 條更正全部 assert；`card15`、`check15`）；`draw/ds_draw.py` 加 `FracImage`、`frac_flip`、`frac_png`、`frac_rgba`、`track_dot`、`OrbitPath`、`poly_lines`、`box_rect`；`examples/ex76_lynch_complex_maps.py`。
 - 1.75.0（2026-11-03）：ringnum onlycircle（純同心圓，圓的數目是位數、圓框粗細是數字）：`ring_numerals` 加 `circle_width`、`circle_digit`；`draw/numeral_art.py` 加 `CirclePlate`、`circle_glyph`；`examples/ex75_only_circle.py`。
 - 1.73.0（2026-11-02）：lynch_ds 第 14 章 Nonlinear Discrete Dynamical Systems（基礎模組，動畫 L1401–L1407 製作中）：`ds_maps` 加第 14 章（帳篷、logistic、Feigenbaum、Lyapunov、高斯、Hénon、應用；書上 13 條更正全部 assert）；`ds_draw` 加 `FoldBar`、`NumTable`、`kink_curve`、`hist_bars`、`span_bands`、`FOLD_COLORS`；`examples/ex73_lynch_nonlinear_maps.py`。

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:\mypython\manim\projects\symosc\codes\utils")
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "symosc" / "codes" / "utils"
 FILES = [                                   # (symosc 的檔名, combkit 裡的位置)
     ("symosc.py", ROOT / "combkit" / "symosc.py"),
     ("osc_draw.py", ROOT / "combkit" / "draw" / "osc_draw.py"),

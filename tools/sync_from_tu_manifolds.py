@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\tu_manifolds\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "tu_manifolds" / "codes" / "utils"
 NOTE = "# 由 combkit/tools/sync_from_tu_manifolds.py 從 tu_manifolds 專案的 codes/{rel} 複製；請改 tu_manifolds 那份再同步。\n"
 TOP_LEVEL_UTILS = re.compile(r"^(from utils\b|import utils\b)", re.M)
 PATH_LINES = ("sys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n",

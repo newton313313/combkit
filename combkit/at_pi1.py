@@ -2,7 +2,7 @@
 """
 at_pi1.py —— Hatcher《Algebraic Topology》第 1 章（基本群；含 1.A、1.B）的數學（純 Python＋numpy＋sympy，不 import manim）
 
-（本檔的相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。）
+（本檔的相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。）
     python utils/at_pi1.py            自我測試 check()（約 6 秒），最後印出「at_pi1：…全部驗證通過」
     python utils/at_pi1.py --summary  另外印出 A101–A117 畫面上的每一個數字（screen_numbers()）
 場景、講義（notes\\ch1\\make_figs.py）、演示庫（codes\\demos\\ch1.py）的數字都從這裡取；每個數字在 check() 裡用兩種獨立的算法核對。

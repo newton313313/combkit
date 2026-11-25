@@ -2,7 +2,7 @@
 """
 ch4.py —— 第 4 章 Higher Finite Symmetry and Induced Representations 的演示（26 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_oct.py（SO）與 utils/sym_nonabel.py（SN）；
+（相對路徑以 manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_oct.py（SO）與 utils/sym_nonabel.py（SN）；
  書上的筆誤照 ..\\ref\\md\\ch04_formulas.md 用更正後的式子，另以「書上筆誤：…」說明。）
 
 octahedral_group_s4            —— §4.1A —— 24 個轉動 ↔ 四條體對角線的置換（O ≅ S4）、類大小、r3R2 = R1 的四元數號

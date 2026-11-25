@@ -2,7 +2,7 @@
 """
 app.py —— 附錄（Appendix：Topology of Cell Complexes … Combinatorial Descriptions，書 pp. 519–539）的演示（20 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_appendix.py（AApp），另用 codes\\utils\\at_cells.py（AC）、
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_appendix.py（AApp），另用 codes\\utils\\at_cells.py（AC）、
   codes\\utils\\at_homology.py（AH）、codes\\utils\\at_cohomology_x.py（ACx）；演示表 notes\\plan_app.md §10，數字 §6；
   習題題意對照 ref\\ai\\app_reader.md Exercises 的 X 行。）
 附錄在 book_toc.py 是第 9 章 "App"：core.CHAPTERS 的 9 ↔ 本模組 app（core.modname／chapter_of），REGISTRY 的鍵是 "app.dowker_points"。

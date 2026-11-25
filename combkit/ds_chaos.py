@@ -2,7 +2,7 @@
 r"""
 ds_chaos.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 8 章 Three-Dimensional Autonomous Systems and Chaos 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用；numba 用來加速，沒有 numba 時同一份程式用純 Python 跑，慢約 100 倍，長計算請靠快取）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch08_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch08_formulas.md（相對於 manim\projects\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭呼叫 trajectory／blob 算好存成陣列（都不到 1 秒），或取 card_values。
 
 三維模型 Model3

@@ -2,7 +2,7 @@
 r"""
 sym_mat.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 1 章
 A Review of Matrix Algebra and Quantum Mechanics 的數學（純 Python＋numpy＋sympy＋scipy，不 import manim）。
-書上的式號、筆誤與〔注〕見 ref/md/ch01_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+書上的式號、筆誤與〔注〕見 ref/md/ch01_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 精確值用 sympy（Rational、sqrt、I）；浮點用 numpy complex。f-string 不能直接 :.4f 一個 sympy 數或 Fraction，要 float()。

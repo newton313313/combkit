@@ -2,7 +2,7 @@
 r"""
 ch8.py —— 第 8 章 Symmetry Analysis for Semiclassical and Quantum Mechanics: Dynamics with High Quanta 的演示（30 個）
 
-（相對路徑以 C:\mypython\manim\projects\harter_sym\ 為基準。書頁 = PDF 頁 + 684。數學模組 codes\utils\sym_dyn.py（DY）；
+（相對路徑以 manim\projects\harter_sym\ 為基準。書頁 = PDF 頁 + 684。數學模組 codes\utils\sym_dyn.py（DY）；
  式子與筆誤見 ref\md\ch08_formulas.md，場景卡數字見 notes\plan_ch08.md §6。單位：諧振子 ħ = μ = ω = 1；拋射體用 SI、質量本系列取 1 kg。）
 
 contact_legendre_envelopes —— §8.1A —— 圓族包絡（一般接觸轉換）、直線族包絡（Legendre）、L(q̇) 與 H(p) 的切線（Fig. 8.1.1–8.1.3）

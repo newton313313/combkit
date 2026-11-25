@@ -2,7 +2,7 @@
 """
 ch0.py —— 第 0 章 Some Underlying Geometric Notions 的演示（37 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_cells.py（AC），
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_cells.py（AC），
   式子與書頁 ref\\md\\ch0_formulas.md，演示表 notes\\plan_ch00.md §10，中文術語 notes\\plan_ch00.md §0（「同胚」一律寫文字）。）
 
 letter_retraction —— §0.1 —— 粗字母沿纖維形變收縮到細字母：d(f_t(x)) = (1−t)d(x)、纖維兩兩不相交

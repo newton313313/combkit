@@ -2,7 +2,7 @@
 """
 at_cohomology.py —— Hatcher《Algebraic Topology》第 3 章（上同調；正文 3.0–3.3）的數學（純 Python＋numpy＋sympy，不 import manim）
 
-（本檔的相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。）
+（本檔的相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。）
     python utils/at_cohomology.py            自我測試 check()（約 10 秒），最後印出「at_cohomology：…全部驗證通過」
     python utils/at_cohomology.py --summary  另外印出 A301–A314 畫面上的每一個數字（screen_numbers()）
 場景、講義（notes\\ch3\\make_figs.py）、演示庫（codes\\demos\\ch3.py）的數字都從這裡取；每個數字在 check() 裡用兩種獨立的算法核對。

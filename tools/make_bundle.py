@@ -5,9 +5,9 @@ make_bundle.py —— 把 combkit 連同目前使用的 ManimGL（3b1b/manim，c
     python tools/make_bundle.py --force    覆寫同名的 zip
 
 zip 裡最上層是 combkit_with_manim/：
-    manimgl/                  C:\\mypython\\manim 裡 git 追蹤的檔案（manimlib、setup.py…；不含 docs、logo、.github、tests）
+    manimgl/                  manim 裡 git 追蹤的檔案（manimlib、setup.py…；不含 docs、logo、.github、tests）
     combkit/                  與 make_zip.py 相同的檔案（不含試渲染、快取、範例產生的檔）
-    docs/                     環境與交接、manim 使用說明、新計畫起步指南（來自 C:\\mypython\\manim）
+    docs/                     環境與交接、manim 使用說明、新計畫起步指南（來自 manim）
     先讀我_README.md、install.bat、requirements_pinned.txt
 打包前先跑 tests/run_selftests.py（純 Python 部分），失敗就不打包；也確認 ManimGL 的工作樹沒有未提交的修改。
 """
@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIM = Path(r"C:\mypython\manim")
+MANIM = Path(__file__).resolve().parents[3]
 TOP = Path("combkit_with_manim")
 SKIP_DIRS = {".git", "runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
 GENERATED = {".tex", ".pdf", ".aux", ".log", ".mp4", ".png"}
@@ -83,7 +83,7 @@ def readme(version, commit):
 |---|---|
 | `manimgl\\` | ManimGL 1.7.2 原始碼（3Blue1Brown 版，git commit `{commit}`；MIT 授權，見 `manimgl\\LICENSE.md`）。**不是** Manim Community。 |
 | `combkit\\` | combkit {version}：組合數學 × ManimGL 的工具包（數學模組、`combkit.draw` 畫圖工具、`examples\\`、`tests\\`、`tools\\`；說明在 `combkit\\README.md`，函式清單在 `combkit\\API.md`） |
-| `docs\\` | 原機器的環境與交接說明、ManimGL 使用說明、新計畫起步指南（裡面提到的 `C:\\mypython\\...` 路徑是原機器的位置） |
+| `docs\\` | 原機器的環境與交接說明、ManimGL 使用說明、新計畫起步指南（裡面 `manim\\...` 開頭的路徑，指原機器上 manim 資料夾裡的位置） |
 | `requirements_pinned.txt` | 原機器上能正常運作的套件版本（Python 3.10.9） |
 | `install.bat` | 一鍵安裝＋自我測試（Windows） |
 

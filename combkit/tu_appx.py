@@ -2,7 +2,7 @@
 r"""
 tu_appx.py —— Tu《An Introduction to Manifolds》附錄 §A–§E 用到的數學（純 Python，不 import manim，也不 import 別的 tu_ 模組）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TX：from utils import tu_appx as TX
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TX：from utils import tu_appx as TX
 編號、例子 E347–E411 照讀本 ref\ai\tu_reader_appendix.md。慣例：
 區間用 Tu 的 ]a, b[；四元數寫 Quat(a, b, c, d) = a + i b + j c + k d（單位在左）；ℍⁿ 是直行向量、純量在右、矩陣左乘；
 q = u + j v，u = a + i b，v = c − i d（j 在左，負號不是筆誤）；ℓ_q 的矩陣 M_q = [[u, −v̄], [v, ū]]（讀本記作 ρ(q)，場景一律寫 M_q，

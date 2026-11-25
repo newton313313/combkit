@@ -2,7 +2,7 @@
 r"""
 tu_ch7.py —— Tu《An Introduction to Manifolds》第 7 章（§24–§29）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TC：from utils import tu_ch7 as TC
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TC：from utils import tu_ch7 as TC
 形式運算沿用 tu_ch5（TF），σ、Möbius、Ω 沿用 tu_ch6（TI）。慣例同書與讀本 ref\ai\tu_reader_ch7.md §4：
 j(ω, τ) = τ − ω（第二項減第一項）；圓的標準覆蓋照 Fig. 26.2（U 左、V 右、A 上、B 下，逆時針）：∫ d*(a, b) = a − b；
 Tu 的 K：K(f dt∧π*η) = (∫₀¹ f dt) η，dt 在最左；dK + Kd = i₁* − i₀*（次序：1 減 0）。環面週期 1（§28.2），ch6 的 E268 是 2π。

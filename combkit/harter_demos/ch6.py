@@ -2,7 +2,7 @@
 """
 ch6.py —— 第 6 章 Theory and Applications of Symmetry Representation Products 的演示（30 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_prod.py，式子與筆誤見 ../ref/md/ch06_formulas.md。）
+（相對路徑以 manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_prod.py，式子與筆誤見 ../ref/md/ch06_formulas.md。）
 
 outer_product_group —— §6.1A —— 外積群 O_h^A×O_h^B（2304 個元素）、直積矩陣 (6.1.7ₓ)、36 個兩粒子態 = 九個 (α,β) 各一次
 free_two_particle_levels —— §6.1A —— 不相互作用的兩粒子能階 ε^α + ε^β（(6.1.10)–(6.1.11)）＝ 36×36 對角化

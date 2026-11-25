@@ -2,7 +2,7 @@
 r"""
 cdraw.py —— freed_cs 專用的畫圖小件（ManimGL 1.7.2；通用的座標圖在 utils\mdraw.py）
 
-（相對路徑以 C:\mypython\manim\projects\freed_cs\codes\ 為基準。）場景裡記作 CD：
+（相對路徑以 manim\projects\freed_cs\codes\ 為基準。）場景裡記作 CD：
 
     from utils import cdraw as CD
     dial = CD.PhaseDial(radius=1.1, center=ORIGIN)   ℝ/ℤ 的刻度盤：S ↦ e^{2πiS}（從 +x 方向逆時針；刻度 0、¼、½、¾）

@@ -2,7 +2,7 @@
 r"""
 tu_ch4.py —— Tu《An Introduction to Manifolds》第 4 章（§15–§16）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TL：from utils import tu_ch4 as TL
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TL：from utils import tu_ch4 as TL
 第 3 章的工具在 tu_ch3.py（TV）：flow、lie_bracket、det_differential…；常用矩陣 J、N、S、X0、H、E、F、I2。
 
 共用

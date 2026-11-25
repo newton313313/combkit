@@ -2,7 +2,7 @@
 r"""
 milling_core.py —— milling_dde 第 M 章（銑削顫振）的數學模組（純 Python＋numpy／scipy；檔尾 check() 是自我測試）
 
-（相對路徑以 C:\mypython\manim\projects\milling_dde\codes\ 為基準。）場景裡記作 MC。
+（相對路徑以 manim\projects\milling_dde\codes\ 為基準。）場景裡記作 MC。
 來源（使用者提供的 milling_and_DDE.zip，解開在 ..\ref\milling_and_DDE\milling_report\；2026-10-29 改寫）：
     milling_sd.py         半離散化（Insperger & Stépán 2002）的核心：expm_batch、step_maps、monodromy、step_average、multipliers、
                           時滯 Mathieu 的 trace 與過渡曲線、PAR、specific_force、mean_specific_force、max_mu_milling、

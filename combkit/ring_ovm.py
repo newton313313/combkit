@@ -2,7 +2,7 @@
 r"""
 ring_ovm.py —— sugiyama_ring 的數學模組（純 Python，不用 manim；檔尾 check() 是自我測試）
 
-（相對路徑以 C:\mypython\manim\projects\sugiyama_ring\codes\ 為基準。）
+（相對路徑以 manim\projects\sugiyama_ring\codes\ 為基準。）
 來源：C:\MyFortran\workspall\traffic027\...\ring_traffic_sugiyama\traffic_model.py（2026-10-29 複製；traffic027 只讀不改），
 加上場景與導讀要用的小函式（有限 N 門檻、c_lin、基本圖、負擴散、Rankine–Hugoniot、塞車團中心、最快模態）。
 

@@ -2,7 +2,7 @@
 r"""
 ds_planar.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 3 章 Planar Systems 的數學
 （純 Python＋numpy／scipy／sympy，不 import manim；數值工具用同資料夾的 ds_core，不重寫）。
-式子、頁碼與書上的錯誤見 ref\md\ch03_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。第 4、6 章再擴充。
+式子、頁碼與書上的錯誤見 ref\md\ch03_formulas.md（相對於 manim\projects\lynch_ds）。第 4、6 章再擴充。
 
 例子的寫法：「例 3.4」＝第 3 章 Example 4。每個例子是一個 System：
     S.key      "3.4" 之類；S.zh 中文短名；S.page 書頁；S.tex 兩行 LaTeX（字幕／畫面用，已避開 \! \; \:）

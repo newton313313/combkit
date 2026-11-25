@@ -1,6 +1,6 @@
 # Hatcher《Algebraic Topology》演示庫：小節 ↔ 演示對照
 
-（由 `python run_demos.py --coverage` 產生；相對路徑以 `C:\mypython\manim\projects\hatcher_at\codes\` 為基準。）
+（由 `python run_demos.py --coverage` 產生；相對路徑以 `manim\projects\hatcher_at\codes\` 為基準。）
 
 共 373 個演示。
 

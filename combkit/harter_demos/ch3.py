@@ -2,7 +2,7 @@
 """
 ch3.py —— 第 3 章 Non-Abelian Symmetry Groups（非 Abel 對稱群：C3v、D3、D4、D6、NH3）的演示（28 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_nonabel.py，式子與筆誤見 ref/md/ch03_formulas.md。）
+（相對路徑以 manim\\projects\\harter_sym\\codes\\ 為基準；數學模組 utils/sym_nonabel.py，式子與筆誤見 ref/md/ch03_formulas.md。）
 約定：群乘積 ab ＝ 先 b 後 a；C_n 的不可約表示 D^{k_n}(r) = e^{+2πik/n}（書上 §3.6 的 C4 號相反）；運動方程 ẍ = −a x（本徵值 ω²）。
 
   c3v_multiplication_table      —— §3.1A —— 由 2×2 矩陣算出 (3.1.1) 乘法表、σ₁σ₂ = r ≠ σ₂σ₁、D3 ≅ C3v 與 (3.1.2) σⱼ = Iρⱼ

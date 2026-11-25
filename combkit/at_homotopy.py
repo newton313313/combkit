@@ -2,7 +2,7 @@
 """
 at_homotopy.py —— Hatcher《Algebraic Topology》第 4 章第一批（正文 4.0–4.3：同倫論）的數學（純 Python＋numpy＋sympy，不 import manim）
 
-（本檔的相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\codes\\ 為基準。）
+（本檔的相對路徑以 manim\\projects\\hatcher_at\\codes\\ 為基準。）
     python utils/at_homotopy.py            自我測試 check()（約 3 秒），最後印出「at_homotopy：…全部驗證通過」
     python utils/at_homotopy.py --summary  另外印出 A401–A417 畫面上的每一個數字（screen_numbers()）
 場景（記作 AHt）、講義（notes\\ch4\\make_figs.py）、演示庫（codes\\demos\\ch4.py）的數字都從這裡取；每個數字在 check() 裡用兩種獨立的算法核對。

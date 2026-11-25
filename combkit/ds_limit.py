@@ -2,7 +2,7 @@
 r"""
 ds_limit.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 5 章 Limit Cycles 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用。第 10、11 章再擴充）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch05_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch05_formulas.md（相對於 manim\projects\lynch_ds）。
 
 模型物件 Model（和 ds_species 同一個類別）
     m.key、m.zh、m.page、m.tex（兩行 LaTeX，已避開 \! \; \:）、m.labels、m.box、m.params、m.eqs（dict 名稱 -> 點）

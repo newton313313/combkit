@@ -2,7 +2,7 @@
 """
 ds_lcbif.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 10 章 Local and Global Bifurcations 的數學（別名 D10）
 （純 Python＋numpy／scipy，不 import manim；sympy 用在 check() 與焦點量的多項式環；numba 用來加速，沒有 numba 時同一份程式用純 Python 跑，慢約 100 倍，長計算請靠快取）。
-式子、頁碼、參數來源與書上的錯誤見 ref\\md\\ch10_formulas.md（相對於 C:\\mypython\\manim\\projects\\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\\md\\ch10_formulas.md（相對於 manim\\projects\\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭算好存成陣列，或取 card_values；traj、cycle、family 都不到 1 秒（family 第一次要建快取）。
 全章的主線是「位移函數」d(c) = h(c) − c：極限環就是它的零點。
 

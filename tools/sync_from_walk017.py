@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\walk017\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "walk017" / "codes" / "utils"
 FILES = [                                   # (walk017 的檔名, combkit 裡的位置)
     ("walk1d.py", ROOT / "combkit" / "walk1d.py"),
     ("walk_draw.py", ROOT / "combkit" / "draw" / "walk_draw.py"),
@@ -29,6 +29,11 @@ FILES = [                                   # (walk017 的檔名, combkit 裡的
     ("walk_cond.py", ROOT / "combkit" / "walk_cond.py"),
     ("walk_rg.py", ROOT / "combkit" / "walk_rg.py"),
     ("walk_eps.py", ROOT / "combkit" / "walk_eps.py"),
+    ("rnt.py", ROOT / "combkit" / "rnt.py"),                      # 延伸篇：跑-轉粒子（arXiv:2012.02900），相對 import walk_var
+    ("rnt_draw.py", ROOT / "combkit" / "draw" / "rnt_draw.py"),   # 相對 import 同資料夾的 walk_draw
+    ("rt_vicsek.py", ROOT / "combkit" / "rt_vicsek.py"),          # 跑-轉＋Vicsek 混合模型（只用 numpy/scipy）
+    ("rt_trap.py", ROOT / "combkit" / "rt_trap.py"),              # 延伸篇三：陷阱環境中的跑-轉（arXiv:2303.03078）；Sage json 放 combkit/data/
+    ("rt_trap_draw.py", ROOT / "combkit" / "draw" / "rt_trap_draw.py"),  # 相對 import 同資料夾的 rnt_draw、walk_draw
 ]
 NOTE = "# 由 combkit/tools/sync_from_walk017.py 從 walk017 專案的 codes/utils/{name} 複製；請改 walk017 那份再同步。\n"
 

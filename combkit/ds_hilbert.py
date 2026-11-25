@@ -3,7 +3,7 @@ r"""
 ds_hilbert.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 11 章 The Second Part of Hilbert's Sixteenth Problem 的數學（別名 D11）
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 與 focal 用；numba 用來加速，沒有 numba 時同一份程式用純 Python 跑，慢約 100 倍）。
 依賴同目錄的 ds_lcbif（D10：多項式積分器 Sys、ret、cycle、zeros、focal）與 ds_core（classify）。
-式子、頁碼、書上錯誤的細節見 ref\\md\\ch11_formulas.md（相對於 C:\\mypython\\manim\\projects\\lynch_ds）。
+式子、頁碼、書上錯誤的細節見 ref\\md\\ch11_formulas.md（相對於 manim\\projects\\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭算好存成陣列，或取 card_values；下面的函式都不到 1 秒（第一次建快取、編 numba 例外）。
 全章的主線是一根尺：環的個數「下界（造得出來）≤ 真值 ≤ 上界（證得出來）」。
 

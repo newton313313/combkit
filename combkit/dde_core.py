@@ -1,7 +1,7 @@
 # 由 combkit/tools/sync_from_milling_dde.py 從 milling_dde 專案的 codes/utils/dde_core.py 複製；請改 milling_dde 那份再同步。
 r"""dde_core.py —— milling_dde 第 D 章（時滯微分方程）的數學模組（純 Python＋numpy／scipy；檔尾 check() 是自我測試）
 
-（相對路徑以 C:\mypython\manim\projects\milling_dde\codes\ 為基準。）場景裡記作 DC。
+（相對路徑以 manim\projects\milling_dde\codes\ 為基準。）場景裡記作 DC。
 來源：使用者提供的 milling_and_DDE.zip 裡的 dde_gifs\dde_core.py（2026-10-29 原樣複製，解開在 ..\ref\milling_and_DDE\），
 加上場景與導讀要用的：Hutchinson、SIRS 暫時免疫的特徵根與臨界時滯、帶存活因子的時滯 SI、模型 2 的成長率、screen_numbers、check。
 原檔的說明：
@@ -21,14 +21,36 @@ from scipy.special import lambertw
 
 
 # ----------------------------------------------------------- 通用 RK4 積分器
-def dde_rk4(f, tau, T, phi, x0=None, M=200):
+LEFT_HISTORY = True     # dde_rk4 的預設（2026-11-15 修正）；legacy_interpolation() 切回舊版
+
+
+def legacy_interpolation(on=True):
+    """切回 2026-11-15 以前的插值（[-h, 0] 用 x0 與右導數）。只給 milling_dde 第 D 章的場景與導讀用：
+    它們的影片與 PDF（2026-10-30）是用舊版算的，畫面上的數字（例如 D02 的 2.2×10⁻⁵、D03 的表、D07 的曲線）要和影片一致。
+    新的計算不要呼叫。影響 dde_rk4 與經由它的 hutchinson、hutchinson_cycle。"""
+    global LEFT_HISTORY
+    LEFT_HISTORY = not on
+
+
+def dde_rk4(f, tau, T, phi, x0=None, M=200, left_history=None):
     """解 x'(t) = f(t, x(t), x(t - tau))，t ∈ [0, T]，步長 h = tau / M。
 
     phi(θ) 給出 θ ∈ [-tau, 0) 的歷史；x0 為 t = 0 的值（預設 phi(0)，
     允許歷史在 0 處不連續）。延遲值落在格點上時直接取值；RK4 中點的
-    延遲值用三次 Hermite 插值（用存下的 x 與 x'），整體仍是四階。
+    延遲值用三次 Hermite 插值（用存下的 x 與 x'），整體是四階。
     回傳 (t, x)，t 從 -tau 開始，x 形狀為 (len(t), n)。
+
+    left_history（2026-11-15 修正；None＝用模組的 LEFT_HISTORY，預設 True）：區間 [-h, 0] 屬於歷史，那一格的 Hermite 插值
+    （以及 t = tau 那一步的 k4）用歷史在 0 的左極限 phi(0⁻) 與左導數 phi'(0⁻)；歷史在 0 不連續（x0 ≠ phi(0⁻)）時
+    x' 在 t = tau 也跳躍，區間 [tau-h, tau] 的 Hermite 再用 tau 的左導數 f(tau, x(tau), phi(0⁻))（2026-11-16 補上）。
+    舊版（left_history=False）用的是 t = 0 的值 x0 與方程給的右導數 f(0, x0, phi(-tau))；
+    歷史的導數在 0 跳躍時（常見情形）整體只剩二階：N' = rN(t-tau)、N ≡ 1 時誤差恰好
+    r²h²/12（r = -1、M = 100：8.3e-6；r = -π/2：2.2e-5）。修正後 < 1e-9。
+    D02 的影片（2026-10-30）顯示的 2.2×10⁻⁵ 就是舊版的誤差；要重現舊數字時傳 left_history=False
+    或先呼叫 legacy_interpolation()。
     """
+    if left_history is None:
+        left_history = LEFT_HISTORY
     h = tau / M
     n_steps = int(round(T / h))
     x0 = np.atleast_1d(np.asarray(phi(0.0) if x0 is None else x0, float))
@@ -40,13 +62,27 @@ def dde_rk4(f, tau, T, phi, x0=None, M=200):
         X[i] = np.atleast_1d(phi(t[i]))
         F[i] = (np.atleast_1d(phi(t[i] + 1e-6 * h)) - np.atleast_1d(phi(t[i] - 1e-6 * h))) / (2e-6 * h)
     X[M] = x0
+    if left_history:                              # 歷史在 0 的左極限與左導數（[-h, 0] 那一格用）
+        dl = 1e-6 * h
+        XL = np.atleast_1d(np.asarray(phi(0.0), float))
+        FL = (XL - np.atleast_1d(phi(-2 * dl))) / (2 * dl)
+
+    left_tau = {}                                 # t = tau 的左導數 f(tau, x(tau), φ(0⁻))（x0 ≠ φ(0⁻) 時 x' 在 tau 跳躍）
+
+    def right_end(j):                             # 區間 [t_j, t_{j+1}] 右端的 (x, x')
+        if left_history and j + 1 == M:
+            return XL, FL
+        if left_history and j + 1 == 2 * M and "F" in left_tau:
+            return X[j + 1], left_tau["F"]
+        return X[j + 1], F[j + 1]
 
     def mid(j):                                   # Hermite 中點值，區間 [t_j, t_{j+1}]
-        return 0.5 * (X[j] + X[j + 1]) + h / 8 * (F[j] - F[j + 1])
+        xr, fr = right_end(j)
+        return 0.5 * (X[j] + xr) + h / 8 * (F[j] - fr)
 
     for n in range(M, M + n_steps):
         j = n - M
-        xd0, xd1, xdm = X[j], X[j + 1], mid(j)
+        xd0, xd1, xdm = X[j], right_end(j)[0], mid(j)
         tn = t[n]
         k1 = f(tn, X[n], xd0)
         F[n] = k1
@@ -54,6 +90,8 @@ def dde_rk4(f, tau, T, phi, x0=None, M=200):
         k3 = f(tn + h / 2, X[n] + h / 2 * k2, xdm)
         k4 = f(tn + h, X[n] + h * k3, xd1)
         X[n + 1] = X[n] + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        if left_history and n + 1 == 2 * M:
+            left_tau["F"] = f(t[n + 1], X[n + 1], XL)
     F[-1] = f(t[-1], X[-1], X[-1 - M])
     return t, X
 
@@ -279,11 +317,30 @@ def screen_numbers():
 
 def check():
     S = screen_numbers()
-    # 1. RK4 對步進法精確解（講義式 (5)）
+    # 1. RK4 對步進法精確解（講義式 (5)）。2026-11-15 修正後四階：M = 100 的誤差 < 1e-9、M 加倍誤差變 1/16；
+    #    舊版（left_history=False）在 [-h, 0] 用了右導數，誤差恰好 r²h²/12（r = −π/2 時傳播後 2.2e-5，D02 影片的數字）
     for r in (-math.pi / 2, -1.0, -0.5):
         t, X = dde_rk4(lambda t, x, xd: r * xd, 1.0, 10.0, lambda s: 1.0, M=100)
         ex, _ = malthus_steps_exact(t, r, 1.0)
-        assert np.max(np.abs(X[:, 0] - ex)) < 3e-5          # r = −π/2 時 2.2e-5（GIF README 寫「2×10⁻⁵ 以下」是捨入）
+        assert np.max(np.abs(X[:, 0] - ex)) < 1e-9
+        t5, X5 = dde_rk4(lambda t, x, xd: r * xd, 1.0, 10.0, lambda s: 1.0, M=50)
+        e5 = np.max(np.abs(X5[:, 0] - malthus_steps_exact(t5, r, 1.0)[0]))
+        assert e5 / np.max(np.abs(X[:, 0] - ex)) > 12                        # 四階：比值約 16
+        to, Xo = dde_rk4(lambda t, x, xd: r * xd, 1.0, 10.0, lambda s: 1.0, M=100, left_history=False)
+        eo = np.max(np.abs(Xo[:, 0] - ex))
+        assert 0.9 * r * r * 1e-4 / 12 < eo < 3e-5                          # 舊版：二階，至少 r²h²/12
+    to, Xo = dde_rk4(lambda t, x, xd: -xd, 1.0, 10.0, lambda s: 1.0, M=100, left_history=False)
+    assert abs(np.max(np.abs(Xo[:, 0] - malthus_steps_exact(to, -1.0, 1.0)[0])) - 1e-4 / 12) < 1e-12   # 恰好 h²/12
+    # 歷史在 0 不連續（x0 ≠ φ(0⁻)）：x' = −x(t−1)、φ ≡ 1、x(0) = 0.5 的精確解（逐段多項式，s = t − k）：
+    #   [0,1] 0.5 − s；[1,2] −0.5 − s/2 + s²/2；[2,3] −0.5 + s/2 + s²/4 − s³/6。x' 在 t = 1 從 −1 跳到 −0.5
+    def exact_jump(tt):
+        s = tt - np.floor(np.minimum(tt, 2.999999))
+        return np.where(tt < 1, 0.5 - s, np.where(tt < 2, -0.5 - s / 2 + s * s / 2, -0.5 + s / 2 + s * s / 4 - s ** 3 / 6))
+    ej = []
+    for Mj in (50, 100):
+        t, X = dde_rk4(lambda t, x, xd: -xd, 1.0, 3.0, lambda s: 1.0, x0=0.5, M=Mj)
+        ej.append(np.max(np.abs(X[Mj:, 0] - exact_jump(t[Mj:]))))
+    assert max(ej) < 1e-12, ej              # 分段三次以下：RK4 精確（2026-11-16 以前只有二階：M = 50、100 為 1.7e-5、4.2e-6）
     # 2. sin、cos(π/2 (t+1/2)) 都滿足 x' = −π/2 x(t−1)、x(0) = √2/2（講義 p.36）
     for g in (np.sin, np.cos):
         phi = lambda s, g=g: g(math.pi / 2 * (s + 0.5))

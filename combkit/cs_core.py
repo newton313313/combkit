@@ -2,7 +2,7 @@
 r"""
 cs_core.py —— freed_cs 的數學模組（SU(2) Chern–Simons 的小計算；依據 Freed 1992 與 ref\ai\freed_reader.md 的 E01–E28）
 
-（相對路徑以 C:\mypython\manim\projects\freed_cs\codes\ 為基準。）場景裡記作 CS：
+（相對路徑以 manim\projects\freed_cs\codes\ 為基準。）場景裡記作 CS：
 
     from utils import cs_core as CS
     S = CS.screen_numbers()                    畫面上會出現的數字（全部由下面的函式算出）

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(r"C:\mypython\manim\projects\sugiyama_ring\codes\utils")
+SRC = Path(__file__).resolve().parents[2] / "sugiyama_ring" / "codes" / "utils"
 NOTE = "# 由 combkit/tools/sync_from_sugiyama_ring.py 從 sugiyama_ring 專案的 codes/{rel} 複製；請改 sugiyama_ring 那份再同步。\n"
 TOP_LEVEL_UTILS = re.compile(r"^(from utils\b|import utils\b)", re.M)
 FILES = [("ring_ovm.py", ROOT / "combkit" / "ring_ovm.py"), ("ring_draw.py", ROOT / "combkit" / "draw" / "ring_draw.py")]

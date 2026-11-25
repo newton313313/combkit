@@ -2,7 +2,7 @@
 """
 ch1.py —— 第 1 章 A Review of Matrix Algebra and Quantum Mechanics 的演示（28 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\ 為基準：數學模組 codes\\utils\\sym_mat.py（SM），
+（相對路徑以 manim\\projects\\harter_sym\\ 為基準：數學模組 codes\\utils\\sym_mat.py（SM），
   式子與筆誤 ref\\md\\ch01_formulas.md，場景卡 notes\\plan_ch01.md §6。ħ = 1；本系列把書上的 P₂（ε = 5）寫成 P₅。）
 
 analyzer_transformation_matrix —— §1.1A —— 分析器的轉換矩陣 U(θ)、通過率 cos²(θ/2) 表、Axioms 1–3

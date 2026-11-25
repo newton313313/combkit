@@ -1,6 +1,6 @@
 # Hatcher《Algebraic Topology》演示庫（`codes\demos\`）
 
-（本文的相對路徑都以 `C:\mypython\manim\projects\hatcher_at\codes\` 為基準。）
+（本文的相對路徑都以 `manim\projects\hatcher_at\codes\` 為基準。）
 
 A. Hatcher《Algebraic Topology》（Cambridge University Press 2002）**第 0–2 章每一個小節、第 3 章正文 3.0–3.3（第一批）與附加主題 3.A–3.H（第二批）、第 4 章正文 4.0–4.3（第一批）與附加主題 4.A–4.L（第二批）、附錄 App.1–App.8** 都備好至少兩個「演示函式」（附錄每小節至少一個），
 以後做動畫、講課、出題時直接呼叫：**373 個演示、1003 項核對**，自我測試約 9 秒（含 import 約 10 秒）。演示表與分工見 `..\notes\plan_ch00.md` §10、`..\notes\plan_ch01.md` §10、`..\notes\plan_ch02.md` §10、`..\notes\plan_ch03.md` §10（第 3 章第一批）、`..\notes\plan_ch03x.md` §10（第 3 章第二批）、`..\notes\plan_ch04.md` §10（第一批）、§15（第二批）、`..\notes\plan_app.md` §10（附錄）。
@@ -54,7 +54,7 @@ App.X 習題（2：附錄習題 1、3；題意對照 `ref\ai\app_reader.md` Exer
 在自己的程式裡（例如之後的 ManimGL 場景）：
 
 ```python
-import sys; sys.path.insert(0, r"C:\mypython\manim\projects\hatcher_at\codes")
+import sys; sys.path.insert(0, r"manim\projects\hatcher_at\codes")
 from demos import ch0
 d = ch0.surface_Mg(g=3)                  # 參數都有預設值（＝書上的例子），可以換
 d.ok, d.values["χ"], d.lines            # 核對是否全過、數字與陣列、中文說明
@@ -66,7 +66,7 @@ combkit 的複本 `combkit.hatcher_demos`（`from combkit.hatcher_demos import c
 
 ## 2. 架構
 
-- `demos\core.py`：照抄 `C:\mypython\manim\projects\harter_sym\codes\demos\core.py`，只改 `CHAPTERS = (0, 1, 2, 3, 4)`（加附錄後是 `(0, 1, 2, 3, 4, 9)`，見下面「附錄」）、`load()`（先找 `utils.at_xxx`，
+- `demos\core.py`：照抄 `manim\projects\harter_sym\codes\demos\core.py`，只改 `CHAPTERS = (0, 1, 2, 3, 4)`（加附錄後是 `(0, 1, 2, 3, 4, 9)`，見下面「附錄」）、`load()`（先找 `utils.at_xxx`，
   找不到再找 `combkit.at_xxx`）與說明文字（Harter → Hatcher：模組說明、`demo()` 的例子、`coverage()` 的標題與相對路徑基準、「全書」→「共」）。
   內容：`@demo(section, title, pages)` 登記（`REGISTRY` 的鍵是 `"ch0.surface_Mg"`）；`Demo` 物件的 `say`／`value`／`check`／`check_true`／`plot`／`report`／`figure`／`save`；
   `same()`（數字、陣列、字串、tuple 都能比）；出圖風格（微軟雅黑：有中文也有減號 U+2212）；`selftest`、`gallery`、`coverage`。

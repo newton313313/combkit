@@ -2,7 +2,7 @@
 """
 ch3.py —— 第 3 章 Cohomology 的演示（第一批：正文 3.0–3.3 的 50 個；第二批：附加主題 3.A–3.H 的 46 個；共 96 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_cohomology.py（ACo）、codes\\utils\\at_homology.py（AH）、
+（相對路徑以 manim\\projects\\hatcher_at\\ 為基準：數學模組 codes\\utils\\at_cohomology.py（ACo）、codes\\utils\\at_homology.py（AH）、
   codes\\utils\\at_pi1.py（AP）、codes\\utils\\at_cells.py（AC），演示表 notes\\plan_ch03.md §10，中文術語 notes\\plan_ch03.md §0（同構寫 ≅）。）
 
 3.0（4）graph_cohomology、integrate_along_tree、transverse_curves、triangle_values

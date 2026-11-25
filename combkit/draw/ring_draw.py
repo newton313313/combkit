@@ -2,7 +2,7 @@
 r"""
 ring_draw.py —— sugiyama_ring 的畫圖模組（ManimGL 1.7.2；數學一律由 utils\ring_ovm.py 算）
 
-（相對路徑以 C:\mypython\manim\projects\sugiyama_ring\codes\ 為基準。）場景裡記作 RD：
+（相對路徑以 manim\projects\sugiyama_ring\codes\ 為基準。）場景裡記作 RD：
 
     from utils import ring_ovm as RO
     from utils import ring_draw as RD

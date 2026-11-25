@@ -2,7 +2,7 @@
 r"""
 ds_hamilton.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 6 章 Hamiltonian Systems, Lyapunov Functions, and Stability 的數學
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用。第 8、9、20 章再擴充）。
-式子、頁碼、參數來源與書上的錯誤見 ref\md\ch06_formulas.md（相對於 C:\mypython\manim\projects\lynch_ds）。
+式子、頁碼、參數來源與書上的錯誤見 ref\md\ch06_formulas.md（相對於 manim\projects\lynch_ds）。
 
 模型物件（Model 的子類別，和 ds_limit 相同的介面：m.f、m.fs、m.jac、m.eqs、m.box、m.tex、m.labels、m.kind(name)）
     EnergyModel：由一個函數 E(x, y) 產生流。mode="hamilton"：ẋ = E_y、ẏ = −E_x；mode="gradient"：ẋ = −E_x、ẏ = −E_y

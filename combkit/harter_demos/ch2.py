@@ -2,7 +2,7 @@
 """
 ch2.py —— 第 2 章 Basic Theory and Applications of Symmetry Representations（Abelian Symmetry Groups）的演示（30 個）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\ 為基準：數學模組 codes\\utils\\sym_abel.py（下稱 SA），
+（相對路徑以 manim\\projects\\harter_sym\\ 為基準：數學模組 codes\\utils\\sym_abel.py（下稱 SA），
 式號、筆誤與更正見 ref\\md\\ch02_formulas.md，已核對的數字見 notes\\plan_ch02.md §6。運動方程一律 ẍ = −𝒜x；ħ = 1。）
 
 d2_flip_group_table —— §2.1 —— 吊扇葉片的 D2 翻轉群：3×3 轉動矩陣、RzRy = Rx、乘法表 (2.1.3)（置換表示核對）

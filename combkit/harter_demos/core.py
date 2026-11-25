@@ -2,7 +2,7 @@
 """
 core.py —— Harter《PSDS》演示庫的共用骨架（登記、核對、出圖、跑全部）
 
-（相對路徑以 C:\\mypython\\manim\\projects\\harter_sym\\codes\\ 為基準。）
+（相對路徑以 manim\\projects\\harter_sym\\codes\\ 為基準。）
 
 每一個演示是一個「演示函式」：用 @demo 登記，第一個參數是 Demo 物件 d，其餘都是有預設值的關鍵字參數（以後要換數字直接傳）：
 
@@ -308,7 +308,7 @@ def coverage(chapters=CHAPTERS) -> str:
     """書上每一小節對應哪些演示（markdown）。"""
     mods = import_chapters(chapters)
     out = ["# Harter《PSDS》演示庫：小節 ↔ 演示對照", "",
-           "（由 `python run_demos.py --coverage` 產生；相對路徑以 `C:\\mypython\\manim\\projects\\harter_sym\\codes\\` 為基準。）", ""]
+           "（由 `python run_demos.py --coverage` 產生；相對路徑以 `manim\\projects\\harter_sym\\codes\\` 為基準。）", ""]
     total = 0
     for n in chapters:
         fns = demos_of(n)

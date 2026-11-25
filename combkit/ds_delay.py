@@ -2,7 +2,7 @@
 r"""
 ds_delay.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 12 章 Delay Differential Equations 的數學（別名 D12）
 （純 Python＋numpy／scipy，不 import manim；sympy 只在 check() 裡用；numba 用來加速，沒有 numba 時同一份程式用純 Python 跑，慢約 100 倍，長計算靠快取）。
-式子、頁碼、書上錯誤的細節見 ref\\md\\ch12_formulas.md（相對於 C:\\mypython\\manim\\projects\\lynch_ds）。
+式子、頁碼、書上錯誤的細節見 ref\\md\\ch12_formulas.md（相對於 manim\\projects\\lynch_ds）。
 **場景不要在 play 或 updater 裡積分**：開頭算好存成陣列，或取 card_values；標「快取」的函式第一次較慢，之後不到 0.1 秒（.npz 在 codes\\utils\\cache\\，已建好）。
 全章的主線：時滯系統的「狀態」不是一個數，而是一整段過去（DD.DelayBelt 的輸送帶）；τ 拉長，平衡點先被 Hopf 推開，再分岔、再混沌（RAxis 當時滯尺）。
 
@@ -1336,7 +1336,16 @@ def lk_lam():
 
 def _card_lk():
     t, E = lk_run()
-    return dict(lo=float(E.min()), hi=float(E.max()), ro=2 * math.pi / math.sqrt(2 * LK_P[2] / LK_P[3]), steady=1.0, lam=lk_lam())
+    # 弛豫週期：照 (12.13)（N 前有 ½）在 |E|²=P、N=0 線性化、κ=0：δİ = P δN、T δṄ = −(1+P) δN − δI，
+    # λ² + (1+P)/T λ + P/T = 0，ω = √(P/T − ((1+P)/2T)²)；P=1、T=200 是 2πT/√(T−1) = 89.08。
+    # （2026-11-06 更正：原本的 2π/√(2P/T) = 62.8 是沒有 ½ 的寫法 Ė=(1+iα)NE 的公式。）
+    # peak：有回授（κ=0.1）時 |E| 功率譜的最高峰週期（數值，56.2；頻譜很寬，100、72.5 也很高）。
+    P, T = LK_P[2], LK_P[3]
+    ro = 2 * math.pi / math.sqrt(P / T - ((1 + P) / (2 * T)) ** 2)
+    t2, E2 = lk_run(tail=5000.0, dt=0.5)
+    f, S = spectrum(t2, E2, 0.1)
+    peak = 1.0 / spectral_peaks(f[f > 0.005], S[f > 0.005], 1)[0][0]
+    return dict(lo=float(E.min()), hi=float(E.max()), ro=ro, peak=float(peak), steady=1.0, lam=lk_lam())
 
 
 def _card_ikeda():
@@ -1676,17 +1685,22 @@ def _check_ang():
 
 def _check_lk():
     V = card_values("lk")["lk"]
-    _near(V["ro"], 62.83, 0.01)
+    _near(V["ro"], 89.08, 0.01)
+    _near(V["peak"], 56.19, 0.05)
     assert 0.0 < V["lo"] < 0.3 and 1.9 < V["hi"] < 2.6
     assert 0.0005 < V["lam"] < 0.01
     # 有噪音（Program 12d）範圍一樣
     t, E = lk_run(nu=1e-5)
     assert 1.8 < float(E.max()) < 2.9
-    # 孤立雷射 κ = 0 收斂到 |E| = 1、N = 0；主要週期接近弛豫振盪
-    t, E = lk_run(tail=5000.0, dt=0.5)
-    f, S = spectrum(t, E, 0.1)
-    fp = spectral_peaks(f[f > 0.005], S[f > 0.005], 1)[0][0]
-    _near(1.0 / fp / V["ro"], 1.0, 0.25)
+    # 第二法：孤立雷射 κ = 0（沒有時滯）從 N = −0.05 出發，solve_ivp 量 N 的峰距＝弛豫週期（非線性，差 < 0.5%）
+    from scipy.integrate import solve_ivp
+    al, P, T = LK_P[0], LK_P[2], LK_P[3]
+    g = lambda t, u: [0.5 * u[2] * (u[0] - al * u[1]), 0.5 * u[2] * (al * u[0] + u[1]), (P - u[2] - (1 + u[2]) * (u[0] ** 2 + u[1] ** 2)) / T]
+    r = solve_ivp(g, (0.0, 3000.0), [1.0, 0.0, -0.05], rtol=1e-10, atol=1e-12, dense_output=True, max_step=0.5)
+    tt = np.linspace(0.0, 3000.0, 300001)
+    N = r.sol(tt)[2]
+    pk = np.where((N[1:-1] > N[:-2]) & (N[1:-1] >= N[2:]))[0] + 1
+    _near(float(np.diff(tt[pk])[:5].mean()) / V["ro"], 1.0, 0.005)
 
 
 def _check_ikeda():

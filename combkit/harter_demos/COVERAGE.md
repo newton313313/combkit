@@ -1,6 +1,6 @@
 # Harter《PSDS》演示庫：小節 ↔ 演示對照
 
-（由 `python run_demos.py --coverage` 產生；相對路徑以 `C:\mypython\manim\projects\harter_sym\codes\` 為基準。）
+（由 `python run_demos.py --coverage` 產生；相對路徑以 `manim\projects\harter_sym\codes\` 為基準。）
 
 全書 236 個演示。
 

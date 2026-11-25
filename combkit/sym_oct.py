@@ -3,7 +3,7 @@ r"""
 sym_oct.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 4 章
 Theory and Applications of Higher Finite Symmetry and Induced Representations 的數學
 （純 Python＋numpy＋sympy＋scipy，不 import manim；有限群工具全部借用同資料夾的 sym_nonabel（FiniteGroup、類代數、冪等元、
-基本算子、相關表、外積、Hamilton 轉），不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch04_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+基本算子、相關表、外積、Hamilton 轉），不重寫）。書上的式號、筆誤與〔注〕見 ref/md/ch04_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 群乘積 ab = 先 b 後 a；SN.FiniteGroup 的所有方法照用（O.mul、O.table、O.classes、O.class_mul、O.frequencies、O.correlation…）。

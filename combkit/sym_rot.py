@@ -3,7 +3,7 @@ r"""
 sym_rot.py —— Harter《Principles of Symmetry, Dynamics, and Spectroscopy》（Wiley 1993）第 5 章
 Representations of Continuous Rotation Groups and Applications 的數學（純 Python＋numpy＋sympy＋scipy，不 import manim；
 有限群工具借用同資料夾的 sym_mat（譜分解）、sym_nonabel（Hamilton 轉、FiniteGroup、D6、四元數群）、sym_oct（O、O_h、T_d、Y 的特徵標），不重寫）。
-書上的式號、筆誤與〔注〕見 ref/md/ch05_formulas.md（相對於 C:\mypython\manim\projects\harter_sym）。
+書上的式號、筆誤與〔注〕見 ref/md/ch05_formulas.md（相對於 manim\projects\harter_sym）。
 
 約定
   * 角度一律用「度」（Y、ylm 的 θ, φ 用弧度）；ħ = 1。精確值用 sympy；卡片上的小數一律 f"{float(x):.4f}"（sympy 數、Fraction 要 float()）。

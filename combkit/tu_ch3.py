@@ -2,7 +2,7 @@
 r"""
 tu_ch3.py —— Tu《An Introduction to Manifolds》第 3 章（§8–§14）用到的數學（純 Python，不 import manim）
 
-（相對路徑以 C:\mypython\manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TV：from utils import tu_ch3 as TV
+（相對路徑以 manim\projects\tu_manifolds\codes\ 為基準。）場景裡記作 TV：from utils import tu_ch3 as TV
 第 1、2 章的工具在 tu_core.py（TU）：jacobian、flat、stereo_*、rp_chart、circle_angle_charts…
 
 §8 切空間與微分
