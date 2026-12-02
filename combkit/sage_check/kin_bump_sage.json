@@ -1,0 +1,28 @@
+{
+ "sage_functions": "integrate、diff、limit、binomial、log、bool(==)、RealField(200)",
+ "norm_ok": true,
+ "vbar_ok": true,
+ "v2_ok": true,
+ "vrel_rms_ok": true,
+ "vrel_mean_over_vbar": 1.4142135623730951,
+ "vbar_N2": 476.1731090636186,
+ "vrms_N2": 516.8391886580179,
+ "l_N2": 9.504616628426405e-08,
+ "eta_N2": 1.71674270380999e-05,
+ "kappa_N2": 0.007643017113639293,
+ "cos2": "2/3",
+ "eta_angle": "1/3",
+ "tau_ok": true,
+ "kernel_ok": true,
+ "kernel_norm_ok": true,
+ "kernel_msd_ok": true,
+ "walk_10_0": 0.24609375,
+ "stirling_ratios": [
+  1.0016562276854228,
+  1.0000166656387273,
+  1.0000001666665639
+ ],
+ "stirling_ok": true,
+ "vbar2d": 0.886226925452758,
+ "v2_2d_ok": true
+}

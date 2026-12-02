@@ -1,0 +1,20 @@
+{
+ "sage_functions": "laplace、integrate、diff、solve、taylor、simplify_full",
+ "chi_t_ok": true,
+ "re_im_ok": true,
+ "poles_lhp_ok": true,
+ "sum_rule": "1",
+ "f_sum": "1",
+ "power_ok": true,
+ "power_tong_factor": "4",
+ "rhoJ_minus_ok": true,
+ "rhoJ_plus_ok": false,
+ "JJ_ok": true,
+ "kubo_osc_ok": true,
+ "fdt_ok": true,
+ "classical_limit": "2/(beta*w) + 1",
+ "ou_fdt_ok": true,
+ "equipartition_ok": true,
+ "drude_fsum_ok": true,
+ "debye_kk_ok": true
+}

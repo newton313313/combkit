@@ -43,7 +43,7 @@ class LynchComplexMapsExample(ChuScene):
         tr, tm = ValueTracker(0), ValueTracker(0)
         # 1. 倍率走一圈，c 畫出心臟線
         disk = DD.MultiplierDisk(lim=1.5, width=3.2, step=(0.5, 0.5), font_size=12)
-        disk.move_to(5.0 * LEFT + 0.2 * UP)
+        disk.move_to(4.85 * LEFT + 0.2 * UP)
         shade = DD.disk_shade(disk)
         t1 = DD.track_dot(disk, S["mu_c"], tm, trail=False)
         b = DD.DataBox((-2.5, 1.0), (-1.5, 1.5), width=4.2, height=3.6, xticks=(-2, -1, 0, 1), yticks=(-1, 0, 1), labels=(r"\mathrm{Re}\,c", r"\mathrm{Im}\,c"))

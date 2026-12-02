@@ -1,0 +1,15 @@
+{
+ "book_sub_covers": true,
+ "book_sub_minimal": true,
+ "creep_covers": true,
+ "open01_gap": true,
+ "components_E1_minus_S0": 3,
+ "ivt_root": 1.324717957244746,
+ "bound_deltas": [
+  1.0,
+  1.12,
+  1.41,
+  1.8
+ ],
+ "to_sphere_limit": "1"
+}

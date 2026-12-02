@@ -96,6 +96,37 @@ Hénon
     card15(part) -> dict（＝ card_values(part)[part]）：zsquare、inverse、dust、mset、shadow、newton；key 全表在 ref\md\ch15_formulas.md §8。
     check15()   第 15 章全部驗證（check() 也跑它）
 
+第 17 章：碎形與多重碎形（書 pp. 433–470、解答 pp. 638–639；公式與書上錯誤見 ref\md\ch17_formulas.md，計畫見 notes\plan_ch17.md；場景別名 D17，`from utils import ds_maps as D17`）
+
+**精確的用 Fraction**（Cantor 區間、三進位、面積、Pascal）；曲線是 complex 點列（c2xy(z) 轉 (n,2)）；盒計數、多重碎形用 numpy。像素與盒計數都是**數值佐證**，不是證明。
+Cantor 集
+    cantor_intervals(k, keep="cantor") -> [(a, b), …]（Fraction）；keep="ex1a" 是習題 17.1(a)（留 [0,1/5]、[2/5,3/5]、[4/5,1]），或自己給 ((a,b), …)
+    ternary_book(x, n) -> (數字, 每步乘 3 後的分子)（p. 435 的演算法）；ternary_period(x) -> (前段, 循環節)；in_cantor(x, keep)（精確；沿反函數走）；cantor_fn(x)（0、2 換成 0、1 讀成二進位；非書上）
+    ex6_sets(n)、ex6_f(x)：習題 17.6 的 S_n（Fraction 區間）與映射
+Koch 曲線、Koch 方形、雪花、Lévy（MOTIFS：koch、square、levy；角度逆時針為正）
+    motif_curve(k, motif="koch", z0=0, z1=1) -> complex (段數^k+1,)；prog17a(k=6) -> (x, y)（Program 17a 照原樣）
+    island(k, motif="square", sides=4, inward=False) -> 閉折線 complex（逆時針，不重複起點）：sides=4 Koch 方形（單位正方形）、sides=3 雪花（邊長 1）；inward=True 往裡長
+    shoelace(z) 有號面積；winding(z, X, Y) 繞數（int 陣列，同 X 的形）；lattice_cells(k, box) 邊長 3^{-k} 的格子中心 (X, Y, h)
+    koch_square_area(k)（書上的級數，Fraction；= 2 − (5/9)^k）、snow_area(k)（÷ √3/4；= 8/5 − (3/5)(4/9)^k）
+Sierpiński、Pascal、地毯、IFS
+    SIER_V（Program 17b 的頂點 0、2+2√3i、4）；prog17b(iterates=50000, seed=17) -> (x, y)（照原樣，random 模組）；chaos_game(n, seed, z0, V) -> (n+1, 2)；sier_maps(V)
+    sier_depth(P, m, V, tol) -> bool（在第 m 階的三角形裡？重心座標法）；sier_triangles(k) -> (3^k, 3) complex；tri_dist(z, V) 到實心三角形的距離
+    pascal(rows)、pascal_cells(rows) -> (m,2) 奇數的位置 (k − n/2, −n)（Lucas）；carpet_squares(k) -> [(x0, y0, 邊長)]（Fraction）
+    FERN_BOOK（Program 17c 的四個映射：(矩陣, 平移)）、FERN_STD（文獻（未驗證）常見的係數）、FERN_P；ifs_points(maps, probs, n, seed, z0, skip) -> (n, 2)；ifs_norms(maps) -> [(σ1, σ2, det)]；prog17c(num_points, seed) -> (300×300 陣列, (cx 最小, 最大, cy 最小, 最大))
+維數與盒計數
+    sim_dim(N, l)（定義 17.3）、moran_dim(ratios)（Σ r^D = 1，第二法）；DIM_ROWS
+    box_counts(P, inv, origin, unit) -> 每個 l = unit/inv 的非空格數；box_cells(P, l, origin) -> 非空格的左下角 (m,2)；densify(z, h) 折線補點；loglog_fit(inv, N) -> (斜率, 截距, r)；local_slopes(inv, N)；split_runs(P, nmax=2000)
+    TABLE171、TABLE172（書上的表與擬合）；henon17(n, skip, x0, y0, a=1.2, b=0.4)（例 17.3；= 第 14 章 Hénon 換座標 (αX, αY/β)）
+    sfr_attractor(A=10, B=0.15, n, skip) -> (點 (n,2), h1, h2)（第 16 章的 SFR 映射，φ_L = 0；切向量法）；ky_dim(h1, h2) = 1 + h1/|h2|（Kaplan–Yorke，非書上）
+多重碎形（比例都是 r 的自相似測度；EX4、EX7、EX8、EX9、FIG1717 是書上的權重）
+    tau_c(q, p, r=1/3) = ln Σp^q / ln(1/r)；tau_eq(q, p, r)（式 17.3 二分法，比例可不等）；Dq_c(q, p, r)（q = 1 是 D1 = Σp ln p / Σp ln r）；alpha_c(q, p, r) -> (α, f)（α = −τ′、f = qα + τ）
+    legendre(alphas, qs, taus)（數值 inf）；cascade_1d(k, p)、partition(k, p, q)（直接加 Z_q）；binom_spectrum(k, groups, r) -> (α_s, f_s)（書上的參數曲線；groups = ((p1, m1), (p2, m2))）
+    spec_ends(groups, r) -> dict(amin, amax, f_amin, f_amax)（端點的 f 是那幾段自己的維數，不一定是 0）；multinom_count(k, n)（k!/∏n_i!）
+    cascade_2d(level, p4) 圖 17.17 的影像測度（第 0 列在上）；coarse(M, j)；chhabra(M, qs, levels) -> (α(q), f(q))（式 17.7、17.8）；prog17d(p1, p2, k)（Program 17d，scipy.special.comb）
+畫面數字
+    card17(part) -> dict：cantor、koch、chaos、dim、box、tau、falpha；key 全表在 ref\md\ch17_formulas.md §8。
+    check17()   第 17 章全部驗證（check() 也跑它）
+
 後面的章：往下加一節（標題照這個寫），共用 iterate；check() 分節（check13、check14、check15…），card_values 的 part 加新的名字即可。
 """
 import cmath
@@ -3260,10 +3291,995 @@ def _esc_nobulb(box, W, H, N, R=2.0):
     return esc_grid("multi", box, W, H, N, R, d=2)[0]
 
 
+# ================================================================ 第 17 章：碎形與多重碎形（API 在檔頭 docstring）
+LN2, LN3 = math.log(2.0), math.log(3.0)
+MOTIFS = {"koch": (1 / 3, cmath.exp(1j * math.pi / 3) / 3, cmath.exp(-1j * math.pi / 3) / 3, 1 / 3),      # Program 17a 的四段（角 0、π/3、−π/3、0）
+          "square": (1 / 3, 1j / 3, 1 / 3, -1j / 3, 1 / 3),                                              # Koch 方形的五段
+          "levy": ((1 + 1j) / 2, (1 - 1j) / 2)}                                                          # 習題 17.1(b)：直角尺，兩段 1/√2
+CANTOR_KEEP = {"cantor": ((Fraction(0), Fraction(1, 3)), (Fraction(2, 3), Fraction(1))),
+               "ex1a": ((Fraction(0), Fraction(1, 5)), (Fraction(2, 5), Fraction(3, 5)), (Fraction(4, 5), Fraction(1)))}
+SIER_V = (0j, complex(2, 2 * math.sqrt(3)), 4 + 0j)                                                    # Program 17b 的三個頂點
+FERN_BOOK = ((((0.0, 0.0), (0.0, 0.2)), (0.0, 0.0)), (((0.85, 0.05), (-0.04, 0.85)), (0.0, 1.6)),      # Program 17c：(矩陣, 平移)
+             (((0.2, -0.26), (0.23, 0.22)), (0.0, 1.6)), (((-0.15, 0.28), (0.26, 0.24)), (0.0, 0.44)))
+FERN_STD = ((((0.0, 0.0), (0.0, 0.16)), (0.0, 0.0)), (((0.85, 0.04), (-0.04, 0.85)), (0.0, 1.6)),      # 文獻（未驗證）常見的 Barnsley 係數
+            (((0.2, -0.26), (0.23, 0.22)), (0.0, 1.6)), (((-0.15, 0.28), (0.26, 0.24)), (0.0, 0.44)))
+FERN_P = (0.01, 0.85, 0.07, 0.07)
+TABLE171 = dict(inv=(12, 15, 18, 24, 38, 44), N=(14, 24, 28, 34, 60, 83), x=(2.4849, 2.7081, 2.8904, 3.1781, 3.6376, 3.7842),
+                y=(2.6391, 3.1781, 3.3322, 3.5264, 4.0943, 4.4188), fit=(1.2246, -0.2817, 0.9857))
+TABLE172 = dict(inv=(12, 16, 20, 24, 28, 32), N=(47, 58, 76, 93, 109, 131), x=(2.4849, 2.7726, 2.9957, 3.1781, 3.3322, 3.4657),
+                y=(3.8501, 4.0604, 4.3307, 4.5326, 4.6914, 4.8752), fit=(1.0562, 1.1810, 0.9961))
+FIG1717 = {"a": (0.05, 0.25, 0.3, 0.4), "c": (0.75, 0.1, 0.03, 0.12), "e": (0.25, 0.3, 0.2, 0.25)}      # 圖 17.17：左上、右上、左下、右下
+EX4 = {"i": (1 / 3, 2 / 3), "ii": (1 / 9, 8 / 9)}
+EX7 = {"i": (0.5, 0.5), "ii": (0.25, 0.75), "iii": (0.4, 0.6)}
+EX8 = ((1 / 3, 2), (1 / 6, 2))          # 圖 17.20：p1 p2 p2 p1，(權重, 段數)
+EX9 = ((1 / 9, 3), (1 / 3, 2))          # 圖 17.21：p1 p1 p2 p2 p1
+
+
+# ---------------------------------------------------------------- Cantor 集（Fraction 是精確的）
+def cantor_intervals(k, keep="cantor"):
+    """第 k 階留下的區間 [(a, b), …]（Fraction，由左到右）；keep 是 CANTOR_KEEP 的鍵或 ((a,b), …)（[0,1] 裡留下的子區間）。"""
+    K = CANTOR_KEEP[keep] if isinstance(keep, str) else keep
+    out = [(Fraction(0), Fraction(1))]
+    for _ in range(k):
+        out = [(a + (b - a) * u, a + (b - a) * v) for a, b in out for u, v in K]
+    return out
+
+
+def ternary_book(x, n):
+    """p. 435 的演算法（分子乘 3，≥ 分母就減掉、記下商）：x 是真分數 Fraction -> (前 n 位數字, 每一步乘 3 之後的分子)。"""
+    x = Fraction(x)
+    num, den = x.numerator, x.denominator
+    digits, rows = [], []
+    for _ in range(n):
+        num *= 3
+        rows.append(num)
+        d = num // den
+        digits.append(d)
+        num -= d * den
+    return digits, rows
+
+
+def ternary_period(x):
+    """有理數的三進位展開 -> (前段, 循環節)（數字串列）；有限小數的循環節是 [0]。"""
+    x = Fraction(x)
+    seen, digs = {}, []
+    while x not in seen:
+        seen[x] = len(digs)
+        x *= 3
+        d = int(x)
+        digs.append(d)
+        x -= d
+    s = seen[x]
+    return digs[:s], digs[s:]
+
+
+def in_cantor(x, keep="cantor"):
+    """精確判斷有理數 x 在不在極限集合裡：沿反函數走（每一步落在哪一段就放大回 [0,1]），走到重複就是在裡面；落在縫裡就不在。"""
+    K = CANTOR_KEEP[keep] if isinstance(keep, str) else keep
+    x = Fraction(x)
+    if not 0 <= x <= 1:
+        return False
+    seen = set()
+    while x not in seen:
+        seen.add(x)
+        for a, b in K:
+            if a <= x <= b:
+                x = (x - a) / (b - a)
+                break
+        else:
+            return False
+    return True
+
+
+def cantor_fn(x):
+    """Cantor 函數（三進位只有 0、2 的數 -> 把 2 換成 1 讀成二進位）：x 在 Cantor 集裡的有理數 -> Fraction（非書上）。"""
+    pre, per = ternary_period(x)
+    if 1 in pre or 1 in per:
+        raise ValueError("不在 Cantor 集（或是用 1 結尾的端點）")
+    b = [d // 2 for d in pre]
+    c = [d // 2 for d in per]
+    v = sum(Fraction(d, 2 ** (i + 1)) for i, d in enumerate(b))
+    rep = sum(Fraction(d, 2 ** (i + 1)) for i, d in enumerate(c))
+    return v + rep / (1 - Fraction(1, 2 ** len(c))) / 2 ** len(b)
+
+
+def ex6_sets(n):
+    """習題 17.6：f(x) = 1 − 4x（x ≤ 1/2）、4x − 3（x > 1/2）；S_n = 走 n 步都還在 [0,1] 的點（Fraction 區間，由左到右）。"""
+    S = [(Fraction(0), Fraction(1))]
+    for _ in range(n):
+        T = []
+        for a, b in S:
+            T.append(((1 - b) / 4, (1 - a) / 4))      # 左支 x = (1 − y)/4（反向）
+            T.append(((a + 3) / 4, (b + 3) / 4))      # 右支 x = (y + 3)/4
+        S = sorted(T)
+    return S
+
+
+def ex6_f(x):
+    return 1 - 4 * x if x <= Fraction(1, 2) else 4 * x - 3
+
+
+# ---------------------------------------------------------------- Koch 曲線、Koch 方形、雪花、Lévy（複數點列）
+def motif_curve(k, motif="koch", z0=0j, z1=1 + 0j):
+    """第 k 階的折線（每段換成 motif）-> complex (段數^k + 1,)。motif 是 MOTIFS 的鍵或複數步（和為 1）；角度向左（逆時針）為正。"""
+    m = np.asarray(MOTIFS[motif] if isinstance(motif, str) else motif, complex)
+    steps = np.array([z1 - z0], complex)
+    for _ in range(k):
+        steps = (steps[:, None] * m[None, :]).ravel()
+    return z0 + np.concatenate([[0j], np.cumsum(steps)])
+
+
+def prog17a(k=6):
+    """Program 17a 照原樣（第 i 段的方向＝i 的四進位數字對應的角加起來）-> (x, y) 陣列。"""
+    n_lines = 4 ** k
+    h = 3 ** (-k)
+    x = [0] * (n_lines + 1)
+    y = [0] * (n_lines + 1)
+    segment = [0] * n_lines
+    angle = [0, np.pi / 3, -np.pi / 3, 0]
+    for i in range(n_lines):
+        m = i
+        ang = 0
+        for j in range(k):
+            segment[j] = np.mod(m, 4)
+            m = math.floor(m / 4)
+            ang = ang + angle[segment[j]]
+        x[i + 1] = x[i] + h * np.cos(ang)
+        y[i + 1] = y[i] + h * np.sin(ang)
+    return np.array(x, float), np.array(y, float)
+
+
+def island(k, motif="square", sides=4, inward=False):
+    """單位正方形（sides=4）或邊長 1 的正三角形（sides=3）的每一邊換成第 k 階的 motif 曲線 -> 閉折線 complex（不重複起點，逆時針）。
+    inward=False 往外長（Koch 方形、雪花），True 往裡長（倒 Koch 方形、倒雪花）。"""
+    m = np.asarray(MOTIFS[motif], complex)
+    m = m if inward else m.conj()                    # 逆時針走：往左是裡面
+    V = [0j, 1 + 0j, 1 + 1j, 1j] if sides == 4 else [0j, 1 + 0j, cmath.exp(1j * math.pi / 3)]
+    out = [motif_curve(k, m, V[i], V[(i + 1) % sides])[:-1] for i in range(sides)]
+    return np.concatenate(out)
+
+
+def shoelace(z):
+    """閉折線的有號面積（逆時針為正）。"""
+    z = np.asarray(z, complex)
+    return 0.5 * float(np.sum(z.real * np.roll(z.imag, -1) - z.imag * np.roll(z.real, -1)))
+
+
+def winding(z, X, Y, chunk=200000):
+    """閉折線 z 在點 (X, Y)（同形陣列）的繞數（射線往右）-> int 陣列。"""
+    z = np.asarray(z, complex)
+    a, b = z, np.roll(z, -1)
+    x0, y0, x1, y1 = a.real, a.imag, b.real, b.imag
+    Xin = X
+    X, Y = np.asarray(X, float).ravel(), np.asarray(Y, float).ravel()
+    W = np.zeros(X.shape, int)
+    step = max(1, chunk // len(z))
+    for s in range(0, len(X), step):
+        xs, ys = X[s:s + step], Y[s:s + step]
+        up = (y0[None, :] <= ys[:, None]) & (y1[None, :] > ys[:, None])
+        dn = (y1[None, :] <= ys[:, None]) & (y0[None, :] > ys[:, None])
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xi = x0[None, :] + (ys[:, None] - y0[None, :]) * (x1 - x0)[None, :] / (y1 - y0)[None, :]
+        right = xi > xs[:, None]
+        W[s:s + len(xs)] = (up & right).sum(1) - (dn & right).sum(1)
+    return W.reshape(np.shape(Xin))
+
+
+def lattice_cells(k, box=(-1.0, 2.0)):
+    """邊長 3^{-k} 的格子中心 (X, Y)（Koch 方形的邊都在這組格線上，所以每個格子整個在裡面或整個在外面）。"""
+    h = 3.0 ** (-k)
+    n = int(round((box[1] - box[0]) / h))
+    c = box[0] + h * (np.arange(n) + 0.5)
+    X, Y = np.meshgrid(c, c)
+    return X, Y, h
+
+
+def koch_square_area(k):
+    """Koch 方形第 k 階的面積（Fraction）：書上的級數 1 + 4·3^{-2} + 4·5·3^{-4} + … + 4·5^{k−1}·3^{-2k}。閉式 2 − (5/9)^k（非書上）。"""
+    return 1 + sum(Fraction(4 * 5 ** (j - 1), 9 ** j) for j in range(1, k + 1))
+
+
+def snow_area(k):
+    """Koch 雪花第 k 階的面積 ÷ (√3/4)（Fraction）：1 + Σ 3·4^{j−1}/9^j。閉式 8/5 − (3/5)(4/9)^k（非書上）。"""
+    return 1 + sum(Fraction(3 * 4 ** (j - 1), 9 ** j) for j in range(1, k + 1))
+
+
+# ---------------------------------------------------------------- Sierpiński、Pascal、地毯、IFS
+def prog17b(iterates=50000, seed=17):
+    """Program 17b 照原樣（random 模組，種子 seed）-> (x, y) 陣列。起點在單位正方形裡隨機，可能不在三角形裡；全部的點都畫（沒有丟掉前幾點）。"""
+    import random as _r
+    rnd = _r.Random(seed)
+    vertices = [(0, 0), (2, 2 * np.sqrt(3)), (4, 0)]
+    x, y = [0] * iterates, [0] * iterates
+    x[0], y[0] = rnd.random(), rnd.random()
+    for i in range(1, iterates):
+        k = rnd.randint(0, 2)
+        x[i], y[i] = 0.5 * (vertices[k][0] + x[i - 1]), 0.5 * (vertices[k][1] + y[i - 1])
+    return np.array(x, float), np.array(y, float)
+
+
+@njit(cache=True)
+def _ifs_run(A, T, cum, u, x, y):
+    n = len(u)
+    out = np.empty((n, 2))
+    for i in range(n):
+        j = 0
+        while u[i] > cum[j]:
+            j += 1
+        x, y = A[j, 0, 0] * x + A[j, 0, 1] * y + T[j, 0], A[j, 1, 0] * x + A[j, 1, 1] * y + T[j, 1]
+        out[i, 0], out[i, 1] = x, y
+    return out
+
+
+def ifs_points(maps, probs, n, seed=17, z0=(0.0, 0.0), skip=0):
+    """IFS 的混沌遊戲（定義 17.2）：maps = ((矩陣, 平移), …)，依 probs 隨機選 -> (n, 2)（丟掉前 skip 點）。"""
+    A = np.array([m[0] for m in maps], float)
+    T = np.array([m[1] for m in maps], float)
+    cum = np.cumsum(np.asarray(probs, float))
+    cum[-1] = 1.0
+    u = np.random.default_rng(seed).random(n + skip)
+    return _ifs_run(A, T, cum, u, float(z0[0]), float(z0[1]))[skip:]
+
+
+def sier_maps(V=SIER_V):
+    """混沌遊戲的三個映射 x -> (x + V_k)/2（IFS 的寫法）。"""
+    return tuple((((0.5, 0.0), (0.0, 0.5)), (0.5 * v.real, 0.5 * v.imag)) for v in V)
+
+
+def chaos_game(n, seed=17, z0=None, V=SIER_V):
+    """混沌遊戲（三個頂點機率各 1/3）-> (n+1, 2)，第 0 點是起點（不丟暫態）。"""
+    z0 = (0.3, 0.2) if z0 is None else z0
+    P = ifs_points(sier_maps(V), (1 / 3, 1 / 3, 1 / 3), n, seed, z0)
+    return np.vstack([np.array(z0, float)[None, :], P])
+
+
+def sier_depth(P, m, V=SIER_V, tol=1e-9):
+    """點 P (n,2) 是否在第 m 階的 3^m 個三角形裡（重心座標：λ_k ≥ 1/2 就在第 k 個角，放大 2 倍再看；第二法）-> bool (n,)。"""
+    a, b, c = (np.array([v.real, v.imag]) for v in V)
+    M = np.column_stack([b - a, c - a])
+    L = np.linalg.solve(M, (np.asarray(P, float) - a).T).T
+    lam = np.column_stack([1 - L.sum(1), L[:, 0], L[:, 1]])
+    ok = (lam >= -tol).all(1)
+    for _ in range(m):
+        k = lam.argmax(1)
+        top = lam[np.arange(len(lam)), k]
+        ok &= top >= 0.5 - tol
+        lam = 2 * lam
+        lam[np.arange(len(lam)), k] -= 1
+        tol *= 2
+    return ok
+
+
+def sier_triangles(k, V=SIER_V):
+    """挖掉中間三角形的第 k 階：(3^k, 3) complex 頂點（圖 17.8 的作法；習題 17.3）。"""
+    T = np.array([list(V)], complex)
+    for _ in range(k):
+        a, b, c = T[:, 0], T[:, 1], T[:, 2]
+        ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2
+        T = np.concatenate([np.stack([a, ab, ca], 1), np.stack([ab, b, bc], 1), np.stack([ca, bc, c], 1)])
+    return T
+
+
+def pascal(rows):
+    """Pascal 三角形前 rows 列（整數）。"""
+    out = [[1]]
+    for _ in range(rows - 1):
+        r = out[-1]
+        out.append([1] + [r[i] + r[i + 1] for i in range(len(r) - 1)] + [1])
+    return out
+
+
+def carpet_squares(k):
+    """Sierpiński 地毯第 k 階留下的 8^k 個正方形：(x0, y0, 邊長)（Fraction；習題 17.4）。"""
+    out = [(Fraction(0), Fraction(0), Fraction(1))]
+    for _ in range(k):
+        out = [(x + i * s / 3, y + j * s / 3, s / 3) for x, y, s in out for i in range(3) for j in range(3) if (i, j) != (1, 1)]
+    return out
+
+
+def ifs_norms(maps):
+    """每個仿射映射的線性部分的奇異值（大的在前）與行列式 -> [(σ1, σ2, det), …]：σ1 < 1 就是壓縮（hyperbolic IFS）。"""
+    out = []
+    for M, _ in maps:
+        s = np.linalg.svd(np.array(M, float), compute_uv=False)
+        out.append((float(s[0]), float(s[1]), float(np.linalg.det(np.array(M, float)))))
+    return out
+
+
+def prog17c(num_points=60000, seed=17):
+    """Program 17c 照原樣（np.random.choice 選映射，300×300 的格子）-> (fern 陣列, 最小/最大的 cx, cy)。"""
+    fs = [lambda x, y, M=M, t=t: (M[0][0] * x + M[0][1] * y + t[0], M[1][0] * x + M[1][1] * y + t[1]) for M, t in FERN_BOOK]
+    rng = np.random.RandomState(seed)
+    width = height = 300
+    fern = np.zeros((width, height))
+    x, y = 0, 0
+    cxs, cys = [], []
+    idx = rng.choice(4, size=num_points, p=list(FERN_P))     # 和逐次 np.random.choice(fs, p=…) 同分布（一次抽完，快）
+    for i in range(num_points):
+        x, y = fs[idx[i]](x, y)
+        cx, cy = int(width / 2 + x * width / 10), int(y * height / 10)
+        fern[cy, cx] = 1
+        cxs.append(cx)
+        cys.append(cy)
+    return fern, (min(cxs), max(cxs), min(cys), max(cys))
+
+
+# ---------------------------------------------------------------- 維數：相似維數、Moran 方程、盒計數
+def sim_dim(N, l):
+    """定義 17.3：D = ln N / (−ln l)。"""
+    return math.log(N) / -math.log(l)
+
+
+def moran_dim(ratios, lo=0.0, hi=10.0):
+    """Σ r_i^D = 1 的根（二分法；比例都相等時就是 ln N/(−ln r)；第二法，非書上）。"""
+    g = lambda D: sum(r ** D for r in ratios) - 1
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if g(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def box_counts(P, inv, origin=(0.0, 0.0), unit=1.0):
+    """點集 P (n,2) 的盒計數：格子邊長 l = unit/inv（inv 是 1/l 的串列），格線過 origin -> 每個 l 的非空格子數（np.array）。"""
+    P = np.asarray(P, float)
+    out = []
+    for m in inv:
+        l = unit / m
+        I = np.floor((P - np.asarray(origin, float)) / l).astype(np.int64)
+        key = (I[:, 0] + (1 << 30)) * (1 << 31) + (I[:, 1] + (1 << 30))
+        out.append(len(np.unique(key)))
+    return np.array(out)
+
+
+def box_cells(P, l, origin=(0.0, 0.0)):
+    """非空格子的左下角 (m, 2)（資料座標；畫格子用）。"""
+    I = np.unique(np.floor((np.asarray(P, float) - np.asarray(origin, float)) / l).astype(np.int64), axis=0)
+    return np.asarray(origin, float) + l * I
+
+
+def densify(z, h):
+    """折線（complex）每段補點，間距 ≤ h -> (m, 2)：讓曲線經過的格子都有點（盒計數用）。"""
+    z = np.asarray(z, complex)
+    d = np.abs(np.diff(z))
+    n = np.maximum(1, np.ceil(d / h).astype(int))
+    parts = [z[i] + (z[i + 1] - z[i]) * np.arange(n[i]) / n[i] for i in range(len(z) - 1)] + [z[-1:]]
+    w = np.concatenate(parts)
+    return np.column_stack([w.real, w.imag])
+
+
+def loglog_fit(inv, N):
+    """最小平方法：ln N 對 −ln l = ln(inv) -> (斜率, 截距, 相關係數)。"""
+    x, y = np.log(np.asarray(inv, float)), np.log(np.asarray(N, float))
+    A = np.vstack([x, np.ones_like(x)]).T
+    s, c = np.linalg.lstsq(A, y, rcond=None)[0]
+    return float(s), float(c), float(np.corrcoef(x, y)[0, 1])
+
+
+@njit(cache=True)
+def _hen17(a, b, x, y, n, skip):
+    out = np.empty((n, 2))
+    for i in range(n + skip):
+        x, y = a + b * y - x * x, x
+        if i >= skip:
+            out[i - skip, 0], out[i - skip, 1] = x, y
+    return out
+
+
+def henon17(n=5000, skip=100, x0=0.1, y0=0.1, a=1.2, b=0.4):
+    """例 17.3：x' = 1.2 + 0.4y − x²、y' = x -> (n, 2)（丟掉 skip 步）。和第 14 章 x' = 1 − αx² + y、y' = βx 共軛：(x, y) = (αX, αY/β)（非書上）。"""
+    return _hen17(float(a), float(b), float(x0), float(y0), int(n), int(skip))
+
+
+@njit(cache=True)
+def _sfr_run(A, B, zr, zi, n, skip):
+    out = np.empty((n, 2))
+    lam1 = 0.0
+    lam2 = 0.0
+    v1r, v1i, v2r, v2i = 1.0, 0.0, 0.0, 1.0
+    for i in range(n + skip):
+        r2 = zr * zr + zi * zi
+        c, s = math.cos(r2), math.sin(r2)
+        # E' = A + B E e^{i|E|²}；Jacobian（實形式）
+        ur, ui = zr * c - zi * s, zr * s + zi * c
+        j11 = B * (c - 2 * zr * ui)
+        j12 = B * (-s - 2 * zi * ui)
+        j21 = B * (s + 2 * zr * ur)
+        j22 = B * (c + 2 * zi * ur)
+        zr, zi = A + B * ur, B * ui
+        if i >= skip:
+            out[i - skip, 0], out[i - skip, 1] = zr, zi
+            a1, a2 = j11 * v1r + j12 * v1i, j21 * v1r + j22 * v1i
+            b1, b2 = j11 * v2r + j12 * v2i, j21 * v2r + j22 * v2i
+            n1 = math.hypot(a1, a2)
+            a1, a2 = a1 / n1, a2 / n1
+            d = b1 * a1 + b2 * a2
+            b1, b2 = b1 - d * a1, b2 - d * a2
+            n2 = math.hypot(b1, b2)
+            v1r, v1i, v2r, v2i = a1, a2, b1 / n2, b2 / n2
+            lam1 += math.log(n1)
+            lam2 += math.log(n2)
+    return out, lam1 / n, lam2 / n
+
+
+def sfr_attractor(A=10.0, B=0.15, n=200000, skip=1000):
+    """第 16 章的 SFR 映射 E' = A + B E e^{i|E|²}（φ_L = 0）：(點 (n,2), h1, h2)（切向量＋Gram–Schmidt）。面積每步乘 B²（det J = B²）。"""
+    return _sfr_run(float(A), float(B), float(A), 0.0, int(n), int(skip))
+
+
+def ky_dim(h1, h2):
+    """Kaplan–Yorke 維數 1 + h1/|h2|（h1 > 0 > h2；非書上，數值佐證）。"""
+    return 1 + h1 / abs(h2)
+
+
+# ---------------------------------------------------------------- 多重碎形
+def tau_c(q, p, r=1 / 3):
+    """自相似測度、比例都是 r：τ(q) = ln Σ p_i^q / ln(1/r)（式 17.3 的解；例 17.4 的 ln(p1^q + p2^q)/ln 3）。q 可以是陣列。"""
+    q = np.asarray(q, float)
+    p = np.asarray(p, float)
+    return np.log(np.sum(p[:, None] ** q.ravel()[None, :], 0)).reshape(q.shape) / math.log(1 / r)
+
+
+def tau_eq(q, p, r, lo=-200.0, hi=200.0):
+    """式 (17.3)：Σ p_i^q r_i^τ = 1 的根（二分法；比例可以不等；第二法）。"""
+    g = lambda t: sum(pi ** q * ri ** t for pi, ri in zip(p, r)) - 1      # τ 越大越小
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if g(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def Dq_c(q, p, r=1 / 3):
+    """D_q = τ(q)/(1 − q)；q = 1 時是 D_1 = Σ p ln p / Σ p ln r（資訊維數；正確的號，非書上 p. 449 的寫法）。"""
+    q = np.atleast_1d(np.asarray(q, float))
+    p = np.asarray(p, float)
+    out = np.empty_like(q)
+    one = np.abs(q - 1) < 1e-9
+    out[~one] = tau_c(q[~one], p, r) / (1 - q[~one])
+    out[one] = float(np.sum(p * np.log(p)) / math.log(r))
+    return out
+
+
+def alpha_c(q, p, r=1 / 3):
+    """α(q) = −τ′(q) = −Σ p^q ln p / (Σ p^q · ln(1/r))；f(q) = qα + τ（式 17.6）-> (α, f)。"""
+    q = np.asarray(q, float)
+    p = np.asarray(p, float)
+    w = p[:, None] ** q.ravel()[None, :]
+    a = (-(w * np.log(p)[:, None]).sum(0) / w.sum(0) / math.log(1 / r)).reshape(q.shape)
+    return a, q * a + tau_c(q, p, r)
+
+
+def legendre(alphas, qs, taus):
+    """數值 Legendre：f(α) = min_q (τ(q) + αq)（p. 450；第二法）。"""
+    alphas = np.asarray(alphas, float)
+    return np.min(np.asarray(taus, float)[None, :] + alphas[:, None] * np.asarray(qs, float)[None, :], axis=1)
+
+
+def cascade_1d(k, p):
+    """多重碎形 Cantor：第 k 階 len(p)^k 段的重量（由左到右；圖 17.14 的排法 p1 在左）。"""
+    m = np.array([1.0])
+    p = np.asarray(p, float)
+    for _ in range(k):
+        m = np.kron(m, p)
+    return m
+
+
+def partition(k, p, q):
+    """直接加：Z_q(3^{-k}) = Σ μ_i^q（式 17.2）；第二法對照 (p1^q + p2^q)^k。"""
+    m = cascade_1d(k, p)
+    return float(np.sum(m ** q))
+
+
+def binom_spectrum(k, groups, r=1 / 3):
+    """書上 (α_s, f_s)（例 17.4、解答 17.8、17.9）：groups = ((p1, m1), (p2, m2))（權重, 每階幾段）。
+    第 k 階有 C(k,s) m1^s m2^{k−s} 段重量 p1^s p2^{k−s}：α_s = ln(p1^s p2^{k−s})/ln r^k、f_s = −ln N_s/ln r^k -> (α (k+1,), f (k+1,))，s = 0…k。"""
+    (p1, m1), (p2, m2) = groups
+    s = np.arange(k + 1, dtype=float)
+    lnC = np.array([math.lgamma(k + 1) - math.lgamma(j + 1) - math.lgamma(k - j + 1) for j in range(k + 1)])
+    L = k * math.log(r)
+    a = (s * math.log(p1) + (k - s) * math.log(p2)) / L
+    f = -(lnC + s * math.log(m1) + (k - s) * math.log(m2)) / L
+    return a, f
+
+
+def spec_ends(groups, r=1 / 3):
+    """α_min、α_max 與端點的 f（非書上：端點的 f 是「重量最大（最小）的那幾段」自己的維數 ln m/ln(1/r)，不一定是 0）
+    -> dict(amin, amax, f_amin, f_amax)。groups = ((p, m), …)。"""
+    a = [(-math.log(p) / math.log(1 / r), m) for p, m in groups]
+    lo, hi = min(a), max(a)
+    return dict(amin=lo[0], amax=hi[0], f_amin=math.log(lo[1]) / math.log(1 / r), f_amax=math.log(hi[1]) / math.log(1 / r))
+
+
+def multinom_count(k, n):
+    """第 k 階裡 n = (n1, n2, n3, n4)（n1+…+n4 = k）那一型的段數 k!/(n1! n2! n3! n4!)（解答 17.10 寫 4!，應為 k!）。"""
+    return math.factorial(k) // math.prod(math.factorial(v) for v in n)
+
+
+def cascade_2d(level, p4):
+    """圖 17.17 的影像：2^level × 2^level 的測度（第 0 列在上；p4 = (左上, 右上, 左下, 右下)）。"""
+    P = np.array([[p4[0], p4[1]], [p4[2], p4[3]]], float)
+    M = np.array([[1.0]])
+    for _ in range(level):
+        M = np.kron(M, P)
+    return M
+
+
+def coarse(M, j):
+    """把 2^L × 2^L 的測度併成 2^j × 2^j 的格子（盒子的測度）。"""
+    n = M.shape[0] // 2 ** j
+    return M.reshape(2 ** j, n, 2 ** j, n).sum(axis=(1, 3))
+
+
+def chhabra(M, qs, levels):
+    """式 (17.7)、(17.8)（Chhabra 等人的直接法）：在每個 levels（盒子邊長 2^{-j}）算 Σ μ_i(q) ln μ_i(q) 與 Σ μ_i(q) ln p_i，對 ln l 取斜率 -> (α (len(qs),), f)。"""
+    qs = np.asarray(qs, float)
+    A, Fv = [], []
+    for j in levels:
+        p = coarse(M, j).ravel()
+        p = p[p > 0]
+        lp = np.log(p)
+        w = np.exp(qs[:, None] * lp[None, :] - (qs[:, None] * lp[None, :]).max(1, keepdims=True))
+        mu = w / w.sum(1, keepdims=True)
+        A.append((mu * lp[None, :]).sum(1))
+        Fv.append((mu * np.log(np.where(mu > 0, mu, 1))).sum(1))
+    x = np.array([-j * LN2 for j in levels])
+    A, Fv = np.array(A), np.array(Fv)
+    sa = np.polyfit(x, A, 1)[0]
+    sf = np.polyfit(x, Fv, 1)[0]
+    return sa, sf
+
+
+def prog17d(p1=1 / 9, p2=8 / 9, k=500):
+    """Program 17d 照原樣（scipy.misc.comb 在新版 SciPy 已移除，改 scipy.special.comb，同一個函數）-> dict(q, tau, q1, Dq1, q2, Dq2, alpha, f)。
+    注意 s = np.arange(500) 只到 499：少了 s = k 那一點（α = 2、f = 0）。"""
+    from scipy.special import comb
+    x = np.linspace(-20, 20, 1000)
+    y = np.log(p1 ** x + p2 ** x) / np.log(3)
+    x1 = np.linspace(-20, 0.99, 100)
+    x2 = np.linspace(0.99, 20, 100)
+    Dq1 = np.log(p1 ** x1 + p2 ** x1) / (np.log(3) * (1 - x1))
+    Dq2 = np.log(p1 ** x2 + p2 ** x2) / (np.log(3) * (1 - x2))
+    s = np.arange(500)
+    a = (s * np.log(p1) + (k - s) * np.log(p2)) / (k * np.log(1 / 3))
+    f = -(np.log(comb(k, s))) / (k * np.log(1 / 3))
+    return dict(q=x, tau=y, q1=x1, Dq1=Dq1, q2=x2, Dq2=Dq2, alpha=a, f=f)
+
+
+def _in_cantor_digits(x):
+    """第二法：三進位展開沒有 1；或是有限小數、最後一位是 1、前面只有 0、2（…1 改寫成 …0222…）。"""
+    pre, per = ternary_period(x)
+    if per == [0]:
+        d = pre[:]
+        while d and d[-1] == 0:
+            d.pop()
+        if d and d[-1] == 1:
+            d = d[:-1]
+        return 1 not in d
+    if per == [2] and pre and pre[-1] == 1 and 1 not in pre[:-1]:     # …1222… = …2000…（不會發生在 ternary_period 的輸出，保險）
+        return True
+    return 1 not in pre and 1 not in per
+
+
+def _in_stages(x, k, keep="cantor"):
+    """第三法：x 在第 1…k 階的某個區間裡（Fraction，精確）。"""
+    x = Fraction(x)
+    return any(a <= x <= b for a, b in cantor_intervals(k, keep))
+
+
+def split_runs(P, nmax=2000):
+    """長點列切成每段 ≤ nmax 點（相鄰兩段共用端點），給 DD.poly_lines。"""
+    P = np.asarray(P)
+    out, i = [], 0
+    while i < len(P) - 1:
+        out.append(P[i:i + nmax])
+        i += nmax - 1
+    return out
+
+
+def c2xy(z):
+    """complex -> (n, 2)。"""
+    z = np.asarray(z, complex)
+    return np.column_stack([z.real, z.imag])
+
+
+def tri_dist(z, V=SIER_V):
+    """點 z 到實心三角形 V 的距離（在裡面是 0）。"""
+    a, b, c = V
+    def inside(p):
+        s = [((q - p0).conjugate() * (p - p0)).imag for p0, q in ((a, b), (b, c), (c, a))]
+        return all(v <= 1e-15 for v in s) or all(v >= -1e-15 for v in s)
+    if inside(z):
+        return 0.0
+    best = float("inf")
+    for p0, q in ((a, b), (b, c), (c, a)):
+        t = max(0.0, min(1.0, ((z - p0) * (q - p0).conjugate()).real / abs(q - p0) ** 2))
+        best = min(best, abs(z - (p0 + t * (q - p0))))
+    return best
+
+
+def pascal_cells(rows):
+    """Pascal 三角形前 rows 列的奇數位置 -> (m, 2)：第 n 列第 k 個放在 (k − n/2, −n)（畫面上一格一個小方塊）。"""
+    out = []
+    for n in range(rows):
+        for k in range(n + 1):
+            if (k & n) == k:                       # Lucas：C(n,k) 是奇數 ⇔ k 的二進位是 n 的子集（非書上）
+                out.append((k - n / 2, -n))
+    return np.array(out, float)
+
+
+def local_slopes(inv, N):
+    """相鄰兩個格子大小之間的斜率 ln(N_{j+1}/N_j)/ln(inv_{j+1}/inv_j)。"""
+    return [math.log(N[i + 1] / N[i]) / math.log(inv[i + 1] / inv[i]) for i in range(len(N) - 1)]
+
+
+# ---------------------------------------------------------------- 畫面數字（card17）
+def _f2(v):
+    return float(v)
+
+
+def _c17_cantor():
+    K = range(6)
+    st = [[(float(a), float(b)) for a, b in cantor_intervals(k)] for k in K]
+    d47, rows = ternary_book(Fraction(4, 7), 6)
+    rem = [r - d * 7 for r, d in zip(rows, d47)]
+    near = [Fraction(3, 4) - Fraction(2, 3 ** n) for n in (3, 5, 7, 9)]
+    P, _, _ = sfr_attractor(5.0, 0.15, 5000, 1000)
+    return dict(stages=st, count=[2 ** k for k in K], length=[Fraction(2, 3) ** k for k in K], length10=float(Fraction(2, 3) ** 10),
+                removed=[Fraction(2 ** (k - 1), 3 ** k) for k in range(1, 6)], removed5=1 - Fraction(2, 3) ** 5,
+                tern47=dict(digits=d47, rows=rows, rem=rem), tern34=ternary_period(Fraction(3, 4)), tern14=ternary_period(Fraction(1, 4)),
+                member={s: in_cantor(Fraction(s)) for s in ("4/7", "3/4", "1/4", "1/3", "1/2")},
+                cfn={"3/4": cantor_fn(Fraction(3, 4)), "1/4": cantor_fn(Fraction(1, 4))},
+                near=near, near_in=[in_cantor(v) for v in near], near_gap=[float(Fraction(3, 4) - v) for v in near],
+                ex1a=[[(float(a), float(b)) for a, b in cantor_intervals(k, "ex1a")] for k in range(4)], ex1a_len=[Fraction(3, 5) ** k for k in range(4)],
+                ex1a_sol=1 - Fraction(2, 5) - 2 * Fraction(3, 25) - 2 * Fraction(9, 125),
+                ex6=dict(S1=ex6_sets(1), S2=ex6_sets(2), n3=len(ex6_sets(3)), graph=np.array([[0.0, 1.0], [0.5, -1.0], [1.0, 1.0]])),
+                hook=dict(P=P, det=0.15 ** 2, A=5.0, B=0.15))
+
+
+def _c17_koch():
+    cur = {k: c2xy(motif_curve(k)) for k in range(6)}
+    sq = {k: c2xy(island(k, "square", 4)) for k in range(4)}
+    sqi = {k: c2xy(island(k, "square", 4, True)) for k in range(4)}
+    sn = {k: c2xy(island(k, "koch", 3)) for k in range(5)}
+    sni = {k: c2xy(island(k, "koch", 3, True)) for k in range(5)}
+    lv = {k: c2xy(motif_curve(k, "levy")) for k in range(11)}
+    x, y = prog17a(6)
+    r3 = math.sqrt(3) / 4
+    return dict(curve=cur, length=[Fraction(4, 3) ** k for k in range(6)], length20=float(Fraction(4, 3) ** 20), height=math.sqrt(3) / 6,
+                prog_err=float(np.max(np.abs(x + 1j * y - motif_curve(6)))),
+                square=sq, square_in=sqi, sq_area=[koch_square_area(k) for k in range(6)], sq_area_in=[Fraction(5, 9) ** k for k in range(6)],
+                sq_perim=[4 * Fraction(5, 3) ** k for k in range(6)], sq_perim10=float(4 * Fraction(5, 3) ** 10),
+                snow=sn, snow_in=sni, snow_area=[r3 * float(snow_area(k)) for k in range(6)], snow_inf=2 * math.sqrt(3) / 5,
+                snow_in_area=[r3 * float(2 - snow_area(k)) for k in range(6)], snow_in_inf=math.sqrt(3) / 10, snow_perim=[3 * Fraction(4, 3) ** k for k in range(6)],
+                levy=lv, levy_len=[math.sqrt(2) ** k for k in range(11)],
+                bbox={name: (tuple(np.min(np.vstack(list(d.values())), 0)), tuple(np.max(np.vstack(list(d.values())), 0))) for name, d in (("square", sq), ("square_in", sqi), ("snow", sn), ("levy", lv))})
+
+
+def _c17_chaos():
+    z0 = complex(0.6, 2.6)
+    W = chaos_game(29, seed=3, z0=(z0.real, z0.imag))
+    wz = W[:, 0] + 1j * W[:, 1]
+    C = chaos_game(50000, seed=17)
+    pick = np.array([np.argmin([abs(2 * complex(*C[i + 1]) - complex(*C[i]) - v) for v in SIER_V]) for i in range(3000)])
+    fern = ifs_points(FERN_BOOK, FERN_P, 60000, 17, skip=20)
+    _, pix = prog17c(60000, 17)
+    R = pascal(16)
+    return dict(walk=wz, walk_d=[tri_dist(v) for v in wz[:8]], d0=tri_dist(z0), cloud=C, share=[float((pick == j).mean()) for j in range(3)],
+                in20=float(sier_depth(C[40:], 20).mean()), tri={k: sier_triangles(k) for k in range(6)}, tri_area=[Fraction(3, 4) ** k for k in range(6)],
+                pascal=R[:8], odd16=sum(v % 2 for r in R for v in r), odd32=sum(v % 2 for r in pascal(32) for v in r), cells16=pascal_cells(16), cells32=pascal_cells(32),
+                xs=dict(x0=R[13][5], x1=R[13][6], x2=R[14][4], x3=R[14][5], x4=R[14][6], x5=R[14][7], x6=R[15][4], x7=R[15][5], x8=R[15][6], x9=R[15][7]),
+                fern=fern, norms=ifs_norms(FERN_BOOK), probs=FERN_P, pix=pix, fern_bbox=(fern.min(0), fern.max(0)),
+                carpet={k: [(float(a), float(b), float(s)) for a, b, s in carpet_squares(k)] for k in range(4)}, carpet_area=[Fraction(8, 9) ** k for k in range(4)])
+
+
+DIM_ROWS = (("line", 2, Fraction(1, 2)), ("square2", 4, Fraction(1, 2)), ("cube", 8, Fraction(1, 2)), ("cantor", 2, Fraction(1, 3)), ("koch", 4, Fraction(1, 3)),
+            ("ksquare", 5, Fraction(1, 3)), ("sier", 3, Fraction(1, 2)), ("ex1a", 3, Fraction(1, 5)), ("levy", 2, 2 ** -0.5), ("carpet", 8, Fraction(1, 3)), ("ex6", 2, Fraction(1, 4)))
+
+
+def _c17_dim():
+    D = {name: sim_dim(N, float(l)) for name, N, l in DIM_ROWS}
+    Mo = {name: moran_dim([float(l)] * N) for name, N, l in DIM_ROWS}
+    iv = cantor_intervals(12)
+    nb = [len({math.floor(a * 3 ** j) for a, _ in iv}) for j in range(1, 11)]
+    return dict(D=D, moran=Mo, rows=DIM_ROWS, cantor_boxes=nb, golden=moran_dim([0.5, 0.25]), book=dict(cantor=0.6309, koch=1.2619, ksquare=1.4650, sier=1.5850, ex1a=0.6826, levy=2.0, carpet=1.8928, ex6=0.5))
+
+
+def _c17_box():
+    z6 = motif_curve(6)
+    P = densify(z6, 3 ** -8)
+    inv = TABLE171["inv"]
+    N = box_counts(P, inv, (0.0, 0.0), 1.0)
+    inv3 = [3 ** j for j in range(1, 6)]
+    N3 = box_counts(densify(motif_curve(8), 3 ** -9), inv3, (-1e-9, -1e-9), 1.0)
+    H = henon17(5000, 100)
+    NH = box_counts(H, TABLE172["inv"], (-2.0, -2.0), 4.0)
+    H6 = henon17(10 ** 6, 100)
+    inv2 = [2 ** j for j in range(3, 11)]
+    NH6 = box_counts(H6, inv2, (-1.7, -1.7), 3.4)
+    hq = henon_qr(1.2, 0.4, 0.1, 0.0, 2000000, 1000)
+    S6, h1, h2 = sfr_attractor(5.0, 0.15, 10 ** 6, 1000)
+    lo = S6.min(0)
+    wS = float((S6.max(0) - lo).max()) * 1.0001
+    NS = box_counts(S6, inv2, lo - 1e-9, wS)
+    _, g1, g2 = sfr_attractor(10.0, 0.15, 10 ** 6, 1000)
+    F6 = ifs_points(FERN_BOOK, FERN_P, 2 * 10 ** 6, 17, skip=100)
+    flo = F6.min(0)
+    wF = float((F6.max(0) - flo).max()) * 1.0001
+    NF = box_counts(F6, inv2, flo - 1e-9, wF)
+    NF60 = box_counts(F6[:60000], inv2, flo - 1e-9, wF)
+    book_fit = (loglog_fit(np.exp(TABLE171["x"]), np.exp(TABLE171["y"])), loglog_fit(np.exp(TABLE172["x"]), np.exp(TABLE172["y"])))
+    return dict(koch6=split_runs(c2xy(z6)), inv=inv, N=N, fit=loglog_fit(inv, N), cells={m: box_cells(P, 1 / m) for m in (12, 24, 44)},
+                inv3=inv3, N3=N3, fit3=loglog_fit(inv3, N3), true_koch=math.log(4) / LN3,
+                book171=TABLE171, book172=TABLE172, book_fit=book_fit, exact_fit=(loglog_fit(TABLE171["inv"], TABLE171["N"]), loglog_fit(TABLE172["inv"], TABLE172["N"])),
+                ln109=math.log(109),
+                henon=H, NH=NH, fitH=loglog_fit(TABLE172["inv"], NH), henon_cells=box_cells(H, 4.0 / 12, (-2.0, -2.0)),
+                inv2=inv2, NH6=NH6, slopesH6=local_slopes(inv2, NH6), fitH6=loglog_fit(inv2[2:], NH6[2:]), lyapH=hq, kyH=ky_dim(*hq), detH=-0.4,
+                sfr=S6[:5000], NS=NS, slopesS=local_slopes(inv2, NS), fitS=loglog_fit(inv2[2:], NS[2:]), lyapS=(h1, h2), kyS=ky_dim(h1, h2), lyapS10=(g1, g2), kyS10=ky_dim(g1, g2), detS=0.15 ** 2,
+                NF=NF, slopesF=local_slopes(inv2, NF), fitF=loglog_fit(inv2[1:6], NF[1:6]), NF60=NF60, slopesF60=local_slopes(inv2, NF60))
+
+
+def _c17_tau():
+    p = EX4["i"]
+    wts = [dict(iv=[(float(a), float(b)) for a, b in cantor_intervals(k)], w=cascade_1d(k, p)) for k in range(4)]
+    q = np.linspace(-20, 20, 401)
+    out = dict(weights=wts, q=q)
+    for key, pp in EX4.items():
+        tq = tau_c(q, pp)
+        Dq = Dq_c(q, pp)
+        vals = dict(t_m20=float(tau_c(np.array([-20.0]), pp)[0]), t20=float(tau_c(np.array([20.0]), pp)[0]), t2=float(tau_c(np.array([2.0]), pp)[0]),
+                    D_m20=float(Dq_c(-20.0, pp)[0]), D0=float(Dq_c(0.0, pp)[0]), D1=float(Dq_c(1.0, pp)[0]), D2=float(Dq_c(2.0, pp)[0]), D20=float(Dq_c(20.0, pp)[0]),
+                    D1_book=-float(Dq_c(1.0, pp)[0]))
+        ks = np.arange(4, 13)
+        slope = {qq: float(np.polyfit(ks * LN3, [math.log(partition(k, pp, qq)) for k in ks], 1)[0]) for qq in (-2.0, 3.0)}
+        out[key] = dict(p=pp, tau=np.column_stack([q, tq]), Dq=np.column_stack([q, Dq]), vals=vals, slope=slope)
+    out["Z2"] = [(partition(k, p, 2.0), (p[0] ** 2 + p[1] ** 2) ** k) for k in range(1, 4)]
+    return out
+
+
+def _c17_falpha():
+    out = {}
+    qs = np.linspace(-60, 60, 601)
+    for key, pp in EX4.items():
+        a, f = alpha_c(qs, pp)
+        aa, ff = binom_spectrum(500, ((pp[0], 1), (pp[1], 1)))
+        e = spec_ends(((pp[0], 1), (pp[1], 1)))
+        a0 = float(alpha_c(np.array([0.0]), pp)[0][0])
+        out[key] = dict(leg=np.column_stack([a, f]), param=np.column_stack([aa, ff]), alpha0=a0, D0=math.log(2) / LN3, D1=float(Dq_c(1.0, pp)[0]), ends=e, fmax500=float(ff.max()))
+    out["ex7"] = {k: spec_ends(((v[0], 1), (v[1], 1))) for k, v in EX7.items()}
+    for name, g in (("ex8", EX8), ("ex9", EX9)):
+        p = [g[0][0]] * g[0][1] + [g[1][0]] * g[1][1]
+        a, f = alpha_c(qs, p)
+        aa, ff = binom_spectrum(500, g)
+        out[name] = dict(p=p, leg=np.column_stack([a, f]), param=np.column_stack([aa, ff]), ends=spec_ends(g), D0=math.log(len(p)) / LN3)
+    from itertools import product
+    out["ex10"] = dict(k=3, right=sum(multinom_count(3, n) for n in product(range(4), repeat=4) if sum(n) == 3),
+                       book=sum(math.factorial(4) // math.prod(math.factorial(v) for v in n) for n in product(range(4), repeat=4) if sum(n) == 3), total=4 ** 3)
+    q10 = np.linspace(-10, 10, 41)
+    fig = {}
+    for key, p4 in FIG1717.items():
+        Mm = cascade_2d(9, p4)
+        sa, sf = chhabra(Mm, q10, range(2, 9))
+        a, f = alpha_c(np.linspace(-80, 80, 801), p4, 0.5)
+        e = spec_ends(tuple((v, 1) for v in p4), 0.5)
+        fig[key] = dict(p4=p4, img=cascade_2d(8, p4), theory=np.column_stack([a, f]), num=np.column_stack([sa, sf]), ends=e,
+                        alpha0=float(alpha_c(np.array([0.0]), p4, 0.5)[0][0]), width=e["amax"] - e["amin"])
+    out["fig17"] = fig
+    D = prog17d()
+    out["prog17d"] = dict(amax=float(D["alpha"].max()), amin=float(D["alpha"].min()), fmax=float(D["f"].max()), n=len(D["alpha"]))
+    return out
+
+
+_CARD17 = dict(cantor=_c17_cantor, koch=_c17_koch, chaos=_c17_chaos, dim=_c17_dim, box=_c17_box, tau=_c17_tau, falpha=_c17_falpha)
+_C17 = {}
+
+
+def card17(part):
+    """第 17 章的畫面數字（算一次就記住）。part：cantor、koch、chaos、dim、box、tau、falpha。"""
+    if part not in _C17:
+        _C17[part] = _CARD17[part]()
+    return _C17[part]
+
+
+def check17():
+    """第 17 章：每個數字、書上錯誤都重算，第二法寫在各段（ref\\md\\ch17_formulas.md §5）。"""
+    F_ = Fraction
+    r4 = lambda v: round(float(v), 4)
+    # ---------- Cantor 集（pp. 434–435）
+    V = card17("cantor")
+    assert V["count"] == [1, 2, 4, 8, 16, 32] and all(len(s) == 2 ** k for k, s in enumerate(V["stages"]))
+    for k in range(8):
+        assert sum(b - a for a, b in cantor_intervals(k)) == F_(2, 3) ** k == 1 - sum(F_(2 ** (j - 1), 3 ** j) for j in range(1, k + 1))
+    assert V["removed5"] == F_(211, 243) and round(V["length10"], 4) == 0.0173
+    assert V["tern47"] == dict(digits=[1, 2, 0, 1, 0, 2], rows=[12, 15, 3, 9, 6, 18], rem=[5, 1, 3, 2, 6, 4])            # p. 435 的表
+    assert ternary_period(F_(4, 7)) == ([], [1, 2, 0, 1, 0, 2]) and V["tern34"] == ([], [2, 0]) and V["tern14"] == ([], [0, 2])
+    assert sum(F_(2, 3 ** (2 * i + 1)) for i in range(40)) - F_(3, 4) < F_(1, 10 ** 30)                                    # 0.2020…₃ = 3/4
+    assert V["member"] == {"4/7": False, "3/4": True, "1/4": True, "1/3": True, "1/2": False}
+    rng = np.random.default_rng(17)
+    for _ in range(300):                                                                                                   # 三種判法一致
+        d = int(rng.integers(1, 400))
+        x = F_(int(rng.integers(0, d + 1)), d)
+        assert in_cantor(x) == _in_cantor_digits(x) and (not in_cantor(x) or all(_in_stages(x, k) for k in (1, 3, 6, 10))), x   # 在集合裡 ⇒ 每一階都在
+    assert V["cfn"] == {"3/4": F_(2, 3), "1/4": F_(1, 3)} and cantor_fn(F_(182, 243)) == F_(21, 32)
+    assert all(V["near_in"]) and V["near_gap"][-1] < 2e-4                                                                  # 書上「離散的點」：3/4 旁邊要多近有多近都有點（非書上）
+    assert V["ex1a_sol"] == V["ex1a_len"][3] == F_(27, 125)
+    for k in range(1, 9):                                                                                                  # 解答 17.1(a) 的和 = (3/5)^k
+        assert 1 - sum(2 * F_(3 ** (j - 1), 5 ** j) for j in range(1, k + 1)) == F_(3, 5) ** k == sum(b - a for a, b in cantor_intervals(k, "ex1a"))
+    S1, S2 = V["ex6"]["S1"], V["ex6"]["S2"]
+    assert S1 == [(F_(0), F_(1, 4)), (F_(3, 4), F_(1))] and S2 == [(F_(0), F_(1, 16)), (F_(3, 16), F_(1, 4)), (F_(3, 4), F_(13, 16)), (F_(15, 16), F_(1))]
+    for n in (1, 2, 3):                                                                                                    # 第二法：直接迭代
+        Sn = ex6_sets(n)
+        for _ in range(200):
+            d = int(rng.integers(1, 300))
+            x = F_(int(rng.integers(0, d + 1)), d)
+            y, ok = x, True
+            for _ in range(n):
+                y = ex6_f(y)
+                ok &= 0 <= y <= 1
+            assert ok == any(a <= x <= b for a, b in Sn), (n, x)
+    assert V["ex6"]["n3"] == 8 and V["hook"]["P"].shape == (5000, 2)
+    # ---------- Koch 曲線、Koch 方形、雪花、Lévy（pp. 436–438、464）
+    V = card17("koch")
+    assert V["prog_err"] < 1e-12 and abs(motif_curve(6)[-1] - 1) < 1e-12 and abs(V["height"] - float(np.max(motif_curve(5).imag))) < 1e-12   # Program 17a vs 遞迴
+    for k in range(6):
+        z = motif_curve(k)
+        assert len(z) == 4 ** k + 1 and abs(float(np.sum(np.abs(np.diff(z)))) - (4 / 3) ** k) < 1e-9
+    assert round(V["length20"], 1) == 315.3 and V["length"][5] == F_(1024, 243)
+    for k in range(5):
+        assert koch_square_area(k) == 2 - F_(5, 9) ** k and abs(shoelace(island(k, "square", 4)) - float(koch_square_area(k))) < 1e-9
+        assert abs(shoelace(island(k, "square", 4, True)) - float(F_(5, 9) ** k)) < 1e-9
+        assert abs(float(np.sum(np.abs(np.diff(np.append(island(k, "square", 4), 0j))))) - float(4 * F_(5, 3) ** k)) < 1e-9
+        assert snow_area(k) == F_(8, 5) - F_(3, 5) * F_(4, 9) ** k and abs(shoelace(island(k, "koch", 3)) / (math.sqrt(3) / 4) - float(snow_area(k))) < 1e-9
+        assert abs(shoelace(island(k, "koch", 3, True)) / (math.sqrt(3) / 4) - float(2 - snow_area(k))) < 1e-9
+    assert F_(4, 9) + F_(4 * 5, 81) / (1 - F_(5, 9)) == 1                                                                   # p. 438 的級數：A∞ = 2
+    for k in range(6):                                                                                                     # 非書上：Koch 方形都在菱形 |x−½|+|y−½| ≤ 1（面積 2）裡，所以面積 → 2 就是填滿菱形
+        z = island(k, "square", 4)
+        assert float(np.max(np.abs(z.real - 0.5) + np.abs(z.imag - 0.5))) <= 1 + 1e-12
+    for k in (2, 3):                                                                                                       # 繞數只有 0、1：沒有重疊，鞋帶面積就是真面積（第二法：數格子）
+        X, Y, h = lattice_cells(k)
+        for inward, A in ((False, koch_square_area(k)), (True, F_(5, 9) ** k)):
+            W = winding(island(k, "square", 4, inward), X, Y)
+            assert set(np.unique(W)) <= {0, 1} and abs(int(W.sum()) * h * h - float(A)) < 1e-9
+    g = np.linspace(-0.37, 1.37, 121) + 1e-7
+    X, Y = np.meshgrid(g, g - 0.33)
+    for inward in (False, True):
+        assert set(np.unique(winding(island(3, "koch", 3, inward), X, Y))) <= {0, 1}
+    assert round(V["snow_inf"], 4) == 0.6928 and round(V["snow_in_inf"], 4) == 0.1732                                    # 習題 17.1(c)：2√3/5
+    assert abs(motif_curve(12, "levy")[-1] - 1) < 1e-9 and abs(float(np.abs(np.diff(motif_curve(12, "levy"))).max()) - 2 ** -6) < 1e-12 and round(V["levy_len"][10], 6) == 32
+    # ---------- 混沌遊戲、IFS、Pascal、地毯（pp. 439–441、461–465）
+    V = card17("chaos")
+    x, y = prog17b(50000, 17)
+    P = np.column_stack([x, y])
+    assert sier_depth(P[40:], 20).all() and V["in20"] == 1.0                                                                # 第 40 點以後都在第 20 階的三角形裡
+    assert all(abs(s - 1 / 3) < 0.03 for s in V["share"])
+    for n in range(1, 8):
+        assert V["walk_d"][n] <= V["walk_d"][0] / 2 ** n + 1e-12                                                            # 距離每步至少減半（非書上）
+    T4 = sier_triangles(4)
+    U = rng.random((3000, 2)) * [4, 2 * math.sqrt(3)]
+    def in_tri(p, t):
+        z = complex(*p)
+        s = [((t[(i + 1) % 3] - t[i]).conjugate() * (z - t[i])).imag for i in range(3)]
+        return all(v <= 1e-12 for v in s) or all(v >= -1e-12 for v in s)
+    inside = np.array([any(in_tri(p, t) for t in T4) for p in U[:600]])
+    assert (inside == sier_depth(U[:600], 4)).all()                                                                        # 重心座標法 vs 三角形清單（第二法）
+    for k in range(6):
+        assert abs(sum(abs(shoelace(t)) for t in sier_triangles(k)) / (4 * math.sqrt(3)) - float(F_(3, 4) ** k)) < 1e-12
+    slopes = local_slopes([2 ** j for j in range(3, 9)], box_counts(V["cloud"][20:], [2 ** j for j in range(3, 9)], (0, 0), 4.0))
+    assert all(1.5 < s < 1.7 for s in slopes), slopes                                                                    # 數值佐證：ln3/ln2 = 1.585
+    assert V["odd16"] == 81 == 3 ** 4 and V["odd32"] == 243 and len(V["cells32"]) == 243
+    assert all((math.comb(n, k) % 2 == 1) == ((k & n) == k) for n in range(64) for k in range(n + 1))                      # Lucas 定理（第二法）
+    assert V["xs"] == dict(x0=1287, x1=1716, x2=1001, x3=2002, x4=3003, x5=3432, x6=1365, x7=3003, x8=5005, x9=6435)       # 習題 17.2 的表
+    assert all(pascal(16)[n] == [math.comb(n, k) for k in range(n + 1)] for n in range(16))
+    assert all(s1 < 1 for s1, _, _ in V["norms"]) and abs(sum(V["probs"]) - 1) < 1e-12 and V["pix"] == (87, 247, 2, 295)    # Program 17c：都是壓縮；格子索引不出界
+    assert [round(s1, 3) for s1, _, _ in V["norms"]] == [0.2, 0.856, 0.341, 0.379]
+    assert FERN_BOOK[0][0][1][1] == 0.2 and FERN_STD[0][0][1][1] == 0.16 and FERN_BOOK[1][0][0][1] == 0.05 and FERN_STD[1][0][0][1] == 0.04
+    for k in range(4):
+        sq = carpet_squares(k)
+        assert len(sq) == 8 ** k and sum(s * s for _, _, s in sq) == F_(8, 9) ** k
+    # ---------- 維數（pp. 441–443、638）
+    V = card17("dim")
+    for name, N, l in DIM_ROWS:
+        assert abs(V["D"][name] - V["moran"][name]) < 1e-9, name                                                           # 定義 17.3 vs Moran 方程（第二法）
+    assert {k: round(V["D"][k], 4) for k in V["book"]} == V["book"]                                                        # 例 17.1、解答 17.1、17.4、17.6
+    assert V["cantor_boxes"] == [2 ** j for j in range(1, 11)]                                                              # 格子 3^{-j}：恰好 2^j 格
+    assert [round(V["D"][k], 6) for k in ("line", "square2", "cube")] == [1, 2, 3]
+    assert abs(V["golden"] - math.log(PHI) / LN2) < 1e-9 and round(V["golden"], 4) == 0.6942                             # 非書上：一段 1/2、一段 1/4：2^{-D} + 4^{-D} = 1，D = ln φ/ln 2
+    # ---------- 盒計數（pp. 443–447）
+    V = card17("box")
+    assert [round(math.log(v), 4) for v in TABLE171["inv"]] == list(TABLE171["x"]) and [round(math.log(v), 4) for v in TABLE171["N"]] == list(TABLE171["y"])
+    assert [round(math.log(v), 4) for v in TABLE172["inv"]] == list(TABLE172["x"])
+    assert [round(math.log(v), 4) for v in TABLE172["N"]] == [3.8501, 4.0604, 4.3307, 4.5326, 4.6913, 4.8752] and round(V["ln109"], 4) == 4.6913   # 表 17.2：ln 109 書上 4.6914
+    (s1, c1, r1), (s2, c2, r2) = V["book_fit"]
+    assert (round(s1, 4), round(c1, 4), round(r1, 4)) == TABLE171["fit"] and (round(s2, 4), round(c2, 4), round(r2, 4)) == TABLE172["fit"]
+    assert list(V["N"]) == [22, 32, 40, 58, 108, 130] and round(V["fit"][0], 3) == 1.346 and list(V["N3"]) == [4, 16, 68, 294, 1230]
+    assert round(V["fit3"][0], 3) == 1.308 and len(V["cells"][12]) == 22
+    X = henon_orbit(1.2, 0.4, 0.1, 0.05, 30, 0)                                                                           # 例 17.3 的映射 = 第 14 章 Hénon 換座標（非書上）
+    Hc = henon17(30, 0, 1.2 * 0.1, 1.2 * 0.05 / 0.4)
+    assert np.max(np.abs(Hc[:20] - np.column_stack([1.2 * X[1:21, 0], 1.2 * X[1:21, 1] / 0.4]))) < 1e-9
+    assert list(V["NH"]) == [47, 64, 89, 108, 122, 146] and round(V["fitH"][0], 3) == 1.157 and len(V["henon_cells"]) == 47
+    assert all(1.15 < s < 1.4 for s in V["slopesH6"]) and round(V["kyH"], 2) == 1.27 and abs(sum(V["lyapH"]) - math.log(0.4)) < 1e-6
+    assert all(1.0 < s < 1.6 for s in V["slopesS"]) and round(V["kyS"], 2) == 1.26 and round(V["kyS10"], 2) == 1.42 and 1.1 < V["fitS"][0] < 1.4   # 數值佐證：範圍不同斜率不同
+    assert abs(sum(V["lyapS"]) - 2 * math.log(0.15)) < 1e-9 and abs(sum(V["lyapS10"]) - 2 * math.log(0.15)) < 1e-9          # h1 + h2 = ln det = 2 ln B
+    try:                                                                                                                   # 第二法：第 16 章 ds_apps 的 Lyapunov（Python 迴圈）
+        try:
+            from . import ds_apps as _DA
+        except ImportError:
+            import ds_apps as _DA  # type: ignore
+        a1, a2 = _DA.lyap(5.0, 0.15, 60000, 1000)
+        _, b1, b2 = sfr_attractor(5.0, 0.15, 60000, 1000)
+        assert abs(a1 - b1) < 0.03 and abs(a2 - b2) < 0.03, (a1, b1)
+    except ImportError:
+        pass
+    assert all(1.6 < s < 1.9 for s in V["slopesF"][:6]) and round(V["fitF"][0], 2) == 1.83 and V["slopesF60"][-1] < 1.0   # 習題 17.5：數值佐證；6 萬點在細格子就不夠
+    # ---------- 多重碎形：τ(q)、D_q（pp. 448–457）
+    V = card17("tau")
+    p = EX4["i"]
+    assert [round(float(w), 6) for w in V["weights"][2]["w"]] == [round(v, 6) for v in (1 / 9, 2 / 9, 2 / 9, 4 / 9)]            # 圖 17.14
+    for k in range(1, 9):
+        for qq in (-3.0, -0.5, 0.0, 0.7, 2.0, 5.0):
+            for pp in EX4.values():
+                assert abs(partition(k, pp, qq) / (pp[0] ** qq + pp[1] ** qq) ** k - 1) < 1e-10                             # 二項式定理（例 17.4）
+    for key, pp in EX4.items():
+        W = V[key]
+        for qq, s in W["slope"].items():
+            t = float(tau_c(np.array([qq]), pp)[0])
+            assert abs(s - t) < 1e-9 and abs(tau_eq(qq, pp, (1 / 3, 1 / 3)) - t) < 1e-9                                      # ln Z 的斜率 vs 閉式 vs 式 (17.3) 二分法
+        tq = W["tau"][:, 1]
+        assert (np.diff(tq) < 0).all() and (np.diff(tq, 2) > -1e-12).all()                                                  # 遞減、凸
+        assert abs(float(tau_c(np.array([0.0]), pp)[0]) - math.log(2) / LN3) < 1e-12 and abs(float(tau_c(np.array([1.0]), pp)[0])) < 1e-12
+        assert W["vals"]["t2"] < 0 and W["vals"]["D1_book"] < 0                                                             # 書上：τ「正數」、D1 的號（p. 449）
+        d1 = float(Dq_c(1 + 1e-6, pp)[0])
+        assert abs(d1 - W["vals"]["D1"]) < 1e-5                                                                            # D1 = lim_{q→1} D_q（L'Hôpital）
+    vi, vii = V["i"]["vals"], V["ii"]["vals"]
+    assert [r4(vi[k]) for k in ("D_m20", "D0", "D1", "D2", "D20", "t_m20", "t20", "t2")] == [0.9524, 0.6309, 0.5794, 0.535, 0.3885, 20.0, -7.3814, -0.535]
+    assert [r4(vii[k]) for k in ("D_m20", "D0", "D1", "D2", "D20", "t_m20", "t20", "t2")] == [1.9048, 0.6309, 0.3175, 0.2003, 0.1129, 40.0, -2.1442, -0.2003]
+    # ---------- f(α)（pp. 450–451、455–460、466–467、638–639）
+    V = card17("falpha")
+    qs = np.linspace(-80, 80, 16001)
+    for key, pp in EX4.items():
+        W = V[key]
+        fl = legendre(W["param"][:, 0], qs, tau_c(qs, pp))
+        assert np.max(np.abs(W["param"][:, 1] - fl)) < 0.007                                                               # k = 500 的參數曲線 vs 數值 Legendre
+        a, f = alpha_c(np.array([0.0, 1.0, 1 - 1e-4, 1 + 1e-4]), pp)
+        assert abs(f[0] - W["D0"]) < 1e-12 and abs(f[1] - a[1]) < 1e-12 and abs(a[1] - W["D1"]) < 1e-12                       # q = 0 最高點 = D0；q = 1 碰到 f = α
+        assert abs((f[3] - f[2]) / (a[3] - a[2]) - 1) < 1e-3                                                               # 切線斜率 q = 1
+        t59, t60 = tau_c(np.array([59.0, 60.0]), pp)
+        assert abs((t60 - t59) + W["ends"]["amin"]) < 1e-9 and W["ends"]["f_amin"] == W["ends"]["f_amax"] == 0.0           # 漸近線斜率 −α_min
+        assert abs(W["leg"][0, 0] - W["ends"]["amax"]) < 1e-9 and abs(W["leg"][-1, 0] - W["ends"]["amin"]) < 1e-9
+    assert [r4(V["i"][k]) for k in ("alpha0", "D1")] == [0.6845, 0.5794] and [r4(V["ii"][k]) for k in ("alpha0", "D1")] == [1.0536, 0.3175]
+    assert [r4(V["i"]["ends"][k]) for k in ("amin", "amax")] == [0.3691, 1.0] and [r4(V["ii"]["ends"][k]) for k in ("amin", "amax")] == [0.1072, 2.0]
+    assert round(V["i"]["fmax500"], 4) == 0.6249
+    D = prog17d()
+    aa, ff = binom_spectrum(500, ((1 / 9, 1), (8 / 9, 1)))
+    assert np.allclose(D["alpha"], aa[:500]) and np.allclose(D["f"], ff[:500]) and round(V["prog17d"]["amax"], 4) == 1.9962   # Program 17d 少了 s = 500
+    e = V["ex7"]
+    assert e["i"]["amin"] == e["i"]["amax"] and [round(e["ii"][k], 2) for k in ("amax", "amin")] == [1.26, 0.26] and [round(e["iii"][k], 2) for k in ("amax", "amin")] == [0.83, 0.46]
+    e8, e9 = V["ex8"]["ends"], V["ex9"]["ends"]
+    assert [r4(e8[k]) for k in ("amin", "amax", "f_amin", "f_amax")] == [1.0, 1.6309, 0.6309, 0.6309]                       # 端點的 f 不是 0（書上 p. 451）
+    assert [r4(e9[k]) for k in ("amin", "amax", "f_amin", "f_amax")] == [1.0, 2.0, 0.6309, 1.0]
+    for name, g in (("ex8", EX8), ("ex9", EX9)):
+        Wp = V[name]["param"]
+        e_ = V[name]["ends"]
+        assert abs(Wp[:, 0].min() - e_["amin"]) < 1e-9 and abs(Wp[:, 0].max() - e_["amax"]) < 1e-9
+        ends_f = {round(float(Wp[0, 0]), 9): float(Wp[0, 1]), round(float(Wp[-1, 0]), 9): float(Wp[-1, 1])}
+        assert abs(ends_f[round(e_["amin"], 9)] - e_["f_amin"]) < 1e-9 and abs(ends_f[round(e_["amax"], 9)] - e_["f_amax"]) < 1e-9
+        a, f = alpha_c(np.array([300.0, -300.0]), V[name]["p"])
+        assert abs(f[0] - e_["f_amin"]) < 1e-6 and abs(f[1] - e_["f_amax"]) < 1e-6                                         # Legendre 的極限也是（第二法）
+    assert sum(2 ** 7 * math.comb(7, s) for s in range(8)) == 4 ** 7 and sum(3 ** (7 - s) * 2 ** s * math.comb(7, s) for s in range(8)) == 5 ** 7   # 解答 17.8、17.9 的段數
+    assert V["ex10"] == dict(k=3, right=64, book=256, total=64)                                                            # 解答 17.10：4! 應為 k!
+    fig = V["fig17"]
+    assert all(abs(sum(fig[k]["p4"]) - 1) < 1e-12 for k in fig)
+    for k in fig:
+        a, f = alpha_c(np.linspace(-10, 10, 41), fig[k]["p4"], 0.5)
+        assert np.max(np.abs(fig[k]["num"][:, 0] - a)) < 1e-9 and np.max(np.abs(fig[k]["num"][:, 1] - f)) < 1e-9             # 式 (17.7)、(17.8) 在影像上 = 理論
+    assert [(r4(fig[k]["ends"]["amin"]), r4(fig[k]["ends"]["amax"]), r4(fig[k]["alpha0"])) for k in "ace"] == [(1.3219, 4.3219, 2.3452), (0.415, 5.0589, 2.9637), (1.737, 2.3219, 2.0147)]
+    assert fig["c"]["width"] > fig["a"]["width"] > fig["e"]["width"]                                                       # 寬度：(b) 最寬、(c) 最窄（p. 457）
+    assert [round(float(v), 2) for v in fig["e"]["num"][[0, -1], 1]] == [0.94, 1.13]                                       # 圖 17.18(c)：q = ±10 只到 f ≈ 1.13、0.95
+
+
 def check():
     check13()
     check14()
     check15()
+    check17()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,76 @@
+{
+ "pi1": {
+  "S2": {
+   "order": 1,
+   "abelian_invariants": [],
+   "abelian": true
+  },
+  "T2": {
+   "order": null,
+   "abelian_invariants": [
+    0,
+    0
+   ],
+   "abelian": true
+  },
+  "K": {
+   "order": null,
+   "abelian_invariants": [
+    0,
+    2
+   ],
+   "abelian": false
+  },
+  "P2": {
+   "order": 2,
+   "abelian_invariants": [
+    2
+   ],
+   "abelian": true
+  },
+  "RP3": {
+   "order": 2,
+   "abelian_invariants": [
+    2
+   ],
+   "abelian": true
+  },
+  "DunceHat": {
+   "order": 1,
+   "abelian_invariants": [],
+   "abelian": true
+  }
+ },
+ "dunce_homology_trivial": true,
+ "klein_pres_ab": {
+  "a2b2": [
+   0,
+   2
+  ],
+  "tu": [
+   0,
+   2
+  ]
+ },
+ "klein_affine": [
+  true,
+  true,
+  true
+ ],
+ "fta_counts": [
+  0,
+  0,
+  2,
+  3
+ ],
+ "fta_root_moduli": [
+  1.0632005618731015,
+  1.0632005618731015,
+  1.7692923542386314
+ ],
+ "cos_fixed": 0.7390851332151559,
+ "degrees": [
+  1,
+  1
+ ]
+}

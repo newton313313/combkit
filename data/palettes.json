@@ -1,0 +1,7007 @@
+{
+ "NOCTURNE": {
+  "module": "art_kit",
+  "bg": [
+   "#16204A",
+   "#04060F"
+  ],
+  "ink": "#F4EDE0",
+  "light": false,
+  "c": [
+   "#F2C14E",
+   "#F4EDE0",
+   "#4FB3BF",
+   "#E07A5F"
+  ],
+  "used_in": [
+   "walkart"
+  ]
+ },
+ "AURORA": {
+  "module": "art_kit",
+  "bg": [
+   "#0C1424",
+   "#0C1424"
+  ],
+  "ink": "#E6EEF5",
+  "light": false,
+  "c": [
+   "#E6EEF5",
+   "#7FDBDA",
+   "#F79F79",
+   "#B8F2A1",
+   "#C792EA",
+   "#F6D365",
+   "#5DA9E9"
+  ],
+  "used_in": [
+   "hedgeart"
+  ]
+ },
+ "EMBER": {
+  "module": "art_kit",
+  "bg": [
+   "#3A1209",
+   "#070202"
+  ],
+  "ink": "#FFE9D2",
+  "light": false,
+  "c": [
+   "#FF8C42",
+   "#E8463A",
+   "#FFD07A",
+   "#FFF1D6"
+  ],
+  "used_in": []
+ },
+ "PAPER": {
+  "module": "art_kit",
+  "bg": [
+   "#F4EFE6",
+   "#F4EFE6"
+  ],
+  "ink": "#1B1B1B",
+  "light": true,
+  "c": [
+   "#1B1B1B",
+   "#B3001B",
+   "#26547C",
+   "#F49D37",
+   "#3F88C5",
+   "#E7C8A0",
+   "#7A9E7E"
+  ],
+  "used_in": [
+   "cycleart",
+   "geoart",
+   "permart",
+   "shuffleart"
+  ]
+ },
+ "ORCHID": {
+  "module": "art_kit",
+  "bg": [
+   "#3A1452",
+   "#0B0312"
+  ],
+  "ink": "#FFEFF8",
+  "light": false,
+  "c": [
+   "#FF7AC8",
+   "#C7A6FF",
+   "#FFC2A1",
+   "#FFF0F7"
+  ],
+  "used_in": []
+ },
+ "GLACIER": {
+  "module": "art_kit",
+  "bg": [
+   "#0E1B26",
+   "#0E1B26"
+  ],
+  "ink": "#E8F1F2",
+  "light": false,
+  "c": [
+   "#E8F1F2",
+   "#9AD1D4",
+   "#F4B860",
+   "#C8553D",
+   "#5B8E7D",
+   "#BCA0DC",
+   "#F2E8CF"
+  ],
+  "used_in": [
+   "sandart"
+  ]
+ },
+ "FOREST": {
+  "module": "art_kit",
+  "bg": [
+   "#0F1D16",
+   "#0F1D16"
+  ],
+  "ink": "#E8F0DA",
+  "light": false,
+  "c": [
+   "#E8F0DA",
+   "#9BC53D",
+   "#3E8E41",
+   "#F2C14E",
+   "#5FB0B7",
+   "#C8553D"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "lobeart"
+  ]
+ },
+ "MONO": {
+  "module": "art_kit",
+  "bg": [
+   "#1A1A1D",
+   "#030304"
+  ],
+  "ink": "#ECECF0",
+  "light": false,
+  "c": [
+   "#F2F2F5",
+   "#A9A9B3",
+   "#6B6B75",
+   "#D4AF37"
+  ],
+  "used_in": []
+ },
+ "SUNSET": {
+  "module": "art_kit",
+  "bg": [
+   "#6B2350",
+   "#140A26"
+  ],
+  "ink": "#FFF2E6",
+  "light": false,
+  "c": [
+   "#FF9E7A",
+   "#FFD27D",
+   "#FF6FA3",
+   "#FFF4E0"
+  ],
+  "used_in": []
+ },
+ "OCEAN": {
+  "module": "art_kit",
+  "bg": [
+   "#0A4A6E",
+   "#010C16"
+  ],
+  "ink": "#E9FBFF",
+  "light": false,
+  "c": [
+   "#6EE7F2",
+   "#F5D6A1",
+   "#3FA9F5",
+   "#E9FBFF"
+  ],
+  "used_in": []
+ },
+ "COSMOS": {
+  "module": "harter_art",
+  "bg": [
+   "#1E0C40",
+   "#020108"
+  ],
+  "ink": "#F3ECFF",
+  "light": false,
+  "c": [
+   "#7DF9FF",
+   "#FF5EDB",
+   "#FFE66D",
+   "#FFFFFF"
+  ],
+  "used_in": []
+ },
+ "BAUHAUS": {
+  "module": "catalan_art",
+  "bg": [
+   "#F4EFE3",
+   "#F4EFE3"
+  ],
+  "ink": "#1B1B1F",
+  "light": true,
+  "c": [
+   "#E03E2D",
+   "#2455A4",
+   "#F2B91C",
+   "#1B1B1F",
+   "#7E9C83",
+   "#E58F65",
+   "#6C5B7B"
+  ],
+  "used_in": [
+   "catart",
+   "chaosart",
+   "geoart",
+   "permart"
+  ]
+ },
+ "MARINE": {
+  "module": "catalan_art",
+  "bg": [
+   "#0E2A47",
+   "#0E2A47"
+  ],
+  "ink": "#F3EBDD",
+  "light": false,
+  "c": [
+   "#F3EBDD",
+   "#F2A541",
+   "#E4572E",
+   "#5FB0B7",
+   "#A7C957",
+   "#C8553D",
+   "#8AB6D6"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "geoart",
+   "permart"
+  ]
+ },
+ "TERRA": {
+  "module": "catalan_art",
+  "bg": [
+   "#E9DCC9",
+   "#E9DCC9"
+  ],
+  "ink": "#3A2A1F",
+  "light": true,
+  "c": [
+   "#B5523B",
+   "#C9A227",
+   "#7E9C83",
+   "#1F2A44",
+   "#D98E73",
+   "#5C7457",
+   "#8C6A4F"
+  ],
+  "used_in": [
+   "catart",
+   "chaosart",
+   "cycleart",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "ROSE": {
+  "module": "catalan_art",
+  "bg": [
+   "#F7D6CF",
+   "#F7D6CF"
+  ],
+  "ink": "#2A1A3A",
+  "light": true,
+  "c": [
+   "#2A1A3A",
+   "#D1345B",
+   "#F6AE2D",
+   "#2E86AB",
+   "#7B4B94",
+   "#F26419",
+   "#3BB273"
+  ],
+  "used_in": [
+   "catart",
+   "chaosart",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "NIGHT": {
+  "module": "catalan_art",
+  "bg": [
+   "#15151A",
+   "#15151A"
+  ],
+  "ink": "#ECECF0",
+  "light": false,
+  "c": [
+   "#F2F2F5",
+   "#5B8DEF",
+   "#F2C14E",
+   "#EF5B5B",
+   "#6FCF97",
+   "#BB6BD9",
+   "#F2994A"
+  ],
+  "used_in": [
+   "catart",
+   "chaosart",
+   "cycleart",
+   "geoart",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "MINT": {
+  "module": "catalan_art",
+  "bg": [
+   "#D7EBDD",
+   "#D7EBDD"
+  ],
+  "ink": "#12372A",
+  "light": true,
+  "c": [
+   "#12372A",
+   "#E76F51",
+   "#F4A261",
+   "#2A9D8F",
+   "#264653",
+   "#E9C46A",
+   "#8AB17D"
+  ],
+  "used_in": [
+   "catart",
+   "chaosart",
+   "geoart",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "ASPHALT": {
+  "module": "ring_art",
+  "bg": [
+   "#1E1F24",
+   "#1E1F24"
+  ],
+  "ink": "#ECE7DC",
+  "light": false,
+  "c": [
+   "#E8463A",
+   "#F2994A",
+   "#F2C14E",
+   "#ECE7DC",
+   "#5B8DEF",
+   "#6FCF97"
+  ],
+  "used_in": [
+   "jamcode"
+  ]
+ },
+ "SIGNAL": {
+  "module": "ring_art",
+  "bg": [
+   "#F4EFE3",
+   "#F4EFE3"
+  ],
+  "ink": "#1B1B1F",
+  "light": true,
+  "c": [
+   "#1B1B1F",
+   "#E03E2D",
+   "#F2B91C",
+   "#2E8B57",
+   "#2455A4",
+   "#E58F65"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "jamcode",
+   "permart"
+  ]
+ },
+ "TAILLIGHT": {
+  "module": "ring_art",
+  "bg": [
+   "#0B1026",
+   "#0B1026"
+  ],
+  "ink": "#F3EBDD",
+  "light": false,
+  "c": [
+   "#FF3B30",
+   "#FF9F0A",
+   "#FFD60A",
+   "#F3EBDD",
+   "#3A4A8C",
+   "#64D2FF"
+  ],
+  "used_in": [
+   "jamcode",
+   "permart"
+  ]
+ },
+ "CHALK": {
+  "module": "ring_art",
+  "bg": [
+   "#E6E4DF",
+   "#E6E4DF"
+  ],
+  "ink": "#23262B",
+  "light": true,
+  "c": [
+   "#23262B",
+   "#C8553D",
+   "#2E86AB",
+   "#F6AE2D",
+   "#6C5B7B",
+   "#3BB273"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "jamcode",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "SODIUM": {
+  "module": "ring_art",
+  "bg": [
+   "#1A120B",
+   "#1A120B"
+  ],
+  "ink": "#F7E6C4",
+  "light": false,
+  "c": [
+   "#FFB347",
+   "#F7E6C4",
+   "#C8553D",
+   "#7A3B1E",
+   "#5FB0B7",
+   "#F2C14E"
+  ],
+  "used_in": [
+   "chaosart",
+   "jamcode"
+  ]
+ },
+ "DUSK": {
+  "module": "ring_art",
+  "bg": [
+   "#2A1A3A",
+   "#2A1A3A"
+  ],
+  "ink": "#F7D6CF",
+  "light": false,
+  "c": [
+   "#F7D6CF",
+   "#F26419",
+   "#F6AE2D",
+   "#2E86AB",
+   "#D1345B",
+   "#86BBD8"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "jamcode",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "ABYSS": {
+  "module": "chaos_art",
+  "bg": [
+   "#06141B",
+   "#06141B"
+  ],
+  "ink": "#E6F1F2",
+  "light": false,
+  "c": [
+   "#E6F1F2",
+   "#4FB3BF",
+   "#F4A259",
+   "#E0607E",
+   "#8D6CAB",
+   "#253745"
+  ],
+  "used_in": [
+   "chaosart",
+   "cycleart",
+   "geoart",
+   "lobeart",
+   "permart"
+  ]
+ },
+ "PLUM": {
+  "module": "perm_art",
+  "bg": [
+   "#2B1B2E",
+   "#2B1B2E"
+  ],
+  "ink": "#F3E9DC",
+  "light": false,
+  "c": [
+   "#F3E9DC",
+   "#E9B44C",
+   "#9B2335",
+   "#50A2A7",
+   "#E4D6A7",
+   "#7A4E7E",
+   "#D9825B"
+  ],
+  "used_in": [
+   "geoart"
+  ]
+ },
+ "SLATE": {
+  "module": "perm_art",
+  "bg": [
+   "#DCE1E3",
+   "#DCE1E3"
+  ],
+  "ink": "#1F2933",
+  "light": true,
+  "c": [
+   "#1F2933",
+   "#D64933",
+   "#3E7CB1",
+   "#F2B134",
+   "#5C946E",
+   "#8E6C8A",
+   "#E8C1A0"
+  ],
+  "used_in": [
+   "geoart"
+  ]
+ },
+ "CORAL": {
+  "module": "perm_art",
+  "bg": [
+   "#F7E8E1",
+   "#F7E8E1"
+  ],
+  "ink": "#1F2A3A",
+  "light": true,
+  "c": [
+   "#1F2A3A",
+   "#E4572E",
+   "#F3A712",
+   "#29335C",
+   "#669BBC",
+   "#A8C686",
+   "#C17767"
+  ],
+  "used_in": [
+   "geoart",
+   "sandart"
+  ]
+ },
+ "INDIGO": {
+  "module": "geo_art",
+  "bg": [
+   "#141B3C",
+   "#141B3C"
+  ],
+  "ink": "#F1E9DA",
+  "light": false,
+  "c": [
+   "#F1E9DA",
+   "#F2A65A",
+   "#E85D75",
+   "#56CBF9",
+   "#A3D9B1",
+   "#7D70BA",
+   "#FFD166"
+  ],
+  "used_in": [
+   "geoart"
+  ]
+ },
+ "SAND": {
+  "module": "geo_art",
+  "bg": [
+   "#EFE3C8",
+   "#EFE3C8"
+  ],
+  "ink": "#2B2118",
+  "light": true,
+  "c": [
+   "#2B2118",
+   "#C2452D",
+   "#2F6690",
+   "#E0A100",
+   "#5B8E7D",
+   "#8E5572",
+   "#D97D54"
+  ],
+  "used_in": [
+   "geoart"
+  ]
+ },
+ "OLIVE": {
+  "module": "geo_art",
+  "bg": [
+   "#23261A",
+   "#23261A"
+  ],
+  "ink": "#EEE8D5",
+  "light": false,
+  "c": [
+   "#EEE8D5",
+   "#D9A441",
+   "#8FB339",
+   "#E07A5F",
+   "#6FA8DC",
+   "#B5838D",
+   "#F2CC8F"
+  ],
+  "used_in": [
+   "geoart"
+  ]
+ },
+ "PEONY": {
+  "module": "cycle_art",
+  "bg": [
+   "#F6E1DE",
+   "#F6E1DE"
+  ],
+  "ink": "#2E1F27",
+  "light": true,
+  "c": [
+   "#2E1F27",
+   "#C9184A",
+   "#FF8FA3",
+   "#3A6EA5",
+   "#F4A259",
+   "#5E548E",
+   "#7FB069"
+  ],
+  "used_in": [
+   "cycleart"
+  ]
+ },
+ "TEAL": {
+  "module": "cycle_art",
+  "bg": [
+   "#0F2E33",
+   "#0F2E33"
+  ],
+  "ink": "#EAF4F0",
+  "light": false,
+  "c": [
+   "#EAF4F0",
+   "#F4A259",
+   "#E76F51",
+   "#59C3C3",
+   "#8AB17D",
+   "#B8A1D9",
+   "#F6D365"
+  ],
+  "used_in": [
+   "cycleart"
+  ]
+ },
+ "COPPER": {
+  "module": "cycle_art",
+  "bg": [
+   "#2A1810",
+   "#2A1810"
+  ],
+  "ink": "#F3E3D3",
+  "light": false,
+  "c": [
+   "#F3E3D3",
+   "#E07A3F",
+   "#F2C14E",
+   "#4FB3BF",
+   "#C8553D",
+   "#8C6A9F",
+   "#9BC53D"
+  ],
+  "used_in": [
+   "cycleart"
+  ]
+ },
+ "STEEL": {
+  "module": "lobe_art",
+  "bg": [
+   "#1C2229",
+   "#1C2229"
+  ],
+  "ink": "#E9ECEF",
+  "light": false,
+  "c": [
+   "#E9ECEF",
+   "#F28C28",
+   "#5FA8D3",
+   "#D64545",
+   "#9BC1BC",
+   "#F4D35E",
+   "#7D6B91"
+  ],
+  "used_in": [
+   "lobeart"
+  ]
+ },
+ "OCHRE": {
+  "module": "lobe_art",
+  "bg": [
+   "#F1E4C3",
+   "#F1E4C3"
+  ],
+  "ink": "#2B2118",
+  "light": true,
+  "c": [
+   "#2B2118",
+   "#C1666B",
+   "#D4A017",
+   "#48A9A6",
+   "#4B3F72",
+   "#E4DFDA",
+   "#7A9E7E"
+  ],
+  "used_in": [
+   "lobeart"
+  ]
+ },
+ "SLATEBLUE": {
+  "module": "lobe_art",
+  "bg": [
+   "#202542",
+   "#202542"
+  ],
+  "ink": "#F2EFEA",
+  "light": false,
+  "c": [
+   "#F2EFEA",
+   "#FFB627",
+   "#FF7F51",
+   "#62B6CB",
+   "#A5D6A7",
+   "#CE6A85",
+   "#BEE9E8"
+  ],
+  "used_in": [
+   "lobeart"
+  ]
+ },
+ "NEURON": {
+  "module": "neuro_art",
+  "bg": [
+   "#0B1020",
+   "#0B1020"
+  ],
+  "ink": "#E8ECF4",
+  "light": false,
+  "c": [
+   "#E8ECF4",
+   "#FFD23F",
+   "#EE4266",
+   "#3BCEAC",
+   "#540D6E",
+   "#5DA9E9",
+   "#F7A072"
+  ],
+  "used_in": [
+   "neuroart"
+  ]
+ },
+ "SYNAPSE": {
+  "module": "neuro_art",
+  "bg": [
+   "#F3EEE7",
+   "#F3EEE7"
+  ],
+  "ink": "#1E1B2E",
+  "light": true,
+  "c": [
+   "#1E1B2E",
+   "#E63946",
+   "#457B9D",
+   "#F4A261",
+   "#2A9D8F",
+   "#A8DADC",
+   "#8E7DBE"
+  ],
+  "used_in": [
+   "neuroart"
+  ]
+ },
+ "AXON": {
+  "module": "neuro_art",
+  "bg": [
+   "#16241F",
+   "#16241F"
+  ],
+  "ink": "#EDF2E9",
+  "light": false,
+  "c": [
+   "#EDF2E9",
+   "#B5E48C",
+   "#F28F3B",
+   "#52B69A",
+   "#C8553D",
+   "#D9ED92",
+   "#76C893"
+  ],
+  "used_in": [
+   "neuroart"
+  ]
+ },
+ "FELT": {
+  "module": "shuffle_art",
+  "bg": [
+   "#0F3B2C",
+   "#0F3B2C"
+  ],
+  "ink": "#F1EBDD",
+  "light": false,
+  "c": [
+   "#F1EBDD",
+   "#E9B44C",
+   "#D1495B",
+   "#56A3A6",
+   "#9BC53D",
+   "#F28F3B",
+   "#8E7DBE"
+  ],
+  "used_in": [
+   "shuffleart"
+  ]
+ },
+ "CASINO": {
+  "module": "shuffle_art",
+  "bg": [
+   "#141826",
+   "#141826"
+  ],
+  "ink": "#ECE6D8",
+  "light": false,
+  "c": [
+   "#ECE6D8",
+   "#F2C14E",
+   "#E4572E",
+   "#4FB3BF",
+   "#8AC926",
+   "#B892FF",
+   "#F7A072"
+  ],
+  "used_in": [
+   "shuffleart"
+  ]
+ },
+ "QUILL": {
+  "module": "hedge_art",
+  "bg": [
+   "#1D1A16",
+   "#1D1A16"
+  ],
+  "ink": "#F0E6D6",
+  "light": false,
+  "c": [
+   "#F0E6D6",
+   "#E8A33D",
+   "#C8553D",
+   "#5FA8A0",
+   "#8FB339",
+   "#9C7CC1",
+   "#E56B6F"
+  ],
+  "used_in": [
+   "hedgeart"
+  ]
+ },
+ "VELLUM": {
+  "module": "hedge_art",
+  "bg": [
+   "#F2EEE3",
+   "#F2EEE3"
+  ],
+  "ink": "#20232A",
+  "light": true,
+  "c": [
+   "#20232A",
+   "#C0392B",
+   "#2C6E91",
+   "#E0A030",
+   "#4F9D69",
+   "#8E5C9E",
+   "#D98673"
+  ],
+  "used_in": [
+   "fontart",
+   "hedgeart"
+  ]
+ },
+ "DUNE": {
+  "module": "sand_art",
+  "bg": [
+   "#EFE4D0",
+   "#EFE4D0"
+  ],
+  "ink": "#2B2118",
+  "light": true,
+  "c": [
+   "#2B2118",
+   "#C1502E",
+   "#E9B44C",
+   "#3E6B7A",
+   "#7C9A62",
+   "#A0522D",
+   "#D9C3A0"
+  ],
+  "used_in": [
+   "sandart"
+  ]
+ },
+ "BASALT": {
+  "module": "sand_art",
+  "bg": [
+   "#17181C",
+   "#17181C"
+  ],
+  "ink": "#ECE7DE",
+  "light": false,
+  "c": [
+   "#ECE7DE",
+   "#F2A65A",
+   "#E05A47",
+   "#4FA3A5",
+   "#E9D985",
+   "#8D6CAB",
+   "#9FC490"
+  ],
+  "used_in": [
+   "sandart"
+  ]
+ },
+ "LOOM": {
+  "module": "braid_art",
+  "bg": [
+   "#1B1714",
+   "#1B1714"
+  ],
+  "ink": "#EFE6D8",
+  "light": false,
+  "c": [
+   "#EFE6D8",
+   "#C8473D",
+   "#4A7BC4",
+   "#E8A93B",
+   "#7FA37A",
+   "#A479B0",
+   "#3E9C9A"
+  ],
+  "used_in": [
+   "braidart"
+  ]
+ },
+ "LINEN": {
+  "module": "braid_art",
+  "bg": [
+   "#F3EEE4",
+   "#F3EEE4"
+  ],
+  "ink": "#262321",
+  "light": true,
+  "c": [
+   "#262321",
+   "#B23A48",
+   "#2F5D8C",
+   "#E09F3E",
+   "#4E8B6E",
+   "#7B5EA7",
+   "#C46E54"
+  ],
+  "used_in": [
+   "braidart",
+   "fontart"
+  ]
+ },
+ "TWILL": {
+  "module": "braid_art",
+  "bg": [
+   "#101828",
+   "#101828"
+  ],
+  "ink": "#E9EEF4",
+  "light": false,
+  "c": [
+   "#E9EEF4",
+   "#F28F3B",
+   "#56B4D3",
+   "#F6D55C",
+   "#ED553B",
+   "#9BC59D",
+   "#C49BBB"
+  ],
+  "used_in": [
+   "braidart"
+  ]
+ },
+ "SILK": {
+  "module": "braid_art",
+  "bg": [
+   "#FAF3EC",
+   "#FAF3EC"
+  ],
+  "ink": "#2A2433",
+  "light": true,
+  "c": [
+   "#2A2433",
+   "#D1495B",
+   "#00798C",
+   "#EDAE49",
+   "#30638E",
+   "#8E7DBE",
+   "#66A182"
+  ],
+  "used_in": [
+   "braidart"
+  ]
+ },
+ "VELVET": {
+  "module": "wigner_art",
+  "bg": [
+   "#1E1424",
+   "#1E1424"
+  ],
+  "ink": "#F1E6EE",
+  "light": false,
+  "c": [
+   "#F1E6EE",
+   "#F2A541",
+   "#5FB7B2",
+   "#E4572E",
+   "#B39CD0",
+   "#F7D488",
+   "#76B041"
+  ],
+  "used_in": [
+   "wignerart"
+  ]
+ },
+ "IVORY": {
+  "module": "wigner_art",
+  "bg": [
+   "#F6F1E7",
+   "#F6F1E7"
+  ],
+  "ink": "#27221F",
+  "light": true,
+  "c": [
+   "#27221F",
+   "#B5446E",
+   "#2A7F8E",
+   "#D98E04",
+   "#5B6C8F",
+   "#8A9A5B",
+   "#C25B3F"
+  ],
+  "used_in": [
+   "fontart",
+   "wignerart"
+  ]
+ },
+ "ENAMEL": {
+  "module": "wigner_art",
+  "bg": [
+   "#0F2A2E",
+   "#0F2A2E"
+  ],
+  "ink": "#EAF2EF",
+  "light": false,
+  "c": [
+   "#EAF2EF",
+   "#F4A259",
+   "#7BD3EA",
+   "#F25F5C",
+   "#C3E88D",
+   "#FFE066",
+   "#B48EAD"
+  ],
+  "used_in": [
+   "wignerart"
+  ]
+ },
+ "PORCELAIN": {
+  "module": "wigner_art",
+  "bg": [
+   "#F2F5F8",
+   "#F2F5F8"
+  ],
+  "ink": "#1B2A3A",
+  "light": true,
+  "c": [
+   "#1B2A3A",
+   "#2E5EAA",
+   "#C8553D",
+   "#2A9D8F",
+   "#E9C46A",
+   "#6D597A",
+   "#8AB17D"
+  ],
+  "used_in": [
+   "wignerart"
+  ]
+ },
+ "OBSIDIAN": {
+  "module": "spin_art",
+  "bg": [
+   "#111318",
+   "#111318"
+  ],
+  "ink": "#E8E6E1",
+  "light": false,
+  "c": [
+   "#E8E6E1",
+   "#F2B134",
+   "#4FB0C6",
+   "#ED6A5A",
+   "#9BC53D",
+   "#C59BD8",
+   "#5D7FD6"
+  ],
+  "used_in": [
+   "spinart"
+  ]
+ },
+ "QUARTZ": {
+  "module": "spin_art",
+  "bg": [
+   "#F4F1EC",
+   "#F4F1EC"
+  ],
+  "ink": "#22252B",
+  "light": true,
+  "c": [
+   "#22252B",
+   "#C2492F",
+   "#3A7CA5",
+   "#E3A23A",
+   "#5E9E6E",
+   "#8C6BB1",
+   "#D0758B"
+  ],
+  "used_in": [
+   "spinart"
+  ]
+ },
+ "CINDER": {
+  "module": "spin_art",
+  "bg": [
+   "#1C1512",
+   "#1C1512"
+  ],
+  "ink": "#F3E7DA",
+  "light": false,
+  "c": [
+   "#F3E7DA",
+   "#F28C28",
+   "#E8C547",
+   "#D1495B",
+   "#66A5AD",
+   "#B07BAC",
+   "#8FB996"
+  ],
+  "used_in": [
+   "spinart"
+  ]
+ },
+ "MIST": {
+  "module": "spin_art",
+  "bg": [
+   "#EEF2F3",
+   "#EEF2F3"
+  ],
+  "ink": "#1E2A33",
+  "light": true,
+  "c": [
+   "#1E2A33",
+   "#3C6E91",
+   "#D1603D",
+   "#55A38E",
+   "#E2B33C",
+   "#7D5BA6",
+   "#A3A9AF"
+  ],
+  "used_in": [
+   "spinart"
+  ]
+ },
+ "FRESCO": {
+  "module": "cover_art",
+  "bg": [
+   "#F3ECE2",
+   "#F3ECE2"
+  ],
+  "ink": "#2B2622",
+  "light": true,
+  "c": [
+   "#2B2622",
+   "#B5462E",
+   "#2D6A8E",
+   "#D9A23A",
+   "#5E8C61",
+   "#8E5A9B",
+   "#C97B63"
+  ],
+  "used_in": [
+   "coverart"
+  ]
+ },
+ "CRYPT": {
+  "module": "cover_art",
+  "bg": [
+   "#14121A",
+   "#14121A"
+  ],
+  "ink": "#ECE6F0",
+  "light": false,
+  "c": [
+   "#ECE6F0",
+   "#E8A33D",
+   "#58A4B0",
+   "#D1495B",
+   "#A3C46C",
+   "#B48CD9",
+   "#F2D07A"
+  ],
+  "used_in": [
+   "coverart"
+  ]
+ },
+ "LEAD": {
+  "module": "cover_art",
+  "bg": [
+   "#1A1F24",
+   "#1A1F24"
+  ],
+  "ink": "#E9EEF0",
+  "light": false,
+  "c": [
+   "#E9EEF0",
+   "#F05D5E",
+   "#2EC4B6",
+   "#FFBF69",
+   "#7B9EF0",
+   "#C3E991",
+   "#E7A6D1"
+  ],
+  "used_in": [
+   "coverart"
+  ]
+ },
+ "VITRAIL": {
+  "module": "cover_art",
+  "bg": [
+   "#F4F2EE",
+   "#F4F2EE"
+  ],
+  "ink": "#1D2433",
+  "light": true,
+  "c": [
+   "#1D2433",
+   "#C0392B",
+   "#1F6FB2",
+   "#E3A008",
+   "#16A085",
+   "#8E44AD",
+   "#D35400"
+  ],
+  "used_in": [
+   "coverart"
+  ]
+ },
+ "MOSS": {
+  "module": "tree_art",
+  "bg": [
+   "#162019",
+   "#162019"
+  ],
+  "ink": "#E9EFE4",
+  "light": false,
+  "c": [
+   "#E9EFE4",
+   "#9BC53D",
+   "#E8A33D",
+   "#5DA9A6",
+   "#D9644A",
+   "#C3A6D8",
+   "#F2D16B"
+  ],
+  "used_in": [
+   "treeart"
+  ]
+ },
+ "BIRCH": {
+  "module": "tree_art",
+  "bg": [
+   "#F5F1E8",
+   "#F5F1E8"
+  ],
+  "ink": "#26231F",
+  "light": true,
+  "c": [
+   "#26231F",
+   "#3E7C59",
+   "#C8553D",
+   "#2E6E9E",
+   "#D9A441",
+   "#8A5A9E",
+   "#7FA34B"
+  ],
+  "used_in": [
+   "treeart"
+  ]
+ },
+ "CANOPY": {
+  "module": "tree_art",
+  "bg": [
+   "#0F1B1E",
+   "#0F1B1E"
+  ],
+  "ink": "#E6F0EE",
+  "light": false,
+  "c": [
+   "#E6F0EE",
+   "#7BC67E",
+   "#F2B134",
+   "#4FA3C7",
+   "#EF6F6C",
+   "#B9A7E8",
+   "#E9E07A"
+  ],
+  "used_in": [
+   "treeart"
+  ]
+ },
+ "LICHEN": {
+  "module": "tree_art",
+  "bg": [
+   "#EEF0E6",
+   "#EEF0E6"
+  ],
+  "ink": "#22281F",
+  "light": true,
+  "c": [
+   "#22281F",
+   "#5B8E3E",
+   "#B5543A",
+   "#3C7A9B",
+   "#C9A227",
+   "#7C5C9E",
+   "#93A97B"
+  ],
+  "used_in": [
+   "treeart"
+  ]
+ },
+ "VIOLIN": {
+  "module": "chladni_art",
+  "bg": [
+   "#1A1210",
+   "#1A1210"
+  ],
+  "ink": "#F2E6D8",
+  "light": false,
+  "c": [
+   "#F2E6D8",
+   "#B5632E",
+   "#E8C27A",
+   "#6E8B74",
+   "#C9503C",
+   "#9C7FB0",
+   "#5B8DB8"
+  ],
+  "used_in": [
+   "chladniart"
+  ]
+ },
+ "ROSIN": {
+  "module": "chladni_art",
+  "bg": [
+   "#F4EEE2",
+   "#F4EEE2"
+  ],
+  "ink": "#2A231C",
+  "light": true,
+  "c": [
+   "#2A231C",
+   "#A84C2C",
+   "#3D6E8C",
+   "#C99A3B",
+   "#5E7F52",
+   "#8B5E96",
+   "#C87A5A"
+  ],
+  "used_in": [
+   "chladniart"
+  ]
+ },
+ "MAPLE": {
+  "module": "chladni_art",
+  "bg": [
+   "#121A22",
+   "#121A22"
+  ],
+  "ink": "#E9EEF2",
+  "light": false,
+  "c": [
+   "#E9EEF2",
+   "#E2A04A",
+   "#5FB4C9",
+   "#E86A58",
+   "#A7C96B",
+   "#C7A1E0",
+   "#F0D58A"
+  ],
+  "used_in": [
+   "chladniart"
+  ]
+ },
+ "HORN": {
+  "module": "chladni_art",
+  "bg": [
+   "#EFECE6",
+   "#EFECE6"
+  ],
+  "ink": "#1F2329",
+  "light": true,
+  "c": [
+   "#1F2329",
+   "#2F6690",
+   "#C2523C",
+   "#3A8F6E",
+   "#D19A2E",
+   "#7254A3",
+   "#9AA3AD"
+  ],
+  "used_in": [
+   "chladniart"
+  ]
+ },
+ "GRAPHITE": {
+  "module": "pers_art",
+  "bg": [
+   "#17191C",
+   "#17191C"
+  ],
+  "ink": "#E8E8E4",
+  "light": false,
+  "c": [
+   "#E8E8E4",
+   "#F2A541",
+   "#4FB3BF",
+   "#E4572E",
+   "#A1C181",
+   "#B79FD6",
+   "#F4D35E"
+  ],
+  "used_in": [
+   "persart"
+  ]
+ },
+ "NEWSPRINT": {
+  "module": "pers_art",
+  "bg": [
+   "#F3F1EB",
+   "#F3F1EB"
+  ],
+  "ink": "#23211E",
+  "light": true,
+  "c": [
+   "#23211E",
+   "#C1442E",
+   "#2A6F97",
+   "#D4A021",
+   "#4E8D5E",
+   "#7D5BA6",
+   "#B86B4B"
+  ],
+  "used_in": [
+   "persart"
+  ]
+ },
+ "NIGHTFALL": {
+  "module": "pers_art",
+  "bg": [
+   "#0E1525",
+   "#0E1525"
+  ],
+  "ink": "#E7ECF4",
+  "light": false,
+  "c": [
+   "#E7ECF4",
+   "#F7B267",
+   "#62B6CB",
+   "#F25C54",
+   "#B8E1A1",
+   "#C3A6E8",
+   "#FFE66D"
+  ],
+  "used_in": [
+   "persart"
+  ]
+ },
+ "PUMICE": {
+  "module": "pers_art",
+  "bg": [
+   "#EEEDEA",
+   "#EEEDEA"
+  ],
+  "ink": "#1E2228",
+  "light": true,
+  "c": [
+   "#1E2228",
+   "#3D5A80",
+   "#D1603D",
+   "#3C8D7D",
+   "#D9A441",
+   "#7A5C9E",
+   "#98A2AD"
+  ],
+  "used_in": [
+   "persart"
+  ]
+ },
+ "AZULEJO": {
+  "module": "tiling_art",
+  "bg": [
+   "#F4F1EA",
+   "#F4F1EA"
+  ],
+  "ink": "#1F2A44",
+  "light": true,
+  "c": [
+   "#1F2A44",
+   "#2B5FA8",
+   "#E2A33B",
+   "#C7472E",
+   "#4F8F6A",
+   "#8C5FA8",
+   "#7FA7D9"
+  ],
+  "used_in": [
+   "tilingart"
+  ]
+ },
+ "PARQUET": {
+  "module": "tiling_art",
+  "bg": [
+   "#1B1612",
+   "#1B1612"
+  ],
+  "ink": "#F1E4D3",
+  "light": false,
+  "c": [
+   "#F1E4D3",
+   "#D98E3F",
+   "#8C5A3C",
+   "#E8C27A",
+   "#5E7F6E",
+   "#B86B4B",
+   "#C9A68A"
+  ],
+  "used_in": [
+   "tilingart"
+  ]
+ },
+ "INLAY": {
+  "module": "tiling_art",
+  "bg": [
+   "#10161F",
+   "#10161F"
+  ],
+  "ink": "#E8EEF2",
+  "light": false,
+  "c": [
+   "#E8EEF2",
+   "#F2B134",
+   "#3FA7D6",
+   "#EE6352",
+   "#59CD90",
+   "#C08DE8",
+   "#FAC05E"
+  ],
+  "used_in": [
+   "tilingart"
+  ]
+ },
+ "TESSERA": {
+  "module": "tiling_art",
+  "bg": [
+   "#EFEAE2",
+   "#EFEAE2"
+  ],
+  "ink": "#262019",
+  "light": true,
+  "c": [
+   "#262019",
+   "#B23A48",
+   "#2F6690",
+   "#E0A458",
+   "#3A7D44",
+   "#7D4E9E",
+   "#C97B4A"
+  ],
+  "used_in": [
+   "tilingart"
+  ]
+ },
+ "LAPIS": {
+  "module": "mod_art",
+  "bg": [
+   "#0D1B2E",
+   "#0D1B2E"
+  ],
+  "ink": "#E8EEF6",
+  "light": false,
+  "c": [
+   "#E8EEF6",
+   "#F2B134",
+   "#3E8ED0",
+   "#E2574C",
+   "#5CC8A1",
+   "#B48CE0",
+   "#F7D774"
+  ],
+  "used_in": [
+   "modart"
+  ]
+ },
+ "OPAL": {
+  "module": "mod_art",
+  "bg": [
+   "#F5F2EE",
+   "#F5F2EE"
+  ],
+  "ink": "#22252C",
+  "light": true,
+  "c": [
+   "#22252C",
+   "#D1495B",
+   "#00798C",
+   "#EDAE49",
+   "#30638E",
+   "#8E7DBE",
+   "#66A182"
+  ],
+  "used_in": [
+   "modart"
+  ]
+ },
+ "CINNABAR": {
+  "module": "mod_art",
+  "bg": [
+   "#1C1210",
+   "#1C1210"
+  ],
+  "ink": "#F4E7DC",
+  "light": false,
+  "c": [
+   "#F4E7DC",
+   "#E34A33",
+   "#F6A04D",
+   "#4F9FA8",
+   "#F2D492",
+   "#8C6BB1",
+   "#A3C585"
+  ],
+  "used_in": [
+   "modart"
+  ]
+ },
+ "IRIS": {
+  "module": "mod_art",
+  "bg": [
+   "#F1F0F6",
+   "#F1F0F6"
+  ],
+  "ink": "#1F1C2C",
+  "light": true,
+  "c": [
+   "#1F1C2C",
+   "#6A4C93",
+   "#1982C4",
+   "#8AC926",
+   "#FFCA3A",
+   "#FF595E",
+   "#4D908E"
+  ],
+  "used_in": [
+   "modart"
+  ]
+ },
+ "GARNET": {
+  "module": "ell_art",
+  "bg": [
+   "#170E13",
+   "#170E13"
+  ],
+  "ink": "#F3E9E2",
+  "light": false,
+  "c": [
+   "#F3E9E2",
+   "#E0475B",
+   "#F4A259",
+   "#5B9E8D",
+   "#F4E285",
+   "#9D7BC4",
+   "#64B6E0"
+  ],
+  "used_in": [
+   "ellipart"
+  ]
+ },
+ "CELADON": {
+  "module": "ell_art",
+  "bg": [
+   "#EEF2EA",
+   "#EEF2EA"
+  ],
+  "ink": "#1E2A26",
+  "light": true,
+  "c": [
+   "#1E2A26",
+   "#C8553D",
+   "#2D7DD2",
+   "#E89B2C",
+   "#3E8E7E",
+   "#8963BA",
+   "#D97B93"
+  ],
+  "used_in": [
+   "ellipart"
+  ]
+ },
+ "MALACHITE": {
+  "module": "ell_art",
+  "bg": [
+   "#0B1A17",
+   "#0B1A17"
+  ],
+  "ink": "#E6F0EA",
+  "light": false,
+  "c": [
+   "#E6F0EA",
+   "#F2C14E",
+   "#4CB5AE",
+   "#F78154",
+   "#A7D676",
+   "#B49FD8",
+   "#5FA8D3"
+  ],
+  "used_in": [
+   "ellipart"
+  ]
+ },
+ "SAFFRON": {
+  "module": "ell_art",
+  "bg": [
+   "#F7F1E3",
+   "#F7F1E3"
+  ],
+  "ink": "#2A2118",
+  "light": true,
+  "c": [
+   "#2A2118",
+   "#D1495B",
+   "#2E86AB",
+   "#E09F3E",
+   "#3B8B5A",
+   "#7B5EA7",
+   "#E07A5F"
+  ],
+  "used_in": [
+   "ellipart"
+  ]
+ },
+ "COMET": {
+  "module": "prime_art",
+  "bg": [
+   "#0A0F1F",
+   "#0A0F1F"
+  ],
+  "ink": "#E9ECF5",
+  "light": false,
+  "c": [
+   "#E9ECF5",
+   "#FFB347",
+   "#5DA9E9",
+   "#FF6F61",
+   "#B8E986",
+   "#C3A6FF",
+   "#FFE066"
+  ],
+  "used_in": [
+   "primeart"
+  ]
+ },
+ "ZENITH": {
+  "module": "prime_art",
+  "bg": [
+   "#101418",
+   "#101418"
+  ],
+  "ink": "#EFEDE6",
+  "light": false,
+  "c": [
+   "#EFEDE6",
+   "#F25F5C",
+   "#70C1B3",
+   "#FFE066",
+   "#247BA0",
+   "#B39CD0",
+   "#F4A261"
+  ],
+  "used_in": [
+   "primeart"
+  ]
+ },
+ "MAGNOLIA": {
+  "module": "prime_art",
+  "bg": [
+   "#F8F4EF",
+   "#F8F4EF"
+  ],
+  "ink": "#24212B",
+  "light": true,
+  "c": [
+   "#24212B",
+   "#C44536",
+   "#197278",
+   "#E0A100",
+   "#283D3B",
+   "#8E6C8A",
+   "#D88C6C"
+  ],
+  "used_in": [
+   "primeart"
+  ]
+ },
+ "CHAMOIS": {
+  "module": "prime_art",
+  "bg": [
+   "#F3ECDC",
+   "#F3ECDC"
+  ],
+  "ink": "#2B2620",
+  "light": true,
+  "c": [
+   "#2B2620",
+   "#B5452E",
+   "#2F6F9F",
+   "#D19A2A",
+   "#4E8B57",
+   "#7A5C9E",
+   "#C9733E"
+  ],
+  "used_in": [
+   "primeart"
+  ]
+ },
+ "SAPPHIRE": {
+  "module": "root_art",
+  "bg": [
+   "#0B1330",
+   "#0B1330"
+  ],
+  "ink": "#E8ECF8",
+  "light": false,
+  "c": [
+   "#E8ECF8",
+   "#F5B841",
+   "#4FB0C6",
+   "#F07167",
+   "#9ED36A",
+   "#B79CED",
+   "#FFD6A5"
+  ],
+  "used_in": [
+   "rootart"
+  ]
+ },
+ "ONYX": {
+  "module": "root_art",
+  "bg": [
+   "#121212",
+   "#121212"
+  ],
+  "ink": "#EDEAE4",
+  "light": false,
+  "c": [
+   "#EDEAE4",
+   "#E76F51",
+   "#2A9D8F",
+   "#E9C46A",
+   "#8AB17D",
+   "#9381FF",
+   "#F4A261"
+  ],
+  "used_in": [
+   "rootart"
+  ]
+ },
+ "TOPAZ": {
+  "module": "root_art",
+  "bg": [
+   "#FBF5E9",
+   "#FBF5E9"
+  ],
+  "ink": "#26231F",
+  "light": true,
+  "c": [
+   "#26231F",
+   "#C1440E",
+   "#1D6A96",
+   "#E3A008",
+   "#3F7D20",
+   "#7B3F8C",
+   "#D96C3F"
+  ],
+  "used_in": [
+   "rootart"
+  ]
+ },
+ "PEARL": {
+  "module": "root_art",
+  "bg": [
+   "#F2F1EE",
+   "#F2F1EE"
+  ],
+  "ink": "#1E2230",
+  "light": true,
+  "c": [
+   "#1E2230",
+   "#B83B5E",
+   "#2B6CB0",
+   "#F08A24",
+   "#2F855A",
+   "#6B46C1",
+   "#C05621"
+  ],
+  "used_in": [
+   "rootart"
+  ]
+ },
+ "LAGOON": {
+  "module": "gasket_art",
+  "bg": [
+   "#06202A",
+   "#06202A"
+  ],
+  "ink": "#E6F1F2",
+  "light": false,
+  "c": [
+   "#E6F1F2",
+   "#FFB86B",
+   "#3FC1C9",
+   "#FC5185",
+   "#A8E6CF",
+   "#B5A1E6",
+   "#FFE57F"
+  ],
+  "used_in": [
+   "gasketart"
+  ]
+ },
+ "HARBOR": {
+  "module": "gasket_art",
+  "bg": [
+   "#141821",
+   "#141821"
+  ],
+  "ink": "#ECE8DF",
+  "light": false,
+  "c": [
+   "#ECE8DF",
+   "#E07A5F",
+   "#81B29A",
+   "#F2CC8F",
+   "#3D85C6",
+   "#C49BBB",
+   "#F4A259"
+  ],
+  "used_in": [
+   "gasketart"
+  ]
+ },
+ "DAWN": {
+  "module": "gasket_art",
+  "bg": [
+   "#FBF3EC",
+   "#FBF3EC"
+  ],
+  "ink": "#2C2433",
+  "light": true,
+  "c": [
+   "#2C2433",
+   "#D1495B",
+   "#00798C",
+   "#EDAE49",
+   "#30638E",
+   "#8E7DBE",
+   "#E8875B"
+  ],
+  "used_in": [
+   "gasketart"
+  ]
+ },
+ "SHELL": {
+  "module": "gasket_art",
+  "bg": [
+   "#F4EFE9",
+   "#F4EFE9"
+  ],
+  "ink": "#22303C",
+  "light": true,
+  "c": [
+   "#22303C",
+   "#C8553D",
+   "#28666E",
+   "#F2A541",
+   "#5C9EAD",
+   "#8F5E9E",
+   "#B7AB98"
+  ],
+  "used_in": [
+   "gasketart"
+  ]
+ },
+ "CARMINE": {
+  "module": "group_art",
+  "bg": [
+   "#1A0E12",
+   "#1A0E12"
+  ],
+  "ink": "#F5EBE6",
+  "light": false,
+  "c": [
+   "#F5EBE6",
+   "#E63946",
+   "#F4A261",
+   "#2A9D8F",
+   "#E9C46A",
+   "#8D99AE",
+   "#A8DADC"
+  ],
+  "used_in": [
+   "groupart"
+  ]
+ },
+ "SPRUCE": {
+  "module": "group_art",
+  "bg": [
+   "#0E1A18",
+   "#0E1A18"
+  ],
+  "ink": "#E9F1EC",
+  "light": false,
+  "c": [
+   "#E9F1EC",
+   "#F6AE2D",
+   "#33A1FD",
+   "#F26419",
+   "#86BA90",
+   "#C4A5E8",
+   "#FBE7C6"
+  ],
+  "used_in": [
+   "groupart"
+  ]
+ },
+ "FLAX": {
+  "module": "group_art",
+  "bg": [
+   "#F6F1E4",
+   "#F6F1E4"
+  ],
+  "ink": "#2B2A26",
+  "light": true,
+  "c": [
+   "#2B2A26",
+   "#BF4342",
+   "#3A7CA5",
+   "#E4A11B",
+   "#4A7C59",
+   "#7E5A9B",
+   "#D9824B"
+  ],
+  "used_in": [
+   "groupart"
+  ]
+ },
+ "CREAM": {
+  "module": "group_art",
+  "bg": [
+   "#FAF6EE",
+   "#FAF6EE"
+  ],
+  "ink": "#1F2430",
+  "light": true,
+  "c": [
+   "#1F2430",
+   "#C0392B",
+   "#2C7DA0",
+   "#E67E22",
+   "#27AE60",
+   "#8E44AD",
+   "#16A085"
+  ],
+  "used_in": [
+   "groupart"
+  ]
+ },
+ "PRIMER": {
+  "module": "design_art",
+  "bg": [
+   "#F7F3EA",
+   "#F7F3EA"
+  ],
+  "ink": "#1B1B1E",
+  "light": true,
+  "c": [
+   "#1B1B1E",
+   "#D62828",
+   "#1D3557",
+   "#F4A300",
+   "#2A9D8F",
+   "#7B2CBF",
+   "#E76F51"
+  ],
+  "used_in": [
+   "designart"
+  ]
+ },
+ "BLUEPRINT": {
+  "module": "design_art",
+  "bg": [
+   "#0E2A47",
+   "#0E2A47"
+  ],
+  "ink": "#E8F1F8",
+  "light": false,
+  "c": [
+   "#E8F1F8",
+   "#FFD166",
+   "#7FDBFF",
+   "#FF7F50",
+   "#B8F2E6",
+   "#C3B1E1",
+   "#F7A1C4"
+  ],
+  "used_in": [
+   "designart"
+  ]
+ },
+ "SORBET": {
+  "module": "design_art",
+  "bg": [
+   "#FFF7F0",
+   "#FFF7F0"
+  ],
+  "ink": "#2D2A32",
+  "light": true,
+  "c": [
+   "#2D2A32",
+   "#EF476F",
+   "#118AB2",
+   "#FFB703",
+   "#06A77D",
+   "#8338EC",
+   "#FB8500"
+  ],
+  "used_in": [
+   "designart"
+  ]
+ },
+ "NAVY": {
+  "module": "design_art",
+  "bg": [
+   "#101828",
+   "#101828"
+  ],
+  "ink": "#F0EDE6",
+  "light": false,
+  "c": [
+   "#F0EDE6",
+   "#F94144",
+   "#43AA8B",
+   "#F9C74F",
+   "#577590",
+   "#F8961E",
+   "#90BE6D"
+  ],
+  "used_in": [
+   "designart"
+  ]
+ },
+ "MAGNET": {
+  "module": "ising_art",
+  "bg": [
+   "#0D1117",
+   "#0D1117"
+  ],
+  "ink": "#EDEFF2",
+  "light": false,
+  "c": [
+   "#EDEFF2",
+   "#FF6B6B",
+   "#4ECDC4",
+   "#FFD93D",
+   "#6C9BD2",
+   "#C77DFF",
+   "#F4A261"
+  ],
+  "used_in": [
+   "isingart"
+  ]
+ },
+ "FROST": {
+  "module": "ising_art",
+  "bg": [
+   "#F3F6F9",
+   "#F3F6F9"
+  ],
+  "ink": "#1C2430",
+  "light": true,
+  "c": [
+   "#1C2430",
+   "#E63946",
+   "#457B9D",
+   "#F4A261",
+   "#2A9D8F",
+   "#8338EC",
+   "#E76F51"
+  ],
+  "used_in": [
+   "isingart"
+  ]
+ },
+ "KILN": {
+  "module": "ising_art",
+  "bg": [
+   "#160F0C",
+   "#160F0C"
+  ],
+  "ink": "#F6EDE4",
+  "light": false,
+  "c": [
+   "#F6EDE4",
+   "#FF7A45",
+   "#3FA7D6",
+   "#FAD02C",
+   "#7BC67E",
+   "#B892FF",
+   "#E85D75"
+  ],
+  "used_in": [
+   "isingart"
+  ]
+ },
+ "SLEET": {
+  "module": "ising_art",
+  "bg": [
+   "#F1F1EE",
+   "#F1F1EE"
+  ],
+  "ink": "#22252B",
+  "light": true,
+  "c": [
+   "#22252B",
+   "#C1121F",
+   "#1D70A2",
+   "#D98E04",
+   "#2D6A4F",
+   "#6A4C93",
+   "#E07A5F"
+  ],
+  "used_in": [
+   "isingart"
+  ]
+ },
+ "GILT": {
+  "module": "quasi_art",
+  "bg": [
+   "#14110B",
+   "#14110B"
+  ],
+  "ink": "#F4EDDD",
+  "light": false,
+  "c": [
+   "#F4EDDD",
+   "#E9B44C",
+   "#9B2915",
+   "#50A2A7",
+   "#E4D6A7",
+   "#1C4B5A",
+   "#C86B3C"
+  ],
+  "used_in": [
+   "quasiart"
+  ]
+ },
+ "PEACOCK": {
+  "module": "quasi_art",
+  "bg": [
+   "#071A1F",
+   "#071A1F"
+  ],
+  "ink": "#E6F2EF",
+  "light": false,
+  "c": [
+   "#E6F2EF",
+   "#00A6A6",
+   "#EFCA08",
+   "#F49F0A",
+   "#0D5C63",
+   "#BC4B51",
+   "#8CB369"
+  ],
+  "used_in": [
+   "quasiart"
+  ]
+ },
+ "ALABASTER": {
+  "module": "quasi_art",
+  "bg": [
+   "#F5F2EC",
+   "#F5F2EC"
+  ],
+  "ink": "#272522",
+  "light": true,
+  "c": [
+   "#272522",
+   "#B5443B",
+   "#2F6690",
+   "#D9A441",
+   "#3A7D44",
+   "#6E4C9E",
+   "#C76D3A"
+  ],
+  "used_in": [
+   "quasiart"
+  ]
+ },
+ "TERRAZZO": {
+  "module": "quasi_art",
+  "bg": [
+   "#F2EDE5",
+   "#F2EDE5"
+  ],
+  "ink": "#2E2A27",
+  "light": true,
+  "c": [
+   "#2E2A27",
+   "#C65D3B",
+   "#3E7CB1",
+   "#E1A73A",
+   "#5A8F5C",
+   "#A0527D",
+   "#7FA7B5"
+  ],
+  "used_in": [
+   "quasiart"
+  ]
+ },
+ "VERDIGRIS": {
+  "module": "poly_art",
+  "bg": [
+   "#0D2421",
+   "#0D2421"
+  ],
+  "ink": "#E8F1EC",
+  "light": false,
+  "c": [
+   "#E8F1EC",
+   "#3FB8AF",
+   "#F2C14E",
+   "#E36414",
+   "#7BC67E",
+   "#9A8FD9",
+   "#F28482"
+  ],
+  "used_in": [
+   "polyart"
+  ]
+ },
+ "SEPIA": {
+  "module": "poly_art",
+  "bg": [
+   "#1C1510",
+   "#1C1510"
+  ],
+  "ink": "#F1E6D6",
+  "light": false,
+  "c": [
+   "#F1E6D6",
+   "#D9A05B",
+   "#B5523B",
+   "#6C9A8B",
+   "#E8C547",
+   "#8C6A9F",
+   "#C97B4A"
+  ],
+  "used_in": [
+   "polyart"
+  ]
+ },
+ "CERAMIC": {
+  "module": "poly_art",
+  "bg": [
+   "#EEF1F3",
+   "#EEF1F3"
+  ],
+  "ink": "#1F2A36",
+  "light": true,
+  "c": [
+   "#1F2A36",
+   "#2B59C3",
+   "#E07A5F",
+   "#F2CC8F",
+   "#3D9970",
+   "#8D5A97",
+   "#D64933"
+  ],
+  "used_in": [
+   "polyart"
+  ]
+ },
+ "GOUACHE": {
+  "module": "poly_art",
+  "bg": [
+   "#F3ECE0",
+   "#F3ECE0"
+  ],
+  "ink": "#2A2420",
+  "light": true,
+  "c": [
+   "#2A2420",
+   "#D1495B",
+   "#2E86AB",
+   "#EDAE49",
+   "#00798C",
+   "#8E5572",
+   "#66A182"
+  ],
+  "used_in": [
+   "polyart"
+  ]
+ },
+ "INKWELL": {
+  "module": "graph_art",
+  "bg": [
+   "#0F1729",
+   "#0F1729"
+  ],
+  "ink": "#E8ECF4",
+  "light": false,
+  "c": [
+   "#E8ECF4",
+   "#F6C445",
+   "#FF6B6B",
+   "#4ECDC4",
+   "#A78BFA",
+   "#F49D37",
+   "#7BD389"
+  ],
+  "used_in": [
+   "graphart"
+  ]
+ },
+ "CHARCOAL": {
+  "module": "graph_art",
+  "bg": [
+   "#1C1C1E",
+   "#1C1C1E"
+  ],
+  "ink": "#EDEDED",
+  "light": false,
+  "c": [
+   "#EDEDED",
+   "#FF8C42",
+   "#5BC0EB",
+   "#FDE74C",
+   "#9BC53D",
+   "#E55934",
+   "#C3A6FF"
+  ],
+  "used_in": [
+   "graphart"
+  ]
+ },
+ "MARZIPAN": {
+  "module": "graph_art",
+  "bg": [
+   "#F5EEE3",
+   "#F5EEE3"
+  ],
+  "ink": "#2B2622",
+  "light": true,
+  "c": [
+   "#2B2622",
+   "#C8553D",
+   "#2D7DD2",
+   "#F2A541",
+   "#3E885B",
+   "#8E5572",
+   "#4F6D7A"
+  ],
+  "used_in": [
+   "graphart"
+  ]
+ },
+ "WHEAT": {
+  "module": "graph_art",
+  "bg": [
+   "#F4EFE6",
+   "#F4EFE6"
+  ],
+  "ink": "#1F2933",
+  "light": true,
+  "c": [
+   "#1F2933",
+   "#D7263D",
+   "#1B998B",
+   "#F49D37",
+   "#3F88C5",
+   "#7B2D26",
+   "#8E9AAF"
+  ],
+  "used_in": [
+   "graphart"
+  ]
+ },
+ "AMBER": {
+  "module": "class_art",
+  "bg": [
+   "#1A1208",
+   "#1A1208"
+  ],
+  "ink": "#F5E9D6",
+  "light": false,
+  "c": [
+   "#F5E9D6",
+   "#F2A93B",
+   "#E2583E",
+   "#5DB7B0",
+   "#9A7FD1",
+   "#F6D06F",
+   "#7FB069"
+  ],
+  "used_in": [
+   "classart"
+  ]
+ },
+ "COBALT": {
+  "module": "class_art",
+  "bg": [
+   "#0B1E3F",
+   "#0B1E3F"
+  ],
+  "ink": "#EAF0FA",
+  "light": false,
+  "c": [
+   "#EAF0FA",
+   "#FFB547",
+   "#FF6F59",
+   "#43C6AC",
+   "#B39DDB",
+   "#FFE08A",
+   "#7CC6FE"
+  ],
+  "used_in": [
+   "classart"
+  ]
+ },
+ "PARCHMENT": {
+  "module": "class_art",
+  "bg": [
+   "#F3ECDD",
+   "#F3ECDD"
+  ],
+  "ink": "#2A2420",
+  "light": true,
+  "c": [
+   "#2A2420",
+   "#B33F40",
+   "#2F6690",
+   "#D99A2B",
+   "#3A7D44",
+   "#7A4E8C",
+   "#6C8EAD"
+  ],
+  "used_in": [
+   "classart",
+   "fontart"
+  ]
+ },
+ "MULBERRY": {
+  "module": "class_art",
+  "bg": [
+   "#F6EEF2",
+   "#F6EEF2"
+  ],
+  "ink": "#2B1A2A",
+  "light": true,
+  "c": [
+   "#2B1A2A",
+   "#8E3B6E",
+   "#2A7F9E",
+   "#E0A030",
+   "#4E8D5B",
+   "#C4573A",
+   "#6B5CA5"
+  ],
+  "used_in": [
+   "classart"
+  ]
+ },
+ "NEBULA": {
+  "module": "little_art",
+  "bg": [
+   "#0A0C1C",
+   "#0A0C1C"
+  ],
+  "ink": "#ECEAF6",
+  "light": false,
+  "c": [
+   "#ECEAF6",
+   "#FFB86B",
+   "#FF6E8A",
+   "#7AD7F0",
+   "#B79CFF",
+   "#FFE18A",
+   "#7CE0A8"
+  ],
+  "used_in": [
+   "littleart"
+  ]
+ },
+ "SABLE": {
+  "module": "little_art",
+  "bg": [
+   "#121212",
+   "#121212"
+  ],
+  "ink": "#F1ECE2",
+  "light": false,
+  "c": [
+   "#F1ECE2",
+   "#E9A23B",
+   "#E05A47",
+   "#4DB6AC",
+   "#9C8ADE",
+   "#F4D35E",
+   "#88B04B"
+  ],
+  "used_in": [
+   "littleart"
+  ]
+ },
+ "BONE": {
+  "module": "little_art",
+  "bg": [
+   "#F2EFE8",
+   "#F2EFE8"
+  ],
+  "ink": "#22201E",
+  "light": true,
+  "c": [
+   "#22201E",
+   "#C2452D",
+   "#2C6E91",
+   "#D69A2D",
+   "#3F7F4C",
+   "#7D4E8C",
+   "#5F7C8A"
+  ],
+  "used_in": [
+   "littleart"
+  ]
+ },
+ "POLLEN": {
+  "module": "little_art",
+  "bg": [
+   "#F7F1DE",
+   "#F7F1DE"
+  ],
+  "ink": "#2A2416",
+  "light": true,
+  "c": [
+   "#2A2416",
+   "#B5462E",
+   "#2F6B8A",
+   "#C99A1E",
+   "#4E7F3A",
+   "#8A4F7D",
+   "#4F6E73"
+  ],
+  "used_in": [
+   "littleart"
+  ]
+ },
+ "GRANITE": {
+  "module": "lattice_art",
+  "bg": [
+   "#1B1D22",
+   "#1B1D22"
+  ],
+  "ink": "#ECEDEF",
+  "light": false,
+  "c": [
+   "#ECEDEF",
+   "#F0A04B",
+   "#E15554",
+   "#4ABDAC",
+   "#A28BD4",
+   "#F6D55C",
+   "#7BC67E"
+  ],
+  "used_in": [
+   "latticeart"
+  ]
+ },
+ "CORNFLOWER": {
+  "module": "lattice_art",
+  "bg": [
+   "#EEF2F8",
+   "#EEF2F8"
+  ],
+  "ink": "#1C2333",
+  "light": true,
+  "c": [
+   "#1C2333",
+   "#3D5A98",
+   "#E07A5F",
+   "#81B29A",
+   "#F2CC8F",
+   "#9B5DE5",
+   "#3D405B"
+  ],
+  "used_in": [
+   "latticeart"
+  ]
+ },
+ "TOFFEE": {
+  "module": "lattice_art",
+  "bg": [
+   "#F4ECE1",
+   "#F4ECE1"
+  ],
+  "ink": "#2B1E16",
+  "light": true,
+  "c": [
+   "#2B1E16",
+   "#B5562F",
+   "#3B7080",
+   "#D4A03A",
+   "#6B8F47",
+   "#8C5383",
+   "#59788E"
+  ],
+  "used_in": [
+   "latticeart"
+  ]
+ },
+ "GLAZE": {
+  "module": "lattice_art",
+  "bg": [
+   "#0E2230",
+   "#0E2230"
+  ],
+  "ink": "#E9F1F2",
+  "light": false,
+  "c": [
+   "#E9F1F2",
+   "#F7B267",
+   "#F25F5C",
+   "#70C1B3",
+   "#B8A1E3",
+   "#FFE066",
+   "#9CD08F"
+  ],
+  "used_in": [
+   "latticeart"
+  ]
+ },
+ "MOONSTONE": {
+  "module": "klein_art",
+  "bg": [
+   "#0C1020",
+   "#0C1020"
+  ],
+  "ink": "#E8ECF6",
+  "light": false,
+  "c": [
+   "#E8ECF6",
+   "#8FB8FF",
+   "#FFB4A2",
+   "#B5E48C",
+   "#CDB4DB",
+   "#FFD166",
+   "#72DDF7"
+  ],
+  "used_in": [
+   "kleinart"
+  ]
+ },
+ "LACQUER": {
+  "module": "klein_art",
+  "bg": [
+   "#1A0E0E",
+   "#1A0E0E"
+  ],
+  "ink": "#F6E7D8",
+  "light": false,
+  "c": [
+   "#F6E7D8",
+   "#E63946",
+   "#F4A261",
+   "#2A9D8F",
+   "#E9C46A",
+   "#A8DADC",
+   "#B5838D"
+  ],
+  "used_in": [
+   "kleinart"
+  ]
+ },
+ "INDRA": {
+  "module": "klein_art",
+  "bg": [
+   "#F4F1EA",
+   "#F4F1EA"
+  ],
+  "ink": "#1E1B2E",
+  "light": true,
+  "c": [
+   "#1E1B2E",
+   "#3A6EA5",
+   "#C0392B",
+   "#D4A017",
+   "#2E8B57",
+   "#7B3F99",
+   "#5D737E"
+  ],
+  "used_in": [
+   "kleinart"
+  ]
+ },
+ "TWILIGHT": {
+  "module": "klein_art",
+  "bg": [
+   "#141022",
+   "#141022"
+  ],
+  "ink": "#EEE8F6",
+  "light": false,
+  "c": [
+   "#EEE8F6",
+   "#F72585",
+   "#4CC9F0",
+   "#F9C74F",
+   "#90BE6D",
+   "#B388EB",
+   "#F8961E"
+  ],
+  "used_in": [
+   "kleinart"
+  ]
+ },
+ "BAIZE": {
+  "module": "billi_art",
+  "bg": [
+   "#0F3B2E",
+   "#0F3B2E"
+  ],
+  "ink": "#EEF2E6",
+  "light": false,
+  "c": [
+   "#EEF2E6",
+   "#F2C14E",
+   "#E76F51",
+   "#8ECAE6",
+   "#F7A6C0",
+   "#B8E07A",
+   "#C9B8F0"
+  ],
+  "used_in": [
+   "billiart"
+  ]
+ },
+ "CUESTICK": {
+  "module": "billi_art",
+  "bg": [
+   "#F5F0E3",
+   "#F5F0E3"
+  ],
+  "ink": "#24201A",
+  "light": true,
+  "c": [
+   "#24201A",
+   "#B8432F",
+   "#2C6E8F",
+   "#D19A2A",
+   "#3E7D4F",
+   "#7B4C8C",
+   "#6B7F86"
+  ],
+  "used_in": [
+   "billiart"
+  ]
+ },
+ "CUSHION": {
+  "module": "billi_art",
+  "bg": [
+   "#1E2A38",
+   "#1E2A38"
+  ],
+  "ink": "#EAF0F6",
+  "light": false,
+  "c": [
+   "#EAF0F6",
+   "#7FC8F8",
+   "#FFB35C",
+   "#FF6F91",
+   "#A7E07B",
+   "#C3A6FF",
+   "#FFE066"
+  ],
+  "used_in": [
+   "billiart"
+  ]
+ },
+ "MAHOGANY": {
+  "module": "billi_art",
+  "bg": [
+   "#2B1410",
+   "#2B1410"
+  ],
+  "ink": "#F4E6D8",
+  "light": false,
+  "c": [
+   "#F4E6D8",
+   "#E9A23B",
+   "#D1495B",
+   "#66A5AD",
+   "#EDD382",
+   "#9C89B8",
+   "#8FBC8F"
+  ],
+  "used_in": [
+   "billiart"
+  ]
+ },
+ "PHOSPHOR": {
+  "module": "automa_art",
+  "bg": [
+   "#07140F",
+   "#07140F"
+  ],
+  "ink": "#D8F5E4",
+  "light": false,
+  "c": [
+   "#D8F5E4",
+   "#39FF88",
+   "#FFB000",
+   "#00C2FF",
+   "#FF5470",
+   "#B98CFF",
+   "#F4F45A"
+  ],
+  "used_in": [
+   "automaart"
+  ]
+ },
+ "RISO": {
+  "module": "automa_art",
+  "bg": [
+   "#F3EEE4",
+   "#F3EEE4"
+  ],
+  "ink": "#1F1B24",
+  "light": true,
+  "c": [
+   "#1F1B24",
+   "#FF4F6E",
+   "#0078BF",
+   "#FFB511",
+   "#00A95C",
+   "#765BA7",
+   "#F26B3A"
+  ],
+  "used_in": [
+   "automaart"
+  ]
+ },
+ "HEDDLE": {
+  "module": "automa_art",
+  "bg": [
+   "#EFE6D6",
+   "#EFE6D6"
+  ],
+  "ink": "#2A2320",
+  "light": true,
+  "c": [
+   "#2A2320",
+   "#A63D40",
+   "#1E5F74",
+   "#E9B44C",
+   "#50723C",
+   "#7E4E8C",
+   "#D07C4B"
+  ],
+  "used_in": [
+   "automaart"
+  ]
+ },
+ "CIRCUIT": {
+  "module": "automa_art",
+  "bg": [
+   "#0E1222",
+   "#0E1222"
+  ],
+  "ink": "#E6E9F5",
+  "light": false,
+  "c": [
+   "#E6E9F5",
+   "#FF6B6B",
+   "#4ECDC4",
+   "#FFE66D",
+   "#A06CD5",
+   "#5DA9E9",
+   "#F7A072"
+  ],
+  "used_in": [
+   "automaart"
+  ]
+ },
+ "MEMBRANE": {
+  "module": "amoe_art",
+  "bg": [
+   "#0B1F24",
+   "#0B1F24"
+  ],
+  "ink": "#E4F1EE",
+  "light": false,
+  "c": [
+   "#E4F1EE",
+   "#7FD6C2",
+   "#F6B26B",
+   "#E86A92",
+   "#B4A7F5",
+   "#F9E07F",
+   "#5FB4E8"
+  ],
+  "used_in": [
+   "amoeart"
+  ]
+ },
+ "AGAR": {
+  "module": "amoe_art",
+  "bg": [
+   "#F4EFE2",
+   "#F4EFE2"
+  ],
+  "ink": "#262118",
+  "light": true,
+  "c": [
+   "#262118",
+   "#C0504D",
+   "#3B7EA1",
+   "#D9A441",
+   "#5B8C51",
+   "#8D5A97",
+   "#C77D4A"
+  ],
+  "used_in": [
+   "amoeart"
+  ]
+ },
+ "SPORE": {
+  "module": "amoe_art",
+  "bg": [
+   "#1A1026",
+   "#1A1026"
+  ],
+  "ink": "#EFE7F7",
+  "light": false,
+  "c": [
+   "#EFE7F7",
+   "#FF9F6E",
+   "#7EE0C3",
+   "#F2C14E",
+   "#E55381",
+   "#8FB8FF",
+   "#C3F584"
+  ],
+  "used_in": [
+   "amoeart"
+  ]
+ },
+ "PETRI": {
+  "module": "amoe_art",
+  "bg": [
+   "#EAF1F2",
+   "#EAF1F2"
+  ],
+  "ink": "#1D2830",
+  "light": true,
+  "c": [
+   "#1D2830",
+   "#D1495B",
+   "#00798C",
+   "#EDAE49",
+   "#30638E",
+   "#7A5C99",
+   "#66A182"
+  ],
+  "used_in": [
+   "amoeart"
+  ]
+ },
+ "ORRERY": {
+  "module": "orbit_art",
+  "bg": [
+   "#10141F",
+   "#10141F"
+  ],
+  "ink": "#F1E9D8",
+  "light": false,
+  "c": [
+   "#F1E9D8",
+   "#E8B04B",
+   "#5CC8E0",
+   "#E5606F",
+   "#9BD46B",
+   "#B79CED",
+   "#F49D5A"
+  ],
+  "used_in": [
+   "orbitart"
+  ]
+ },
+ "ALMAGEST": {
+  "module": "orbit_art",
+  "bg": [
+   "#F3EDDF",
+   "#F3EDDF"
+  ],
+  "ink": "#2A231B",
+  "light": true,
+  "c": [
+   "#2A231B",
+   "#B4442F",
+   "#2F6E8E",
+   "#C9922A",
+   "#4C7F4A",
+   "#7C4F8F",
+   "#5E7C85"
+  ],
+  "used_in": [
+   "orbitart"
+  ]
+ },
+ "ZODIAC": {
+  "module": "orbit_art",
+  "bg": [
+   "#160F24",
+   "#160F24"
+  ],
+  "ink": "#EDE6F7",
+  "light": false,
+  "c": [
+   "#EDE6F7",
+   "#FFB454",
+   "#6EE7D2",
+   "#FF6F91",
+   "#A3E36B",
+   "#9AA8FF",
+   "#FFE08A"
+  ],
+  "used_in": [
+   "orbitart"
+  ]
+ },
+ "PERIGEE": {
+  "module": "orbit_art",
+  "bg": [
+   "#E9EFF4",
+   "#E9EFF4"
+  ],
+  "ink": "#1B2430",
+  "light": true,
+  "c": [
+   "#1B2430",
+   "#C8553D",
+   "#28666E",
+   "#E2A33B",
+   "#3E6FB0",
+   "#7D5BA6",
+   "#4F8A5B"
+  ],
+  "used_in": [
+   "orbitart"
+  ]
+ },
+ "RW_OUTSKIRTS": {
+  "module": "rain_pal",
+  "bg": [
+   "#0E221C",
+   "#040A08"
+  ],
+  "ink": "#DDF5EC",
+  "light": false,
+  "c": [
+   "#34C69D",
+   "#8FE8CC",
+   "#249274",
+   "#F2D16B",
+   "#186C55",
+   "#C9F2E4",
+   "#5FA8D3"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_INDUSTRIAL": {
+  "module": "rain_pal",
+  "bg": [
+   "#132527",
+   "#05090A"
+  ],
+  "ink": "#E6F7F8",
+  "light": false,
+  "c": [
+   "#74CDD4",
+   "#B9ECEF",
+   "#4E8D92",
+   "#F28C5B",
+   "#39696E",
+   "#64B2B8",
+   "#E8D9A0"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_DRAINAGE": {
+  "module": "rain_pal",
+  "bg": [
+   "#1E0B24",
+   "#07030A"
+  ],
+  "ink": "#F4E3F8",
+  "light": false,
+  "c": [
+   "#B531CB",
+   "#E59AF2",
+   "#9727A9",
+   "#5FD3C6",
+   "#7A2189",
+   "#D46BE6",
+   "#F6C35B"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_GARBAGE": {
+  "module": "rain_pal",
+  "bg": [
+   "#1A2010",
+   "#060804"
+  ],
+  "ink": "#EEF3DD",
+  "light": false,
+  "c": [
+   "#88B53C",
+   "#C3E07E",
+   "#6B902E",
+   "#D9A441",
+   "#7A7A72",
+   "#567424",
+   "#B8B8A8"
+  ],
+  "used_in": []
+ },
+ "RW_SHORELINE": {
+  "module": "rain_pal",
+  "bg": [
+   "#1B231B",
+   "#070A07"
+  ],
+  "ink": "#EFE7CE",
+  "light": false,
+  "c": [
+   "#EFE7CE",
+   "#507253",
+   "#8FB592",
+   "#72716B",
+   "#C9B98A",
+   "#466A49",
+   "#6E9CB0"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "RW_CITADEL": {
+  "module": "rain_pal",
+  "bg": [
+   "#1E1E21",
+   "#08080A"
+  ],
+  "ink": "#E4E4EC",
+  "light": false,
+  "c": [
+   "#6363D3",
+   "#A3A3F0",
+   "#6E6E6E",
+   "#5252B1",
+   "#B0B0B8",
+   "#4A4A4A",
+   "#D9C46A"
+  ],
+  "used_in": []
+ },
+ "RW_PEBBLES": {
+  "module": "rain_pal",
+  "bg": [
+   "#26262A",
+   "#0B0B0D"
+  ],
+  "ink": "#F0F0F2",
+  "light": false,
+  "c": [
+   "#12E63D",
+   "#FA00F9",
+   "#8F8F8F",
+   "#6E6E6E",
+   "#B8FFC6",
+   "#FF9CFE",
+   "#5C5C5C"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_CHIMNEY": {
+  "module": "rain_pal",
+  "bg": [
+   "#2A0D04",
+   "#0C0401"
+  ],
+  "ink": "#FFE5D6",
+  "light": false,
+  "c": [
+   "#C63A06",
+   "#F27A3D",
+   "#912803",
+   "#F5C26B",
+   "#7A2002",
+   "#E0A080",
+   "#AF3305"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_SKY": {
+  "module": "rain_pal",
+  "bg": [
+   "#FBE3CC",
+   "#EBC6A6"
+  ],
+  "ink": "#2A1F18",
+  "light": true,
+  "c": [
+   "#362E28",
+   "#B5603C",
+   "#6A5645",
+   "#4F7896",
+   "#8E6E55",
+   "#8E3B2E",
+   "#A88568"
+  ],
+  "used_in": [
+   "hachimen",
+   "permart"
+  ]
+ },
+ "RW_SUBTERRANEAN": {
+  "module": "rain_pal",
+  "bg": [
+   "#3A1212",
+   "#100505"
+  ],
+  "ink": "#FFF6C7",
+  "light": false,
+  "c": [
+   "#FBEF00",
+   "#FFF57A",
+   "#E04E2E",
+   "#B07A5E",
+   "#6B392E",
+   "#A8D8E0",
+   "#C9A07A"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_FARM": {
+  "module": "rain_pal",
+  "bg": [
+   "#14222A",
+   "#05090B"
+  ],
+  "ink": "#E4EEF2",
+  "light": false,
+  "c": [
+   "#6493A6",
+   "#A9CAD7",
+   "#486976",
+   "#E3B26A",
+   "#527887",
+   "#C9DCE4",
+   "#B07FA3"
+  ],
+  "used_in": []
+ },
+ "RW_EXTERIOR": {
+  "module": "rain_pal",
+  "bg": [
+   "#2A140D",
+   "#0C0604"
+  ],
+  "ink": "#FFEBD0",
+  "light": false,
+  "c": [
+   "#FCB444",
+   "#FFD58A",
+   "#C8423A",
+   "#8D1229",
+   "#715846",
+   "#E8C9A0",
+   "#A88464"
+  ],
+  "used_in": []
+ },
+ "RW_ROT": {
+  "module": "rain_pal",
+  "bg": [
+   "#1A1622",
+   "#060508"
+  ],
+  "ink": "#EDEAF5",
+  "light": false,
+  "c": [
+   "#B256EC",
+   "#00D6FA",
+   "#A3B7D5",
+   "#942CD0",
+   "#3C8FA8",
+   "#E2E8F2",
+   "#F0A35E"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_RUBICON": {
+  "module": "rain_pal",
+  "bg": [
+   "#3A0A02",
+   "#120301"
+  ],
+  "ink": "#FFE2CC",
+  "light": false,
+  "c": [
+   "#CE7000",
+   "#FF9A3C",
+   "#8E1A06",
+   "#F4D06F",
+   "#670F00",
+   "#E8B48A",
+   "#7FA7B8"
+  ],
+  "used_in": []
+ },
+ "RW_MOON": {
+  "module": "rain_pal",
+  "bg": [
+   "#141A2E",
+   "#05070D"
+  ],
+  "ink": "#F4F4E2",
+  "light": false,
+  "c": [
+   "#E7EB46",
+   "#9CBC85",
+   "#7B78C8",
+   "#F5F7A8",
+   "#4F4C91",
+   "#C6D9B8",
+   "#E39A6B"
+  ],
+  "used_in": [
+   "fontart",
+   "permart"
+  ]
+ },
+ "RW_SIGNAL": {
+  "module": "rain_pal",
+  "bg": [
+   "#22111D",
+   "#080407"
+  ],
+  "ink": "#FCE8F5",
+  "light": false,
+  "c": [
+   "#F483D3",
+   "#FFC2EC",
+   "#AB5B94",
+   "#7FE0D0",
+   "#CC6DB1",
+   "#8D4B79",
+   "#F2D27A"
+  ],
+  "used_in": [
+   "hachimen",
+   "permart"
+  ]
+ },
+ "RW_STORMY": {
+  "module": "rain_pal",
+  "bg": [
+   "#1A1430",
+   "#07050E"
+  ],
+  "ink": "#EEE8FF",
+  "light": false,
+  "c": [
+   "#8D62FF",
+   "#C2AEFF",
+   "#714ECF",
+   "#F7B267",
+   "#4E3690",
+   "#E0D8FF",
+   "#6FC3DF"
+  ],
+  "used_in": []
+ },
+ "RW_CORAL": {
+  "module": "rain_pal",
+  "bg": [
+   "#0E1D2E",
+   "#04080D"
+  ],
+  "ink": "#E6F1FF",
+  "light": false,
+  "c": [
+   "#59A5F6",
+   "#A9D0FB",
+   "#4B8BCF",
+   "#F28A7A",
+   "#284B70",
+   "#D4E7FD",
+   "#F5C99B"
+  ],
+  "used_in": [
+   "hachimen",
+   "permart"
+  ]
+ },
+ "RW_URBAN": {
+  "module": "rain_pal",
+  "bg": [
+   "#FDF3B8",
+   "#EBDA8A"
+  ],
+  "ink": "#2A2615",
+  "light": true,
+  "c": [
+   "#2F2B19",
+   "#766E46",
+   "#514C2E",
+   "#B5523B",
+   "#948754",
+   "#3E6A8A",
+   "#B8A868"
+  ],
+  "used_in": [
+   "permart"
+  ]
+ },
+ "RW_DECAY": {
+  "module": "rain_pal",
+  "bg": [
+   "#1A141E",
+   "#050406"
+  ],
+  "ink": "#F1E8F5",
+  "light": false,
+  "c": [
+   "#946DA6",
+   "#C8A8D6",
+   "#694D76",
+   "#E6C27A",
+   "#785887",
+   "#DCCFE3",
+   "#7FB0A0"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "SETS_NIGHT": {
+  "module": "apostol_art",
+  "bg": [
+   "#111827",
+   "#111827"
+  ],
+  "ink": "#F2EBDD",
+  "light": false,
+  "c": [
+   "#F2EBDD",
+   "#F4B942",
+   "#4FC3C9",
+   "#E86A5C",
+   "#9CD67A",
+   "#B39DF0",
+   "#F28F3B"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "SETS_PLUM": {
+  "module": "apostol_art",
+  "bg": [
+   "#1E1326",
+   "#1E1326"
+  ],
+  "ink": "#F3E9F2",
+  "light": false,
+  "c": [
+   "#F3E9F2",
+   "#FFB45A",
+   "#67D5C8",
+   "#FF7A8A",
+   "#B3E37A",
+   "#A9B4FF",
+   "#FFE18C"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "SETS_VELLUM": {
+  "module": "apostol_art",
+  "bg": [
+   "#F4EEE1",
+   "#F4EEE1"
+  ],
+  "ink": "#22201C",
+  "light": true,
+  "c": [
+   "#22201C",
+   "#B5432F",
+   "#2C6E91",
+   "#D19A2A",
+   "#4D7F4E",
+   "#7A4E8F",
+   "#5D7A84"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "SETS_MIST": {
+  "module": "apostol_art",
+  "bg": [
+   "#E8EEF2",
+   "#E8EEF2"
+  ],
+  "ink": "#1A2430",
+  "light": true,
+  "c": [
+   "#1A2430",
+   "#C9513A",
+   "#2A6F77",
+   "#DDA23A",
+   "#3F6FB3",
+   "#7E5BA8",
+   "#4D8A5A"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "TOPO_TEAL": {
+  "module": "apostol_art",
+  "bg": [
+   "#0E1D21",
+   "#0E1D21"
+  ],
+  "ink": "#EAF2EE",
+  "light": false,
+  "c": [
+   "#EAF2EE",
+   "#F2B84B",
+   "#58C4D6",
+   "#EF6F6C",
+   "#A5D86E",
+   "#B49CF2",
+   "#F49A55"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "TOPO_LINEN": {
+  "module": "apostol_art",
+  "bg": [
+   "#F1ECE3",
+   "#F1ECE3"
+  ],
+  "ink": "#1F2328",
+  "light": true,
+  "c": [
+   "#1F2328",
+   "#B8432F",
+   "#2B6A8F",
+   "#C9952C",
+   "#4F7E4B",
+   "#7B4F92",
+   "#5F7883"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "LIMIT_INK": {
+  "module": "apostol_art",
+  "bg": [
+   "#141A2E",
+   "#141A2E"
+  ],
+  "ink": "#EEF0F7",
+  "light": false,
+  "c": [
+   "#EEF0F7",
+   "#F5C451",
+   "#62C6F2",
+   "#F2766B",
+   "#9FDB8A",
+   "#C3A6F5",
+   "#F6A35E"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "LIMIT_PAPER": {
+  "module": "apostol_art",
+  "bg": [
+   "#EDF1EA",
+   "#EDF1EA"
+  ],
+  "ink": "#1D2622",
+  "light": true,
+  "c": [
+   "#1D2622",
+   "#B3412E",
+   "#28678A",
+   "#C99229",
+   "#3F7D4F",
+   "#74508F",
+   "#5B7680"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "DERIV_DUSK": {
+  "module": "apostol_art",
+  "bg": [
+   "#17142A",
+   "#17142A"
+  ],
+  "ink": "#F1ECF6",
+  "light": false,
+  "c": [
+   "#F1ECF6",
+   "#F7C35F",
+   "#5CC8E0",
+   "#F27C84",
+   "#A6DD86",
+   "#B9A3F7",
+   "#F7A46B"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "DERIV_CREAM": {
+  "module": "apostol_art",
+  "bg": [
+   "#F5F0E4",
+   "#F5F0E4"
+  ],
+  "ink": "#211F2B",
+  "light": true,
+  "c": [
+   "#211F2B",
+   "#B6402F",
+   "#2A6990",
+   "#CF9426",
+   "#467E4D",
+   "#7A4D93",
+   "#5E7782"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "BV_SLATE": {
+  "module": "apostol_art",
+  "bg": [
+   "#131A22",
+   "#131A22"
+  ],
+  "ink": "#EDF0EA",
+  "light": false,
+  "c": [
+   "#EDF0EA",
+   "#F3B94D",
+   "#5BC2D8",
+   "#F07A70",
+   "#A4D97F",
+   "#B7A0F2",
+   "#F59F5F"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "BV_SAND": {
+  "module": "apostol_art",
+  "bg": [
+   "#F3EEE2",
+   "#F3EEE2"
+  ],
+  "ink": "#22211E",
+  "light": true,
+  "c": [
+   "#22211E",
+   "#B2442F",
+   "#2C6B8E",
+   "#CB9128",
+   "#4A7D4C",
+   "#78508F",
+   "#5C7681"
+  ],
+  "used_in": [
+   "apostolart"
+  ]
+ },
+ "HK_ABYSS": {
+  "module": "hk_pal",
+  "bg": [
+   "#141414",
+   "#040404"
+  ],
+  "ink": "#FAFAFA",
+  "light": false,
+  "c": [
+   "#FAFAFA",
+   "#D1D1D1",
+   "#6A6A6A",
+   "#9C8FD0",
+   "#505050",
+   "#8E8E8E",
+   "#3A3A3A"
+  ],
+  "used_in": []
+ },
+ "HK_BASIN": {
+  "module": "hk_pal",
+  "bg": [
+   "#1A1A1A",
+   "#010101"
+  ],
+  "ink": "#FBFBFB",
+  "light": false,
+  "c": [
+   "#AAAAAA",
+   "#FBFBFB",
+   "#707070",
+   "#D9B26A",
+   "#505050",
+   "#929292",
+   "#6E8FA8"
+  ],
+  "used_in": []
+ },
+ "HK_TEARS": {
+  "module": "hk_pal",
+  "bg": [
+   "#1C1E2B",
+   "#010202"
+  ],
+  "ink": "#E8EAF6",
+  "light": false,
+  "c": [
+   "#8F92AE",
+   "#C9CBE0",
+   "#71738D",
+   "#51536E",
+   "#6F9FD8",
+   "#2F3249",
+   "#E3C77A"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "HK_COLOSSEUM": {
+  "module": "hk_pal",
+  "bg": [
+   "#24231F",
+   "#050505"
+  ],
+  "ink": "#FCFCFC",
+  "light": false,
+  "c": [
+   "#B2B0AD",
+   "#FCFCFC",
+   "#92908D",
+   "#D9853B",
+   "#4E4E4C",
+   "#48443B",
+   "#C24B3A"
+  ],
+  "used_in": []
+ },
+ "HK_CRYSTAL": {
+  "module": "hk_pal",
+  "bg": [
+   "#251E26",
+   "#020203"
+  ],
+  "ink": "#FDFCFD",
+  "light": false,
+  "c": [
+   "#C7B6C9",
+   "#B6A8B8",
+   "#A898A9",
+   "#685869",
+   "#F08CC0",
+   "#524C52",
+   "#7FD6E8"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "HK_DEEPNEST": {
+  "module": "hk_pal",
+  "bg": [
+   "#1A1E24",
+   "#010102"
+  ],
+  "ink": "#E6E8EE",
+  "light": false,
+  "c": [
+   "#868A94",
+   "#B9BDC6",
+   "#686C76",
+   "#565A65",
+   "#C9B27A",
+   "#494D57",
+   "#8E3B46"
+  ],
+  "used_in": []
+ },
+ "HK_DIRTMOUTH": {
+  "module": "hk_pal",
+  "bg": [
+   "#1B2328",
+   "#030303"
+  ],
+  "ink": "#FCFCFC",
+  "light": false,
+  "c": [
+   "#B3B3B3",
+   "#FCFCFC",
+   "#707070",
+   "#525D63",
+   "#E8C26A",
+   "#4A5357",
+   "#8FB8C8"
+  ],
+  "used_in": []
+ },
+ "HK_FOG": {
+  "module": "hk_pal",
+  "bg": [
+   "#2A2229",
+   "#050505"
+  ],
+  "ink": "#F8E3F4",
+  "light": false,
+  "c": [
+   "#EFD7EA",
+   "#B69AB0",
+   "#766773",
+   "#6B5868",
+   "#8FD3E0",
+   "#483845",
+   "#E7B85C"
+  ],
+  "used_in": []
+ },
+ "HK_CROSSROADS": {
+  "module": "hk_pal",
+  "bg": [
+   "#1F262C",
+   "#020202"
+  ],
+  "ink": "#F2F7FA",
+  "light": false,
+  "c": [
+   "#B4C9D4",
+   "#95A9B4",
+   "#748892",
+   "#A7BBC7",
+   "#E8A85A",
+   "#374852",
+   "#D9DDE0"
+  ],
+  "used_in": []
+ },
+ "HK_FUNGAL": {
+  "module": "hk_pal",
+  "bg": [
+   "#26281F",
+   "#040404"
+  ],
+  "ink": "#FAFBF7",
+  "light": false,
+  "c": [
+   "#C8CCB2",
+   "#EBEFD6",
+   "#ADB095",
+   "#696C54",
+   "#E3A84B",
+   "#484B36",
+   "#7FB6A8"
+  ],
+  "used_in": []
+ },
+ "HK_GODHOME": {
+  "module": "hk_pal",
+  "bg": [
+   "#FCEDB5",
+   "#F2CB99"
+  ],
+  "ink": "#2B1E1E",
+  "light": true,
+  "c": [
+   "#4A3636",
+   "#6F4F4A",
+   "#372A2B",
+   "#B8864E",
+   "#D3AC8C",
+   "#8F6A5E",
+   "#5B7FA6"
+  ],
+  "used_in": []
+ },
+ "HK_GREENPATH": {
+  "module": "hk_pal",
+  "bg": [
+   "#212A1F",
+   "#020202"
+  ],
+  "ink": "#F1F6EF",
+  "light": false,
+  "c": [
+   "#AAB9A6",
+   "#97A892",
+   "#778873",
+   "#566752",
+   "#B9D46A",
+   "#374533",
+   "#D98A6A"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "HK_HIVE": {
+  "module": "hk_pal",
+  "bg": [
+   "#2A2519",
+   "#030403"
+  ],
+  "ink": "#FBF6E4",
+  "light": false,
+  "c": [
+   "#E5DBB2",
+   "#CEC597",
+   "#70694C",
+   "#F2B632",
+   "#554E31",
+   "#A89B6A",
+   "#D9822B"
+  ],
+  "used_in": []
+ },
+ "HK_CLIFFS": {
+  "module": "hk_pal",
+  "bg": [
+   "#1E1F22",
+   "#050505"
+  ],
+  "ink": "#FCFCFC",
+  "light": false,
+  "c": [
+   "#D2D2D2",
+   "#FCFCFC",
+   "#8F8F8F",
+   "#707070",
+   "#8FB4D9",
+   "#4E4E4E",
+   "#C9B48A"
+  ],
+  "used_in": []
+ },
+ "HK_EDGE": {
+  "module": "hk_pal",
+  "bg": [
+   "#26231F",
+   "#030303"
+  ],
+  "ink": "#F5F1EA",
+  "light": false,
+  "c": [
+   "#CAC4BB",
+   "#B6B1A9",
+   "#98928A",
+   "#777269",
+   "#E0A35A",
+   "#50504C",
+   "#7C9AB5"
+  ],
+  "used_in": []
+ },
+ "HK_GARDENS": {
+  "module": "hk_pal",
+  "bg": [
+   "#1A231B",
+   "#030303"
+  ],
+  "ink": "#EEF5EF",
+  "light": false,
+  "c": [
+   "#97A899",
+   "#88978A",
+   "#788779",
+   "#4B594D",
+   "#C77BA8",
+   "#68776A",
+   "#E6D36B"
+  ],
+  "used_in": []
+ },
+ "HK_RESTING": {
+  "module": "hk_pal",
+  "bg": [
+   "#2A211C",
+   "#020202"
+  ],
+  "ink": "#FBF3EE",
+  "light": false,
+  "c": [
+   "#CDB5A6",
+   "#AF9889",
+   "#C6AB9A",
+   "#6D5649",
+   "#9FB7E0",
+   "#483529",
+   "#E8C77A"
+  ],
+  "used_in": []
+ },
+ "HK_WATERWAYS": {
+  "module": "hk_pal",
+  "bg": [
+   "#1A2A2A",
+   "#030304"
+  ],
+  "ink": "#EAF7F7",
+  "light": false,
+  "c": [
+   "#A7D0D1",
+   "#8DB2B2",
+   "#6D9292",
+   "#4E6F70",
+   "#B5C26A",
+   "#2C4C4D",
+   "#D98C6A"
+  ],
+  "used_in": []
+ },
+ "HK_PALACE": {
+  "module": "hk_pal",
+  "bg": [
+   "#F2FBFD",
+   "#D4E9F5"
+  ],
+  "ink": "#1C2030",
+  "light": true,
+  "c": [
+   "#333848",
+   "#4F566A",
+   "#6C778D",
+   "#C9A64A",
+   "#8999AE",
+   "#778AAA",
+   "#9B5B7A"
+  ],
+  "used_in": []
+ },
+ "BM_INBOUND": {
+  "module": "bm_pal",
+  "bg": [
+   "#1C2226",
+   "#080A06"
+  ],
+  "ink": "#FAF7FC",
+  "light": false,
+  "c": [
+   "#AFB2B0",
+   "#74EF0F",
+   "#755749",
+   "#4E6876",
+   "#D1CBCF",
+   "#527625",
+   "#F2B84B"
+  ],
+  "used_in": []
+ },
+ "BM_ANOMALOUS": {
+  "module": "bm_pal",
+  "bg": [
+   "#162B35",
+   "#0F100E"
+  ],
+  "ink": "#EAF6FB",
+  "light": false,
+  "c": [
+   "#73CBEB",
+   "#4F8FAC",
+   "#68B4D3",
+   "#396F88",
+   "#E8A04A",
+   "#30556A",
+   "#F2E6C9"
+  ],
+  "used_in": []
+ },
+ "BM_UNFORESEEN": {
+  "module": "bm_pal",
+  "bg": [
+   "#291808",
+   "#0C0A07"
+  ],
+  "ink": "#FBEBD6",
+  "light": false,
+  "c": [
+   "#F1700E",
+   "#ABAF94",
+   "#866934",
+   "#775B31",
+   "#FFD089",
+   "#4A3111",
+   "#763507"
+  ],
+  "used_in": []
+ },
+ "BM_OFFICE": {
+  "module": "bm_pal",
+  "bg": [
+   "#1E2220",
+   "#0D0907"
+  ],
+  "ink": "#EEF4F0",
+  "light": false,
+  "c": [
+   "#B2C7B9",
+   "#95A69A",
+   "#89968D",
+   "#6A756F",
+   "#D0281A",
+   "#2E4D4E",
+   "#E8C35A"
+  ],
+  "used_in": []
+ },
+ "BM_HOSTILES": {
+  "module": "bm_pal",
+  "bg": [
+   "#2A1510",
+   "#120F0C"
+  ],
+  "ink": "#FFF0E0",
+  "light": false,
+  "c": [
+   "#FBAD72",
+   "#FFD089",
+   "#D48654",
+   "#B06F46",
+   "#946445",
+   "#6E8B5A",
+   "#5E8FB8"
+  ],
+  "used_in": []
+ },
+ "BM_BLASTPIT": {
+  "module": "bm_pal",
+  "bg": [
+   "#302C12",
+   "#100C08"
+  ],
+  "ink": "#F6F8E6",
+  "light": false,
+  "c": [
+   "#8DB629",
+   "#70A414",
+   "#8D6F4F",
+   "#745433",
+   "#E8D27A",
+   "#78664E",
+   "#C2522E"
+  ],
+  "used_in": []
+ },
+ "BM_POWERUP": {
+  "module": "bm_pal",
+  "bg": [
+   "#2D130C",
+   "#090805"
+  ],
+  "ink": "#FFECE8",
+  "light": false,
+  "c": [
+   "#D02E12",
+   "#FAFDF9",
+   "#B02613",
+   "#8B1B11",
+   "#71756C",
+   "#F2B43A",
+   "#5E9FC8"
+  ],
+  "used_in": []
+ },
+ "BM_RAIL": {
+  "module": "bm_pal",
+  "bg": [
+   "#15182F",
+   "#0E0806"
+  ],
+  "ink": "#F4EEE4",
+  "light": false,
+  "c": [
+   "#AC916A",
+   "#8C6F4C",
+   "#796746",
+   "#906736",
+   "#5E6FB8",
+   "#76300B",
+   "#F2C14E"
+  ],
+  "used_in": []
+ },
+ "BM_APPREHENSION": {
+  "module": "bm_pal",
+  "bg": [
+   "#29180A",
+   "#0C0703"
+  ],
+  "ink": "#FDFCF9",
+  "light": false,
+  "c": [
+   "#FDFCF9",
+   "#AF6935",
+   "#94896E",
+   "#8E532A",
+   "#756C51",
+   "#5FA0B8",
+   "#753B15"
+  ],
+  "used_in": []
+ },
+ "BM_RESIDUE": {
+  "module": "bm_pal",
+  "bg": [
+   "#302A0D",
+   "#150F04"
+  ],
+  "ink": "#FFF2D8",
+  "light": false,
+  "c": [
+   "#EEAD4F",
+   "#A9722E",
+   "#96662A",
+   "#895A25",
+   "#774A18",
+   "#6FA08A",
+   "#C9D46A"
+  ],
+  "used_in": []
+ },
+ "BM_ETHICS": {
+  "module": "bm_pal",
+  "bg": [
+   "#192827",
+   "#0E0E0C"
+  ],
+  "ink": "#F5F7FB",
+  "light": false,
+  "c": [
+   "#CFA877",
+   "#75A6D6",
+   "#B59069",
+   "#906E4C",
+   "#8E4E32",
+   "#5FE08A",
+   "#4A3828"
+  ],
+  "used_in": []
+ },
+ "BM_SURFACE": {
+  "module": "bm_pal",
+  "bg": [
+   "#3A2820",
+   "#120D0A"
+  ],
+  "ink": "#FFF4E8",
+  "light": false,
+  "c": [
+   "#4FAEF2",
+   "#AA7550",
+   "#926C4B",
+   "#D9B48A",
+   "#715649",
+   "#6D4C34",
+   "#E8643A"
+  ],
+  "used_in": []
+ },
+ "BM_FORGET": {
+  "module": "bm_pal",
+  "bg": [
+   "#332618",
+   "#110C07"
+  ],
+  "ink": "#FFF3E2",
+  "light": false,
+  "c": [
+   "#D4A86D",
+   "#CA9254",
+   "#B38853",
+   "#907452",
+   "#8C572D",
+   "#6E8E5A",
+   "#57452E"
+  ],
+  "used_in": []
+ },
+ "BM_LAMBDA": {
+  "module": "bm_pal",
+  "bg": [
+   "#111A27",
+   "#0E0F0F"
+  ],
+  "ink": "#F7FDF9",
+  "light": false,
+  "c": [
+   "#8C928D",
+   "#F7FDF9",
+   "#2F4C75",
+   "#17508D",
+   "#289025",
+   "#6D7470",
+   "#F2A93B"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "BM_XEN": {
+  "module": "bm_pal",
+  "bg": [
+   "#0D0F33",
+   "#081014"
+  ],
+  "ink": "#EAF2FF",
+  "light": false,
+  "c": [
+   "#50AFCE",
+   "#3091AF",
+   "#2E708F",
+   "#31558A",
+   "#C77BF0",
+   "#2D3673",
+   "#9BE86A"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "BM_GONARCH": {
+  "module": "bm_pal",
+  "bg": [
+   "#341906",
+   "#120A04"
+  ],
+  "ink": "#FFEBD8",
+  "light": false,
+  "c": [
+   "#C9773F",
+   "#8B4E2A",
+   "#8D4812",
+   "#784625",
+   "#753813",
+   "#E8D3A0",
+   "#5C8A7A"
+  ],
+  "used_in": []
+ },
+ "BM_INTERLOPER": {
+  "module": "bm_pal",
+  "bg": [
+   "#2E0C05",
+   "#140B05"
+  ],
+  "ink": "#FFE8E4",
+  "light": false,
+  "c": [
+   "#D9463A",
+   "#923026",
+   "#74518C",
+   "#881717",
+   "#703473",
+   "#7FD0C0",
+   "#E8B86A"
+  ],
+  "used_in": []
+ },
+ "BM_NIHILANTH": {
+  "module": "bm_pal",
+  "bg": [
+   "#24170F",
+   "#180D05"
+  ],
+  "ink": "#FFF2DC",
+  "light": false,
+  "c": [
+   "#E7BF50",
+   "#D9A059",
+   "#B16F30",
+   "#845623",
+   "#6C7826",
+   "#925D11",
+   "#B07BE0"
+  ],
+  "used_in": []
+ },
+ "BM_ENDGAME": {
+  "module": "bm_pal",
+  "bg": [
+   "#1C2328",
+   "#07090A"
+  ],
+  "ink": "#F4F4E2",
+  "light": false,
+  "c": [
+   "#D3D3AA",
+   "#CDCB97",
+   "#B4AE8E",
+   "#727A87",
+   "#726633",
+   "#C0503A",
+   "#5FA8D8"
+  ],
+  "used_in": []
+ },
+ "P2_VAULT": {
+  "module": "p2_pal",
+  "bg": [
+   "#2D2919",
+   "#14110A"
+  ],
+  "ink": "#FBF3DE",
+  "light": false,
+  "c": [
+   "#C4B895",
+   "#A89672",
+   "#948A6D",
+   "#D9A441",
+   "#877657",
+   "#6E8B5A",
+   "#736A53"
+  ],
+  "used_in": []
+ },
+ "P2_OVERGROWN": {
+  "module": "p2_pal",
+  "bg": [
+   "#2E302A",
+   "#141512"
+  ],
+  "ink": "#F4F6EA",
+  "light": false,
+  "c": [
+   "#AFAA90",
+   "#6F9A3C",
+   "#8F8A72",
+   "#CDA777",
+   "#706B53",
+   "#4C4D2F",
+   "#FEFEF9"
+  ],
+  "used_in": []
+ },
+ "P2_CLEAN": {
+  "module": "p2_pal",
+  "bg": [
+   "#ECEAEF",
+   "#D4D0D6"
+  ],
+  "ink": "#141518",
+  "light": true,
+  "c": [
+   "#C8283A",
+   "#514F4D",
+   "#2FA9B4",
+   "#72666A",
+   "#6E5658",
+   "#918B94",
+   "#3E7FD6"
+  ],
+  "used_in": []
+ },
+ "P2_FACTORY": {
+  "module": "p2_pal",
+  "bg": [
+   "#1B2327",
+   "#0B0E10"
+  ],
+  "ink": "#EEF4F8",
+  "light": false,
+  "c": [
+   "#87B2D0",
+   "#7093B1",
+   "#94AAAF",
+   "#FEFE73",
+   "#6B7576",
+   "#C8502E",
+   "#4B5455"
+  ],
+  "used_in": []
+ },
+ "P2_SHAFT": {
+  "module": "p2_pal",
+  "bg": [
+   "#1B232B",
+   "#0A0C10"
+  ],
+  "ink": "#E8EEF5",
+  "light": false,
+  "c": [
+   "#6E8FAE",
+   "#CCAA75",
+   "#53708B",
+   "#4E6478",
+   "#8B7452",
+   "#465666",
+   "#384653"
+  ],
+  "used_in": []
+ },
+ "P2_SEVENTIES": {
+  "module": "p2_pal",
+  "bg": [
+   "#323129",
+   "#14120D"
+  ],
+  "ink": "#FFF4DA",
+  "light": false,
+  "c": [
+   "#A98C58",
+   "#F1D590",
+   "#E8892A",
+   "#8C764E",
+   "#6E694D",
+   "#4FA3D8",
+   "#525346"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "P2_WHEATLEY": {
+  "module": "p2_pal",
+  "bg": [
+   "#2D3A44",
+   "#141A20"
+  ],
+  "ink": "#F2F6FF",
+  "light": false,
+  "c": [
+   "#698EFA",
+   "#AAB8D0",
+   "#5FE0F0",
+   "#8A94AA",
+   "#7487A9",
+   "#F28A3A",
+   "#6F778A"
+  ],
+  "used_in": []
+ },
+ "P2_COOP": {
+  "module": "p2_pal",
+  "bg": [
+   "#182732",
+   "#0B1015"
+  ],
+  "ink": "#EAF4FA",
+  "light": false,
+  "c": [
+   "#5A8CB8",
+   "#FAFBF4",
+   "#F2A03A",
+   "#2B6A8E",
+   "#8F916E",
+   "#185688",
+   "#34536D"
+  ],
+  "used_in": []
+ },
+ "PUNK_CYBER": {
+  "module": "punk_pal",
+  "bg": [
+   "#0D0221",
+   "#05010F"
+  ],
+  "ink": "#E8F7FF",
+  "light": false,
+  "c": [
+   "#FF2A6D",
+   "#05D9E8",
+   "#B967FF",
+   "#F5E663"
+  ],
+  "used_in": []
+ },
+ "PUNK_STEAM": {
+  "module": "punk_pal",
+  "bg": [
+   "#2B1B12",
+   "#160D08"
+  ],
+  "ink": "#F2E2C4",
+  "light": false,
+  "c": [
+   "#C9913D",
+   "#C8743A",
+   "#7FA39A",
+   "#D9C7A0"
+  ],
+  "used_in": []
+ },
+ "PUNK_ATOM": {
+  "module": "punk_pal",
+  "bg": [
+   "#F3EBD7",
+   "#E6DCC2"
+  ],
+  "ink": "#1F2A33",
+  "light": true,
+  "c": [
+   "#C8381F",
+   "#167A80",
+   "#9A6A08",
+   "#2E4B7A"
+  ],
+  "used_in": []
+ },
+ "PUNK_DIESEL": {
+  "module": "punk_pal",
+  "bg": [
+   "#1E2021",
+   "#0E0F10"
+  ],
+  "ink": "#E8E0CC",
+  "light": false,
+  "c": [
+   "#C8A24A",
+   "#8A9A5B",
+   "#C2553A",
+   "#8FA3AD"
+  ],
+  "used_in": []
+ },
+ "PUNK_TAO": {
+  "module": "punk_pal",
+  "bg": [
+   "#10201C",
+   "#08100E"
+  ],
+  "ink": "#F0EAD6",
+  "light": false,
+  "c": [
+   "#E0453A",
+   "#4FB38A",
+   "#D4AF37",
+   "#5B9BD5"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "PUNK_BRONZE": {
+  "module": "punk_pal",
+  "bg": [
+   "#1A1410",
+   "#0C0907"
+  ],
+  "ink": "#F1E3C8",
+  "light": false,
+  "c": [
+   "#CD7F32",
+   "#4A9A8A",
+   "#D4A84B",
+   "#C0603F"
+  ],
+  "used_in": []
+ },
+ "RUSTIC_EARTHLINE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#3E211E",
+   "#1F100E"
+  ],
+  "ink": "#F3E6D8",
+  "light": false,
+  "c": [
+   "#B39070",
+   "#783E30",
+   "#6E6755"
+  ],
+  "used_in": []
+ },
+ "WASABI_PLUM": {
+  "module": "swatch_pal",
+  "bg": [
+   "#4A1F3D",
+   "#240E1E"
+  ],
+  "ink": "#FFFF66",
+  "light": false,
+  "c": [
+   "#7FB800",
+   "#FFFF66"
+  ],
+  "used_in": []
+ },
+ "SUNBOUND_MAJESTY": {
+  "module": "swatch_pal",
+  "bg": [
+   "#69326E",
+   "#3A1A3E"
+  ],
+  "ink": "#EEEDC0",
+  "light": false,
+  "c": [
+   "#EED455",
+   "#FF6D1F",
+   "#EEEDC0"
+  ],
+  "used_in": []
+ },
+ "RUSTIC_INDULGENCE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#E7E6C2",
+   "#DCDBB4"
+  ],
+  "ink": "#4D2D1B",
+  "light": true,
+  "c": [
+   "#B92216",
+   "#4D2D1B",
+   "#B7C688"
+  ],
+  "used_in": []
+ },
+ "MAGMA_MIST": {
+  "module": "swatch_pal",
+  "bg": [
+   "#0A372F",
+   "#041A16"
+  ],
+  "ink": "#FFB342",
+  "light": false,
+  "c": [
+   "#F06F0E",
+   "#FFB342",
+   "#077771"
+  ],
+  "used_in": []
+ },
+ "COSMIC_BLAZE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#400086",
+   "#20004A"
+  ],
+  "ink": "#FFE3C7",
+  "light": false,
+  "c": [
+   "#FF6E00",
+   "#FFE3C7"
+  ],
+  "used_in": []
+ },
+ "ROUGE_GLAM": {
+  "module": "swatch_pal",
+  "bg": [
+   "#140406",
+   "#000000"
+  ],
+  "ink": "#F5D59A",
+  "light": false,
+  "c": [
+   "#FFA2B2",
+   "#C30C56",
+   "#A90606",
+   "#F5D59A"
+  ],
+  "used_in": []
+ },
+ "ROUGE_MAXIMUM": {
+  "module": "swatch_pal",
+  "bg": [
+   "#2A0806",
+   "#120302"
+  ],
+  "ink": "#FFE6E0",
+  "light": false,
+  "c": [
+   "#DB281C",
+   "#CB2023",
+   "#C11D19",
+   "#BA0012",
+   "#A51612"
+  ],
+  "used_in": []
+ },
+ "FAM": {
+  "module": "swatch_pal",
+  "bg": [
+   "#280932",
+   "#040839"
+  ],
+  "ink": "#F2E4F0",
+  "light": false,
+  "c": [
+   "#CB2A2A",
+   "#F2E4F0"
+  ],
+  "used_in": []
+ },
+ "THOUROTTE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#190F10",
+   "#0A0606"
+  ],
+  "ink": "#FAE362",
+  "light": false,
+  "c": [
+   "#FAE362",
+   "#39766C",
+   "#213FB1",
+   "#23645C"
+  ],
+  "used_in": []
+ },
+ "CALM_AUTUMN": {
+  "module": "swatch_pal",
+  "bg": [
+   "#26352E",
+   "#121A16"
+  ],
+  "ink": "#C0E5D3",
+  "light": false,
+  "c": [
+   "#F3C663",
+   "#E6CB39",
+   "#B28862",
+   "#629077",
+   "#C0E5D3"
+  ],
+  "used_in": []
+ },
+ "FAIRY_KEI": {
+  "module": "swatch_pal",
+  "bg": [
+   "#5B4A72",
+   "#3A2E4A"
+  ],
+  "ink": "#FFFDFA",
+  "light": false,
+  "c": [
+   "#FBFFD3",
+   "#EED0FF",
+   "#E7FFD8",
+   "#DBF0FF",
+   "#FFFDFA"
+  ],
+  "used_in": []
+ },
+ "SABI_SEIJI": {
+  "module": "swatch_pal",
+  "bg": [
+   "#FEF8EA",
+   "#E2D8CF"
+  ],
+  "ink": "#3A2A1E",
+  "light": true,
+  "c": [
+   "#856244",
+   "#83998D",
+   "#CFA8A9"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "SEAL_SCROLL": {
+  "module": "swatch_pal",
+  "bg": [
+   "#21120D",
+   "#110906"
+  ],
+  "ink": "#D9BA83",
+  "light": false,
+  "c": [
+   "#C3592C",
+   "#CA9E59",
+   "#BD8142",
+   "#886D51"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "PINK_HOT_SPRING": {
+  "module": "swatch_pal",
+  "bg": [
+   "#2A1830",
+   "#160C1A"
+  ],
+  "ink": "#F8B6DE",
+  "light": false,
+  "c": [
+   "#EB9946",
+   "#D99DCF",
+   "#74B5CB",
+   "#CAA6E6",
+   "#B198DF",
+   "#A075A7"
+  ],
+  "used_in": []
+ },
+ "CORE_CHAMBER": {
+  "module": "swatch_pal",
+  "bg": [
+   "#050935",
+   "#03051D"
+  ],
+  "ink": "#F4EBF4",
+  "light": false,
+  "c": [
+   "#CF1C67",
+   "#BC9BC7",
+   "#764D99",
+   "#113267"
+  ],
+  "used_in": []
+ },
+ "VIOLET_LAKE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#240D61",
+   "#14063A"
+  ],
+  "ink": "#FEA3FC",
+  "light": false,
+  "c": [
+   "#D396FC",
+   "#B887FB",
+   "#9773F2",
+   "#7859D1",
+   "#5743B9",
+   "#382B92"
+  ],
+  "used_in": []
+ },
+ "MIR_ORBITAL": {
+  "module": "swatch_pal",
+  "bg": [
+   "#162836",
+   "#0B141B"
+  ],
+  "ink": "#F2E2B8",
+  "light": false,
+  "c": [
+   "#DCA045",
+   "#18758F",
+   "#63764F",
+   "#275F48"
+  ],
+  "used_in": []
+ },
+ "GAUSS_MEASURE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#FEDC98",
+   "#FAFBEF"
+  ],
+  "ink": "#3A1208",
+  "light": true,
+  "c": [
+   "#DC2626",
+   "#DF6239",
+   "#FCB713"
+  ],
+  "used_in": []
+ },
+ "PERSISTENT_BEADS": {
+  "module": "swatch_pal",
+  "bg": [
+   "#21372B",
+   "#101C15"
+  ],
+  "ink": "#F3E6B0",
+  "light": false,
+  "c": [
+   "#D3B650",
+   "#A25232",
+   "#B77C40",
+   "#364A32"
+  ],
+  "used_in": []
+ },
+ "FLORA_CARD": {
+  "module": "swatch_pal",
+  "bg": [
+   "#3B4F81",
+   "#1C2648"
+  ],
+  "ink": "#FFFFFF",
+  "light": false,
+  "c": [
+   "#D4AF33",
+   "#E9E9EA",
+   "#727C86"
+  ],
+  "used_in": []
+ },
+ "SUNNY_YOLK": {
+  "module": "swatch_pal",
+  "bg": [
+   "#563012",
+   "#2A1608"
+  ],
+  "ink": "#FAF2D4",
+  "light": false,
+  "c": [
+   "#F8CA42",
+   "#D5921B",
+   "#CDA972",
+   "#FAF2D4"
+  ],
+  "used_in": []
+ },
+ "DONT_PANIC": {
+  "module": "swatch_pal",
+  "bg": [
+   "#111313",
+   "#060707"
+  ],
+  "ink": "#ECE7DC",
+  "light": false,
+  "c": [
+   "#3D8E74",
+   "#D78055",
+   "#A882E0",
+   "#5489BA"
+  ],
+  "used_in": []
+ },
+ "CITY_MEADOW": {
+  "module": "swatch_pal",
+  "bg": [
+   "#1E2A48",
+   "#10172A"
+  ],
+  "ink": "#EAEDF0",
+  "light": false,
+  "c": [
+   "#75992F",
+   "#7C94C8",
+   "#A0ACBC",
+   "#EAEDF0"
+  ],
+  "used_in": []
+ },
+ "STAR_BUNNY": {
+  "module": "swatch_pal",
+  "bg": [
+   "#FEFCD3",
+   "#F7F57B"
+  ],
+  "ink": "#4E1590",
+  "light": true,
+  "c": [
+   "#9536F2",
+   "#6E24BA",
+   "#F8CB1B"
+  ],
+  "used_in": []
+ },
+ "GLOW_FLOCK": {
+  "module": "swatch_pal",
+  "bg": [
+   "#2F382B",
+   "#171C15"
+  ],
+  "ink": "#D9D6BC",
+  "light": false,
+  "c": [
+   "#9DBAAC",
+   "#D9D6BC",
+   "#707941",
+   "#ABA66D"
+  ],
+  "used_in": []
+ },
+ "DUSK_HIGHWAY": {
+  "module": "swatch_pal",
+  "bg": [
+   "#1A1D1E",
+   "#0C0E0E"
+  ],
+  "ink": "#92AF95",
+  "light": false,
+  "c": [
+   "#C49A54",
+   "#BE4C22",
+   "#478467",
+   "#92AF95"
+  ],
+  "used_in": []
+ },
+ "RETRO_GRID": {
+  "module": "swatch_pal",
+  "bg": [
+   "#210801",
+   "#0D0402"
+  ],
+  "ink": "#E3C7BC",
+  "light": false,
+  "c": [
+   "#D8401A",
+   "#C3A79D",
+   "#9C7E74",
+   "#5E1500",
+   "#4E0E00"
+  ],
+  "used_in": []
+ },
+ "CONGRUENT_SLIDE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#141D14",
+   "#0D130C"
+  ],
+  "ink": "#C7C6B5",
+  "light": false,
+  "c": [
+   "#B8B97C",
+   "#ADAFA0",
+   "#6B6B5C",
+   "#404133"
+  ],
+  "used_in": []
+ },
+ "CIRCUMCIRCLE": {
+  "module": "swatch_pal",
+  "bg": [
+   "#101913",
+   "#0B120E"
+  ],
+  "ink": "#A5A87F",
+  "light": false,
+  "c": [
+   "#8C8F67",
+   "#666A46",
+   "#38472A"
+  ],
+  "used_in": []
+ },
+ "FLAG_JAPAN": {
+  "module": "flag_pal",
+  "bg": [
+   "#F6F1E7",
+   "#E9E1D0"
+  ],
+  "ink": "#1E1B1A",
+  "light": true,
+  "c": [
+   "#BC002D",
+   "#264F78",
+   "#5B7A35",
+   "#9A6B1F"
+  ],
+  "used_in": []
+ },
+ "FLAG_KOREA": {
+  "module": "flag_pal",
+  "bg": [
+   "#0B1A33",
+   "#050C1A"
+  ],
+  "ink": "#F7F7F2",
+  "light": false,
+  "c": [
+   "#E8434F",
+   "#4A8BE0",
+   "#F2C14E",
+   "#4FB89A"
+  ],
+  "used_in": []
+ },
+ "FLAG_TAIWAN": {
+  "module": "flag_pal",
+  "bg": [
+   "#0A0F3D",
+   "#04061F"
+  ],
+  "ink": "#F5F5F0",
+  "light": false,
+  "c": [
+   "#F0414A",
+   "#7C8CF5",
+   "#F29CB4",
+   "#F5F5F0"
+  ],
+  "used_in": [
+   "fontart"
+  ]
+ },
+ "FLAG_INDIA": {
+  "module": "flag_pal",
+  "bg": [
+   "#0C1030",
+   "#060818"
+  ],
+  "ink": "#FAF7F0",
+  "light": false,
+  "c": [
+   "#FF9933",
+   "#3DB65A",
+   "#6A84EA",
+   "#1FB5B0"
+  ],
+  "used_in": []
+ },
+ "FLAG_THAILAND": {
+  "module": "flag_pal",
+  "bg": [
+   "#2D2A4A",
+   "#17152A"
+  ],
+  "ink": "#F4F5F8",
+  "light": false,
+  "c": [
+   "#E5B73B",
+   "#F0566C",
+   "#A9A4E8",
+   "#F4F5F8"
+  ],
+  "used_in": []
+ },
+ "FLAG_MONGOLIA": {
+  "module": "flag_pal",
+  "bg": [
+   "#0A2240",
+   "#04111F"
+  ],
+  "ink": "#FFF6E0",
+  "light": false,
+  "c": [
+   "#F9CF02",
+   "#EE4552",
+   "#4F9BE0",
+   "#8CC055"
+  ],
+  "used_in": []
+ },
+ "BR_LOBBY": {
+  "module": "back_art",
+  "bg": [
+   "#4A401A",
+   "#0C0A04"
+  ],
+  "ink": "#F4EBC2",
+  "light": false,
+  "c": [
+   "#F4EBC2",
+   "#D8C25A",
+   "#9C8A3C",
+   "#6E5A2A",
+   "#FFF8D6",
+   "#4A3E1A",
+   "#B9A65A"
+  ],
+  "used_in": []
+ },
+ "BR_PLAN": {
+  "module": "back_art",
+  "bg": [
+   "#EADDA6",
+   "#D3C07A"
+  ],
+  "ink": "#3B2F12",
+  "light": true,
+  "c": [
+   "#3B2F12",
+   "#A8372A",
+   "#7A6A2C",
+   "#6B5426",
+   "#C2A14A",
+   "#8A7B49",
+   "#2F5F7A"
+  ],
+  "used_in": []
+ },
+ "BR_CONCRETE": {
+  "module": "back_art",
+  "bg": [
+   "#40464B",
+   "#121417"
+  ],
+  "ink": "#E2DED6",
+  "light": false,
+  "c": [
+   "#E2DED6",
+   "#A3A7AA",
+   "#757A7E",
+   "#50555A",
+   "#E0473C",
+   "#ECB93A",
+   "#4CB070"
+  ],
+  "used_in": []
+ },
+ "BR_ASPHALT": {
+  "module": "back_art",
+  "bg": [
+   "#24282B",
+   "#08090A"
+  ],
+  "ink": "#D8D4CC",
+  "light": false,
+  "c": [
+   "#D8D4CC",
+   "#8D9195",
+   "#5B6064",
+   "#B5B9BD",
+   "#E0473C",
+   "#ECB93A",
+   "#4CB070"
+  ],
+  "used_in": []
+ },
+ "BR_POOL": {
+  "module": "back_art",
+  "bg": [
+   "#F9FBFB",
+   "#DCE8E6"
+  ],
+  "ink": "#1E4A4A",
+  "light": true,
+  "c": [
+   "#1E4A4A",
+   "#BFD0CD",
+   "#8FD3CB",
+   "#3FA9A0",
+   "#1F7A78",
+   "#0F4C4F",
+   "#F2F6F5"
+  ],
+  "used_in": []
+ },
+ "BR_DEEP": {
+  "module": "back_art",
+  "bg": [
+   "#0F3A3C",
+   "#020B0C"
+  ],
+  "ink": "#E6FAF7",
+  "light": false,
+  "c": [
+   "#E6FAF7",
+   "#9BE3DA",
+   "#53BDB2",
+   "#2A8C86",
+   "#16595B",
+   "#0A3537",
+   "#F6E7A8"
+  ],
+  "used_in": []
+ },
+ "BR_GARAGE": {
+  "module": "back_art",
+  "bg": [
+   "#2E3236",
+   "#050607"
+  ],
+  "ink": "#E8E6DF",
+  "light": false,
+  "c": [
+   "#E8E6DF",
+   "#9A9C9A",
+   "#6B6E70",
+   "#F2F5E8",
+   "#5B8FB0",
+   "#4FB070",
+   "#E3C14B"
+  ],
+  "used_in": []
+ },
+ "BR_PIPE": {
+  "module": "back_art",
+  "bg": [
+   "#2A1C16",
+   "#0A0605"
+  ],
+  "ink": "#F0E2D2",
+  "light": false,
+  "c": [
+   "#F0E2D2",
+   "#9C6B48",
+   "#6FB7E8",
+   "#E8553A",
+   "#C98B5A",
+   "#5A3A28",
+   "#FFFFFF"
+  ],
+  "used_in": []
+ },
+ "BR_OFFICE": {
+  "module": "back_art",
+  "bg": [
+   "#3A4044",
+   "#16191B"
+  ],
+  "ink": "#E4E8EA",
+  "light": false,
+  "c": [
+   "#E4E8EA",
+   "#9AA6AD",
+   "#6F7C84",
+   "#B9C7CF",
+   "#4E5A61",
+   "#D9CFA0",
+   "#8FA9B8"
+  ],
+  "used_in": []
+ },
+ "BR_DARK": {
+  "module": "back_art",
+  "bg": [
+   "#0B0B0C",
+   "#000000"
+  ],
+  "ink": "#8A8A8A",
+  "light": false,
+  "c": [
+   "#8A8A8A",
+   "#2A2A2A",
+   "#1C1C1C",
+   "#3A3A3A",
+   "#4A453D",
+   "#202421",
+   "#4A4A55"
+  ],
+  "used_in": []
+ },
+ "BR_ABYSS": {
+  "module": "back_art",
+  "bg": [
+   "#66747A",
+   "#2A3236"
+  ],
+  "ink": "#F0F4F4",
+  "light": false,
+  "c": [
+   "#F0F4F4",
+   "#A7B8BC",
+   "#7D9095",
+   "#4E6066",
+   "#C9D3D4",
+   "#30413F",
+   "#C9935A"
+  ],
+  "used_in": []
+ },
+ "BR_WHEAT": {
+  "module": "back_art",
+  "bg": [
+   "#8E9192",
+   "#55595B"
+  ],
+  "ink": "#F6F3E8",
+  "light": false,
+  "c": [
+   "#F6F3E8",
+   "#E0C068",
+   "#B8973F",
+   "#3E5A36",
+   "#6B4E33",
+   "#D08A96",
+   "#B4B8BA"
+  ],
+  "used_in": []
+ },
+ "BR_ELECTRIC": {
+  "module": "back_art",
+  "bg": [
+   "#2B2A22",
+   "#0A0A07"
+  ],
+  "ink": "#EDE6CF",
+  "light": false,
+  "c": [
+   "#EDE6CF",
+   "#8E8A70",
+   "#5E5C48",
+   "#F2B53A",
+   "#6FD3E0",
+   "#C0563A",
+   "#E8F0C8"
+  ],
+  "used_in": []
+ },
+ "BR_HOTEL": {
+  "module": "back_art",
+  "bg": [
+   "#3A1418",
+   "#0E0405"
+  ],
+  "ink": "#F3E2C0",
+  "light": false,
+  "c": [
+   "#F3E2C0",
+   "#C9A24A",
+   "#8A2F35",
+   "#5E7F6E",
+   "#E8C77A",
+   "#2E1A12",
+   "#B8B0A0"
+  ],
+  "used_in": []
+ },
+ "BR_CAVE": {
+  "module": "back_art",
+  "bg": [
+   "#1A2229",
+   "#040608"
+  ],
+  "ink": "#DCE6EC",
+  "light": false,
+  "c": [
+   "#DCE6EC",
+   "#56636C",
+   "#3A444B",
+   "#9FB4C0",
+   "#1E5A5E",
+   "#C9B48A",
+   "#F6E7B0"
+  ],
+  "used_in": []
+ },
+ "BR_SUBURB": {
+  "module": "back_art",
+  "bg": [
+   "#121614",
+   "#020303"
+  ],
+  "ink": "#D9DED8",
+  "light": false,
+  "c": [
+   "#D9DED8",
+   "#6C7A70",
+   "#3C4640",
+   "#F0A23C",
+   "#9AA39C",
+   "#2A3A30",
+   "#E8E0B0"
+  ],
+  "used_in": []
+ },
+ "BR_FLESH": {
+  "module": "back_art",
+  "bg": [
+   "#F2EFEA",
+   "#D8D2CA"
+  ],
+  "ink": "#3A1C1C",
+  "light": true,
+  "c": [
+   "#3A1C1C",
+   "#C9C3BB",
+   "#B23A48",
+   "#7A1E2C",
+   "#E7A0A0",
+   "#4A4A50",
+   "#8C8C90"
+  ],
+  "used_in": []
+ },
+ "BR_GREEN": {
+  "module": "back_art",
+  "bg": [
+   "#DDE8DA",
+   "#A9BFA6"
+  ],
+  "ink": "#1F3A26",
+  "light": true,
+  "c": [
+   "#1F3A26",
+   "#5E8A5A",
+   "#2F6A3A",
+   "#D86A8A",
+   "#E8B04A",
+   "#6F9AB8",
+   "#7A5AA0"
+  ],
+  "used_in": []
+ },
+ "BR_HOSPITAL": {
+  "module": "back_art",
+  "bg": [
+   "#2E3530",
+   "#0B0D0C"
+  ],
+  "ink": "#E4EBE4",
+  "light": false,
+  "c": [
+   "#E4EBE4",
+   "#9AA89E",
+   "#66726A",
+   "#7FE05A",
+   "#A0563A",
+   "#8E2A2A",
+   "#D8E4D0"
+  ],
+  "used_in": []
+ },
+ "BR_FUTURE": {
+  "module": "back_art",
+  "bg": [
+   "#F4F6F8",
+   "#D5DCE2"
+  ],
+  "ink": "#1C2A36",
+  "light": true,
+  "c": [
+   "#1C2A36",
+   "#B8C2CC",
+   "#8794A0",
+   "#18A8C8",
+   "#3A4A58",
+   "#E05A3A",
+   "#5A6470"
+  ],
+  "used_in": []
+ },
+ "BR_ASYLUM": {
+  "module": "back_art",
+  "bg": [
+   "#E8EEF2",
+   "#B9C7D2"
+  ],
+  "ink": "#14304A",
+  "light": true,
+  "c": [
+   "#14304A",
+   "#3F6E9A",
+   "#9DB6CC",
+   "#2E9A5A",
+   "#7A6A50",
+   "#C8D4DC",
+   "#A03A3A"
+  ],
+  "used_in": []
+ },
+ "BR_SHIP": {
+  "module": "back_art",
+  "bg": [
+   "#1C2C3A",
+   "#060B10"
+  ],
+  "ink": "#E8EEF2",
+  "light": false,
+  "c": [
+   "#E8EEF2",
+   "#3A6EA8",
+   "#9AA8B4",
+   "#F0E6C0",
+   "#C86A3A",
+   "#4E8A5A",
+   "#3A6488"
+  ],
+  "used_in": []
+ },
+ "BR_MEMORY": {
+  "module": "back_art",
+  "bg": [
+   "#0C0B10",
+   "#000000"
+  ],
+  "ink": "#E8E2F0",
+  "light": false,
+  "c": [
+   "#E8E2F0",
+   "#F2B8C6",
+   "#A8D8E8",
+   "#F6E08A",
+   "#B8E0A8",
+   "#6A5A8A",
+   "#D8F0F0"
+  ],
+  "used_in": []
+ },
+ "BR_INN": {
+  "module": "back_art",
+  "bg": [
+   "#241A1E",
+   "#070506"
+  ],
+  "ink": "#EAD8CC",
+  "light": false,
+  "c": [
+   "#EAD8CC",
+   "#7A3A4A",
+   "#3A6A70",
+   "#C8A050",
+   "#5A4A6A",
+   "#F0D8A0",
+   "#4A3A30"
+  ],
+  "used_in": []
+ },
+ "BD_SAKIKO_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#121B21",
+   "#06090C"
+  ],
+  "ink": "#C4D3DE",
+  "light": false,
+  "c": [
+   "#C4D3DE",
+   "#B3B1B6",
+   "#868DBC",
+   "#7E7C82",
+   "#876A42",
+   "#5F5E61"
+  ],
+  "used_in": []
+ },
+ "BD_SAKIKO_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#080808",
+   "#000000"
+  ],
+  "ink": "#BBCBD6",
+  "light": false,
+  "c": [
+   "#BBCBD6",
+   "#7478AC",
+   "#836C45",
+   "#423F3B"
+  ],
+  "used_in": []
+ },
+ "BD_UIKA_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#251F0E",
+   "#0D0B05"
+  ],
+  "ink": "#FCF4DD",
+  "light": false,
+  "c": [
+   "#FCF4DD",
+   "#DDD6C9",
+   "#B9AEAC",
+   "#765796"
+  ],
+  "used_in": []
+ },
+ "BD_UIKA_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#0A0908",
+   "#000000"
+  ],
+  "ink": "#FCF3DB",
+  "light": false,
+  "c": [
+   "#FCF3DB",
+   "#ACA097",
+   "#81689F",
+   "#424141",
+   "#272727"
+  ],
+  "used_in": []
+ },
+ "BD_MUTSUMI_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A2112",
+   "#090C06"
+  ],
+  "ink": "#E8EEE1",
+  "light": false,
+  "c": [
+   "#E8EEE1",
+   "#C9CBBA",
+   "#D7C5A3",
+   "#807D86",
+   "#52536E",
+   "#3A3A59"
+  ],
+  "used_in": []
+ },
+ "BD_MUTSUMI_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#222221",
+   "#090909"
+  ],
+  "ink": "#E5ECDD",
+  "light": false,
+  "c": [
+   "#E5ECDD",
+   "#78674E",
+   "#5B5652",
+   "#3D3B38"
+  ],
+  "used_in": []
+ },
+ "BD_UMIRI_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A1919",
+   "#090909"
+  ],
+  "ink": "#91B5B8",
+  "light": false,
+  "c": [
+   "#686767",
+   "#91B5B8",
+   "#989798",
+   "#8D0808",
+   "#373737"
+  ],
+  "used_in": []
+ },
+ "BD_UMIRI_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#222222",
+   "#090909"
+  ],
+  "ink": "#93B8BB",
+  "light": false,
+  "c": [
+   "#93B8BB",
+   "#A99988",
+   "#676564",
+   "#544640"
+  ],
+  "used_in": []
+ },
+ "BD_NYAMU_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#19151E",
+   "#09070B"
+  ],
+  "ink": "#AEA0BE",
+  "light": false,
+  "c": [
+   "#AEA0BE",
+   "#949393",
+   "#757378",
+   "#9F5C70",
+   "#3F3F40"
+  ],
+  "used_in": []
+ },
+ "BD_NYAMU_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#222222",
+   "#090909"
+  ],
+  "ink": "#C8B4D2",
+  "light": false,
+  "c": [
+   "#C8B4D2",
+   "#B7908D",
+   "#856E6C",
+   "#925179",
+   "#584D4B"
+  ],
+  "used_in": []
+ },
+ "BD_TOMORI_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A171C",
+   "#09080A"
+  ],
+  "ink": "#FBF9FA",
+  "light": false,
+  "c": [
+   "#A194A8",
+   "#FBF9FA",
+   "#C8BDCA",
+   "#546B4C",
+   "#7D4B51",
+   "#323E32"
+  ],
+  "used_in": []
+ },
+ "BD_TOMORI_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#171616",
+   "#090909"
+  ],
+  "ink": "#F2F1F0",
+  "light": false,
+  "c": [
+   "#9F9698",
+   "#F2F1F0",
+   "#C7C6C5",
+   "#64383D",
+   "#313131"
+  ],
+  "used_in": []
+ },
+ "BD_ANON_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#250E19",
+   "#0D0509"
+  ],
+  "ink": "#CEC3CE",
+  "light": false,
+  "c": [
+   "#DE9DBC",
+   "#CEC3CE",
+   "#B8BCC4",
+   "#8F799E",
+   "#51644E",
+   "#2C372D"
+  ],
+  "used_in": []
+ },
+ "BD_ANON_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#2C2B2B",
+   "#090909"
+  ],
+  "ink": "#ECECD9",
+  "light": false,
+  "c": [
+   "#BF9294",
+   "#ECECD9",
+   "#90CFC1",
+   "#B3AFB1",
+   "#4C4B49"
+  ],
+  "used_in": []
+ },
+ "BD_RANA_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A1A1A",
+   "#090909"
+  ],
+  "ink": "#EAEAEA",
+  "light": false,
+  "c": [
+   "#EAEAEA",
+   "#A9AAC0",
+   "#B8A27C",
+   "#434344"
+  ],
+  "used_in": []
+ },
+ "BD_RANA_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1E0F0F",
+   "#0C0606"
+  ],
+  "ink": "#F0EFEE",
+  "light": false,
+  "c": [
+   "#F0EFEE",
+   "#C7C5C3",
+   "#8A999D",
+   "#8D714D",
+   "#3D3D3D"
+  ],
+  "used_in": []
+ },
+ "BD_SOYO_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1F1414",
+   "#0B0707"
+  ],
+  "ink": "#F8F8F9",
+  "light": false,
+  "c": [
+   "#AD7D7D",
+   "#F8F8F9",
+   "#98ACD0",
+   "#AAA9B3",
+   "#3A5266",
+   "#33333F"
+  ],
+  "used_in": []
+ },
+ "BD_SOYO_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#252424",
+   "#090909"
+  ],
+  "ink": "#F2F1E7",
+  "light": false,
+  "c": [
+   "#A47D6A",
+   "#F2F1E7",
+   "#9FAEC6",
+   "#5F7B7F",
+   "#405D64"
+  ],
+  "used_in": []
+ },
+ "BD_TAKI_CASUAL": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1C1719",
+   "#0A0809"
+  ],
+  "ink": "#F7F8FA",
+  "light": false,
+  "c": [
+   "#F7F8FA",
+   "#D199C6",
+   "#C4A197",
+   "#9F788B",
+   "#705E64",
+   "#2D2F44"
+  ],
+  "used_in": []
+ },
+ "BD_TAKI_STAGE": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#201F1F",
+   "#090909"
+  ],
+  "ink": "#F2F1F0",
+  "light": false,
+  "c": [
+   "#F2F1F0",
+   "#C3C1BF",
+   "#CE9CC4",
+   "#655158",
+   "#3D3C3C"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_SAKIKO_UIKA": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#121B21",
+   "#06090C"
+  ],
+  "ink": "#FCF4DD",
+  "light": false,
+  "c": [
+   "#C4D3DE",
+   "#FCF4DD",
+   "#765796",
+   "#876A42",
+   "#7E7C82"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_SAKIKO_MUTSUMI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#121B21",
+   "#06090C"
+  ],
+  "ink": "#E8EEE1",
+  "light": false,
+  "c": [
+   "#C4D3DE",
+   "#E8EEE1",
+   "#3A3A59",
+   "#876A42",
+   "#868DBC"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_SAKIKO_UMIRI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#121B21",
+   "#06090C"
+  ],
+  "ink": "#C4D3DE",
+  "light": false,
+  "c": [
+   "#C4D3DE",
+   "#686767",
+   "#8D0808",
+   "#868DBC",
+   "#876A42"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_SAKIKO_NYAMU": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#121B21",
+   "#06090C"
+  ],
+  "ink": "#C4D3DE",
+  "light": false,
+  "c": [
+   "#C4D3DE",
+   "#AEA0BE",
+   "#876A42",
+   "#3F3F40",
+   "#9F5C70"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_UIKA_MUTSUMI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#251F0E",
+   "#0D0B05"
+  ],
+  "ink": "#FCF4DD",
+  "light": false,
+  "c": [
+   "#FCF4DD",
+   "#E8EEE1",
+   "#3A3A59",
+   "#807D86",
+   "#765796"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_UIKA_UMIRI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#251F0E",
+   "#0D0B05"
+  ],
+  "ink": "#FCF4DD",
+  "light": false,
+  "c": [
+   "#FCF4DD",
+   "#686767",
+   "#8D0808",
+   "#765796",
+   "#91B5B8"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_UIKA_NYAMU": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#251F0E",
+   "#0D0B05"
+  ],
+  "ink": "#FCF4DD",
+  "light": false,
+  "c": [
+   "#FCF4DD",
+   "#AEA0BE",
+   "#3F3F40",
+   "#765796",
+   "#9F5C70"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_MUTSUMI_UMIRI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A2112",
+   "#090C06"
+  ],
+  "ink": "#E8EEE1",
+  "light": false,
+  "c": [
+   "#E8EEE1",
+   "#686767",
+   "#8D0808",
+   "#3A3A59",
+   "#91B5B8"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_MUTSUMI_NYAMU": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A2112",
+   "#090C06"
+  ],
+  "ink": "#E8EEE1",
+  "light": false,
+  "c": [
+   "#E8EEE1",
+   "#AEA0BE",
+   "#3F3F40",
+   "#9F5C70",
+   "#757378"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_UMIRI_NYAMU": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A1919",
+   "#090909"
+  ],
+  "ink": "#91B5B8",
+  "light": false,
+  "c": [
+   "#686767",
+   "#AEA0BE",
+   "#8D0808",
+   "#9F5C70",
+   "#91B5B8"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_TOMORI_ANON": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A171C",
+   "#09080A"
+  ],
+  "ink": "#FBF9FA",
+  "light": false,
+  "c": [
+   "#A194A8",
+   "#DE9DBC",
+   "#2C372D",
+   "#FBF9FA",
+   "#7D4B51"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_TOMORI_RANA": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A171C",
+   "#09080A"
+  ],
+  "ink": "#EAEAEA",
+  "light": false,
+  "c": [
+   "#A194A8",
+   "#EAEAEA",
+   "#323E32",
+   "#B8A27C",
+   "#7D4B51"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_TOMORI_SOYO": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A171C",
+   "#09080A"
+  ],
+  "ink": "#FBF9FA",
+  "light": false,
+  "c": [
+   "#A194A8",
+   "#AD7D7D",
+   "#323E32",
+   "#FBF9FA",
+   "#3A5266"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_TOMORI_TAKI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A171C",
+   "#09080A"
+  ],
+  "ink": "#FBF9FA",
+  "light": false,
+  "c": [
+   "#A194A8",
+   "#705E64",
+   "#FBF9FA",
+   "#546B4C",
+   "#2D2F44"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_ANON_RANA": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#250E19",
+   "#0D0509"
+  ],
+  "ink": "#EAEAEA",
+  "light": false,
+  "c": [
+   "#DE9DBC",
+   "#EAEAEA",
+   "#2C372D",
+   "#B8A27C",
+   "#A9AAC0"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_ANON_SOYO": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#250E19",
+   "#0D0509"
+  ],
+  "ink": "#F8F8F9",
+  "light": false,
+  "c": [
+   "#DE9DBC",
+   "#AD7D7D",
+   "#2C372D",
+   "#F8F8F9",
+   "#98ACD0"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_ANON_TAKI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#250E19",
+   "#0D0509"
+  ],
+  "ink": "#F7F8FA",
+  "light": false,
+  "c": [
+   "#DE9DBC",
+   "#705E64",
+   "#F7F8FA",
+   "#2C372D",
+   "#C4A197"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_RANA_SOYO": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A1A1A",
+   "#090909"
+  ],
+  "ink": "#EAEAEA",
+  "light": false,
+  "c": [
+   "#EAEAEA",
+   "#AD7D7D",
+   "#33333F",
+   "#98ACD0",
+   "#B8A27C"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_RANA_TAKI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1A1A1A",
+   "#090909"
+  ],
+  "ink": "#EAEAEA",
+  "light": false,
+  "c": [
+   "#EAEAEA",
+   "#705E64",
+   "#D199C6",
+   "#B8A27C",
+   "#2D2F44"
+  ],
+  "used_in": []
+ },
+ "BD_MIX_SOYO_TAKI": {
+  "module": "bang_dream_pal",
+  "bg": [
+   "#1F1414",
+   "#0B0707"
+  ],
+  "ink": "#F7F8FA",
+  "light": false,
+  "c": [
+   "#AD7D7D",
+   "#705E64",
+   "#F7F8FA",
+   "#98ACD0",
+   "#D199C6"
+  ],
+  "used_in": []
+ },
+ "DLY_SLATE": {
+  "module": "delay_art",
+  "bg": [
+   "#17191E",
+   "#17191E"
+  ],
+  "ink": "#ECE8DF",
+  "light": false,
+  "c": [
+   "#ECE8DF",
+   "#58C4DD",
+   "#FC6255",
+   "#FFD166",
+   "#83C167",
+   "#B48EDB",
+   "#5B6B7A"
+  ],
+  "used_in": [
+   "delayart"
+  ]
+ },
+ "DLY_INDIGO": {
+  "module": "delay_art",
+  "bg": [
+   "#121933",
+   "#121933"
+  ],
+  "ink": "#EEF0FA",
+  "light": false,
+  "c": [
+   "#EEF0FA",
+   "#F2B880",
+   "#7FA7D6",
+   "#E8505B",
+   "#9FD9B4",
+   "#F7E07E",
+   "#C59BE8"
+  ],
+  "used_in": [
+   "delayart"
+  ]
+ },
+ "DLY_PAPER": {
+  "module": "delay_art",
+  "bg": [
+   "#F2ECDF",
+   "#F2ECDF"
+  ],
+  "ink": "#2A2622",
+  "light": true,
+  "c": [
+   "#2A2622",
+   "#C2452D",
+   "#2F6F8F",
+   "#D89B2B",
+   "#3E7D5A",
+   "#7C4F8F",
+   "#8A939E"
+  ],
+  "used_in": [
+   "delayart"
+  ]
+ },
+ "DLY_FROST": {
+  "module": "delay_art",
+  "bg": [
+   "#E8EEF0",
+   "#E8EEF0"
+  ],
+  "ink": "#1B2A3A",
+  "light": true,
+  "c": [
+   "#1B2A3A",
+   "#2F9E6B",
+   "#E8505B",
+   "#3B6FB6",
+   "#E0A030",
+   "#8E5BB5",
+   "#5B6B7A"
+  ],
+  "used_in": [
+   "delayart"
+  ]
+ },
+ "HAT_SLATE": {
+  "module": "hatcher_art",
+  "bg": [
+   "#12201B",
+   "#12201B"
+  ],
+  "ink": "#EEEBDD",
+  "light": false,
+  "c": [
+   "#EEEBDD",
+   "#F2665C",
+   "#59A5D8",
+   "#F4C152",
+   "#A393EB",
+   "#7DD181",
+   "#E5739D"
+  ],
+  "used_in": [
+   "hatcherart"
+  ]
+ },
+ "HAT_INDIGO": {
+  "module": "hatcher_art",
+  "bg": [
+   "#151733",
+   "#151733"
+  ],
+  "ink": "#ECE8F5",
+  "light": false,
+  "c": [
+   "#ECE8F5",
+   "#FFB04F",
+   "#5FD3C6",
+   "#FF6F8E",
+   "#B9E36D",
+   "#9EA8FF",
+   "#F6DA72"
+  ],
+  "used_in": [
+   "hatcherart"
+  ]
+ },
+ "HAT_VELLUM": {
+  "module": "hatcher_art",
+  "bg": [
+   "#F3EEE2",
+   "#F3EEE2"
+  ],
+  "ink": "#24201B",
+  "light": true,
+  "c": [
+   "#24201B",
+   "#C0462F",
+   "#2C6B91",
+   "#D29A2B",
+   "#4C7D46",
+   "#7B4E8F",
+   "#5F7E87"
+  ],
+  "used_in": [
+   "hatcherart"
+  ]
+ },
+ "HAT_FROST": {
+  "module": "hatcher_art",
+  "bg": [
+   "#E8EEF1",
+   "#E8EEF1"
+  ],
+  "ink": "#1A2733",
+  "light": true,
+  "c": [
+   "#1A2733",
+   "#CF563F",
+   "#287F79",
+   "#DFA035",
+   "#3A63A6",
+   "#8A5AA6",
+   "#5E8A4F"
+  ],
+  "used_in": [
+   "hatcherart"
+  ]
+ },
+ "KAC_BRASS": {
+  "module": "kac_art",
+  "bg": [
+   "#14181F",
+   "#14181F"
+  ],
+  "ink": "#EDE6D6",
+  "light": false,
+  "c": [
+   "#EDE6D6",
+   "#F2A541",
+   "#3FB8AF",
+   "#E4572E",
+   "#B39DDB",
+   "#8FB8DE",
+   "#A7C957"
+  ],
+  "used_in": [
+   "kacart"
+  ]
+ },
+ "KAC_CABLE": {
+  "module": "kac_art",
+  "bg": [
+   "#1B1426",
+   "#1B1426"
+  ],
+  "ink": "#F3EADF",
+  "light": false,
+  "c": [
+   "#F3EADF",
+   "#FFB454",
+   "#5ED1C4",
+   "#FF6B5E",
+   "#C7A8FF",
+   "#8EC5FC",
+   "#B5E48C"
+  ],
+  "used_in": [
+   "kacart"
+  ]
+ },
+ "KAC_TAPE": {
+  "module": "kac_art",
+  "bg": [
+   "#F3ECDC",
+   "#F3ECDC"
+  ],
+  "ink": "#26211B",
+  "light": true,
+  "c": [
+   "#26211B",
+   "#C46A12",
+   "#167A73",
+   "#C2372B",
+   "#6E54A3",
+   "#2F6496",
+   "#55833A"
+  ],
+  "used_in": [
+   "kacart"
+  ]
+ },
+ "KAC_FOG": {
+  "module": "kac_art",
+  "bg": [
+   "#E5EBEE",
+   "#E5EBEE"
+  ],
+  "ink": "#1B2531",
+  "light": true,
+  "c": [
+   "#1B2531",
+   "#C2700F",
+   "#1C7F78",
+   "#CC3B2E",
+   "#7454A8",
+   "#2E62A0",
+   "#4F8540"
+  ],
+  "used_in": [
+   "kacart"
+  ]
+ },
+ "LAN_AURORA": {
+  "module": "landau_art",
+  "bg": [
+   "#0B1220",
+   "#0B1220"
+  ],
+  "ink": "#E9EEF6",
+  "light": false,
+  "c": [
+   "#E9EEF6",
+   "#F4C95D",
+   "#5CE1C6",
+   "#B99AF5",
+   "#6CB8F6",
+   "#FF5D8F",
+   "#FF8A3D"
+  ],
+  "used_in": [
+   "landauart"
+  ]
+ },
+ "LAN_FLUX": {
+  "module": "landau_art",
+  "bg": [
+   "#1A0F1F",
+   "#1A0F1F"
+  ],
+  "ink": "#F5EBF0",
+  "light": false,
+  "c": [
+   "#F5EBF0",
+   "#FF8A5B",
+   "#FFD36E",
+   "#56D6C9",
+   "#9C8CFF",
+   "#FF5D8F",
+   "#B5E16B"
+  ],
+  "used_in": [
+   "landauart"
+  ]
+ },
+ "LAN_VELLUM": {
+  "module": "landau_art",
+  "bg": [
+   "#F4EEE1",
+   "#F4EEE1"
+  ],
+  "ink": "#221E19",
+  "light": true,
+  "c": [
+   "#221E19",
+   "#B6402E",
+   "#2A6F92",
+   "#C68F22",
+   "#4F7F45",
+   "#7A4C93",
+   "#D06A3A"
+  ],
+  "used_in": [
+   "landauart"
+  ]
+ },
+ "LAN_FROST": {
+  "module": "landau_art",
+  "bg": [
+   "#E7EEF1",
+   "#E7EEF1"
+  ],
+  "ink": "#152430",
+  "light": true,
+  "c": [
+   "#152430",
+   "#C43D52",
+   "#1E7F86",
+   "#E39B2E",
+   "#4A5FB4",
+   "#7D4E9E",
+   "#3F8F5A"
+  ],
+  "used_in": [
+   "landauart"
+  ]
+ },
+ "RPS_TERRA": {
+  "module": "rps_art",
+  "bg": [
+   "#1B1A17",
+   "#1B1A17"
+  ],
+  "ink": "#F4F1DE",
+  "light": false,
+  "c": [
+   "#F4F1DE",
+   "#E07A5F",
+   "#F2CC8F",
+   "#81B29A",
+   "#A48BE0",
+   "#4EA8DE",
+   "#F25F8B",
+   "#B5E48C"
+  ],
+  "used_in": [
+   "rpsart"
+  ]
+ },
+ "RPS_DUSK": {
+  "module": "rps_art",
+  "bg": [
+   "#151A2D",
+   "#151A2D"
+  ],
+  "ink": "#ECE9F6",
+  "light": false,
+  "c": [
+   "#ECE9F6",
+   "#FF8A65",
+   "#FFD166",
+   "#6FD6B8",
+   "#B49CFF",
+   "#62B6F0",
+   "#FF6B9A",
+   "#C5EE8A"
+  ],
+  "used_in": [
+   "rpsart"
+  ]
+ },
+ "RPS_PAPER": {
+  "module": "rps_art",
+  "bg": [
+   "#F3ECDF",
+   "#F3ECDF"
+  ],
+  "ink": "#2A2420",
+  "light": true,
+  "c": [
+   "#2A2420",
+   "#B4472F",
+   "#B8861C",
+   "#3F7F5E",
+   "#6B52B5",
+   "#2B6EA3",
+   "#BE3B66",
+   "#5F8A2A"
+  ],
+  "used_in": [
+   "rpsart"
+  ]
+ },
+ "RPS_LINEN": {
+  "module": "rps_art",
+  "bg": [
+   "#E3E9E5",
+   "#E3E9E5"
+  ],
+  "ink": "#1D2A2E",
+  "light": true,
+  "c": [
+   "#1D2A2E",
+   "#C0533A",
+   "#B9861E",
+   "#2F7A6A",
+   "#5A4BA6",
+   "#2A6A97",
+   "#AE3762",
+   "#55823A"
+  ],
+  "used_in": [
+   "rpsart"
+  ]
+ }
+}

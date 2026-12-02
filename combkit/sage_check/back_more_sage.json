@@ -1,0 +1,1 @@
+{"maze": {"n": 434, "edges": 457, "connected": true, "cyclomatic": 24, "loop_len": 22, "loop_is_cycle": true, "loop_in_graph": true}, "test": {"n": 31, "edges": 32, "components": 2, "eulerian_components": true}, "circuit": {"n": 336, "edges": 336, "components": 5, "eulerian_components": true}}

@@ -230,6 +230,18 @@ Fulton 附錄 A（組合的變形）與附錄 B（拓撲的計數）。表用列
 
 `python -m combkit.walk_rec` 是自我檢查：生成函數＝暴力列舉＝逐步遞迴、Watson 積分三種算法、書上的數字、筆誤的更正與 walk017 第 3 章場景卡上的每個數字（約 2 秒）。
 
+
+### 4.2i′ `combkit.lattice_levy`（1.224.0；numpy＋mpmath）
+
+整數晶格上的長程跳躍（Lévy flight）$P(\xi=n)=1/(2\zeta(1+\alpha)|n|^{1+\alpha})$：改變 α 就改變常返性。整理自 walk017 LecNew「離格通知２」（analog_rw2）。
+- 特徵函數：`phi(k, α)`、`one_minus_phi(k, α)`。非整數 α 用 $\zeta(1+\alpha)(1-\phi)=-\Gamma(-\alpha)\cos(\pi\alpha/2)k^\alpha-\sum_j(-1)^j\zeta(1+\alpha-2j)k^{2j}/(2j)!$（$|k|<2\pi$ 收斂，$k\to0$ 時相對精度不掉）；α = 1 用封閉式 $1-3k/\pi+3k^2/(2\pi^2)$；其他整數 α 用 `mpmath.clcos`。`c_alpha`、`A_alpha`（$1-\phi\sim c_\alpha|k|^\alpha$、$u_t\sim A_\alpha t^{-1/\alpha}$）。
+- `return_probs(α, T)`：$u_t=P(X_t=0)=\frac1\pi\int_0^\pi\phi^t\,dk$，幾何分段的 Gauss–Legendre（$k$ 從 $10^{-18}$ 到 π），T 可到 $2^{20}$（大 T 快取在 `combkit/cache/lattice_levy/`）。
+- 更新方程：`first_return_direct(u)`（O(T²)）、`renewal(u)`（FFT＋Newton 求冪級數倒數，$F=1-1/U$、$\mathcal Q=1/((1-z)U)$）回傳 $f_t$、$Q_t$；`series_inverse(a, n)` 是通用的。
+- `green_at_one(α)`＝$U(1)=E[N_0]$、`return_probability(α)`＝$1-1/U(1)$（α ≥ 1 為 1；α = 0.5 是 0.2041）。`exact_alpha1(t)`：α = 1 的 $u_t,f_t,Q_t$ 是有理數（$u_2=1/5$、$u_3=2/35$、$f_4=8/175$）。
+- 畫面用：`spacetime_demo()`（種子 2025 的 ±1 與 α = 1 時空圖）、`example_path()`（τ = 4、第 7 步也在原點）、`propagator(α, t)`（$Z_N$ 上的 DFT）、`stable_density(α, x)`、`riemann_terms`、`mc_first_return(α, M, T)`（numpy zipf＋正負號）、`story()`（α = 1.2 的 $Q_{10^6}=5.6\%$）。
+- `python -m combkit.lattice_levy`（快速版約 5 秒）／`--full`（和影片相同的規模）／`--plot`（六張圖的總覽）：機率總和、級數＝Clausen 級數、$u_1=0$、$u_2=\zeta(2+2\alpha)/(2\zeta(1+\alpha)^2)$、α = 1 的精確分數、漸近式、直接解＝FFT、回家機率、Monte Carlo（|z| < 4）、Sage 10.9 對照（`sage_check/lattice_levy_sage.json`：c_α、A_α、φ 用 PARI 的 Hurwitz ζ、u_t、精確分數、回家機率）。範例 `ex198`。
+- Sage 的 GSL `numerical_integral` 積 $1/(1-\phi)\propto k^{-\alpha}$ 時誤差約 $3\times10^{-5}$：要先扣掉 $1/(c_\alpha k^\alpha)$ 用解析解積，剩下的再數值積分。
+
 ### 4.2j `combkit.walk_bc`（純 Python）
 
 邊界條件、穩定態與靜電類比，《Elements of the Random Walk》第 4 章用的數學；正本在 walk017 專案
@@ -1431,7 +1443,29 @@ M.add_driver(lambda m: m.bank.set_value(0.1 * np.sin(0.55 * m.t.get_value())))  
   `font_forms.BLOCKS`、`coverage`、`block_chars`、`vert_map`、`vert_name`、`run_advance`、`diff_rgba`（兩個字面的差異點陣）、`glyph_outline_name`。
   `check()` 加驗：韓文 2350 個、方音符號 28 個、Ext H 只有 2 個；11 個括號類標點有直排字形，置中的，。、；：！？沒有（台灣寫法不需要）；
   PJP 的伊呂波比 JP 窄（21.53 對 23 em）；源起與源樣差最多的「既污銬嗨」在 1000 px 差 2000 像素以上，「永」幾乎相同；台羅、白話字的附加符號都有字形。
-- 同步：`python tools/sync_from_fontart.py`。範例 `ex164`。
+- 第三批（1.226.0，2026-11-30）：宙黑體 Zev Hei TC，可變字型，SIL OFL 1.1。
+  - 兩個檔：N 版完全拔腳、F 版保留底腳。三個軸：wght 200–900、wdth 75–125、IDSP 0–500。
+  - **`font_forms` 新增：**
+    - `zev_path`、`zev_installed`。
+    - `zev_subset_path`：子集化成 `ZEV_TEXT`＋`ZEV_COMMON`＋`ZEV_LATIN`＋抽樣字，快取在 `combkit/cache/`。這台的 fontTools 4.25 不能直接指定軸的位置，所以要先子集化。
+    - `zev_font(v, wght, wdth, idsp)`：varLib.instancer 取出的實例。
+    - `zev_outline`：用 skia-pathops 把重疊的輪廓聯集，否則可變字型的重疊處會被填成洞。
+    - `zev_advance`、`zev_run_advance`。
+    - `zev_bitmap`、`zev_ink`：PIL 的 `set_variation_by_axes`。
+    - `zev_nf_diff`、`zev_nf_ranking`、`zev_nf_rgba`、`zev_check`。
+  - **`font_art` 新增：**
+    - `zglyph`、`zrow`：全形空白算 1 em；`run_width` 是整行的前進寬。
+    - `zt`：Pango `font="ZevHeiTC-N"`。
+    - `ZevPlate`：標題全用宙黑體；`caption(ink=...)` 可換說明文字的顏色。
+  - **`zev_check()` 驗了：**
+    - 三個軸與 96 個具名實例。
+    - 漢字前進寬恰好 = wdth/100 + IDSP/1000 em。
+    - 字重越重墨越多：「永」9.89% → 43.88%（1.230.0 修正前畫布裁掉字的底部，是 8.85% → 39.32%）。
+    - 拉丁字 N、F 相同；CJK 20992、韓文 11172、共 46847 字。
+  - 範例 `ex199`。
+- 第四批（1.226.0，2026-11-30）：用宙黑體當記號，畫 combkit 模組算出來的 12 張圖（Lévy、Ising、Pascal mod 5、Fibonacci 字、Apollonius、Ulam、Chladni、Aztec、8 字三體、鉤長、Butcher 樹、沙堆）。
+  - **`font_art.ZevCanvas`：** 鋪滿畫面的 3840×2160 RGBA 點陣。`text(s, x, y, h, color, alpha, wght, wdth, idsp, angle)` 用 PIL 直接設定可變字型的三個軸，任何字都行；`shapes(fn, alpha)` 畫線與多邊形（2 倍超取樣）；`mob(name)` 變成 ImageMobject。
+  - 範例 `ex201`。
 
 ### 4.2z82 `combkit.back_forms` 與 `combkit.draw.back_art`（backroomart，後室桌布）
 
@@ -1606,6 +1640,23 @@ wedge_sum 專案（使用者的〈Wedge sum〉費曼式講義 → 10 幕動畫 W
 - `combkit.wedge_sum`：線段兩種黏法（`glue_segments`、`cut_pieces`：2 vs 3 塊）；單純複形 `MODELS`（S¹、S²、7 頂點環面、6 頂點 ℝP²）、`wedge_facets`、`f_vector`、`chi`、`groups`（χ 與同調可加）；字與樹（`reduced_words`、`count_reduced` = 2r(2r−1)^{n−1}、`ball_size` = 2·3ⁿ−1、`tree_pos`、`tree_words`、`lift_path`、`SANOV_*`）；子群（`hall_counts`、`subgroup_counts`：1, 3, 13, 71, 461；`INDEX2`、`INDEX3`、`schreier_rank`）；方格圖（`grid`、`grid_tree`、`non_tree`、`bad_square`、`simple_cycles`：4×4 有 213 個、`spanning_tree_count`：100352）；捏赤道（`loop_k`、`sum_loop`、`winding`、`s2_degree`、`equator_complex`、`equator_relative`）；`torus_cw`、`wedge_s1s1s2_cw`；`smash_reduced`（ℝP²∧ℝP²：0, 0, ℤ₂, ℤ₂）；耳環（`missed_circles`：ε = 0.013 → 153、`earring_circle`、`comm_word`、`kill`）；`torus_wedge_torus`、`torus_sum_torus`（χ −1 vs −2）。`check()` 411 項，讀 `data/wedge_sum_sage.json`（SageMath 10.9 對照：同調、f 向量、生成樹、簡單迴圈、子群個數、Sanov、smash）。`python -m combkit.wedge_sum`。
 - 畫圖 `combkit.draw.wedge_sum_draw`：顏色常數 `A_C`、`B_C`、`HI_C`、`BAD_C`、`OK_C`、`TREE_C`、`VIO_C`、`MUTED`；`pointed_circle`、`petal_pts`、`rose`、`tree_point`、`cayley_tree`、`lift_mob`、`grid_mob`、`color_tree`、`pinch_pts`、`sphere2d`、`earring`、`matrix_tex`、`torus_square`。範例 `ex192`。
 
+### VHS 錄影帶／analog horror 外觀 `combkit.draw.vhs_fx`（1.223.0；ManimGL）
+
+從 walk017 LecNew「離格通知」影片（`walk017\LecNew\analog_rw\animation\vhs.py`）整理出來，拿掉對該片 horror.py 的依賴。
+- `VHSScene`：照常寫 `construct()`。`setup()` 鋪上 VHS 藍底 `#1F25C9`、掃描線、四角暗角、白色雜訊短線（每格都換）、左上「▶ PLAY」、右上頻道、左下 OSD 方框字時間碼（照影片時間走）。類別屬性：`clock0`（這一幕開始時的時間碼，好幾幕接得起來）、`noise_dashes`、`channel`、`date`、`bg`、`sound_fx`。
+- 方法：`set_noise(n)`（雜訊密度，故障段落 320、1400）、`tracking(on, y, dashes)`（追蹤帶＋紅線）、`roll(n, amp)`（畫面上下跳，OSD 不動）、`intrude(mob=None, frames, height, at)`（訊號入侵：閃現幾格；預設是莫比烏斯天使，每次花紋微妙不同）、`color_bars(hold, tone, title, source)`（SMPTE 彩條＋1 kHz 測試音）。
+- 文字：`ghost(s, size, color)`（疊影字：三層暗藍殘影＋紅色錯位＋主字）、`osd(s, size)`（每字一個深藍方框，`|` 分段）、`osd_number(n, digits)`、`count_osd(scene, mob, n0, n1, digits)`（#007 的速度曲線）、`vtxt`。
+- 聲音：`tone_wav`、`static_wav`、`radio_voice(src)`（任何旁白 wav → 舊電視聲：300–3400 Hz、壓縮、軟削波；要 ffmpeg）。
+- 天使：`angel_sprite(height, variant=None)`；`variant=None` 每次換一個花紋變體（`VHSScene` 每一幕從幕名的 crc 起算，所以不同幕不重複、重新渲染結果相同）。
+- 字型：`OSD_FONT` 預設 Consolas。Windows 的 OCR A Extended、Lucida Console 在 ManimGL 的 Pango 裡載不進來（會退回 Sans，註冊字型檔也一樣）。`CJK_FONT` 預設微軟正黑體。
+- 1.224.0（整理自續集「離格通知２」，walk017 LecNew analog_rw2）：
+  - `vhs_photo(path, height=8, fade=0.78, blue=0.14, shift_px=4, keep_alpha=False)`：照片／AI 圖 → 褪色、偏 VHS 藍、紅色錯位的 `ImageMobject`（快取 `cache/vhs/ph_*.png`）。`keep_alpha=True` 保留透明度：圖上半透明的地方（例如海報的照片框），放在圖後面（z_index 較小）的天使會透出來，像印在紙上。
+  - `img_point(px, py, W, H, height=8)`：原圖的像素座標 → 畫面座標（和 `vhs_photo` 相同的放法），把字疊在門牌、螢幕上；鏡頭推近用 `self.frame.animate.set_height(…).move_to(img_point(…))`（OSD 疊層固定不動）。
+  - `scene.flash(mob, frames=2)`：潛意識畫面，閃現幾格就消失（逐格播放才看得清楚）。
+  - `morse_wav(word)`、`color_bars(morse="SOS")`：測試音打出摩斯電碼（A–Z、0–9、空白；`hold` 不夠長會自動加長）；`decode_morse(wav)` 解回來（檢查用）。
+  - `write_clock_json(path, scenes, video_dir, start=150)` ＋ 類別屬性 `clock_json = path`：好幾幕各自渲染時，下一幕的起始時間碼 = 前面各幕影片長度的和，時間碼自動接上（不用手填 `clock0`）。
+- `python -m combkit.draw.vhs_fx`：雜訊 GIF 的格數與透明、追蹤帶的紅線與密度、OSD 字數、疊影字層數、摩斯電碼（產生再解回）、VHS 照片（透明度保留、偏藍）、`img_point`、聲音檔長度、收音機濾波把 8 kHz 以上壓低。範例 `ex197`、`ex198`。
+
 ### Motion Prompt 動態效果 `combkit.draw.motion_fx`（1.221.0；ManimGL）
 
 [Motion Prompt](https://showheyohtaki.github.io/motion-prompt/)（MIT License (c) 2026 Shohei Ohtaki）是 240 個動態效果的命名圖庫，每個效果附時間、緩動、幅度的規格和 Canvas 2D 程式。Claude Code 技能裝在 `~/.claude/skills/motion-prompt/`：`node ~/.claude/skills/motion-prompt/scripts/motion-prompt.mjs search 文字 登場`、`get 129`、`pick`（開圖庫讓人勾選）。
@@ -1629,11 +1680,12 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 ### 莫比烏斯天使 `combkit.mobius_angel`（1.220.0；numpy＋Pillow）
 
 用公式做的莫比烏斯帶，體素化成 `sprite_stack` 的體積格式，再用同一個渲染器轉。起因：使用者給了一張 AI 畫的「莫比烏斯天使」四視圖；直接用 `sprite_stack` 從四視圖雕刻（visual hull）只會得到一個厚環，扭轉做不出來，所以改用公式。
-- 曲面：$P(u,v)=C(u)+v\,w\,b(u)$，中心線 $C$ 是直立的橢圓（`rx`、`rz`），$b=\cos	heta\,r+\sin	heta\,e_y$。`twist_angle(u, k)`：`k=None` 是平均扭轉 $	heta=\pi/2+u/2$；`k>0` 用兩個 tanh 做成平滑台階，把半圈扭轉擠在 $u=0$ 附近 $\pm k$（整圈其餘部分帶子平躺，從正面看像一個 O）；正規化後 $	heta(2\pi)-	heta(0)=\pi$ 精確成立。`twist_at` 是扭轉中心偏離頂端的角度。
+- 曲面：$P(u,v)=C(u)+v\,w\,b(u)$，中心線 $C$ 是直立的橢圓（`rx`、`rz`），$b=\cos\theta\,r+\sin\theta\,e_y$。`twist_angle(u, k)`：`k=None` 是平均扭轉 $\theta=\pi/2+u/2$；`k>0` 用兩個 tanh 做成平滑台階，把半圈扭轉擠在 $u=0$ 附近 $\pm k$（整圈其餘部分帶子平躺，從正面看像一個 O）；正規化後 $\theta(2\pi)-\theta(0)=\pi$ 精確成立。`twist_at` 是扭轉中心偏離頂端的角度。
 - `mobius_frame`、`mobius_point`；`voxelize(points, colours, depth_key)`（通用：曲面取樣點 → 體積 `[z, y, x, rgba]`，同一體素取 depth_key 最大的點）；`angel_texture`（米白、金邊、金色羽葉、8 隻眼睛；正面底部大眼、背面底部金菱形；扭轉處的紫色是曲面上**一塊連續的區域**，越過接縫從朝正面的那面接到朝背面的那面——只有一個面，所以這樣上色是一致的）；`mobius_angel_volume(k=0.45, twist_at=0.55, …)`（預設約 105 × 25 × 85 體素；光從正上方來，繞 z 轉時光影不動）。
 - `ortho_views(vol)`（TOP／SIDE／FRONT／BACK 正投影）、`view_sheet(views, path)`（深藍底、分隔線、標字的四視圖圖）。配色常數 `NAVY`、`CREAM`、`GOLD`、`GOLD_D`、`GOLD_L`、`PURPLE`、`SCLERA`、`IRIS`、`PUPIL`。
 - `python -m combkit.mobius_angel`：一個面、一條邊（$P(u+2\pi,v)=P(u,-v)$）、一圈正好轉半圈、集中扭轉的平躺區；正視圖中央是洞、紫色正面右上／背面頂端偏左、大眼只在正面底部、菱形在背面底部、側面下半很薄（平均扭轉則不然）。範例 `ex194`。
 - 深色背景上轉盤請關掉陰影：`save_turntable_gif(vol, …, bg=NAVY, shadow=False)`、`StackSprite(vol, shadow=False)`（陰影是淺灰藍）。
+- 花紋變體（1.223.0）：`mobius_angel_volume(variant=n)`、`angel_variation(n)`。`variant=0` 是原本的花紋，逐位元相同；其他整數照同一套規則，細節微妙不同：金羽葉的斜率、相位、粗細，每隻小眼睛的位置（±1.2 體素）和大小（±12%），虹膜與米白的色調。形狀（體素位置）完全不變；同一個 variant 每次算出來都一樣。讓天使每次出場都有點不一樣：`combkit.draw.vhs_fx.angel_sprite()`。自我測試驗：形狀不變、約 2–35% 的體素顏色不同、可重現。
 
 ### Gillis 的兩種走路 `combkit.gillis_turn`、`combkit.gillis_bias`（1.202.0；Python＋numpy／scipy／mpmath）與 `combkit.draw.gillis_turn_draw`、`combkit.draw.gillis_bias_draw`（ManimGL）
 
@@ -1644,6 +1696,89 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 - 兩者都已和 SageMath 10.9 對照（gillis_walk 的 `codes\sage_check\gillis_sage.py`、`gillis56_sage.py`；結果 json 複製到 `combkit\data\`）。
 - 畫圖 `combkit.draw.gillis_turn_draw`（原檔 `gillis_draw.py`；借 `lattice_draw`、`walk_draw`）：顏色 `WALKER`、`RIGHT_C`、`LEFT_C`、`HOME`、`H_STEP`、`V_STEP`、`MUTED`；`walker`（三角形小車）、`home_marker`、`hv_path`、`turn_path_mob`、`turn_flash`、`four_starts`、`arrival_star`、`sign_tiles`、`cloud`（位置分布的熱度格）、`route_thumb`、`meter`、`legendre_curve`、`hline`、`mirror_line`、`erratum_box`（「原文印錯」）。
 - 畫圖 `combkit.draw.gillis_bias_draw`（原檔 `gillis56_draw.py`，英文動畫 B01–B08 用；顏色從 `gillis_turn_draw` 來）：`IN_C`（往內，綠）、`OUT_C`（往外，橘）、`AX1`、`AX2`、`PUSH_C`；`site_line`、`site_pt`、`hop`、`rule_arrows`、`zero_arrows`、`log_axes`、`log_curve`、`phase_axes`、`eps_c`、`phase_fill`（(d, ε) 相圖：常返綠、暫態橘、臨界曲線紅）。範例 `ex183`。
+
+### Clifford 環面 `combkit.clifford_torus`（1.225.0；numpy＋scipy）
+
+整理自 math_proj/clifford_torus（筆記 clifford_note.pdf）。X(θ1, θ2) = (cos θ1, sin θ1, cos θ2, sin θ2)/√2 ∈ S³，球極投影 (x, y, z)/(1 − w)。
+- 環面：`X4(t1, t2, eta)`、`R4(alpha, beta)`（(x,w)、(y,z) 平面各轉）、`stereo`、`fiber(c, t, eta)`（Hopf 纖維）、`grid`、`projected(alpha, beta, N)`；頻譜微分 `_d`、`curvatures(P)`（H、K、dA）、`willmore(P)`（∫H² dA，週期網格指數收斂）、`circle_fit`、`linking(A, B)`（Gauss 積分）。
+- 測地線：`geo(t, p, q, th0)`、`kappa_tau(p, q)`（S³ 裡 κ = |p² − q²|/(p² + q²)、τ = 2|pq|/(p² + q²)）、`length(p, q)` = π√(2(p² + q²))、`shift`、`frenet_s3`（頻譜法 κ、τ）、`windings(P)`（投影的兩種圈數 → 環面結 T(p, q)）。
+- 投影後的環面：保角座標，度量 ρ²(dθ1² + dθ2²)、`rho(th2)` = 1/(√2 − sin θ2)、`to3`、`lox(psi, S)`（S³ 測地線的投影＝等角螺線）、`r3_geodesic(psi, S)`（三維環面自己的測地線，Clairaut）、`PSI_STAR` = arccos(3 − 2√2) = 80.12°（從外赤道出發要大於這個角才穿洞）、`tangential_accel`。
+- `check()` = `check_torus()`（平、極小、√2 : 1、W = 2π²、Dupin、Villarceau、內外翻轉經過 ∞）＋ `check_geodesics()`（環繞數 pq、T(p,q) = T(q,p)、三距離、N(L) ~ 3L²/(2π³)、Clairaut）（`python -m combkit.clifford_torus`，約 70 秒）。發光 GIF 用 `combkit.attractor3d.render`。
+
+### 六圓定理 `combkit.six_circles`（1.225.0；numpy＋scipy）
+
+整理自 math_proj/six_circles。在角 V 的圓用切線長 d 表示（r = d tan(V/2)）；沿邊 c 外切的兩圓滿足 c = d₁ + d₂ + 2√(r₁r₂) = d₁ + d₂ + 2√(d₁d₂) cos β_c，sin² β_c = c/s。令 d = s sin² α，每一步就是鏡射 α ↦ β − α；三次鏡射還是鏡射，平方 = 恆等 ⇒ 第 7 個圓 = 第 1 個。
+- `triangle(P)`（a, b, c, s, 角, r, `beta`）、`corner_circle(T, k, d)`、`chain_alpha(T, a1, n)`（鏡射）、`d_of_alpha`、`chain_geo(T, d1, n)`（直接用圓心距 = 半徑和、brentq）、`alpha_range(T)`（六個圓都在三角形裡的 α₁ 區間）、`malfatti(T)`（3 步的不動點 α_A = (β_b + β_c − β_a)/2 = Malfatti 圓，和文獻半徑公式一致）、`fake_chain(T, d1, w)`（邊長改成 d₁ + w d₂ + 2√(r₁r₂)：一樣遞減、有界，卻不封閉——「單調＋有界」的論證證不出定理）、`numbers()`、`EXAMPLE`。
+- `check()`：三角恆等式、tan(A/2)tan(B/2) = (s − c)/s、300 個隨機三角形上幾何＝鏡射（2e-15）、d₇ = d₁、六對相切、d₁ ↦ d₄ 遞減且不是恆等、Malfatti、假鏈（`python -m combkit.six_circles`，約 1 秒）。範例 `ex203`（三格圖，1.228.0 補上）。
+
+### 一維自避 Lévy flight `combkit.sa_levy`（1.228.0；numpy＋scipy＋numba）
+
+整理自 math_proj/sa_levy。Z 上每一步 p(n) = 1/(2ζ(1+α)|n|^{1+α})（同 `lattice_levy`），權重 ∏p、只留自避的：Z_N = 自由 flight 走 N 步都自避的機率 ~ μ^N N^{γ−1}，|ω| ~ N^ν。理論：d_c = 2α，α < 1/2 平均場（ν = 1/α、γ = 1），1/2 < α < 1 非平均場（η = 2 − α 不修正 ⇒ γ = αν），α > 1 短程（ν = γ = 1）。
+- Markov 鏈（numba，開放定址雜湊查自避）：反射 pivot、重抽一步（提議 = p，MH 比 1），都保持權重，只要檢查自避。`run(α, N)`：端點 log R 與 atmosphere（E = Z_{N+1}/Z_N）；`run2(α, N)`：兩條鏈，內部距離 D(m) = 平均 log|ω_{i+m} − ω_i| 與接合 J（8 種接法，期望值恰為 Z_2N/Z_N²）。`reject_sample`（篩選法）、`exact_Z23`（用 `lattice_levy.return_probs`）、`nu_int`、`batch_err`。
+- `scan(alphas, Ns, …)`（多行程，預設 = 正式掃描，最大一格單核約 9 小時）、`analyze(S)`（ν_int(m = 1024)、γ = 1 − log J_N 斜率）、`plot(S, out)`（四格圖）、`SCAN2`（正式結果：α = 0.35/0.4/0.45 的 ν = 2.78/2.43/2.25、γ = 1.00；1/2 < α < 1 的 ν 貼近 ε 展開一階 4/(2α+1)；α ≥ 0.7 時 γ 比 αν 大 0.1–0.25，N 不夠判斷）。
+- **注意**：反射只改步長正負號，步長大小一次只換一步，端點 log R 的自相關時間 ~ N/接受率 次嘗試；求 ν 用 D(m)、求 γ 用 J_N，不要用端點和 atmosphere。
+- `check()`：精確 Z_2、Z_3 vs 篩選法、pivot vs 篩選法（log R、Z 比）、J_4 vs Z_8/Z_4²、α = 0.35 的平均場平台（`python -m combkit.sa_levy`，約 15 秒）。範例 `ex202`。
+
+### 推車倒單擺 `combkit.cartpole`（1.229.0；numpy＋scipy）
+
+整理自 math_proj/math_qa（cartpole_sim.py、cartpole_verify.py）。θ 從正上方量起；推車加速度 a 才是真正的輸入，給定 a 所需的力一定解得出來（`force_for_accel`）。
+- `CartPole(M, m, l, g)`：`accel`、`linear`（解析的 A、B）、`ctrb_rank`（g = 0 時降為 2）、`lqr`、`simulate`（RK4，控制在每個子步重算，可加瞬間踢）、`track`（a = (g sin θ − l v)/cos θ，誤差滿足 e'' + k_d e' + k_p e = 0）、`hold_tilt`（a = g tan θ0，開迴路不穩定）、`flat_plan`（平坦輸出 y = x + lθ、9 次多項式，從靜止到靜止）。
+- `check()`：可控性、force/accel 互逆、LQR 踢四下回原點、指定 θ(t) 的誤差＝臨界阻尼解析解（1e-11）、x(4) = 8 g tan θ0 與擾動成長率 √(g/(l cos θ0))、平坦輸出端點與線性模型前饋誤差（`python -m combkit.cartpole`，約 14 秒）。範例 `ex204`。
+
+### 排列多面體的 Hamilton 圈 `combkit.permuto_ham`（1.229.0；numpy＋networkx）
+
+整理自 math_proj/math_qa/p4_hamilton.py。P_n = S_n 對相鄰換位的 Cayley 圖；DFS 列舉 Hamilton 圈，用 networkx 的 GraphMatcher 求全部自同構再分軌道。P_4：24 頂點、36 邊、|Aut| = 48、44 個圈、4 類（大小 24、12、4、4，穩定子 2、4、12、12）；SJT 在 s_1、s_2、s_3 用 9、6、9 次的那一類，另有兩類 doubly adjacent。
+- `permutohedron`、`ham_cycles`、`classify`、`word`、`canon_word`、`doubly_adjacent`、`tutte_layout`（外圈六邊形＋鄰居平均）、`draw`。
+- `check()`：P_3、P_4 的數目、每個圈合法且相異、|類|·|穩定子| = 48、SJT 與 doubly adjacent、Tutte 平衡（`python -m combkit.permuto_ham`，約 1 秒）。範例 `ex205`（每類一個代表＋全部 44 個）。
+
+### 軟光子恆等式 `combkit.soft_photon`（1.229.0；純 Python）
+
+整理自 math_proj/soft_photon/verify.py（筆記 soft_photon_note.pdf：歸納、積分／時序、軌道–穩定子三種證明）。Σ_σ ∏_k 1/(a_σ(1) + … + a_σ(k)) = 1/∏a。數格子證明：S_N 裡循環型 (a_1, …, a_n) 的置換，按循環的最大元素遞減排好，長度順序 (l_1, …, l_n) 出現 N!/∏R_k 次，R_k 是**尾端和**；用前綴和會得到倒過來的順序。
+- `soft_sum`、`rhs`、`cycle_orders`（暴力列舉）、`tail_formula`、`prefix_formula`、`integral_check`（指數分布的時間排序 Monte Carlo）。
+- `check()`：Fraction 精確相等（含負數）、浮點、循環型 (1,2)、(1,2,3)、(1,3,4) 的計數、時間排序機率（`python -m combkit.soft_photon`，不到 1 秒）。範例 `ex206`。
+
+### 單擺撞擊彈簧磚塊 `combkit.impact_pendulum`（1.229.0；numpy＋scipy）
+
+整理自 math_proj/pendulum_block/sim.py。磚塊 m 接彈簧、下掛單擺 m2；天花板單擺 m1 撞磚塊右側。碰撞之間用 Lagrange 方程（m2 動能是 ẋ²），碰撞用衝量映射 q̇⁺ = q̇⁻ + λM⁻¹Gᵀ、λ = −(1 + e)(Gq̇⁻)/(GM⁻¹Gᵀ)。磚塊等效質量 m + m2 sin²φ；φ = 0 時 m2 的擺錘速度在碰撞瞬間不變。
+- `ImpactPendulum(**參數)`：`simulate`（DOP853＋事件偵測，hits 記錄碰撞時刻、接近速度、前後能量）、`simulate_penalty`（硬彈簧接觸，Radau）、`impact`、`energy`、`positions`。
+- `check()`：等效質量、e = 1 時 12 秒 11 次碰撞能量守恆到 5e-10、e = 0.6 的損失 ½(1 − e²)v_n²/(GM⁻¹Gᵀ) 與分離速度 −e v_n、罰函數模型 K 乘 10 差距約除以 √10（`python -m combkit.impact_pendulum`，約 3 秒）。範例 `ex207`（時間序列圖＋12 秒 GIF，`--no-gif`、`--e 0.7`）。
+
+### 閃電＋發光眼睛的哏圖 `combkit.draw.storm_fx`（1.232.0；numpy＋Pillow，不需要 ManimGL）
+
+整理自 wojak 計畫的 `meme67.py`（四張「6 7」哏圖）。一張透明底的人像，加上閃電背景、輪廓光、發光的眼睛和一行大字。
+
+- **光：** `blur`、`screen`（疊光不會爆白）、`bloom(layer, col, gains)`（灰階亮線 → 幾種半徑的高斯模糊染色，中心留白）。
+- **背景與閃電：** `clouds`（多層雜訊）、`polyline`（中點位移法）、`bolt`（主幹加分岔，回傳 `[(點列, 層級), ...]`，座標單位不限，ManimGL 裡也能用）、`bolt_layer`。
+- **字與量位置：** `text_masks`（Impact、往右斜，回傳字與外框兩張遮罩）、`measure_grid(img, out)`（每 5% 一條座標線，看圖讀出眼睛的比例座標）。
+- **成品：** `storm_portrait(img, eyes, size=(1080, 1350), look="violet", lasers=None, ember=None, text=None, ...)`；配色在 `LOOKS`（`violet`、`blue_orange`、`volt`、`red`），可個別蓋掉。`finish` 做色散、暗角、顆粒。
+- **限制：** 模糊半徑和線寬是照 1080 寬定的固定像素，要小圖就先做 1080 寬再縮。眼睛位置要自己量。
+- `demo_face()`／`DEMO_EYES`：示範用的一顆頭，範例不帶任何外來素材。
+- `check()`：折線點數與端點、閃電層級、模糊與 screen 的數值、雲的範圍、示範頭的眼睛落在臉上、成品的眼睛比整張圖亮（`python -m combkit.draw.storm_fx`）。範例 `ex209`。
+
+### 現成圖片當角色 `combkit.draw.sprite_kit`（1.232.0；Pillow＋ManimGL＋ffmpeg）
+
+整理自 wojak 計畫的 `plates.py`（十張範例圖）與 `film10.py`（十秒短片）。
+
+- **圖片加工（PIL）：** `rgba`（一律先轉 RGBA）、`cached`（加工結果存 `_artcache`）、`duotone`（線稿 → 雙色）、`face_tile`（拼貼的一格）、`dye`（洋紅記號像素換色，明暗保留）、`stack_layers`（分層零件由下往上疊，像素畫用最近鄰放大）。
+- **ManimGL：** `pic(path, height)`；`Sprite(src, height)` 的 `put(center, angle, sx, sy, op)` 每格從原始四個角重算，`squash(x, floor, s)` 是落地壓扁；`bounce(tau)`；`lagged(f, t)`（鏡頭跟拍，取過去 0.12 秒的平均）。
+- **`TimelineScene`：** 子類別寫 `DUR`、`build()`、`pose(t)`，整支片由一個時間變數決定；聲音用同一條時間軸合成，畫面和聲音不會對不上。用 `art_kit.render_video` 算成無聲 mp4。
+- **聲音與交件：** `write_wav`（峰值 −3 dBFS）、`deliver(silent, wav, out, dur)`、`verify(path)`（尺寸、格數、影音長度、解碼有沒有錯、LUFS、峰值）、`frame_sheet`（抽格拼圖，粗剪檢查用）。要拉響度用 `film_kit.master`。
+- **經驗**寫在模組開頭的說明裡：素材格式、SVG 的白框、不要用一串 `self.play`、先做 640×360 有聲粗剪再看抽格圖、聲音聽不到時報告要寫「只量過」。
+- `check()`：`duotone`、`dye`、`face_tile`、`stack_layers`、`sprite_points`、`bounce`、`lagged` 的數值（`python -m combkit.draw.sprite_kit`）。範例 `ex210`。
+
+### 4.2z92 `combkit.nv_core`＋`combkit.draw.nv_draw`（numpy／scipy；畫圖要 ManimGL）
+
+Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting NV centers with tensor networks*, PRA 111, 022604 (2025)（atom_zen 專案的動畫 Z01–Z08；正本在 `manim\projects\atom_zen\codes\utils\`，用 `tools/sync_from_atom_zen.py` 同步）。單位：rad/μs、μs、nm，ħ = 1，基底 |+1⟩, |0⟩, |−1⟩。
+
+- 常數與幾何：`j0_mhz_nm3()`（μ0(gμ_B)²/(4πh) = 51.92 MHz·nm³，論文 52）、`q_factor()`（鏈 (1,1,0)、主軸 [111] → 1）、`c_dip(r)`、`magic_angle()`、`levels_lab(b)`、`odmr_lines(B)`、`b_field_mT()`（7.27 mT）。
+- 模型：`hamiltonian(N, r, preset, omega_mult, full_dip)`＝式 (3)＋全對全 (5)（`full_dip=True` 用式 (4)）；`evolve_pure`（對角化）、`evolve_rho`（去相位主方程，Strang 分裂，每步 1 ns）、`rabi_curve`、`lab_frame_check`（式 (1) 直接積分，驗證 (3) 是它的 RWA）。
+- 張量網路：`vectorize_rho`、`bond_svals`、`mps_svals`／`mpdo_svals`、`opee`（式 (12)，`normalize` 選除不除純度）、`ent_entropy`、`to_mps`／`from_mps`、`truncate_chain`、`truncation_error`（式 (11)）。
+- QFI：`qfi`（特徵分解）、`qfi_pure`（4 Var）、`sld`（式 (14)）、`qfi_variational`（式 (15)）、`ghz_qfi`（N² 與 N）。
+- **`PRESETS`**：`"eq"` 照論文式 (3)(5)；`"paper"`（Rabi 角頻率 √2Ω、偶極 ×½）才和論文圖 8、9 的峰位與趨勢對上——整理者的數值觀察，見模組 docstring。
+- `load_data()` 讀 `data/nv_data.npz`（QFI(t)、opEE、純度、截斷誤差、奇異值；`compute_data()` 重算約 20 分鐘，`update_data()` 只重算截斷部分）。
+- `check()` 56 項（每個數字兩法；`sage_check/nv_core_sage.json` 和 SageMath 10.9 對照 J₀、q、魔角、C_dip、能階、Rabi、opEE = 2S、GHZ）。
+- `draw/nv_draw.py`：`R_COLORS`（和論文圖同色）、`level_diagram`、`nv_center`、`nv_chain`、`tn_chain`（MPS／MPO／MPDO）、`plot_frame`、`curve`、`sv_bars`、`dim_bar`、`legend`。ManimGL 1.7.2 的 `Dot`、`Circle` 要寫 `fill_color=`／`stroke_color=`，`color=` 無效。
+- 範例 `ex200`。
 
 ## 5. 範例（`examples/`）
 
@@ -1720,7 +1855,7 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 | `ex88_dg_pfaffian_chords.py` | Tu DG 第 5 章：Pfaffian 的完美配對弦圖，6 − 10 + 12 ＝ 8，6 點 15 種配對 Pf ＝ 256（`dg_core.perfect_matchings`、`pf_terms`、`pf`；`draw.artkit` 的 `ChordDiagram`、`ChordDiagram.grid`） | `manimgl ex88_dg_pfaffian_chords.py DgPfaffianChordsExample` |
 | `ex91_lynch_image.py` | Lynch 第 18 章：Program 18a 的母圖一層一層套成 512×512 的多重碎形格子（`ImageFrame`＋`FrameFlip`）、例 4 的振幅譜（50 Hz 落在兩格中間只讀到 0.498）、$N=8$ 的蝴蝶圖（12 次乘法 vs 64） | `manimgl ex91_lynch_image.py LynchImageExample` |
 | `ex92_lynch_control.py` | Lynch 第 19 章：$\mu=4$ 的控制曲線 $C^2$（真正的範圍兩段，中間的垂直線是極點）、Hénon 的 OGY 三角形與兩組 $K$、Lorenz 主從同步的誤差與上界 $\lVert e(0)\rVert e^{-t}$（`LogBox`、`FlowBlocks`） | `manimgl ex92_lynch_control.py LynchControlExample` |
-| `ex93_lynch_neural.py` | Lynch 第 20 章：圖 20.1 的神經元（`NeuronUnit`）、線性 delta 律的誤差（$\eta=0.5$ 收斂、1.2 發散；$\eta_c=1.056$）、例 5 的 Hopfield（`RecurrentNet`）與 8 個能量 $-rac65$ 的不動點（`PatternGrid`）、(20.9) 的混沌吸引子與翻轉鞍點 $P_{11}$ |
+| `ex93_lynch_neural.py` | Lynch 第 20 章：圖 20.1 的神經元（`NeuronUnit`）、線性 delta 律的誤差（$\eta=0.5$ 收斂、1.2 發散；$\eta_c=1.056$）、例 5 的 Hopfield（`RecurrentNet`）與 8 個能量 $-\frac65$ 的不動點（`PatternGrid`）、(20.9) 的混沌吸引子與翻轉鞍點 $P_{11}$ |
 | `ex107_sand_art.py` | sandart：128 × 128 方格的沙堆群恆等元，與無限方格中心放 2^14 粒沙倒到穩定的圖案（`identity`、`burn`、`center_pile`、`SandPlate.grid`） | `python ex107_sand_art.py` |
 | `ex108_braid_art.py` | braidart：8_18 的閉合辮子依 Fox 3 著色上色，與 Lissajous 結 (3, 2, 7) = 5_2 的管子（`knot`、`braid_pd`、`fox`、`braid_layout`、`annulus`、`curve_pd`、`lissajous_name`、`ribbon`、`tube`） | `python ex108_braid_art.py` |
 | `ex109_wigner_art.py` | wignerart：3j 符號 (20 20 20; m1 m2 m3) 的地圖與 Wigner 小 d 矩陣 d^20(π/3)（`map3j`、`wigner_d`、`WignerPlate.signed`） | `python ex109_wigner_art.py` |
@@ -1785,6 +1920,14 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 | `ex194_mobius_angel.py` | 莫比烏斯天使：公式做的莫比烏斯帶體素化成像素圖，用 `StackSprite` 轉；左邊扭轉集中在右上、右邊扭轉平均，上方是四個正投影（assert 一圈轉半圈、只有一條邊、正視圖中央是洞） | `python tools/render_check.py examples/ex194_mobius_angel.py MobiusAngelExample --tile 480`（在 combkit\ 裡） |
 | `ex195_motion_fx.py` | Motion Prompt 效果搬進 ManimGL：標題解碼（#129）→ 公式板落下＋畫面震動（#024）→ ⟨\|X₁₀₀\|⟩ 衝到 7.96 定住（#007）→ 心跳（#125） | `python tools/render_check.py examples/ex195_motion_fx.py MotionFxExample --tile 480`（在 combkit\ 裡） |
 | `ex196_motion_fx2.py` | Motion Prompt 第二批：標題故障（#023）→ 鐘形畫出（#004）並顫動（#136）→ 長條依序長出（#002）→ 擦線 → 百葉窗關上（#138） | `python tools/render_check.py examples/ex196_motion_fx2.py MotionFx2Example --tile 480`（在 combkit\ 裡） |
+| `ex197_vhs.py` | VHS 錄影帶外觀：彩條＋測試音 → 疊影字標題 → OSD 步數計數器 → 追蹤帶、畫面跳動、莫比烏斯天使訊號入侵兩次（兩次花紋不同）→ 兩個花紋變體並排轉 → NO SIGNAL | `python tools/render_check.py examples/ex197_vhs.py VHSExample --tile 480`（在 combkit\ 裡） |
+| `ex198_vhs_lattice_levy.py` | VHS 新工具＋長程跳躍：程式畫的門（半透明小窗後面有天使、門牌疊「0」）→ 兩格閃現 → 時空圖（±1 對 α = 1）→ 存活機率 $Q_t$（α = 0.5 停在 0.796）→ 彩條＋摩斯電碼 SOS | `python tools/render_check.py examples/ex198_vhs_lattice_levy.py VHSLatticeLevy --tile 480`（在 combkit\ 裡） |
+| `ex199_zev_hei.py` | 宙黑體（可變字型）的三個軸：「宙」四種字重、「宙黑體」三種寬度、C80＋IDSP 200 和 100% 一樣長 | `python ex199_zev_hei.py`（在 examples\ 裡；要先裝宙黑體） |
+| `ex200_nv_chain.py` | atom_zen（Saiphet & Braun, PRA 2025：強交互作用 NV 色心的張量網路模擬）：NV 鏈、MPDO 張量圖、N = 2 的 QFI(t)（六個間距；r = 2.5 nm 超過獨立探針的 2、r = 1.5 nm 只有 1.28）；assert J₀ = 51.92、q = 1、C(1.5 nm) = 15.41 MHz、GHZ = N² | `manimgl ex200_nv_chain.py NvChainExample` |
+| `ex201_zev_canvas.py` | `ZevCanvas`：巴斯卡三角形 mod 5（`automa_forms.pascal_mod`），每個記號都是宙黑體的字，餘數 1–4 由字重 200 到 900 | `python ex201_zev_canvas.py`（在 examples\ 裡；要先裝宙黑體） |
+| `ex208_zev_new_modules.py` | 宙黑體＋三個新模組，一張圖三格：自避 Lévy flight 的弧圖（`sa_levy`，格點標千字文的字）、Hopf 纖維投影成 Villarceau 圓（`clifford_torus`）、六圓定理（`six_circles`，「壹…陸」排成圓，第 7 個「柒」= 第 1 個） | `python ex208_zev_new_modules.py`（在 examples\ 裡；要先裝宙黑體） |
+| `ex209_storm_portrait.py` | `draw.storm_fx`：同一顆示範用的頭套四組配色的閃電哏圖（紫色雷雨、藍光束、黃色閃電、紅眼加火光），另存一張讀眼睛位置用的座標圖；不需要 ManimGL（`python ex209_storm_portrait.py`） |
+| `ex210_timeline_sprite.py` | `draw.sprite_kit`：四秒短片，一顆頭坐在折線尖端往上爬、到頂、翻一圈掉下來、落地壓扁；`TimelineScene` 的 `pose(t)` 和 numpy 合成的聲音共用時間軸，最後 `verify` 量成品、`frame_sheet` 抽格（`python ex210_timeline_sprite.py`） |
 | `ex164_font_art.py` | 新字型測試：源樣明體七種字重的「龍」輪廓疊在一起、Fira Math 的卡塔蘭生成函數、π 的前 30 位、七種字重的「永」；先 assert usWeightClass、π、卡塔蘭數（沒裝字型時只跑 assert） | `python ex164_font_art.py` |
 | `ex117_mod_art.py` | modart：j 不變量在 Poincaré 圓盤上的相位圖，與 E₄ 在上半平面的相位圖（`evaluate`、`disk_build`、`half_build`） | `python ex117_mod_art.py` |
 | `ex118_ell_art.py` | ellipart：y² = x³ + x + 1 在 𝔽₁₀₀₉ 上的點（顏色 = kG 的 k），與 p = 83 的超奇異 2-同源圖（`cyclic_walk`、`supersingular_graph`、`EllPlate.dots`、`spring_layout`） | `python ex118_ell_art.py` |
@@ -1821,9 +1964,9 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 | `ex142_rain_pal2.py` | 雨世界第二批 10 個調色盤：色票表 `ex142_swatches.png`、20 個的總色票表 `ex142_all_swatches.png`，每個調色盤一張程序產生的區域地圖與接觸表 `ex142_sheet.png`（借 ex141 的 `RegionMap`） | `python ex142_rain_pal2.py` |
 | `ex143_hachimen.py` | 吉祥物八面君的四種表情（開心、驚訝、想睡、苦惱），四個雨世界調色盤各一隻（`Hachimen`） | `python ex143_hachimen.py` |
 | `ex130_little_art.py` | littleart：z = 0.6 + 0.35i 的龍（Littlewood 根的局部樣子），與 e^z 部分和的零點和 Szegő 曲線（`dragon`、`hist_add`、`szego_roots`、`szego_curve`） | `python ex130_little_art.py` |
-| `ex99_rt_ecoli_gif.py` | walk017：大腸桿菌跑-轉的二維 GIF（講義 RunTumble1D 的規則搬到平面：隨機方向跑 1，濃度 $c=x$ 上升就多跑 $lpha\cos	heta$，再翻滾 0.2）：膠囊形菌身＋三根鞭毛（游泳時併成一束擺動、翻滾時散開）、軌跡尾巴、$lpha=0$ 對 $lpha=2$、2000 隻的位置分布；漂移 $v=rac{lpha/4}{1+lpha/\pi+0.2}$（$lpha=2$：0.2722，`check()` 蒙地卡羅核對）；純 numpy＋matplotlib | `python ex99_rt_ecoli_gif.py` |
-| `ex98_rt_chemotaxis_gif.py` | walk017：一維跑-轉趨化模型（照 UFL PHZ4710 講義 RunTumble1D：每步擲硬幣定方向，濃度 $c(x)=x$ 上升時多跑 $lpha\Delta c$）的 GIF：$lpha=0$ 對 $lpha=1$ 的粒子、位置分布、$\langle x
-angle$ 對 $t$、漂移 $v=lpha/(2+lpha)$（更新-報酬推導，$lpha=1$：$v=1/3$、變異數成長率 $32/27$；`check()` 用講義原始迴圈蒙地卡羅核對）；純 numpy＋matplotlib | `python ex98_rt_chemotaxis_gif.py` |
+| `ex99_rt_ecoli_gif.py` | walk017：大腸桿菌跑-轉的二維 GIF（講義 RunTumble1D 的規則搬到平面：隨機方向跑 1，濃度 $c=x$ 上升就多跑 $\alpha\cos\theta$，再翻滾 0.2）：膠囊形菌身＋三根鞭毛（游泳時併成一束擺動、翻滾時散開）、軌跡尾巴、$\alpha=0$ 對 $\alpha=2$、2000 隻的位置分布；漂移 $v=\frac{\alpha/4}{1+\alpha/\pi+0.2}$（$\alpha=2$：0.2722，`check()` 蒙地卡羅核對）；純 numpy＋matplotlib | `python ex99_rt_ecoli_gif.py` |
+| `ex98_rt_chemotaxis_gif.py` | walk017：一維跑-轉趨化模型（照 UFL PHZ4710 講義 RunTumble1D：每步擲硬幣定方向，濃度 $c(x)=x$ 上升時多跑 $\alpha\Delta c$）的 GIF：$\alpha=0$ 對 $\alpha=1$ 的粒子、位置分布、$\langle x
+angle$ 對 $t$、漂移 $v=\alpha/(2+\alpha)$（更新-報酬推導，$\alpha=1$：$v=1/3$、變異數成長率 $32/27$；`check()` 用講義原始迴圈蒙地卡羅核對）；純 numpy＋matplotlib | `python ex98_rt_chemotaxis_gif.py` |
 | `ex97_perm_art.py` | permart：截角八面體的正面（面依子集 S ↔ 補集的方向上色、依朝向變淡）與 100 條線的隨機排序網路（均勻的階梯形楊表經 Edelman–Greene）（`solid`、`solid_faces`、`sorting_network`、`wiring`） | `python ex97_perm_art.py` |
 | `ex96_rnt_bowl.py` | walk017 延伸篇（跑-轉粒子，arXiv:2012.02900）：碗裡的紅藍粒子（`rnt_draw.bowl`、`particle_on_bowl`）、$D=0$ 的穩態 (G.4) 三種形狀（$\alpha=2$、$w=k=0.5,1,2$：$P(0)=0.7500,0.5000,0.3183$）、熵產生 $\frac{\alpha w^2}{D(k+\alpha)}=3.3333<\frac{w^2}D=5$ | `manimgl ex96_rnt_bowl.py RntBowlExample` |
 | `ex95_chaos_art.py` | chaosart：logistic 分岔圖的密度（直方圖等化後分 8 階）與 Douady 兔子（內部依週期 3 的相位上色）（`bif_density`、`bulb_centre`、`julia_phase`、`density_png`） | `python ex95_chaos_art.py` |
@@ -1921,12 +2064,25 @@ catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `co
    （`%LOCALAPPDATA%\manim\manim\Cache`，SQLite）在很多程式同時寫入時曾經損毀（錯誤訊息 `database disk image is malformed`）。
    平行渲染請用 `tools/render_check.py`（各自的資料夾與快取）。快取損毀時把那個資料夾刪掉或改名即可，ManimGL 會重建。
 8. 自訂 Mobject 的屬性不要和 ManimGL 撞名（`.parents`、`.color`、`.stroke_width`）；放在 dict／list 裡的子物件不會跟著 `.copy()` 複製。
+9. `self.play(Indicate(Dot(...)))`、`Indicate(Line(...))`：Indicate 會把**新建的**物件加進場景，動畫結束後它留在畫面上。要先存成變數，之後一起 FadeOut。
+10. `ImageMobject`（照片、Sprite）不能放進 `VGroup`（`Only VMobjects can be passed into VGroup`）；和文字一起淡出用 `Group(...)`。
+11. Git Bash 的 heredoc 會吃掉 Python 字串裡的反斜線（`\frac` 會變成換頁字元＋`rac`、`\alpha` 會變成響鈴字元＋`lpha`）；含反斜線的修補腳本請用檔案寫好再執行。
 
 ---
 
 ## 9. 版本、來源與授權
 
 - 版本號只寫在 `combkit/__init__.py` 的 `__version__`（`pyproject.toml` 會讀它）。
+- 1.232.0（2026-12-02）：新增 `draw/storm_fx`（閃電＋發光眼睛的哏圖合成：bloom、雲、中點位移法閃電、`storm_portrait`、`measure_grid`）與 `draw/sprite_kit`（圖片加工 `rgba`／`duotone`／`dye`／`stack_layers`、`Sprite`、`TimelineScene`、`deliver`／`verify`／`frame_sheet`）；整理自 wojak 計畫（十張範例圖、四張「6 7」哏圖、十秒短片），經驗寫在兩個模組開頭；範例 `ex209`、`ex210`（用自己畫的示範頭，不帶 Wojak 素材）。
+- 1.231.0（2026-12-01）：`examples/ex208_zev_new_modules.py`：宙黑體＋`sa_levy`／`clifford_torus`／`six_circles`（fontart 第五批 40–51 的縮小版；4K 成品與理論說明在 manim\projects\art\fontart\，`notes\fontart5_理論.md`）。模組本身沒有改。
+- 1.230.0（2026-11-30）：修正 `font_forms.zev_bitmap`：畫布原本只有 px＋64 高，字從 1.16 em 的上升線往下畫，底部被裁掉，墨量偏低約 10%（改成 1.6 em＋64 見方，並 assert 沒碰到邊）。新增 `zev_location`、`zev_coords`（不經 instancer 的 gvar 插值：正規化、avar、tent 函數、IUP）、`zev_shape`、`zev_nf_xor`、`zev_nf_same`（N／F 輪廓聯集後的對稱差面積；點陣比較會被 FreeType 自動 hinting 干擾）；`zev_nf_rgba` 裁成 em 方框。fontart 第 18、21 張已重出（同步自 fontart）。
+- 1.229.0（2026-11-30）：新增 `cartpole`（推車倒單擺）、`permuto_ham`（P_4 的 44 個 Hamilton 圈與 4 個對稱類）、`soft_photon`（軟光子恆等式與計數證明）、`impact_pendulum`（單擺撞擊彈簧磚塊的混合系統）；整理自 math_proj 的 math_qa、soft_photon、pendulum_block；範例 `ex204`–`ex207`。
+- 1.228.0（2026-11-30）：新增 `sa_levy`（一維自避 Lévy flight 的 pivot MC、內部距離與兩鏈接合估計、掃描／分析／四格圖、正式結果 `SCAN2`；整理自 math_proj/sa_levy）；`examples/ex202_sa_levy.py`；`examples/ex203_six_circles.py`（六圓定理的三格圖，原 math_proj/six_circles/make_fig.py）。
+- 1.227.0（2026-11-30）：新增 `nv_core`（自旋 1 NV 鏈的精確演化、去相位主方程、MPS／MPDO 截斷、opEE、QFI／SLD／變分式、論文圖校準 PRESETS；`check()` 56 項含 SageMath 對照）與 `draw/nv_draw.py`、`data/nv_data.npz`、`sage_check/nv_core_sage.json`（同步自 atom_zen：Saiphet & Braun, PRA 111, 022604 (2025)）；`tools/sync_from_atom_zen.py`；`examples/ex200_nv_chain.py`。
+- 1.226.0（2026-11-30）：`font_forms`／`draw/font_art` 加宙黑體（可變字型）的工具：`zev_*`、`zglyph`、`zrow`、`zt`、`ZevPlate`（同步自 fontart 第三批）；`examples/ex199_zev_hei.py`。第四批：`ZevCanvas`（上千個宙黑體字蓋在一張 4K 點陣上）；`examples/ex201_zev_canvas.py`。
+- 1.225.0（2026-11-27）：新增 `clifford_torus`（Clifford 環面與其測地線，合併自 math_proj/clifford_torus 的 clifford.py、geodesics.py）與 `six_circles`（六圓定理：鏡射證明、Malfatti、假鏈反例）。
+- 1.224.0（2026-11-27）：新增 `lattice_levy.py`（整數晶格上的長程跳躍：特徵函數級數、u_t、更新方程的 FFT 求倒數、回家機率、Monte Carlo；Sage 對照）；`draw/vhs_fx.py` 加 `vhs_photo`、`img_point`、`flash`、`morse_wav`／`decode_morse`、`color_bars(morse=)`、`write_clock_json`／`clock_json`；注意事項 9–11；`examples/ex198_vhs_lattice_levy.py`。整理自 walk017 LecNew「離格通知２」。
+- 1.223.0（2026-11-26）：新增 `draw/vhs_fx.py`（VHS 錄影帶／analog horror 外觀，整理自 walk017 LecNew「離格通知」）；`mobius_angel` 加花紋變體 `variant`／`angel_variation`（0 是原本的花紋）；`tests/run_selftests.py` 跑 `combkit.draw.vhs_fx` 的檢查；`examples/ex197_vhs.py`。
 - 1.222.0（2026-11-24）：`draw/motion_fx.py` 加 Motion Prompt 第二批 #023 Glitch／glitch_frames／rgba_gif、#004 LineDraw、#002 Stagger、#138 Blinds、#136 boil（walk017 LecNew lec03 恐怖動畫用）；CountUp 改左邊對齊；`examples/ex196_motion_fx2.py`。
 - 1.221.0（2026-11-24）：新增 `draw/motion_fx.py`（Motion Prompt 的 #129 Scramble、#007 CountUp、#024 ImpactDrop、#125 Pulse，MIT，照原規格搬數字）；`tests/run_selftests.py` 跑 `combkit.draw.motion_fx` 的檢查；`examples/ex195_motion_fx.py`。
 - 1.220.0（2026-11-24）：新增 `mobius_angel`（公式做的莫比烏斯帶 → 體素 → 像素圖；`voxelize`、`ortho_views`、`view_sheet`）；`tests/run_selftests.py` 的 EXPECT 加 `mobius_angel`；`examples/ex194_mobius_angel.py`。

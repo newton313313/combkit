@@ -1,0 +1,11 @@
+{
+ "sage": "SageMath 10.9",
+ "3.3.3.3.5": {
+  "name": "snub dodecahedron (exact snub point in QQbar; f-vector not Sage-checked)",
+  "orbit": 60,
+  "nearest": 5,
+  "edge_over_R": 0.4638568806454428,
+  "b": 1.715561499697368,
+  "a": 1.9431512592438818
+ }
+}

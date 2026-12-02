@@ -1,0 +1,56 @@
+{
+ "sage_functions": "inverse_laplace、laplace、limit、diff、taylor、integrate、numerical_integral、bessel_I、hypergeometric、bool(==)",
+ "32_ok": true,
+ "34_ok": true,
+ "33_ok": true,
+ "35_ok": true,
+ "31_ok": true,
+ "53_ok": true,
+ "52_at0_ok": true,
+ "tau_semi_default": "9/4",
+ "54_ok": true,
+ "56_ok": true,
+ "58_ok": true,
+ "21_ok": true,
+ "50_norm_ok": true,
+ "70_norm_ok": true,
+ "70_to_50_ok": true,
+ "70_ode_ok": true,
+ "70_Jb_ok": true,
+ "70_Ja_ok": true,
+ "A_sage": 0.1411690176430199,
+ "B_sage": 2.054334492847745,
+ "74_ok": true,
+ "75_ok": true,
+ "17_mass": 0.13533528323657534,
+ "17_mass_ok": true,
+ "PB_18": 0.2828108175960435,
+ "PB_19": 0.2828108175961602,
+ "19_ok": true,
+ "87_ok": true,
+ "90_vals": {
+  "1/10": [
+   0.10948473633912896,
+   0.10948473633912896,
+   0.10948473830712467
+  ],
+  "1": [
+   1.1967012968710165,
+   1.1967012968710165,
+   1.1967013023908117
+  ],
+  "10": [
+   3.376142546118503,
+   3.376142546118503,
+   3.3761425497631334
+  ],
+  "100": [
+   5.460481517642646,
+   5.460481517642646,
+   5.4604815176426404
+  ]
+ },
+ "90_ok": true,
+ "93_const": "2*v^2/(alpha*gamma + gamma^2)",
+ "93_ok": true
+}

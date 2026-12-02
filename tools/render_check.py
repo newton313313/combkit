@@ -39,7 +39,7 @@ if (run / "renders").exists():
     shutil.rmtree(run / "renders")
 run.mkdir(parents=True, exist_ok=True)
 cfg = config.read_text(encoding="ascii")
-own_cache = f'  cache: "{(run / "cache").as_posix()}"'
+own_cache = '  cache: "cache"'                   # 相對於 manimgl 的工作目錄 runs/<類別名稱>/（不寫絕對路徑，資料夾搬家也能用）
 if "\ndirectories:" in "\n" + cfg:
     cfg = cfg.replace("directories:\n", "directories:\n" + own_cache + "\n", 1)
 else:

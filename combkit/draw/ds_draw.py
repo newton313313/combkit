@@ -239,6 +239,78 @@ TimeSeries(t_max=6, x_range=(-1, 1), width=4.0, height=1.6, label="x")   VGroup
     poly_lines(owner, runs, color=GREY_B, width=1.2, opacity=.8) -> VMobject   很多條折線（(n,2) 或 complex）；box_rect(owner, xlim, ylim, color=YELLOW, width=2) -> Polygon   資料座標的框
     倍率盤：第 9 章的 MultiplierDisk；一個倍率走一圈用 track_dot(disk, μ, tm)，兩個同時走用 disk.track。反向迭代的點：DataBox ＋ ScatterImage 或 PointCloud2D.from_points(box, P, color, radius, sticks=1, reveal=rv)。
 
+第 16 章加的元件（數學在 ds_apps；用法範例 codes\scenes\l1600_draw_test.py）。第 2–15 章的元件沒有動
+    UP_COLOR 紅（往上掃）、DOWN_COLOR 藍（往下掃）：書上圖 16.16 的配色
+    PhasorWave(center=ORIGIN, radius=1.0, length=6.0, tracker=None, turns=2.0, waves=2.0, color=YELLOW, wave_color=STABLE_COLOR, gap=0.6, n=240)   VGroup：左邊複數平面上轉的箭頭 E0e^{iωt}（半徑 radius），
+        右邊一段長 length 的波 radius·sin(ωt − kx)（一段裡 waves 個波長）：箭頭尖的高度＝波在左端的高度（細線連起來），所以畫的是**虛部**；tracker 0→1 轉 turns 圈，波往右走。
+        .circle、.arm、.tip、.link、.wave、.axis、.theta()（目前的 ωt）。總寬 2·radius + gap + length。**center 是圓心，建立時給**；淡出前 clear_updaters
+    FiberRing(center=ORIGIN, radius=1.2, tracker=None, turns=3.0, color=YELLOW, n_pulse=5, level=None, labels=True, font_size=22, bus=2.2)   VGroup：圖 16.9 的光纖環（示意）：圓環＋下方的直光纖（bus，左右各伸出 bus）＋耦合器方塊（κ:1−κ）；
+        .ring、.fiber、.coupler、.ratio、.inp、.out（左右箭頭）、.names（E_in、E_out、E_1、E_2 的 Tex，labels=False 不畫）、.pulses（tracker 0→1 沿環逆時針繞 turns 圈）；
+        level() -> 0–1（可選）：每格把環的亮度設成 0.25 + 0.75·level（環內強度）。.at(s) 周長比例 s（0 在耦合器，逆時針）的畫面點。**center 是環心，建立時給**；總高約 2·radius + 0.9；淡出前 clear_updaters
+    branch_curves(owner, pts, stable, color=STABLE_COLOR, unstable_color=UNSTABLE_COLOR, width=3.0) -> VGroup(.solid, .dashed)   (N,2) 資料座標的一條曲線：stable (N,) 布林為真的段實線、假的段虛線（S 形穩態曲線：D16.card16("ramp")["branch"]、["stable"]）
+    Argand 平面上「繞一圈」的動畫：DD.track_dot(box, D16.round_trip_path(E, A, B), tr)；倍率一對：MultiplierDisk(inner=B).track(D16.mults_of_I(I, B), tr)（共軛時在半徑 B 的圓上）；
+    穩定圖（圖 16.12）：DataBox.curve ＋ span_bands；遲滯迴圈、分岔圖、吸引子：DataBox ＋ ScatterImage（往上 UP_COLOR、往下 DOWN_COLOR，tracker 揭開）。
+
+第 17 章加的元件（數學在 ds_maps；用法範例 codes\scenes\l1700_draw_test.py）。第 2–16 章的元件沒有動。曲線一律是向量折線（DataBox.curve 或 poly_lines，每條 ≤ 2000 點，長的用 D17.split_runs 切）；大量點用 ScatterImage；影像用 FracImage(owner, rgba=…)
+    FRACTAL_COLOR 黃（碎形本身）、WEIGHT_COLOR 橘（重量）、CELL_COLOR 藍（數到的格子）
+    fill_poly(owner, pts, color, opacity=.5, stroke=1.5, stroke_color=None) -> VMobject   一個閉多邊形（(n,2) 或 complex，不抽樣，n ≤ 2600；Koch 方形、雪花）
+    poly_fill(owner, polys, color, opacity=.7, stroke=0, merge=True)   很多個閉多邊形：merge=True 一條 VMobject（多條子路徑）、False 是 VGroup（≤ 600 個）；Sierpiński 三角形 D17.sier_triangles、地毯、格子
+    squares(corners, l) -> (m,4,2)   左下角＋邊長的方塊（D17.box_cells、pascal_cells − l/2 都可以直接給）
+    box_grid(owner, l, origin=(0,0), color=GREY_C, width=.8, opacity=.7) -> VMobject   框裡間距 l 的格線
+    interval_bars(owner, intervals, heights, color=WEIGHT_COLOR, opacity=.7, y0=0, width=1) -> VGroup   不相連區間上的長條（圖 17.14 的重量）
+    interval_lines(owner, intervals, y, color=FRACTAL_COLOR, width=4) -> VMobject   Cantor 集的一階（一排線段）
+    measure_rgba(M, color=WEIGHT_COLOR, log=True, gamma=2) -> (H,W,4)   測度矩陣（D17.cascade_2d）轉影像（log：對數亮度；False：線性 (M/max)^gamma），給 FracImage(owner, rgba=…)；**owner 的框要和影像同比例**
+    τ(q)、D_q、f(α)：DataBox.curve；f(α) 上走的點：track_dot(box, α + i f, tr)；Legendre 的切線：live_curve(box, func)；log–log 圖：DataBox.dots ＋ DataBox.curve。
+
+第 18 章加的元件（數學在 ds_image；用法範例 codes\scenes\l1800_draw_test.py）。第 2–17 章的元件沒有動。影像一律由套件在執行時讀出（D18.card18），轉成 PNG 放 FRAC_CACHE（檔名是內容雜湊，git 不追蹤）
+    SIGNAL_COLOR 淡藍（時間訊號）、SPEC_COLOR 黃（頻譜）、MASK_COLOR 青（0/1 影像、叢集）、EDGE_COLOR 橘（邊緣、高頻）
+    image_rgba(A, lo=None, hi=None, color=None, bg=(10,10,16), gamma=1.0) -> (H,W,4)   (H,W,3) uint8 照原色；2-D 線性拉到 [lo, hi]（再 ^gamma）成灰階，給 color 就是 bg→color 的單色
+    mask_rgba(M, color=MASK_COLOR, opacity=1.0) -> (H,W,4)   0–1 遮罩 → 透明底（疊在影像上）
+    ImageFrame(shape, width=4.0, color=GREY_B, stroke=1.5)   DataBox 的子類別：資料座標是像素（x 0…W、y 0…H 往上），高 = width·H/W；.border；.rc2p(i, j)（第 i 列由上往下、第 j 行的像素中心）；
+        .image(A, **image_rgba 參數) -> FracImage、.overlay(M, color, opacity) -> FracImage（先放好框）。FracImage 不能進 VGroup（用 Group）
+    NumGrid(A, cell=0.5, fmt="{:d}", font_size=20, shade=True, lo=None, hi=None, color=GREY_B, fill=None, center=ORIGIN)   VGroup：數字方格（像素一小塊、Roberts／Sobel 核、DFT 矩陣）；
+        shade=True 方塊是灰階（亮的格子字變黑），False 只畫邊（fill 給顏色就淡淡填）；.squares、.nums、.cell(i, j)、.num(i, j)、.highlight(i, j, color) -> 框（自己 add）。格子數 × Tex 的成本：≤ 64 格
+    spec_curve(owner, x, y, color=SPEC_COLOR, width=1.5, nmax=1500) -> VMobject   長頻譜：留框內的 x、y 夾在框內（很負的 log 功率貼底）、minmax_thin（尖峰不會被抽樣吃掉）
+    Butterfly(N=8, width=4.4, height=3.0, color=GREY_B, font_size=18, center=ORIGIN)   VGroup：radix-2 FFT 的蝴蝶圖；.dots[s]、.stages[s]（一層一層 ShowCreation）、.in_labels（位元反轉的 x）、.out_labels；.n_butterflies = (N/2)log₂N
+    時間訊號、振幅譜：DataBox.curve（≤ 2000 點）；長的功率譜：spec_curve；直方圖：hist_bars；格子上的點：DataBox.dots（≤ 60）；頻域的圓：DataBox.curve 畫圓。
+
+第 19 章加的元件（數學在 ds_control；用法範例 codes\scenes\l1900_draw_test.py）。第 2–18 章的元件沒有動
+    CONTROL_COLOR 綠（控制開著）、KICK_COLOR 金（脈衝、推力）、DRIVE_COLOR 淡藍（驅動）、RESPONSE_COLOR 橘（回應）、AUX_COLOR 紫（輔助系統）
+    ray_line(owner, p, v, color=GREY_B, width=2, opacity=1, dashed=False) -> Line   過資料點 p、方向 v 的直線截在框裡（鞍點的穩定／不穩定方向；owner 是 DataBox 或 PhasePlane）
+    LogBox(xlim, dec=(-14, 2), width=6, height=3, xticks=None, ystep=2, labels=("t", r"\lVert e\rVert"), font_size=14)   DataBox 的子類別：縱軸是 log10，刻度寫 10^k；
+        .lcurve(x, y, color, width, nmax=2000)：先取 log10（低於 10^dec[0] 的貼底）；c2p 的 y 是次方（c2p(t, -5) 是 10^{-5}）
+    FlowBlocks(blocks, edges=(), width=2.2, height=0.8, font_size=22, color=GREY_B, fill=None, label_size=20)   VGroup：方塊圖；blocks = [(key, 文字, (x, y))]（"$…$" 是 Tex，否則中文）、
+        edges = [(k1, k2, 標籤)] 直箭頭（水平或鉛直，看兩塊的相對位置）；fill = {key: 顏色}；.box、.text、.arrow、.elabel（dict）
+    kick_arrows(owner, ns, frm, to, color=KICK_COLOR, width=3, tip=.12) -> VGroup   時間序列上的脈衝箭頭（(n, frm) → (n, to)，≤ 60 支）
+    圖 19.2 的 C^p：poly_lines(box, D19.cp_runs(p))（極點處斷開）＋span_bands(box, ranges, -1, 1)；三角形：fill_poly；極點：MultiplierDisk ＋ root_marks；
+    吸引子：ScatterImage（點少的用 DataBox.dots）；時間序列：DataBox.curve ＋ span_bands（控制開著的時段）；Lorenz：Space3D ＋ Curve3D；長條：hist_bars；表：NumTable。
+
+第 20 章加的元件（數學在 ds_neural；用法範例 codes\scenes\l2000_draw_test.py）。第 2–19 章的元件沒有動
+    NEURON_COLOR 青綠（神經元）、POS_COLOR 紅橘（正權重、+1）、NEG_COLOR 藍（負權重、−1）、TARGET_COLOR 黃綠（目標 t）、ON_COLOR／OFF_COLOR（圖樣的黑格／白格）
+    NeuronUnit(inputs=("$x_1$","$x_2$","$x_3$"), wlabels=None, bias="$b_k$", out="$y_k$", phi=r"$\varphi(\cdot)$", center=ORIGIN, width=5.0, height=2.6, font_size=24, color=GREY_B, radius=.28)   VGroup：圖 20.1 的一個神經元；
+        .inputs、.in_text、.edges（輸入箭頭）、.wtext、.sum（Σ 圓）、.phi（φ 方塊）、.out、.out_text、.bias、.bias_text；.set_weights(w) 顏色 POS／NEG、粗細 ∝ |w|
+    NetDiagram(layers=(3,3,2), labels=None, bias=False, center=ORIGIN, width=5.0, height=3.0, radius=.26, font_size=22, color=GREY_B, edge_width=1.4)   VGroup：前饋網路（圖 20.3、20.4、20.6）；
+        .nodes[l][i]、.edges[l]（l → l+1 的線，順序 i·n_{l+1}+j，偏差的邊排最後）、.edge(l, i, j)、.texts、.bias_nodes[l]；.set_weights(l, W)、.set_activity(l, a)（a ∈ [−1, 1] 填色）
+    RecurrentNet(n=5, R=1.4, labels=None, self_loops=False, center=ORIGIN, radius=.28, font_size=22, color=GREY_B, edge_width=1.6)   VGroup：全連接的回饋網路（圖 20.5、20.9、Hopfield）：神經元在圓上（第 0 個在最上面、順時針）；
+        .nodes[i]、.edge(i, j)、.edge_group、.loops（self_loops=True 時）、.texts；.set_state(s)（±1 → POS／NEG）、.set_weights(W)、.ring(i, color) -> 外框（自己 add）
+    PatternGrid(s, shape=None, cell=.2, center=ORIGIN, signs=False, stroke=GREY_D, font_size=22)   VGroup：±1 圖樣（81 格＝81 個 Square，沒有 Tex）；shape=(列, 行)，預設一列；signs=True（≤ 12 格）格子裡寫 ±；
+        .squares、.cell(k)、.set_state(s)（就地改顏色：非同步更新一格一格改）、.highlight(k, color) -> 框（自己 add）
+    激活函數、權重的軌跡、MSE：DataBox.curve；向量場：PhasePlane.field（D20.hop_rhs(W, g)）；V 的等高線：contour(plane, F, levels)；平衡點：PhasePlane.equilibrium；
+    吸引子（圖 20.13）：ScatterImage；遲滯（圖 20.14–20.16）：DataBox ＋ ScatterImage 或 DataBox.curve（往上 UP_COLOR、往下 DOWN_COLOR）；倍率：MultiplierDisk ＋ root_marks；表：NumTable；方塊圖：FlowBlocks。
+
+第 21 章加的元件（數學在 ds_oscill；用法範例 codes\scenes\l2100_draw_test.py）。第 2–20 章的元件沒有動
+    IN_COLOR 藍（輸入振子的時間序列）、OUT_COLOR 綠（計算振子、開著＝振盪＝1）、IDLE_COLOR 深灰（關著的振子）；興奮的連線 POS_COLOR、抑制的 NEG_COLOR（第 20 章的顏色）
+    SpikeStrips(labels, t_max, width=6.4, row_h=.5, gap=.14, ylim=(-1, 1.5), xticks=None, center=ORIGIN, font_size=16, color=GREY_C)   VGroup：一排疊起來的時間序列（圖 21.6(b)、21.7(b)、21.8(b)、23.3(b)）：
+        labels 由上到下（"$I_1$"…）、共用時間軸 [0, t_max]，只有最下面有刻度 xticks；.c2p(k, t, y)、.trace(k, t, u, color=OUT_COLOR, width=1.4, nmax=1500) -> VMobject（minmax_thin，尖峰不會被吃掉）；
+        .rows[k]（框）、.texts[k]；.seg_lines(edges) 每段的鉛直虛線（穿過全部列）；.bands(k, edges, bits, color=OUT_COLOR, opacity=.16) 開著的段塗色；.bit_texts(k, edges, bits, font_size=18) 每段中央的 1／0；
+        .cursor(tracker) 穿過全部列的游標（淡出前 clear_updaters）。**center 建立時給**；總高 = n·row_h + (n−1)·gap，左邊的標籤再占約 0.5
+    OscCircuit(nodes, edges=(), center=ORIGIN, radius=.36, in_radius=.13, font_size=22, label_size=18, color=GREY_B, edge_width=2.4)   VGroup：振子電路圖（圖 21.6(a)、21.7(a)、21.8(a)、21.15、21.16）：
+        nodes = [(key, 標籤, (x, y), kind)]（(x, y) 相對 center）：kind "osc" 大圓（計算振子，標籤在圓裡）、"in" 小圓（輸入，標籤在左）、"out" 只有標籤（輸出 Ô）、"bias" 小方塊（常數輸入 I_C，標籤在上或下）；
+        edges = [(k1, k2, 標籤或 None, sign[, bend])]：sign > 0 興奮（三角箭頭，POS_COLOR）、< 0 抑制（線尾短橫槓 ⊣，NEG_COLOR）、0 灰色的線（輸出）；bend 是弧角（弧度，0 直線；O3 → O1 的繞線用 ±0.8）；
+        .node[key]、.text[key]、.edge[(k1, k2)]（VGroup：線＋頭）、.elabel[(k1, k2)]；.set_on(key, on) 振子填 OUT_COLOR／IDLE_COLOR（輸入填 IN_COLOR）；.set_edges_opacity(op)
+    HH 的電壓、閘門變數、f–I 曲線、FHN 的時間序列與振幅、JJ 的 I–V 遲滯：DataBox.curve（往上 UP_COLOR、往下 DOWN_COLOR）；FHN 與 JJ 的相平面：PhasePlane（.field、.equilibrium、.orbit）；
+    真值表：NumTable（≤ 10 列，16 列的乘法器分兩張）；權重矩陣：NumGrid（fmt="{:.2f}"）；閾值的數線：DataBox ＋ span_bands；擺（JJ 的類比）：Pendulum。
+
 慣例：版面檢查用 combkit.draw.fulton_draw.assert_in_frame；元件都用參數決定大小，不要事後 .scale()（箭頭會變形）。
 PhasePlane(numbers=True) 的橫軸名放在軸的右端外側（第 4 章起；第 3 章 L0308 用 fix_xlabel 做同一件事）。
 """
@@ -4691,3 +4763,834 @@ def box_rect(owner, xlim, ylim, color=YELLOW, width=2):
     F = _affine(owner)
     p = F(np.array([xlim[0], xlim[1], xlim[1], xlim[0]], float), np.array([ylim[0], ylim[0], ylim[1], ylim[1]], float))
     return Polygon(*p).set_fill(opacity=0).set_stroke(color, width)
+
+
+# ====================================================================== 第 16 章：電磁波與光學共振腔（數學在 ds_apps；用法範例 codes\scenes\l1600_draw_test.py）
+UP_COLOR = "#FC6255"
+DOWN_COLOR = "#58C4DD"
+
+
+class PhasorWave(VGroup):
+    """轉的複數箭頭＋往右走的波（波＝箭頭的虛部）。見檔頭 docstring。"""
+
+    def __init__(self, center=ORIGIN, radius=1.0, length=6.0, tracker=None, turns=2.0, waves=2.0, color=YELLOW, wave_color=STABLE_COLOR, gap=0.6, n=240, **kwargs):
+        super().__init__(**kwargs)
+        self.origin_dot = Dot(np.array(center, float), radius=0.01).set_opacity(0)
+        self.r, self.L, self.gap, self.tr, self.turns = float(radius), float(length), float(gap), tracker, float(turns)
+        self.k = TAU * float(waves) / self.L
+        self.xs = np.linspace(0, self.L, n)
+        c = self.origin_dot.get_center()
+        x0 = c + (self.r + self.gap) * RIGHT
+        self.circle = Circle(radius=self.r).move_to(c).set_stroke(GREY_B, 2)
+        self.cross = VGroup(Line(c + (self.r + 0.15) * LEFT, c + (self.r + 0.15) * RIGHT), Line(c + (self.r + 0.15) * DOWN, c + (self.r + 0.15) * UP)).set_stroke(GREY_C, 1.2)
+        self.axis = Line(x0, x0 + self.L * RIGHT).set_stroke(GREY_C, 1.5)
+        self.arm = Line(c, c + self.r * RIGHT).set_stroke(color, 4)
+        self.tip = Dot(c + self.r * RIGHT, radius=0.07).set_fill(color, 1).set_stroke(WHITE, 1)
+        self.link = Line(c + self.r * RIGHT, x0).set_stroke(GREY_A, 1.5, 0.6)
+        self.wave = VMobject().set_stroke(wave_color, 3).set_fill(opacity=0)
+        self.add(self.origin_dot, self.cross, self.circle, self.axis, self.wave, self.link, self.arm, self.tip)
+        self._tick()
+        if tracker is not None:
+            self.add_updater(lambda m: m._tick())
+
+    def theta(self):
+        return TAU * self.turns * (float(self.tr.get_value()) if self.tr is not None else 0.0)
+
+    def _tick(self):
+        th = self.theta()
+        c = self.origin_dot.get_center()
+        x0 = c + (self.r + self.gap) * RIGHT
+        p = c + self.r * np.array([math.cos(th), math.sin(th), 0.0])
+        self.arm.put_start_and_end_on(c, p)
+        self.tip.move_to(p)
+        self.link.put_start_and_end_on(p, x0 + self.r * math.sin(th) * UP)
+        ys = self.r * np.sin(th - self.k * self.xs)
+        self.wave.set_points_as_corners(np.column_stack([x0[0] + self.xs, x0[1] + ys, 0 * ys]))
+        return self
+
+
+class FiberRing(VGroup):
+    """圖 16.9 的光纖環（示意）。見檔頭 docstring。"""
+
+    def __init__(self, center=ORIGIN, radius=1.2, tracker=None, turns=3.0, color=YELLOW, n_pulse=5, level=None, labels=True, font_size=22, bus=2.2, **kwargs):
+        super().__init__(**kwargs)
+        self.origin_dot = Dot(np.array(center, float), radius=0.01).set_opacity(0)
+        self.R, self.tr, self.turns, self.level = float(radius), tracker, float(turns), level
+        c = self.origin_dot.get_center()
+        yb = c[1] - self.R - 0.16
+        self.ring = Circle(radius=self.R).move_to(c).set_stroke(color, 4, 0.9)
+        self.fiber = Line(np.array([c[0] - self.R - bus, yb, 0]), np.array([c[0] + self.R + bus, yb, 0])).set_stroke(GREY_A, 4)
+        self.coupler = Rectangle(width=1.0, height=0.5).move_to(np.array([c[0], yb + 0.06, 0])).set_fill(GREY_E, 0.85).set_stroke(GREY_B, 1.5)
+        self.ratio = Tex(r"\kappa:1-\kappa", font_size=font_size - 4).set_color(GREY_A).next_to(self.coupler, DOWN, 0.1)
+        self.inp = Arrow(np.array([c[0] - self.R - bus, yb + 0.28, 0]), np.array([c[0] - self.R - bus + 1.0, yb + 0.28, 0]), buff=0, thickness=2.0).set_color(YELLOW)
+        self.out = Arrow(np.array([c[0] + self.R + bus - 1.0, yb + 0.28, 0]), np.array([c[0] + self.R + bus, yb + 0.28, 0]), buff=0, thickness=2.0).set_color(GREY_A)
+        self.names = VGroup()
+        if labels:
+            for tex, where, d in ((r"E_{\mathrm{in}}", self.inp.get_center(), UP), (r"E_{\mathrm{out}}", self.out.get_center(), UP),
+                                  (r"E_1", self.at(0.15), RIGHT), (r"E_2", self.at(0.85), LEFT)):
+                self.names.add(Tex(tex, font_size=font_size).set_color(WHITE).next_to(where, d, 0.12))
+        self.pulses = VGroup(*[Dot(radius=0.07).set_fill(color, 1 - 0.15 * k).set_stroke(width=0) for k in range(n_pulse)])
+        self.add(self.origin_dot, self.fiber, self.ring, self.coupler, self.ratio, self.inp, self.out, self.names, self.pulses)
+        self._tick()
+        if tracker is not None or level is not None:
+            self.add_updater(lambda m: m._tick())
+
+    def at(self, s):
+        """環上周長比例 s（0 在耦合器（最下面），逆時針）的畫面點。"""
+        c = self.origin_dot.get_center()
+        a = -PI / 2 + TAU * s
+        return c + self.R * np.array([math.cos(a), math.sin(a), 0.0])
+
+    def _tick(self):
+        v = float(self.tr.get_value()) * self.turns if self.tr is not None else 0.0
+        for k, m in enumerate(self.pulses):
+            m.move_to(self.at(v - 0.035 * k))
+        if self.level is not None:
+            lv = min(max(float(self.level()), 0.0), 1.0)
+            self.ring.set_stroke(opacity=0.25 + 0.75 * lv)
+        return self
+
+
+def branch_curves(owner, pts, stable, color=STABLE_COLOR, unstable_color=UNSTABLE_COLOR, width=3.0):
+    """一條曲線：stable 為真的段實線、假的段虛線 -> VGroup(.solid, .dashed)。先放好 owner；超出框的點截掉。"""
+    pts = np.asarray(pts, float)
+    stable = np.asarray(stable, bool)
+    (x0, x1), (y0, y1) = owner.box
+    inb = (pts[:, 0] >= x0 - 1e-9) & (pts[:, 0] <= x1 + 1e-9) & (pts[:, 1] >= y0 - 1e-9) & (pts[:, 1] <= y1 + 1e-9)
+    P = _affine(owner)(pts[:, 0], pts[:, 1])
+    solid = VMobject().set_stroke(color, width).set_fill(opacity=0)
+    runs = _mask_runs(P, stable & inb)
+    _set_raw(solid, _raw_polylines(runs) if runs else None, 1.0)
+    dashed = VMobject().set_stroke(unstable_color, width * 0.8).set_fill(opacity=0)
+    segs_a, segs_b = [], []
+    for r in _mask_runs(P, (~stable) & inb):
+        A, B, _ = _dash_runs(r)
+        segs_a.append(A)
+        segs_b.append(B)
+    if segs_a and sum(len(a) for a in segs_a):
+        _set_raw(dashed, _raw_segments(np.vstack(segs_a), np.vstack(segs_b)), 1.0)
+    else:
+        _set_raw(dashed, None, 0.0)
+    out = VGroup(solid, dashed)
+    out.solid, out.dashed = solid, dashed
+    return out
+
+
+# ====================================================================== 第 17 章：碎形與多重碎形（數學在 ds_maps；用法範例 codes\scenes\l1700_draw_test.py）
+FRACTAL_COLOR = "#FFD166"       # 碎形本身（線、點）
+WEIGHT_COLOR = "#F0AC5F"        # 多重碎形的重量（長條、影像）
+CELL_COLOR = "#58C4DD"          # 盒計數數到的格子
+
+
+def _xy(pts):
+    pts = np.asarray(pts)
+    if np.iscomplexobj(pts):
+        return pts.real.astype(float), pts.imag.astype(float)
+    return pts[:, 0].astype(float), pts[:, 1].astype(float)
+
+
+def fill_poly(owner, pts, color=FRACTAL_COLOR, opacity=0.5, stroke=1.5, stroke_color=None):
+    """一個閉多邊形（資料座標 (n,2) 或 complex，不抽樣，n ≤ 2600）-> VMobject（填色＋邊線）。先放好 owner。"""
+    x, y = _xy(pts)
+    assert len(x) <= 2600, len(x)
+    P = _affine(owner)(np.append(x, x[0]), np.append(y, y[0]))
+    m = VMobject().set_points_as_corners(P)
+    return m.set_fill(color, opacity).set_stroke(stroke_color or color, stroke)
+
+
+def poly_fill(owner, polys, color=FRACTAL_COLOR, opacity=0.7, stroke=0.0, merge=True):
+    """很多個閉多邊形（Sierpiński 的三角形、地毯的方塊、數到的格子）。merge=True：一條 VMobject 裝全部（多條子路徑，便宜）；
+    False：VGroup，一個多邊形一個 VMobject（≤ 600 個）。polys 是 (k,n,2)、(k,n) complex 或串列。"""
+    runs = []
+    for p in polys:
+        x, y = _xy(p)
+        runs.append(np.column_stack([np.append(x, x[0]), np.append(y, y[0])]))
+    if not merge:
+        assert len(runs) <= 600, len(runs)
+        return VGroup(*[fill_poly(owner, r[:-1], color, opacity, stroke) for r in runs])
+    F = _affine(owner)
+    m = VMobject().set_fill(color, opacity).set_stroke(color, stroke, 1.0 if stroke > 0 else 0.0)
+    m.set_points(_raw_polylines([F(r[:, 0], r[:, 1]) for r in runs]))
+    return m
+
+
+def squares(corners, l):
+    """左下角 (m,2) ＋邊長 l -> (m, 4, 2) 方塊（給 poly_fill）。"""
+    c = np.asarray(corners, float)
+    d = np.array([[0, 0], [l, 0], [l, l], [0, l]], float)
+    return c[:, None, :] + d[None, :, :]
+
+
+def box_grid(owner, l, origin=(0.0, 0.0), color=GREY_C, width=0.8, opacity=0.7):
+    """owner 的框裡、間距 l、過 origin 的格線 -> 一條 VMobject（盒計數的格子）。"""
+    (x0, x1), (y0, y1) = owner.box
+    xs = origin[0] + l * np.arange(math.ceil((x0 - origin[0]) / l - 1e-9), math.floor((x1 - origin[0]) / l + 1e-9) + 1)
+    ys = origin[1] + l * np.arange(math.ceil((y0 - origin[1]) / l - 1e-9), math.floor((y1 - origin[1]) / l + 1e-9) + 1)
+    runs = [np.array([[x, y0], [x, y1]]) for x in xs] + [np.array([[x0, y], [x1, y]]) for y in ys]
+    return poly_lines(owner, runs, color, width, opacity)
+
+
+def interval_bars(owner, intervals, heights, color=WEIGHT_COLOR, opacity=0.7, y0=0.0, width=1.0):
+    """不相連的區間上的長條（多重碎形 Cantor 的重量，圖 17.14）：intervals [(a,b), …]、heights 同長 -> VGroup（Polygon）。"""
+    F = _affine(owner)
+    out = VGroup()
+    for (a, b), h in zip(intervals, heights):
+        p = F(np.array([a, b, b, a], float), np.array([y0, y0, h, h], float))
+        out.add(Polygon(*p).set_fill(color, opacity).set_stroke(color, width))
+    return out
+
+
+def interval_lines(owner, intervals, y, color=FRACTAL_COLOR, width=4.0):
+    """Cantor 集一階：高度 y 的一排線段 -> 一條 VMobject。"""
+    return poly_lines(owner, [np.array([[a, y], [b, y]], float) for a, b in intervals], color, width, 1.0)
+
+
+def measure_rgba(M, color=WEIGHT_COLOR, log=True, gamma=2.0, bg=(10, 10, 16)):
+    """測度矩陣（第 0 列在上，D17.cascade_2d）-> (H,W,4) uint8，給 FracImage(owner, rgba=…)。
+    log=True（預設）：亮度 = ((ln M − ln 最小)/(ln 最大 − ln 最小))^gamma（重量差好幾個數量級也看得到結構；gamma=2 試過對比最好）；False：(M/最大)^gamma（圖 17.17 的線性灰階，配 gamma=0.5）。"""
+    M = np.asarray(M, float)
+    if log:
+        L = np.log(np.maximum(M, M[M > 0].min()))
+        t = (L - L.min()) / max(L.max() - L.min(), 1e-300)
+    else:
+        t = np.clip(M / M.max(), 0, 1) ** gamma
+    t = t ** (gamma if log else 1.0)
+    rgb = np.array(color_to_rgb(color)) * 255
+    out = np.zeros(M.shape + (4,), np.uint8)
+    out[..., :3] = (np.array(bg)[None, None, :] * (1 - t[..., None]) + rgb[None, None, :] * t[..., None]).astype(np.uint8)
+    out[..., 3] = 255
+    return out
+
+
+# ---------------------------------------------------------------- 第 18 章：影像與頻譜（影像一律由套件在執行時讀出，PNG 放 FRAC_CACHE，不進 git）
+SIGNAL_COLOR = "#8FB8DE"      # 時間訊號
+SPEC_COLOR = "#FFD166"        # 頻譜
+MASK_COLOR = "#4ECDC4"        # 0/1 影像、叢集
+EDGE_COLOR = "#FF8C42"        # 邊緣、高頻
+
+
+def image_rgba(A, lo=None, hi=None, color=None, bg=(10, 10, 16), gamma=1.0):
+    """影像陣列 -> (H,W,4) uint8，給 FracImage(owner, rgba=…)。(H,W,3) 的 uint8 照原色；2-D：線性拉到 [lo, hi]（預設最小、最大）再 ^gamma，
+    color=None 是灰階，給 color 就從 bg 漸變到 color。"""
+    A = np.asarray(A)
+    out = np.zeros(A.shape[:2] + (4,), np.uint8)
+    out[..., 3] = 255
+    if A.ndim == 3:
+        out[..., :3] = np.clip(A[..., :3], 0, 255).astype(np.uint8)
+        return out
+    A = A.astype(float)
+    lo = float(A.min()) if lo is None else float(lo)
+    hi = float(A.max()) if hi is None else float(hi)
+    t = np.clip((A - lo) / max(hi - lo, 1e-300), 0, 1) ** gamma
+    if color is None:
+        out[..., :3] = (255 * t[..., None]).astype(np.uint8)
+    else:
+        rgb = np.array(color_to_rgb(color)) * 255
+        out[..., :3] = (np.array(bg)[None, None, :] * (1 - t[..., None]) + rgb[None, None, :] * t[..., None]).astype(np.uint8)
+    return out
+
+
+def mask_rgba(M, color=MASK_COLOR, opacity=1.0):
+    """0–1 的遮罩（布林或區塊平均後的比例）-> 透明底的 (H,W,4)：值 0 全透明、1 是 color（疊在影像上）。"""
+    M = np.clip(np.asarray(M, float), 0, 1)
+    out = np.zeros(M.shape + (4,), np.uint8)
+    out[..., :3] = (np.array(color_to_rgb(color)) * 255).astype(np.uint8)
+    out[..., 3] = (255 * opacity * M).astype(np.uint8)
+    return out
+
+
+class ImageFrame(DataBox):
+    """放影像的框：資料座標是像素（x = 行 0…W、y = 0…H 往上），寬 width、高 width·H/W（和影像同比例，FracImage 不會變形）。
+    .border 四邊框；.rc2p(i, j) 第 i 列（由上往下）第 j 行的像素中心；.image(A, **image_rgba 參數) / .overlay(M, color, opacity) -> FracImage（先放好位置）。"""
+
+    def __init__(self, shape, width=4.0, color=GREY_B, stroke=1.5, **kwargs):
+        H, W = int(shape[0]), int(shape[1])
+        super().__init__((0, W), (0, H), width=width, height=width * H / W, xticks=(), yticks=(), labels=("", ""), color=color, **kwargs)
+        self.shape = (H, W)
+        self.border = Polygon(self.c2p(0, 0), self.c2p(W, 0), self.c2p(W, H), self.c2p(0, H)).set_stroke(color, stroke).set_fill(opacity=0)
+        self.add(self.border)
+
+    def rc2p(self, i, j):
+        return self.c2p(float(j) + 0.5, self.shape[0] - float(i) - 0.5)
+
+    def image(self, A, **kw):
+        return FracImage(self, rgba=image_rgba(A, **kw), check_box=False)
+
+    def overlay(self, M, color=MASK_COLOR, opacity=1.0):
+        return FracImage(self, rgba=mask_rgba(M, color, opacity), check_box=False)
+
+
+class NumGrid(VGroup):
+    """數字方格（影像的一小塊、濾波核、DFT 矩陣）：A (m,n)，每格一個方塊（灰階或 colors）＋數字。
+    shade=True：方塊亮度 = (A − lo)/(hi − lo)（像素）；False：方塊只畫邊（核）。fmt 是數字格式（Tex）；亮的格子字自動變黑。
+    .squares、.nums（VGroup，列優先）、.cell(i, j)、.num(i, j)、.highlight(i, j, color)。center 建立時給。"""
+
+    def __init__(self, A, cell=0.5, fmt="{:d}", font_size=20, shade=True, lo=None, hi=None, color=GREY_B, fill=None, center=ORIGIN, **kwargs):
+        super().__init__(**kwargs)
+        A = np.asarray(A)
+        m, n = A.shape
+        V = A.astype(float)
+        lo = float(V.min()) if lo is None else float(lo)
+        hi = float(V.max()) if hi is None else float(hi)
+        self.m, self.n = m, n
+        self.squares, self.nums = VGroup(), VGroup()
+        c = np.array(center, float)
+        for i in range(m):
+            for j in range(n):
+                p = c + np.array([(j - (n - 1) / 2) * cell, ((m - 1) / 2 - i) * cell, 0.0])
+                sq = Square(side_length=cell).move_to(p).set_stroke(color, 1.2)
+                t = float(np.clip((V[i, j] - lo) / max(hi - lo, 1e-300), 0, 1)) if shade else 0.0
+                if shade:
+                    sq.set_fill(rgb_to_color(np.array([t, t, t])), 1.0)
+                elif fill is not None:
+                    sq.set_fill(fill, 0.25)
+                v = A[i, j]
+                s = fmt.format(int(v) if fmt.endswith("d}") else v)
+                num = Tex(s, font_size=font_size).move_to(p).set_color(BLACK if (shade and t > 0.55) else WHITE)
+                self.squares.add(sq)
+                self.nums.add(num)
+        self.add(self.squares, self.nums)
+
+    def cell(self, i, j):
+        return self.squares[i * self.n + j]
+
+    def num(self, i, j):
+        return self.nums[i * self.n + j]
+
+    def highlight(self, i, j, color=YELLOW):
+        return self.cell(i, j).copy().set_fill(opacity=0).set_stroke(color, 4)
+
+
+def spec_curve(owner, x, y, color=SPEC_COLOR, width=1.5, nmax=1500):
+    """長的頻譜（2.5 萬點）-> 一條 VMobject：只留 owner 的 x 範圍、y 夾在框內（log 功率很負的地方貼在底邊）、minmax_thin 到 ≤ nmax 點（尖峰不會被抽樣吃掉）。"""
+    (x0, x1), (y0, y1) = owner.box
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    m = (x >= x0) & (x <= x1)
+    xs, ys = minmax_thin(x[m], np.clip(np.nan_to_num(y[m], neginf=y0, posinf=y1), y0, y1), nmax)
+    return owner.curve(np.column_stack([xs, ys]), color, width)
+
+
+class Butterfly(VGroup):
+    """radix-2 FFT 的蝴蝶圖（N = 2^m，示意）：左邊輸入照位元反轉的順序 x_0, x_4, x_2, …，m 層、每層 N/2 個蝴蝶（每個一次乘法），右邊 X_0…X_{N−1}。
+    .dots[s]（第 s 欄的 N 個點，s = 0…m）、.stages[s]（第 s 層的線，VGroup，一層一層 ShowCreation）、.in_labels、.out_labels。
+    .n_butterflies ＝ (N/2)·m。center 建立時給。"""
+
+    def __init__(self, N=8, width=4.4, height=3.0, color=GREY_B, font_size=18, center=ORIGIN, **kwargs):
+        super().__init__(**kwargs)
+        m = int(round(math.log2(N)))
+        assert 2 ** m == N, N
+        c = np.array(center, float)
+        X = [c[0] - width / 2 + s * width / m for s in range(m + 1)]
+        Y = [c[1] + height / 2 - i * height / (N - 1) for i in range(N)]
+        rev = [int(format(i, f"0{m}b")[::-1], 2) for i in range(N)]
+        self.dots = VGroup(*[VGroup(*[Dot(np.array([X[s], Y[i], 0.0]), radius=0.045).set_fill(color, 1) for i in range(N)]) for s in range(m + 1)])
+        self.stages = VGroup()
+        for s in range(m):
+            h = 2 ** s
+            g = VGroup()
+            for b in range(0, N, 2 * h):
+                for i in range(b, b + h):
+                    for a_, b_ in ((i, i), (i, i + h), (i + h, i), (i + h, i + h)):
+                        g.add(Line(np.array([X[s], Y[a_], 0.0]), np.array([X[s + 1], Y[b_], 0.0])).set_stroke(color, 1.3))
+            self.stages.add(g)
+        self.in_labels = VGroup(*[Tex(f"x_{{{rev[i]}}}", font_size=font_size).next_to(self.dots[0][i], LEFT, buff=0.1) for i in range(N)])
+        self.out_labels = VGroup(*[Tex(f"X_{{{i}}}", font_size=font_size).next_to(self.dots[m][i], RIGHT, buff=0.1) for i in range(N)])
+        self.n_butterflies = N // 2 * m
+        self.add(self.stages, self.dots, self.in_labels, self.out_labels)
+
+
+# ---------------------------------------------------------------- 第 19 章：混沌控制與同步
+CONTROL_COLOR = "#83C167"     # 控制開著（綠）
+KICK_COLOR = "#F7D96F"        # 脈衝、推力（金）
+DRIVE_COLOR = "#9CDCEB"       # 驅動系統（淡藍）
+RESPONSE_COLOR = "#FF862F"    # 回應系統（橘）
+AUX_COLOR = "#C59DF0"         # 輔助系統（紫）
+
+
+def ray_line(owner, p, v, color=GREY_B, width=2.0, opacity=1.0, dashed=False):
+    """過資料點 p、方向 v 的直線，截在 owner.box 裡 -> Line（或 DashedLine）。owner：DataBox、PhasePlane（有 .box 與 c2p）。先放好 owner。"""
+    (x0, x1), (y0, y1) = owner.box
+    p = np.asarray(p, float)
+    v = np.asarray(v, float)
+    lo, hi = -np.inf, np.inf
+    for c, d, a, b in ((p[0], v[0], x0, x1), (p[1], v[1], y0, y1)):
+        if abs(d) < 1e-15:
+            if not (a <= c <= b):
+                raise ValueError("ray_line：直線不經過框")
+            continue
+        t1, t2 = (a - c) / d, (b - c) / d
+        lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+    assert lo < hi, "ray_line：直線不經過框"
+    a, b = owner.c2p(*(p + lo * v)), owner.c2p(*(p + hi * v))
+    m = DashedLine(a, b, dash_length=0.08) if dashed else Line(a, b)
+    return m.set_stroke(color, width, opacity)
+
+
+class LogBox(DataBox):
+    """縱軸是 log10 的 DataBox：ylim = (k0, k1) 是 10 的次方；刻度寫成 10^k。.lcurve(x, y) 先取 log10（低於 10^k0 的貼底）。見檔頭 docstring。"""
+
+    def __init__(self, xlim, dec=(-14, 2), width=6.0, height=3.0, xticks=None, ystep=2, labels=("t", r"\lVert e\rVert"), font_size=14, color=GREY_B, **kwargs):
+        k0, k1 = int(dec[0]), int(dec[1])
+        yt = list(range(k0, k1 + 1, int(ystep)))
+        super().__init__(xlim, (k0, k1), width=width, height=height, xticks=xticks, yticks=yt, labels=labels, font_size=font_size, color=color, **kwargs)
+        ny = len(yt)
+        old = list(self.numbers)[-ny:]
+        for m, k in zip(old, yt):
+            t = Tex(f"10^{{{k}}}", font_size=font_size).set_color(color)
+            t.next_to(self.c2p(xlim[0], k), LEFT, buff=0.11)
+            self.numbers.remove(m)
+            self.numbers.add(t)
+        self.dec = (k0, k1)
+
+    def lcurve(self, x, y, color=YELLOW, width=2.5, nmax=2000):
+        x = np.asarray(x, float)
+        ly = np.log10(np.maximum(np.asarray(y, float), 10.0 ** self.dec[0]))
+        ly = np.minimum(ly, self.dec[1])
+        if len(x) > nmax:
+            idx = np.unique(np.linspace(0, len(x) - 1, nmax).astype(int))
+            x, ly = x[idx], ly[idx]
+        return self.curve(np.column_stack([x, ly]), color, width)
+
+
+class FlowBlocks(VGroup):
+    """方塊圖（驅動 → 回應、回授迴路）。blocks = [(key, 文字, (x, y)), …]：文字以 "$" 開頭是 Tex，否則 zh；edges = [(k1, k2, 標籤或 None), …] 直箭頭。
+    .box[key]、.text[key]、.arrow[(k1, k2)]、.elabel[(k1, k2)]。見檔頭 docstring。"""
+
+    def __init__(self, blocks, edges=(), width=2.2, height=0.8, font_size=22, color=GREY_B, fill=None, label_size=20, **kwargs):
+        super().__init__(**kwargs)
+        self.box, self.text, self.arrow, self.elabel = {}, {}, {}, {}
+        for key, txt, (x, y) in blocks:
+            c = np.array([x, y, 0.0])
+            col = fill.get(key, color) if isinstance(fill, dict) else color
+            r = RoundedRectangle(width=width, height=height, corner_radius=0.12).move_to(c).set_stroke(col, 2.5)
+            r.set_fill(col, 0.12)
+            t = (Tex(txt.strip("$"), font_size=font_size) if txt.startswith("$") else zh(txt, font_size=font_size)).move_to(c)
+            self.box[key], self.text[key] = r, t
+            self.add(r, t)
+        for k1, k2, lab in edges:
+            a, b = self.box[k1], self.box[k2]
+            ca, cb = a.get_center(), b.get_center()
+            d = cb - ca
+            if abs(d[0]) * height >= abs(d[1]) * width:
+                s = np.sign(d[0])
+                p, q = ca + s * width / 2 * RIGHT, cb - s * width / 2 * RIGHT
+            else:
+                s = np.sign(d[1])
+                p, q = ca + s * height / 2 * UP, cb - s * height / 2 * UP
+            ar = Arrow(p, q, buff=0.06, thickness=3, max_tip_length_to_length_ratio=0.25).set_color(color)
+            self.arrow[(k1, k2)] = ar
+            self.add(ar)
+            if lab:
+                lt = Tex(lab.strip("$"), font_size=label_size) if lab.startswith("$") else zh(lab, font_size=label_size)
+                mid = (p + q) / 2
+                n = np.array([-(q - p)[1], (q - p)[0], 0.0])
+                n = n / (np.linalg.norm(n) + 1e-12)
+                if n[1] < 0 or (abs(n[1]) < 1e-9 and n[0] < 0):
+                    n = -n
+                lt.move_to(mid + (0.28 + 0.5 * lt.get_height()) * n)
+                self.elabel[(k1, k2)] = lt
+                self.add(lt)
+
+
+def kick_arrows(owner, ns, frm, to, color=KICK_COLOR, width=3.0, tip=0.12):
+    """時間序列上的脈衝：第 i 支從 (ns[i], frm[i]) 指到 (ns[i], to[i])（資料座標）-> VGroup（≤ 60 支）。先放好 owner。"""
+    assert len(ns) <= 60, len(ns)
+    out = VGroup()
+    for n, a, b in zip(ns, frm, to):
+        p, q = owner.c2p(float(n), float(a)), owner.c2p(float(n), float(b))
+        if np.linalg.norm(q - p) < 1e-3:
+            continue
+        out.add(Arrow(p, q, buff=0, thickness=width, max_tip_length_to_length_ratio=min(0.5, tip / max(np.linalg.norm(q - p), 1e-6))).set_color(color))
+    return out
+
+
+# ---------------------------------------------------------------- 第 20 章：神經網路（數學在 ds_neural；用法範例 codes\scenes\l2000_draw_test.py）
+NEURON_COLOR = "#7FD1B9"      # 神經元（青綠）
+POS_COLOR = "#FF7F66"         # 正權重、興奮、狀態 +1（紅橘）
+NEG_COLOR = "#5DA9E9"         # 負權重、抑制、狀態 −1（藍）
+TARGET_COLOR = "#B6E36B"      # 目標值 t（黃綠）
+ON_COLOR = "#F2F2F2"          # 圖樣的黑格（+1；畫面上用亮色）
+OFF_COLOR = "#2B2B36"         # 圖樣的白格（−1）
+
+
+def _label_mob(txt, font_size):
+    if txt is None:
+        return None
+    return Tex(txt.strip("$"), font_size=font_size) if txt.startswith("$") else zh(txt, font_size=font_size)
+
+
+def _weight_style(edges, W, wmin=0.8, wmax=4.0):
+    W = np.asarray(W, float).ravel()
+    m = max(float(np.abs(W).max()), 1e-12)
+    for e, w in zip(edges, W):
+        e.set_stroke(POS_COLOR if w > 0 else (NEG_COLOR if w < 0 else GREY_C), wmin + (wmax - wmin) * abs(w) / m)
+
+
+class NeuronUnit(VGroup):
+    """圖 20.1 的一個神經元：左邊 n 個輸入圓（inputs 的 Tex 標籤），箭頭進 Σ（wlabels 標在箭頭上方），偏差從下方進 Σ（bias），Σ → φ 方塊 → 輸出箭頭（out）。
+    .inputs（VGroup of Circle）、.in_text、.edges（Arrow）、.wtext、.sum、.phi、.out、.out_text、.bias、.bias_text；.set_weights(w)：邊的顏色（正 POS、負 NEG）、粗細 ∝ |w|。
+    center 建立時給；總寬 width、總高約 height＋0.1（偏差箭頭從框的下緣進來）。"""
+
+    def __init__(self, inputs=("$x_1$", "$x_2$", "$x_3$"), wlabels=None, bias="$b_k$", out="$y_k$", phi=r"$\varphi(\cdot)$", center=ORIGIN,
+                 width=5.0, height=2.6, font_size=24, color=GREY_B, radius=0.28, **kwargs):
+        super().__init__(**kwargs)
+        c = np.array(center, float)
+        n = len(inputs)
+        x0, xs, xp, x1 = c[0] - width / 2 + radius, c[0] - 0.02 * width, c[0] + 0.24 * width, c[0] + width / 2
+        ys = [c[1] + height / 2 - radius - k * (height - 2 * radius) / max(n - 1, 1) for k in range(n)] if n > 1 else [c[1]]
+        self.inputs, self.in_text, self.edges, self.wtext = VGroup(), VGroup(), VGroup(), VGroup()
+        self.sum = Circle(radius=0.36).move_to([xs, c[1], 0]).set_stroke(NEURON_COLOR, 2.5).set_fill(NEURON_COLOR, 0.15)
+        st = Tex(r"\Sigma", font_size=font_size + 4).move_to(self.sum.get_center())
+        self.phi = RoundedRectangle(width=1.05, height=0.62, corner_radius=0.1).move_to([xp, c[1], 0]).set_stroke(NEURON_COLOR, 2.5).set_fill(NEURON_COLOR, 0.15)
+        pt = Tex(phi.strip("$"), font_size=font_size).move_to(self.phi.get_center())
+        for k, (lab, y) in enumerate(zip(inputs, ys)):
+            ci = Circle(radius=radius).move_to([x0, y, 0]).set_stroke(color, 2).set_fill(GREY_E, 0.6)
+            self.inputs.add(ci)
+            self.in_text.add(_label_mob(lab, font_size).move_to(ci.get_center()))
+            p = ci.get_center() + radius * RIGHT
+            q = self.sum.get_center()
+            d = (q - p) / np.linalg.norm(q - p)
+            ar = Arrow(p, q - 0.36 * d, buff=0.04, thickness=2.5, max_tip_length_to_length_ratio=0.12).set_color(color)
+            self.edges.add(ar)
+            if wlabels is not None and wlabels[k] is not None:
+                wt = _label_mob(wlabels[k], font_size - 4)
+                m = p + 0.38 * (q - p)
+                nrm = np.array([-d[1], d[0], 0.0])
+                if nrm[1] < 0:
+                    nrm = -nrm
+                wt.move_to(m + (0.22 + 0.5 * wt.get_height()) * nrm)
+                self.wtext.add(wt)
+        self.out = Arrow(self.phi.get_right(), [x1, c[1], 0], buff=0.04, thickness=2.5, max_tip_length_to_length_ratio=0.2).set_color(color)
+        self.out_text = _label_mob(out, font_size)
+        if self.out_text is not None:
+            self.out_text.next_to(self.out.get_end(), UP, buff=0.12)
+        link = Arrow(self.sum.get_right(), self.phi.get_left(), buff=0.04, thickness=2.5, max_tip_length_to_length_ratio=0.3).set_color(color)
+        self.bias = Arrow([xs, c[1] - height / 2 - 0.1, 0], self.sum.get_bottom(), buff=0.04, thickness=2.5, max_tip_length_to_length_ratio=0.25).set_color(color)
+        self.bias_text = _label_mob(bias, font_size)
+        if self.bias_text is not None:
+            self.bias_text.next_to(self.bias.get_start(), RIGHT, buff=0.12)
+        self.add(self.edges, self.wtext, self.inputs, self.in_text, self.sum, st, link, self.phi, pt, self.out, self.bias)
+        for m in (self.out_text, self.bias_text):
+            if m is not None:
+                self.add(m)
+
+    def set_weights(self, w, wmin=1.0, wmax=5.0):
+        _weight_style(self.edges, w, wmin, wmax)
+        return self
+
+
+class NetDiagram(VGroup):
+    """前饋網路（圖 20.3、20.4、20.6）：layers = (3, 3, 2) 每層的神經元數，每層一欄（由左到右，間距 width/(L−1)），相鄰兩層全連接（直線）。
+    labels：每層一個 list（Tex 字串，"$x_1$"…；None 不畫）。bias=True：除了輸出層，每層下面多一個方塊「1」（偏差），連到下一層。
+    .nodes[l][i]（Circle）、.edges[l]（VGroup，l → l+1，順序 i·n_{l+1} + j；有偏差時偏差的邊排最後）、.edge(l, i, j)、.texts、.bias_nodes；
+    .set_weights(l, W)（W 是 (n_l(+1), n_{l+1})）：顏色 POS／NEG、粗細 ∝ |w|；.set_activity(l, a)：節點填色（a ∈ [−1, 1]）。center 建立時給。"""
+
+    def __init__(self, layers=(3, 3, 2), labels=None, bias=False, center=ORIGIN, width=5.0, height=3.0, radius=0.26, font_size=22, color=GREY_B, edge_width=1.4, **kwargs):
+        super().__init__(**kwargs)
+        c = np.array(center, float)
+        L = len(layers)
+        self.layers = tuple(layers)
+        self.nodes, self.edges, self.texts, self.bias_nodes = [], [], VGroup(), []
+        nmax = max(layers) + (1 if bias else 0)
+        gap = (height - 2 * radius) / max(nmax - 1, 1)
+        for l, n in enumerate(layers):
+            x = c[0] - width / 2 + l * width / max(L - 1, 1)
+            tot = n + (1 if bias and l < L - 1 else 0)
+            col = VGroup()
+            for i in range(n):
+                y = c[1] + (tot - 1) / 2 * gap - i * gap
+                ci = Circle(radius=radius).move_to([x, y, 0]).set_stroke(NEURON_COLOR if 0 < l else color, 2).set_fill(GREY_E, 0.7)
+                col.add(ci)
+            self.nodes.append(col)
+            if bias and l < L - 1:
+                y = c[1] + (tot - 1) / 2 * gap - n * gap
+                bq = Square(side_length=1.5 * radius).move_to([x, y, 0]).set_stroke(GREY_B, 1.5).set_fill(GREY_E, 0.7)
+                self.bias_nodes.append(VGroup(bq, Tex("1", font_size=font_size - 4).move_to(bq.get_center())))
+            else:
+                self.bias_nodes.append(None)
+        for l in range(L - 1):
+            eg = VGroup()
+            srcs = list(self.nodes[l]) + ([self.bias_nodes[l][0]] if self.bias_nodes[l] is not None else [])
+            for s in srcs:
+                for t in self.nodes[l + 1]:
+                    p, q = s.get_center(), t.get_center()
+                    d = (q - p) / np.linalg.norm(q - p)
+                    eg.add(Line(p + radius * d, q - radius * d).set_stroke(color, edge_width, 0.8))
+            self.edges.append(eg)
+        self.add(*self.edges)
+        for l in range(L):
+            self.add(self.nodes[l])
+            if self.bias_nodes[l] is not None:
+                self.add(self.bias_nodes[l])
+        if labels is not None:
+            for l, labs in enumerate(labels):
+                if labs is None:
+                    continue
+                for i, lab in enumerate(labs):
+                    if lab is None:
+                        continue
+                    t = _label_mob(lab, font_size).move_to(self.nodes[l][i].get_center())
+                    self.texts.add(t)
+            self.add(self.texts)
+
+    def edge(self, l, i, j):
+        return self.edges[l][i * self.layers[l + 1] + j]
+
+    def set_weights(self, l, W, wmin=0.8, wmax=4.0):
+        _weight_style(self.edges[l], np.asarray(W, float).reshape(-1, self.layers[l + 1]), wmin, wmax)
+        return self
+
+    def set_activity(self, l, a):
+        for ci, v in zip(self.nodes[l], a):
+            v = float(np.clip(v, -1, 1))
+            ci.set_fill(POS_COLOR if v > 0 else NEG_COLOR, 0.15 + 0.75 * abs(v))
+        return self
+
+
+class RecurrentNet(VGroup):
+    """全連接的回饋網路（圖 20.5、20.9；Hopfield）：n 個神經元平均放在半徑 R 的圓上（第 0 個在最上面，順時針），每一對之間一條線（雙向，不畫箭頭）。
+    self_loops=True 每個神經元外面加一個小圈（自回饋；圖 20.9 的 w11、w22）。labels：Tex 字串的 list。
+    .nodes[i]、.edge(i, j)、.edge_group、.loops[i]、.texts；.set_state(s)：s_i = +1 填 POS_COLOR、−1 填 NEG_COLOR、0 灰；.set_weights(W)：邊的顏色與粗細（取 W[i, j]，i < j）；
+    .ring(i, color=YELLOW) -> 外框 Circle（自己 add，標「正在更新的神經元」）。center 建立時給。"""
+
+    def __init__(self, n=5, R=1.4, labels=None, self_loops=False, center=ORIGIN, radius=0.28, font_size=22, color=GREY_B, edge_width=1.6, **kwargs):
+        super().__init__(**kwargs)
+        c = np.array(center, float)
+        self.n, self.radius = n, radius
+        self.nodes, self.texts, self.loops = VGroup(), VGroup(), VGroup()
+        self._edges = {}
+        pos = [c + R * np.array([math.sin(2 * math.pi * k / n), math.cos(2 * math.pi * k / n), 0.0]) for k in range(n)]
+        eg = VGroup()
+        for i in range(n):
+            for j in range(i + 1, n):
+                p, q = pos[i], pos[j]
+                d = (q - p) / np.linalg.norm(q - p)
+                ln = Line(p + radius * d, q - radius * d).set_stroke(color, edge_width, 0.8)
+                self._edges[(i, j)] = ln
+                eg.add(ln)
+        self.edge_group = eg
+        self.add(eg)
+        for k, p in enumerate(pos):
+            ci = Circle(radius=radius).move_to(p).set_stroke(NEURON_COLOR, 2).set_fill(GREY_E, 0.8)
+            self.nodes.add(ci)
+            if self_loops:
+                out = (p - c) / max(np.linalg.norm(p - c), 1e-9)
+                lp = Circle(radius=0.6 * radius).move_to(p + 1.45 * radius * out).set_stroke(color, edge_width, 0.8)
+                self.loops.add(lp)
+        self.add(self.loops, self.nodes)
+        if labels is not None:
+            for k, lab in enumerate(labels):
+                self.texts.add(_label_mob(lab, font_size).move_to(pos[k]))
+            self.add(self.texts)
+
+    def edge(self, i, j):
+        return self._edges[(min(i, j), max(i, j))]
+
+    def set_state(self, s):
+        for ci, v in zip(self.nodes, s):
+            ci.set_fill(POS_COLOR if v > 0 else (NEG_COLOR if v < 0 else GREY_C), 0.85)
+        return self
+
+    def set_weights(self, W, wmin=0.6, wmax=4.0):
+        W = np.asarray(W, float)
+        keys = sorted(self._edges)
+        _weight_style([self._edges[k] for k in keys], [W[i, j] for i, j in keys], wmin, wmax)
+        return self
+
+    def ring(self, i, color=YELLOW, width=4):
+        return Circle(radius=self.radius + 0.07).move_to(self.nodes[i].get_center()).set_stroke(color, width)
+
+
+class PatternGrid(VGroup):
+    """±1 的圖樣（Hopfield 的狀態、記憶）：s 長度 rows·cols（列優先），+1 ON_COLOR、−1 OFF_COLOR、0 灰；shape=(rows, cols)（預設一列）。
+    signs=True（≤ 12 格）：格子裡寫 + 或 −（Tex；set_state 時跟著換）。.squares、.cell(k)、.set_state(s)（就地改顏色）、.highlight(k, color) -> 框（自己 add）。
+    81 格就是 81 個 Square（沒有 Tex），很便宜。center 建立時給。"""
+
+    def __init__(self, s, shape=None, cell=0.2, center=ORIGIN, signs=False, stroke=GREY_D, font_size=22, **kwargs):
+        super().__init__(**kwargs)
+        s = np.asarray(s).ravel()
+        rows, cols = (1, len(s)) if shape is None else shape
+        assert rows * cols == len(s)
+        assert not signs or len(s) <= 12, "signs=True 只給 ≤ 12 格"
+        self.rows, self.cols, self.cell_size = rows, cols, cell
+        c = np.array(center, float)
+        self.squares = VGroup()
+        for k in range(rows * cols):
+            i, j = divmod(k, cols)
+            p = c + np.array([(j - (cols - 1) / 2) * cell, ((rows - 1) / 2 - i) * cell, 0.0])
+            self.squares.add(Square(side_length=cell).move_to(p).set_stroke(stroke, 1.0 if cell < 0.3 else 1.6))
+        self.add(self.squares)
+        self.signs = None
+        if signs:
+            self.signs = VGroup()
+            for sq in self.squares:
+                pl = Tex("+", font_size=font_size).move_to(sq.get_center()).set_color(BLACK)
+                mi = Tex("-", font_size=font_size).move_to(sq.get_center()).set_color(WHITE)
+                self.signs.add(VGroup(pl, mi))
+            self.add(self.signs)
+        self.set_state(s)
+
+    def cell(self, k):
+        return self.squares[k]
+
+    def set_state(self, s):
+        s = np.asarray(s).ravel()
+        for k, (sq, v) in enumerate(zip(self.squares, s)):
+            sq.set_fill(ON_COLOR if v > 0 else (OFF_COLOR if v < 0 else GREY_C), 1.0)
+            if self.signs is not None:
+                self.signs[k][0].set_opacity(1.0 if v > 0 else 0.0)
+                self.signs[k][1].set_opacity(1.0 if v < 0 else 0.0)
+        return self
+
+    def highlight(self, k, color=YELLOW, width=3):
+        return self.squares[k].copy().set_fill(opacity=0).set_stroke(color, width)
+
+
+# ---------------------------------------------------------------- 第 21 章：二元振子計算（數學在 ds_oscill；用法範例 codes\scenes\l2100_draw_test.py）
+IN_COLOR = "#4FA3E0"          # 輸入振子的時間序列（書上的藍）
+OUT_COLOR = "#5CC47A"         # 計算振子的時間序列、開著（振盪＝1）的振子（書上的綠）
+IDLE_COLOR = "#3A3A46"        # 關著的振子的填色
+
+
+class SpikeStrips(VGroup):
+    """一排疊起來的時間序列（圖 21.6(b)、21.7(b)、21.8(b)、23.3(b)）。見檔頭 docstring「第 21 章加的元件」。"""
+
+    def __init__(self, labels, t_max, width=6.4, row_h=0.5, gap=0.14, ylim=(-1.0, 1.5), xticks=None, center=ORIGIN, font_size=16, color=GREY_C, **kwargs):
+        super().__init__(**kwargs)
+        self.n, self.t_max, self.w, self.row_h, self.gap, self.ylim = len(labels), float(t_max), float(width), float(row_h), float(gap), tuple(map(float, ylim))
+        H = self.n * row_h + (self.n - 1) * gap
+        c = np.array(center, float)
+        self.x0, self.ytop, self.ybot = c[0] - width / 2, c[1] + H / 2, c[1] - H / 2
+        self.rows, self.texts = VGroup(), VGroup()
+        for k, lab in enumerate(labels):
+            y1 = self.ytop - k * (row_h + gap)
+            r = Rectangle(width=width, height=row_h).move_to([c[0], y1 - row_h / 2, 0]).set_stroke(color, 1.0).set_fill(opacity=0)
+            self.rows.add(r)
+            self.texts.add(_label_mob(lab, font_size + 6).next_to(r, LEFT, buff=0.12))
+        self.add(self.rows, self.texts)
+        self.ticks = VGroup()
+        for v in (xticks or ()):
+            p = np.array([self._x(v), self.ybot, 0])
+            self.ticks.add(Line(p, p + 0.06 * DOWN).set_stroke(color, 1.2), Tex(f"{v:g}", font_size=font_size).set_color(GREY_B).next_to(p, DOWN, buff=0.1))
+        self.add(self.ticks)
+
+    def _x(self, t):
+        return self.x0 + float(t) / self.t_max * self.w
+
+    def _top(self, k):
+        return self.ytop - k * (self.row_h + self.gap)
+
+    def c2p(self, k, t, y):
+        y0, y1 = self.ylim
+        yy = min(max((float(y) - y0) / (y1 - y0), 0.0), 1.0)
+        return np.array([self._x(t), self._top(k) - self.row_h + yy * self.row_h, 0.0])
+
+    def trace(self, k, t, u, color=None, width=1.4, nmax=1500):
+        t, u = minmax_thin(t, u, nmax)
+        y0, y1 = self.ylim
+        yy = np.clip((u - y0) / (y1 - y0), 0.0, 1.0)
+        P = np.column_stack([self.x0 + t / self.t_max * self.w, self._top(k) - self.row_h + yy * self.row_h, 0 * t])
+        return VMobject().set_points_as_corners(P).set_stroke(OUT_COLOR if color is None else color, width).set_fill(opacity=0)
+
+    def seg_lines(self, edges, color=GREY_B, width=1.0):
+        return VGroup(*[DashedLine([self._x(e), self.ytop, 0], [self._x(e), self.ybot, 0], dash_length=0.06).set_stroke(color, width) for e in edges])
+
+    def bands(self, k, edges, bits, color=None, opacity=0.16):
+        out = VGroup()
+        for a, b, on in zip(edges[:-1], edges[1:], bits):
+            if on:
+                out.add(Rectangle(width=self._x(b) - self._x(a), height=self.row_h).move_to([(self._x(a) + self._x(b)) / 2, self._top(k) - self.row_h / 2, 0])
+                        .set_stroke(width=0).set_fill(OUT_COLOR if color is None else color, opacity))
+        return out
+
+    def bit_texts(self, k, edges, bits, font_size=18):
+        out = VGroup()
+        for a, b, on in zip(edges[:-1], edges[1:], bits):
+            out.add(Tex(str(int(on)), font_size=font_size).set_color(OUT_COLOR if on else GREY_B).move_to([(self._x(a) + self._x(b)) / 2, self._top(k) - self.row_h / 2, 0]))
+        return out
+
+    def cursor(self, tracker, color=YELLOW, width=2):
+        ln = Line([self.x0, self.ytop, 0], [self.x0, self.ybot, 0]).set_stroke(color, width)
+        ln.add_updater(lambda m: m.put_start_and_end_on(np.array([self._x(tracker.get_value()), self.ytop, 0.0]), np.array([self._x(tracker.get_value()), self.ybot, 0.0])))
+        return ln
+
+
+def _rot2(v, th):
+    return np.array([v[0] * math.cos(th) - v[1] * math.sin(th), v[0] * math.sin(th) + v[1] * math.cos(th), 0.0])
+
+
+def _tip_at(q, d, color, L=0.16):
+    perp = np.array([-d[1], d[0], 0.0])
+    return Polygon(q, q - L * d + 0.55 * L * perp, q - L * d - 0.55 * L * perp).set_stroke(width=0).set_fill(color, 1)
+
+
+class OscCircuit(VGroup):
+    """振子電路圖（圖 21.6(a)、21.7(a)、21.8(a)、21.15、21.16）。見檔頭 docstring「第 21 章加的元件」。"""
+
+    def __init__(self, nodes, edges=(), center=ORIGIN, radius=0.36, in_radius=0.13, font_size=22, label_size=18, color=GREY_B, edge_width=2.4, **kwargs):
+        super().__init__(**kwargs)
+        c = np.array(center, float)
+        self.node, self.text, self.edge, self.elabel, self.kind, self.rad = {}, {}, {}, {}, {}, {}
+        for key, lab, (x, y), kind in nodes:
+            p = c + np.array([x, y, 0.0])
+            self.kind[key] = kind
+            if kind == "osc":
+                m = Circle(radius=radius).move_to(p).set_stroke(color, 2.5).set_fill(IDLE_COLOR, 0.9)
+                t = _label_mob(lab, font_size).move_to(p)
+                self.rad[key] = radius
+            elif kind == "in":
+                m = Circle(radius=in_radius).move_to(p).set_stroke(IN_COLOR, 2).set_fill(IDLE_COLOR, 0.9)
+                t = _label_mob(lab, font_size).next_to(m, LEFT, buff=0.1)
+                self.rad[key] = in_radius
+            elif kind == "bias":
+                m = Square(side_length=2 * in_radius).move_to(p).set_stroke(GREY_B, 1.6).set_fill(IDLE_COLOR, 0.9)
+                t = _label_mob(lab, font_size - 2).next_to(m, UP if y >= 0 else DOWN, buff=0.08)
+                self.rad[key] = in_radius * 1.2
+            else:
+                t = _label_mob(lab, font_size).move_to(p)
+                m = Dot(p, radius=0.01).set_opacity(0)
+                self.rad[key] = 0.5 * max(t.get_width(), t.get_height()) + 0.05
+            self.node[key], self.text[key] = m, t
+            self.add(m, t)
+        for e in edges:
+            k1, k2, lab, sign = e[:4]
+            self._add_edge(k1, k2, lab, sign, float(e[4]) if len(e) > 4 else 0.0, edge_width, label_size)
+
+    def _add_edge(self, k1, k2, lab, sign, bend, width, label_size):
+        a, b = self.node[k1].get_center(), self.node[k2].get_center()
+        d = (b - a) / (np.linalg.norm(b - a) + 1e-12)
+        p = a + self.rad[k1] * _rot2(d, bend / 2)
+        n_end = _rot2(d, -bend / 2)
+        q = b - self.rad[k2] * n_end
+        col = POS_COLOR if sign > 0 else (NEG_COLOR if sign < 0 else GREY_B)
+        line = (Line(p, q) if bend == 0 else ArcBetweenPoints(p, q, angle=bend)).set_stroke(col, width)
+        m = VGroup(line)
+        if sign > 0:
+            m.add(_tip_at(q, n_end, col))
+        elif sign < 0:
+            perp = np.array([-n_end[1], n_end[0], 0.0])
+            m.add(Line(q - 0.12 * perp, q + 0.12 * perp).set_stroke(col, width + 1.2))
+        self.edge[(k1, k2)] = m
+        self.add(m)
+        if lab:
+            lt = _label_mob(lab, label_size)
+            mid = line.point_from_proportion(0.5)
+            nrm = np.array([-d[1], d[0], 0.0])
+            if nrm[1] < 0 or (abs(nrm[1]) < 1e-9 and nrm[0] < 0):
+                nrm = -nrm
+            lt.move_to(mid + (0.16 + 0.5 * abs(np.dot([lt.get_width(), lt.get_height(), 0], np.abs(nrm)))) * nrm)
+            self.elabel[(k1, k2)] = lt
+            self.add(lt)
+
+    def set_on(self, key, on=True):
+        m = self.node[key]
+        if self.kind[key] == "osc":
+            m.set_fill(OUT_COLOR if on else IDLE_COLOR, 0.75 if on else 0.9)
+        elif self.kind[key] in ("in", "bias"):
+            m.set_fill(IN_COLOR if on else IDLE_COLOR, 0.9)
+        return self
+
+    def set_edges_opacity(self, op):
+        for e in self.edge.values():
+            e.set_opacity(op)
+        return self

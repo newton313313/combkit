@@ -1,0 +1,24 @@
+{
+ "posets_unlabeled": [
+  1,
+  2,
+  5,
+  16
+ ],
+ "posets_labeled": [
+  1,
+  3,
+  19,
+  219
+ ],
+ "preorders_labeled": [
+  1,
+  4,
+  29,
+  355
+ ],
+ "geom_series": "1",
+ "geom_6": "665/729",
+ "logistic_inverse_ok": true,
+ "stereo_inverse_ok": true
+}

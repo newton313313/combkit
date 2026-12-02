@@ -364,6 +364,71 @@ tikz.py —— 用 Python 產生 TikZ 程式碼（純 Python，不需要 manim�
 - `word_math(word: str, parts, kind: str)` — Dyck 字轉成括號字串或開票順序，逐字依根／左／右上色。
 - `picture(lines, opts='')` — 
 
+## `combkit.amoe_forms`
+
+amoe_forms.py —— 變形蟲與熱帶曲線（amoeart）的數學：複代數曲線 f(z, w) = Σ c_ij z^i w^j = 0 的變形蟲
+
+常數：`DATA`、`LINE`、`CONICS`、`CUBICS`、`DIAMOND`、`TROP`、`HARNACK_D`、`HARNACK_T`、`BEZOUT`
+
+- `conic(c)` — 
+- `cubic(c)` — 
+- `diamond(c)` — 
+- `harnack(d=HARNACK_D, t=HARNACK_T)` — c_ij = σ_ij t^{a_ij}，a_ij = −(i² + j² + (d − i − j)²)/2 嚴格凹 → 單模三角剖分，每個內部格點一個洞。
+- `patchwork(a, t, signs=None)` — 
+- `amoeba_points(f, box, n=400000, seed=0)` — 
+- `amoeba_counts(f, box, W, H, n=400000, seed=0, P=None)` — 
+- `line_bounds(x)` — 
+- `coamoeba_points(f, n=400000, seed=0, rmax=6.0)` — 
+- `ronkin(f, x, y, m=512)` — N_f(x, y) = (1/4π²) ∫∫ log|f(e^{x+iθ}, e^{y+iφ})| dθ dφ。對 φ 用 Jensen：log|a_lead(z)| + Σ log max(e^y, |w_k|) + lo·y。
+- `ronkin_grid(f, xs, ys, m=512)` — 整張格點的 Ronkin 函數（回傳 (len(ys), len(xs))）：對每個 x，w 的根只算一次（和 y 無關），再對所有 y 用 Jensen。
+- `ronkin_direct(f, x, y, m=400)` — 第二種算法：兩個角度都用梯形法直接平均 log|f|。
+- `newton(f)` — 
+- `lattice_points(V)` — 
+- `polygon_area2(V)` — 
+- `subdivision(a, tol=1e-09)` — 上凸包的面（共面的三角形合併）。回傳 cells = [(格點 list（逆時針）, 對偶頂點 (x, y))]。
+- `tropical_curve(a)` — 回傳 (vertices, segments, rays)：segments = [(p, q, 權重, 細分的邊 (u, v))]，rays = [(p, 方向（整數）, 權重, 邊)]。
+- `tropical_eval(a, X, Y)` — 
+- `balanced(a, tol=1e-07)` — 每個頂點的平衡條件：權重 × 原始方向向量的和 = 0。
+- `degree_rays(a)` — 射線的權重和方向統計（d 次曲線：方向 (−1, 0)、(0, −1)、(1, 1) 各 d）。
+- `spine(f, orders_points, m=512)` — orders_points = {α: 補集分量裡的一點}；c_α = N_f(p) − ⟨α, p⟩。回傳 c（dict），spine = tropical_curve(c)。
+- `ronkin_grad(f, x, y, h=0.0001, m=512)` — 
+- `stable_intersection(A, B, R=60.0)` — 兩條熱帶曲線的橫截交點（假設一般位置）：重數 = w₁ w₂ |det(原始方向₁, 原始方向₂)|。
+- `sage_input(path)` — 
+- `check()` — 
+
+## `combkit.apostol_forms`
+
+apostol_forms.py —— apostolart（Apostol《Mathematical Analysis》2e 第 2 章「集合論的基本概念」）10 張平面作品的數學。純 Python，附 check()。
+
+常數：`SAGE_JSON`、`HF_N`、`KUR`、`MIRROR_A`、`VENN5`、`HASSE_ANG`、`HASSE_LEN`、`SACKS_N`、`LAYER_P`、`ALG_H`、`LOOM_N`、`LOOM_K`
+
+- `ack_decode(n)` — 
+- `ack_encode(s)` — 
+- `ack_elems(n)` — 
+- `ack_depth(n)` — 
+- `kur_code(a, b)` — 
+- `set_partitions(n)` — restricted growth string：a_1 = 0、a_{i+1} ≤ max(a_1..a_i) + 1。依區塊數、再依字典序排。
+- `equiv_matrix(rgs)` — 
+- `maps(n=3, m=3)` — 
+- `mirror_points(a)` — y = x³ − a x 與 x = y³ − a y 的實交點。相減得 (x − y)(x² + xy + y² − a + 1) = 0，相加得 (x + y)(x² − xy + y² − a − 1) = 0：
+- `venn5_codes(X, Y, P=None)` — 
+- `venn5_ellipse(k, m=240, P=None)` — 
+- `venn5_regions(N=900, L=2.4)` — 每個 5 位元碼（0 = 外面）的像素數與連通塊數（連通塊數隨解析度變，只供參考）。
+- `hasse6()` — 
+- `spf(n)` — 
+- `sacks(n)` — 
+- `layers(N=SACKS_N, ps=LAYER_P)` — A_k = {p_k 的倍數} ∩ [2, N]，B_k = A_k − (A_1 ∪ … ∪ A_{k−1})；最後一層是其餘（最小質因數 > p_last）。
+- `polys_of_height(h)` — 係數由低到高 (a_0, …, a_n)，次數 n ≥ 1、a_n ≠ 0、n + Σ|a_k| = h。先把 h − n 拆成 n + 1 個非負整數，再配正負號。
+- `alg_roots(H=ALG_H)` — 回傳 (根的複數陣列, 高度陣列)；同一個數在不同多項式重複出現時都保留（畫的時候低的高度畫在上面）。
+- `new_real_counts(H=7)` — 
+- `sqrt_digits(k, n=LOOM_N)` — 
+- `loom_rows(n=LOOM_N)` — 
+- `loom_y(rows)` — 
+- `snake(m, n)` — 
+- `snake_inv(k)` — 
+- `sage_values()` — 和 sage_check/apostol_forms_sage.py 同樣的數字，由本模組算。
+- `check()` — 
+
 ## `combkit.at_appendix`
 
 at_appendix.py —— Hatcher《Algebraic Topology》附錄（Appendix，書 pp. 519–539）的數學（純 Python＋numpy，不 import manim）
@@ -1297,6 +1362,861 @@ at_stable.py —— Hatcher《Algebraic Topology》第 4 章第二批（附加�
 - `screen_numbers()` — 
 - `check()` — 
 
+## `combkit.attractor3d`
+
+attractor3d.py —— 三維奇異吸引子（Halvorsen、Thomas，可再加）的模擬、Lyapunov 指數與「發光」點雲渲染（numpy + scipy，不需要 manim）。
+
+常數：`SYSTEMS`
+
+- `halvorsen(X, a=1.4)` — 
+- `halvorsen_jac(X, a=1.4)` — 
+- `thomas(X, b=0.208186)` — 
+- `thomas_jac(X, b=0.208186)` — 
+- `rk4_step(f, X, h, **p)` — 
+- `rk4(f, X, h, n, every=1, **p)` — 
+- `on_attractor(name, n_part=1, t_trans=200.0, seed=0, spread=0.5, **p)` — n_part 個已經落在吸引子上的點（起點附近隨機撒，再走 t_trans）。
+- `cloud(name, n_part=4000, t_trans=200.0, t_keep=60.0, every=2, seed=0, **p)` — 吸引子的點雲 (M, 3)：n_part 條軌道各取 t_keep 時間、每 every 步一點。
+- `symmetrize(P, inversion=False)` — 補上循環置換 (x,y,z) → (y,z,x) 的兩個像（Thomas 可再加 -P）：點雲在繞 (1,1,1) 轉 120° 下嚴格不變，旋轉動畫首尾逐像素相接。
+- `lyapunov(name, T=400.0, n_traj=8, renorm=10, t_trans=200.0, seed=1, per=False, **p)` — Benettin–QR：切向量與狀態用同一個 RK4 一起走，每 renorm 步做一次 QR。回傳由大到小的 (λ1, λ2, λ3)。
+- `rot(axis, ang)` — 繞 axis 轉 ang（弧度）的旋轉矩陣（Rodrigues）。
+- **class `Camera`** — 物體先繞 axis 轉 phi 度；觀察方向 = axis 往 side 方向傾 tilt 度；axis 在畫面上朝上。
+  - `.project(P, center)` — (N, 3) → (N, 3)：(u 往右, v 往上, depth 越大越靠近觀察者)。
+- `palette(name='ember')` — 把 t ∈ [0, 1] 映到 RGB 的分段線性色帶。
+- `speed_t(name, P, lo=2.0, hi=98.0, **p)` — 每點的速度 |f| 依百分位數壓到 [0, 1]（循環置換下不變，所以 120° 轉一圈的動畫首尾相接）。
+- `render(P, cam, W=640, H=640, center=None, radius=None, colors=None, weights=None, gain=2.2, glow=(0.55, 0.35), sigmas=(2.0, 9.0), depth_cue=0.55, ss=2, ref=None, fill=0.88)` — 點雲 → (H, W, 3) 浮點影像 ∈ [0, 1]（不含背景）。ss = 超取樣倍數；ref 固定亮度尺度（動畫逐格一致）。
+- `background(W, H, inner='#141a33', outer='#05060c')` — 
+- `screen(bg, img)` — 螢幕混合：1 - (1-a)(1-b)，亮處不會爆掉。
+- `to_gif(frames, out, fps=25, n_sample=8, colors=255)` — frames：uint8 (H, W, 3) 串列。取 n_sample 格建全域調色盤，再逐格 Floyd–Steinberg。
+- `to_gif_small(frames, out, fps=25, max_mb=5.0)` — 同樣的格數，邊長依 0.8、0.7、… 縮到檔案 < max_mb，存成 <名稱>_small.gif；回傳 (路徑, 縮放比)。
+- `circ_eigs(c0, c1, c2)` — 
+- `equilibria(name, box=None, n=4000, seed=0, tol=1e-10, **p)` — 在 [-box, box]³ 撒 n 個起點用 fsolve 找 f = 0 的解（去重）。Thomas 預設 box = 1/b（吸收立方體）。
+- `halvorsen_diag(a=1.4)` — 對角線 x = y = z = s：ṡ = -s(a + 8 + s) ⇒ s = 0、s* = -(a+8)。Jacobian 是循環矩陣 circ(-a, -4-2s, -4)。
+- `thomas_hopf()` — 對角線平衡點 (s,s,s)：sin s = b s，Jacobian = circ(-b, cos s, 0)，複特徵值實部 -b - cos(s)/2 = 0
+- `kaplan_yorke(lam)` — 
+- `thomas_scan(bs, h=0.04, t_trans=1500.0, t_keep=600.0, seed=5)` — 一整批 b 同時走 RK4（含切向量）。回傳 (pb, px, lam1)：每個 x 的局部極大值 (b, x) 與 λ1(b)。
+- `check(verbose=True)` — 
+
+## `combkit.automa_forms`
+
+automa_forms.py —— 細胞自動機（automaart）的數學：初等細胞自動機（256 條規則、Rule 30／90／110／184）、
+
+常數：`DATA`、`ATLAS`、`R30`、`R90`、`PASCAL_P`、`R110`、`R184`、`ANTS`、`CYCLIC`、`PATTERNS`、`OSCILLATORS`、`SHIPS`
+
+- `rle(s)` — RLE（b = 死、o = 活、$ = 換列、! = 結束）→ 活細胞 (列, 行)。
+- `parse(rows)` — 
+- `eca(rule, init, steps, periodic=False)` — 
+- `eca_seed(rule, W, T, periodic=False)` — 
+- `pascal_mod(n, p)` — 
+- `rule110_random(W=R110[0], T=R110[1], seed=R110[2])` — 
+- `shift_match(A, dx, dt)` — S(t, x) = S(t + dt, x + dx) 成立的比例。
+- `rule110_ether(S=None, burn=400)` — 在 |dx| ≤ 16、1 ≤ dt ≤ 16 裡找讓 S(x, t) = S(x + dx, t + dt) 最常成立的平移（背景占多數時就是 ether 的對稱）。
+- `rule110_particles(S, dx, dt)` — 格子 (t, x) 和 (t + dt, x + dx) 不同、而且和 (t − dt, x − dx) 也不同 → 不在 ether 裡。
+- `rule184_flux(rho, W=1000, T=2000, seed=0)` — 
+- `life_step(G)` — 
+- `life_step_set(S)` — 
+- `place(cells, shape, off)` — 
+- `normal(S)` — 
+- `oscillation(cells, maxp=60)` — 回傳 (週期, 位移)：第一個 p 使圖樣平移後回到自己（集合寫法，無邊界）。
+- `life_history(cells, n, pad=300)` — 在 (h + 2pad) × (w + 2pad) 的環面上跑 n 代；回傳 first、last（第一次、最後一次活的代數，從沒活過是 −1）、族群數、最後的格子。
+- `ant(rule='RL', n=11000, size=256)` — 格子顏色 k 時依 rule[k] 轉（R 右轉、L 左轉），把格子改成 k + 1，再前進一格。起點朝上。
+- `highway(path, start=10500, period=104)` — 從 start 起，path(t + period) − path(t) 是否都等於同一個對角位移；回傳那個位移（不是就回傳 None）。
+- `cyclic(N=CYCLIC[0], H=CYCLIC[1], W=CYCLIC[2], steps=CYCLIC[3], seed=CYCLIC[4], r=CYCLIC[5], thr=CYCLIC[6])` — Griffeath 的循環細胞自動機（環面）。預設 r = 3、thr = 5、N = 8 是會長出螺旋的「Cyclic Spirals」。
+- `sage_input(path)` — 
+- `hexrows(S)` — 
+- `check()` — 
+
+## `combkit.back_film`
+
+back_film.py —— 後室 Level 0–9 合成影片（720p、30 fps、約 3 分 47 秒）：使用者給的兩首背景音樂＋taira-komori.net 的音效，和 Level 0–9 的循環動畫逐格對齊。
+
+常數：`HERE`、`VIDEO`、`BUILD`、`STILLS`、`SFX`、`MUSIC`、`FW`、`PX`、`RES`、`SCR`、`TAU`、`BEIGE_AT`、`D0`、`HALL_BEAT0`、`HALL_LEN`、`GRID`、`HALL_AT`、`T_TITLE`、`T_TITLE_OFF`、`CUT`、`TOTAL`、`NFRAMES`、`PERIOD`、`LV`、`GIF_LV`、`MORE_LV`、`TRANS`、`FLUOR1_ON`、`FLUOR2_ON`、`LIGHTSOUT`、`LIGHTSOUT_OFF`、`_INIT`、`L0P`、`BUBBLES`、`TR_FN`、`CREDITS`、`SR`
+
+- `set_res(name='720p')` — 切換解析度：720p（場景 1600×900 → 1280×720）或 4k（場景 4800×2700 → 3840×2160）。要在 init() 之前呼叫。
+- `P(v)` — 
+- `bar(k)` — 
+- `tl(lv, T)` — level lv 在影片時刻 T 的循環位置 t（傳給畫面函式的值）；這一圈不要事件時回傳 t + 1。
+- `window(lv)` — level lv 在影片裡出現的時段（含前後轉場）。
+- `event_times(lv, key)` — 逐格掃過 level lv 出現的時段，回傳事件 key 每次開始、結束的影片時刻 [(開始, 結束)]。
+- `shown_events(lv, key)` — 只留這一關「看得到」的事件：從它的起點到下一個轉場開始之前（轉場裡的小窗不算）。
+- `grad(pal, cx=0.5, cy=0.45, seed=7)` — 和 back_more.Canvas(flat=False) 一樣的徑向漸層底（雜訊固定，不會每格跳）。
+- `init()` — 
+- `cap(lv)` — 
+- `pal(lv)` — 
+- `scene(lv, T)` — level lv 在影片時刻 T 的整張場景（1600×900 PIL 圖）。
+- `cam(lv, T)` — 
+- `view(src, z, cx, cy, fill=(0, 0, 0))` — 場景圖 src（SW×SH）在縮放 z、中心 (cx, cy)（畫面單位）下的 OW×OH 畫面。z < 1 時四周補 fill。
+- `shot(lv, T, src=None)` — 
+- `to_screen(lv, T, x, y)` — 
+- `pan_of(lv, T, x)` — 
+- `wall_rect()` — Level 0 走廊盡頭那面牆（字格的外緣）在場景裡的範圍：半寬、半高（中心在消失點 (0, HY)）。
+- `tr_noclip(T, t0, t1)` — Level 0 → 1：衝進走廊的消失點。盡頭那面牆變成 Level 1 的窗，越衝越快，牆撐滿畫面時正好是 Beige 進拍。
+- `tr_descend(T, t0, t1)` — Level 1 → 2：一層層往下沉；兩關之間隔一塊樓板，帶垂直動態模糊。
+- `tr_glitch(T, t0, t1)` — Level 2 → 3：訊號干擾。水平條紋各自錯位、RGB 分離，條紋一條條換成下一關；每 2 格換一次亂數。
+- `tr_burn(T, t0, t1)` — Level 3 → 4：電弧燒穿。門檻掃過一張雜訊場，燒到的地方露出下一關，邊緣是電的顏色。
+- `tr_door(T, t0, t1)` — Level 4 → 5（Beige 的第一次抽空）：閃電一亮（Level 4 這一圈的閃光正好在 t0）→ 黑 → 門縫透光 → 音樂回來時門打開，門後是 1930 年代的旅館。
+- `tr_lightsout(T, t0, t1)` — Level 5 → 6（第二次抽空）：吊燈斷斷續續（每次斷都配一聲燈管喀滋）→ 跳電 → 全黑一拍 → Level 6 在黑暗裡亮起那條調亮帶。
+- `tr_flood(T, t0, t1)` — Level 6 → 7：水從畫面下方漲上來，水面以下是 Level 7（有水波折射），水面一道亮線；最後一拍整個沒入水中。
+- `ripple(img, T, amp)` — 
+- `bubbles()` — 
+- `tr_sink(T, t0, t1)` — Level 7 → 8：往下沉。水波越來越大、整個畫面往上漂，下一關從下方的黑暗浮出來，一串氣泡往上冒。
+- `tr_iris(T, t0, t1)` — Level 8 → 9：飛蛾繞著的那盞唯一的光撐開成一個圓，圓裡是 Level 9 的鈉燈夜色，圓周是暖光。
+- `text_mask(s, series, w, px, spacing=0.0, fira=False)` — 一行字的灰階遮罩（numpy 0–1）。px、spacing 以 720p 的像素計，這裡乘上 PX。
+- `level_label(lv, T, out)` — 左下的標題＋英文副標（進場時往上滑、淡入，一條細線從左邊長出來），右上的 LEVEL / CLASS，右下的出處。
+- `corner_tags(T, out)` — 右上 BACKROOMS · LEVEL n · CLASS k：轉場時新舊交叉淡入淡出。
+- `title_frame(T)` — 
+- `credits_frame(T)` — 
+- `frame(i)` — 
+- `render_video(workers=10, fresh=False, step=90)` — 
+- `load(name)` — 音效（類別/檔名）或音樂（beige、hall）→ 48 kHz 立體聲 float32。
+- `onset_grains(name, onsets, pre=0.02, post=0.3)` — 
+- `spark_events()` — Level 3（back_more.l3_circuit）的火花：照同一串亂數重算 14 個火花的位置、頻率、相位 → 每次閃到最亮的影片時刻。
+- `word_events()` — Level 6 的幻聽：26 個詞各自 sin² 起伏，最亮的時刻配上那種聲音。只留彼此間隔 ≥ 0.55 秒的。
+- `moth_paths(n=5)` — Level 8 的飛蛾：照 l8_moths 的亂數，取軌道最大的 n 隻（飛過整個畫面，左右聲道跟著牠走）。
+- `build_mix()` — 
+- `master(mx, out_wav)` — 
+- `section_levels(mx)` — 每一段裡背景音樂與音效的平均音量（dBFS），調配比用。
+- `make_audio()` — 
+- `mux(stem='Backrooms_L00-09')` — 畫面用目前解析度的 silent.mp4；聲音一律用 720p 那次混好的 _build/mix.wav（和解析度無關）。
+- `check()` — 
+- `sheet()` — 
+
+## `combkit.back_forms`
+
+back_forms.py —— backroomart（後室桌布）的程序生成：純 Python＋numpy，不需要 manimlib。
+
+常數：`HERE`、`SAGE_IN`、`SAGE_OUT`、`PLAN`、`BR_PAL`、`BOX`、`DBL`
+
+- `divide(nx, ny, seed=0, max_w=9, max_h=6, through_row=None, doors=1)` — 遞迴切分 nx×ny 的格子。回傳 (rooms, walls)：
+- `plan_chars(nx, ny, walls)` — (2nx+1)×(2ny+1) 的字元格（列 r 由上往下、欄 c 由左往右；格 (x, y) 的中心在 (2x+1, 2y+1)，y 由上往下）。
+- `cell_graph(nx, ny, walls, wrap=True)` — 格子 → 編號 x + nx·y；沒有牆就相連。wrap：最右接回最左、最下接回最上（外框沒有牆）。
+- `components(n, edges)` — 
+- `room_ids(rooms, seed=0)` — 
+- `pipe_mask(rows, cols, n, seed)` — n 條管線（隨機轉彎的走線）。起點偏向上方（北邊）：北邊越走越密。回傳 mask[r, c]（上 1、右 2、下 4、左 8）。
+- `skyline(n=34, seed=11, x0=-7.3, x1=7.3, cell=0.16)` — (x 左緣, 寬（字數）, 高（字數）, 多樣度 0–1)。多樣度＝(x−x0)/(x1−x0)：越往右越亂。
+- `lens(P, masses, soft=0.35)` — 引力位移：p → p + Σ m (c − p)/(|c − p|² + soft²)。回傳 (新位置, 放大率 1/|det J|)。P：(n, 2)。
+- `ripples(X, Y, sources, k=7.0, decay=0.25)` — Σ cos(k r_i − φ_i)/(1 + decay r_i)，再除以源數。
+- `ink_order(chars, path, idx=0, px=128)` — 依墨量由少到多排序（combkit.font_forms 的點陣）。回傳 [(字, 墨量)]。
+- `plan_graph()` — 
+- `write_sage_input()` — 
+- `check()` — 
+
+## `combkit.back_gif`
+
+back_gif.py —— 後室三個 level 各一段 5 秒、無縫循環的 GIF（1280×720），一樣只用字：Pillow 直接用同樣的字型檔畫字，不經 manimlib。
+
+常數：`HERE`、`FW`、`U`、`OUT`、`SOURCE`、`L0`、`L11`、`MASSES`、`L37`、`SOURCES`、`BEAMS`、`RAMP_CANDIDATES`、`_HOT`、`LEVELS`
+
+- `hexrgb(h)` — 
+- `lerp(a, b, t)` — 
+- `font(series, var, w, px)` — 
+- `fira(px)` — 
+- `background(pal, cx=0.5, cy=0.45)` — GIF 用單色底（中心色與邊緣色 7:3 混合）：256 色的調色盤畫漸層會出現一圈圈色階。cx、cy 保留給桌布版的參數，這裡不用。
+- **class `AlphaDraw`** — 代替 AlphaDraw(img)：Pillow 的 text() 畫在 RGB 圖上會忽略 fill 的透明度（一律不透明），
+  - `.text(xy, s, font, fill, anchor='la')` — 
+- `px(x, y)` — 
+- `put(d, ch, x, y, size, rgb, alpha=1.0, series='Yo', var='TW', w='R')` — 一個漢字（em 方框中心在畫面座標 (x, y)，大小 size 個畫面單位）。
+- `put_math(d, s, x, y, size, rgb, alpha=1.0)` — 
+- `caption(d, pal, title, sub, level, klass)` — 
+- `dim(x, y)` — 
+- `level0(t)` — 
+- `city_cells()` — 
+- `level11(t)` — 
+- `ramp()` — 
+- `level37(t)` — 
+- `put_rot(img, ch, x, y, size, ang, rgb, alpha=1.0, series='Yo', w='R')` — 
+- `frac(v)` — 
+- `stack_items()` — Level 1 的疊置層（和第 7 張同樣的幾何，另用一個亂數）：[(種類, 字, x, y, 大小, 深度 t)]。
+- `level1(t)` — 
+- `level2(t)` — 
+- `level4(t)` — 
+- `tundra_items()` — 
+- `level6(t)` — 
+- `level7(t)` — 
+- `wheat_items()` — 
+- `level10(t)` — 
+- `frames(level, n=100)` — 
+- `save_gif(fr, out, fps=20, scale=1.0, colors=256)` — 
+- `make(level, n=100, fps=20, out_dir=None, suffix='_v2')` — suffix：2026-11-17 修正透明度後的版本另存成 <名稱>_v2.gif（原本沒有後綴的檔案是透明度被忽略的舊版，保留不動）。
+- `check()` — 
+
+## `combkit.back_more`
+
+back_more.py —— 後室 Level 0–19 裡還沒做的 12 個 level（3、5、8、9、12、13、14、15、16、17、18、19），
+
+常數：`HERE`、`FW`、`TAU`、`OUT`、`PREV`、`SGL`、`PORTRAITS`、`HOUSES`、`LAMPS`、`GEARS`、`P_TOOTH`、`MEM`、`CARPET`、`HVY`、`PLATES`、`GIFS`、`SAGE_IN`、`SAGE_OUT`
+
+- `hexrgb(h)` — 
+- `C(c)` — 
+- `mix(a, b, t)` — 
+- `frac(v)` — 
+- `font(series, w, px)` — 
+- `fira(px)` — 
+- `ext_b()` — 
+- **class `Field`** — 平滑的雜訊場：幾個方向、頻率、相位隨機的餘弦相加，值大約在 −2…2。可以吃 numpy 陣列。
+- **class `Canvas`** — 
+  - `.col(c)` — 
+  - `.fog(c, t)` — 
+  - `.px(x, y)` — 
+  - `.put(ch, x, y, size, c, a=1.0, w='R', ang=0.0, series='Yo', nodim=False)` — 
+  - `.text(X, Y, s, fnt, rgb, a=1.0, anchor='mm')` — 一串字（像素座標、Pillow 的 anchor），透明度照算。
+  - `.word(s, x, y, size, c, a=1.0, gap=1.0, **kw)` — 
+  - `.latin(s, x, y, size, c, a=1.0, anchor='mm', nodim=False)` — 
+  - `.caption(title, sub, level, klass)` — 
+- `corridor(cv, cell, F=4.2, Wd=1.6, Hd=1.1, Z0=1.6, Z1=17.0, S=0.22, HY=0.25, shift=0.0, bend=0.0, fogk=0.85, end=True, w='M')` — 一點透視的走廊。cell(面, k, j, x, y, z) → (字, 顏色, 透明度[, 字重]) 或 None；面是 L、R（牆）、F（地）、C（天花板）、E（盡頭）。
+- `ring(cv, cx, cy, r, n, ch, size, c, a=1.0, ang0=0.0, tangent=True, sy=1.0, **kw)` — 
+- `segment(cv, p, q, ch, step, size, c, a=1.0, rot=True, **kw)` — 
+- `box(cv, x0, y0, x1, y1, f, c, a=0.95, heavy=True, w='H')` — 方框字元畫的框（左下 x0,y0、右上 x1,y1，格子 f）。
+- `fill_shape(cv, inside, g, pick, x0=-7.15, x1=7.15, y0=-4.0, y1=4.0)` — 格子 g 掃過矩形，inside(x, y) 為真的格子交給 pick(x, y) → (字, 顏色, 透明度[, 大小]) 或 None。
+- `l3_station(cv, t=0.0)` — 
+- `boundary_loops(M)` — 格子集合 M（bool R×C）的邊界 → 封閉迴路的串列（每條是格點 (i, j) 的序列，首尾相同）＋鄰接表。
+- `circuits()` — 
+- `l3_circuit(cv, t=0.0)` — 
+- `face(cv, cx, cy, look, a=1.0, sc=1.0)` — 
+- `l5_hall(cv, t=0.0)` — 
+- `l5_boiler(cv, t=0.0)` — 
+- `cave_grid()` — 
+- `l8_cave(cv, t=0.0)` — 
+- `l8_moths(cv, t=0.0)` — 
+- `illum(x, y, t, lamp_y=1.95)` — 
+- `l9_street(cv, t=0.0)` — 
+- `l9_map(cv, t=0.0)` — 
+- `l12_flesh(cv, t=0.0)` — 
+- `l12_tv(cv, t=0.0)` — 
+- `arch(x)` — 
+- `l13_glass(cv, t=0.0)` — 
+- `island(cv, cx, cy, rad, ch, c, rng, ground='沙', size=0.13)` — 
+- `l13_islands(cv, t=0.0)` — 
+- `l14_corridor(cv, t=0.0)` — 
+- `poly(cv, pts, ch, step, size, c, a=1.0, rot=False, close=True)` — 
+- `l14_plan(cv, t=0.0)` — 
+- `l15_tunnel(cv, t=0.0)` — 
+- `gear_layout()` — 齒輪鏈：齒距相同，所以相嚙合的齒輪齒尖速度一樣；5 秒每個齒輪正好轉過 12 齒，畫面接回原樣。
+- `gear(cv, g, t)` — 
+- `l15_machines(cv, t=0.0)` — 
+- `l16_corridor(cv, t=0.0)` — 
+- `l16_zones(cv, t=0.0)` — 
+- `l17_ship(cv, t=0.0)` — 
+- `l17_imprint(cv, t=0.0)` — 
+- `memory(cv, cx, cy, kind, dark=0.0, glitch=None, sc=1.0)` — 
+- `l18_memories(cv, t=0.0)` — 
+- `l18_paranoia(cv, t=0.0)` — 
+- `l19_corridor(cv, t=0.0)` — 
+- `braid_maze(R=14, Cn=31, seed=19, extra=24)` — 生成樹（隨機深度優先）＋ extra 條額外的邊：有環也有死路。回傳 (邊集合, 一條長度最接近 28 的環)。
+- `l19_plan(cv, t=0.0)` — 
+- `draw(n, t=0.0, W=1280, H=720, flat=True)` — 
+- `plate_name(n)` — 
+- `gif_stem(level)` — 
+- `make_gif(level, n=100, fps=20, out_dir=None)` — 
+- `sheet(files, out, cols=4, w=480)` — 
+- `graph_stats()` — 本模組自己算的圖數據（和 Sage 對照的那幾項）：迷宮、選出的環、兩個邊界圖（測試格子、第 14 張的第一層電路）。
+- `write_sage_input()` — 給 sage_check/back_more_sage.py 的圖（邊用頂點編號）。
+- `check()` — 
+
+## `combkit.back_srt`
+
+back_srt.py —— 後室 Level 0–9 合成影片的字幕檔（SRT，繁體中文），給 YouTube 用。
+
+常數：`HERE`、`STEM`
+
+- `cues()` — 
+- `srt()` — 
+
+## `combkit.basic_compact`
+
+basic_compact.py（由 armstrong_bt 的 codes\utils\bt_compact.py 同步）—— Armstrong《Basic Topology》第 3 章 Compactness and connectedness 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`BOOK_COVER`、`BOOK_SUB`、`INT_BALLS`、`CREEP_COVER`、`BOUND_EX`、`BIJ_NOT_HOMEO`、`COMPACT_Q`、`TUBE_COVER`、`IVT_F`、`INTERVAL_EX`、`NOT_LOCALLY_CONN`
+
+- `iv(lo, hi, lc=False, hc=False)` — 
+- `contains(i, x)` — 
+- `covers(intervals, lo=F(0), hi=F(1))` — [lo, hi] 是否被這些區間蓋住：檢查所有端點與相鄰端點的中點。
+- `is_minimal(intervals, lo=F(0), hi=F(1))` — 
+- `must_keep(intervals, lo=F(0), hi=F(1))` — 每一段一個「只有它蓋得到」的點（端點或中點中找），找不到就 None。
+- `open_01_cover(N)` — 
+- `ball_center_uncovered(c, balls=INT_BALLS)` — 
+- `creep(cover, a=F(0), b=F(1))` — 從 a 出發：在含目前位置 x 的段裡挑右端最遠的，跳到它的右端（右端是開的，下一段要含它）。
+- `bisect_bad(k)` — (0,1] 的覆蓋 {(1/n, 2)}：左半 (0, 1/2^m] 總是需要無限多段 → 每次選左半。回傳各 Iₙ 的右端 1/2^{n−1}。
+- `bound_cover(f, a, b, centres, grid=4001)` — 
+- `lebesgue_number(intervals, lo=0.0, hi=1.0, n=20001)` — 
+- `far_points(k)` — 
+- `tube(cover=TUBE_COVER, xs=None)` — 
+- `check_cover_2d(rects, n=101)` — 
+- `components_minus(points)` — 
+- `sphere_complement(n)` — 
+- `irrational_between(p, q)` — 
+- `bisect_root(f, a, b, steps)` — 
+- `sine_zeros(eps)` — 
+- `sine_curve(n=4000, x0=0.01)` — 
+- `concat_path(alpha, beta)` — 
+- `grid_path_components(cells)` — 
+- `to_sphere(R)` — 
+- `component_of_zero(eps)` — {0} ∪ {1/n} 在 (−eps, eps) 裡：每個 1/n 都是孤立點，0 所在的連通塊只有 {0}（0 的任何鄰域裡都沒有連通的鄰域）。
+- `check()` — 
+- `sage_input()` — 
+
+## `combkit.basic_cont`
+
+basic_cont.py（由 armstrong_bt 的 codes\utils\bt_cont.py 同步）—— Armstrong《Basic Topology》第 2 章 Continuity 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`EX3`、`NOT_TOP`、`SIERPINSKI`、`BALL_SHRINK`、`PEANO_ORDER`、`METRIC_AREAS`、`TIETZE_EX`、`THIRDS`
+
+- `is_topology(n, opens)` — 
+- `all_topologies(n)` — n ≤ 4：拓撲由最小開集 U_x 決定（U_x 必含 x、y ∈ U_x ⇒ U_y ⊆ U_x），從預序生成以免暴力列舉 2^(2^n)。
+- `count_topologies(n)` — 
+- `count_preorders(n)` — 
+- `count_t0(n)` — 
+- `count_t0_iso(n)` — 
+- `is_closed(n, opens, A)` — 
+- `closure(n, opens, A)` — 
+- `interior(n, opens, A)` — 
+- `frontier(n, opens, A)` — 
+- `limit_points(n, opens, A)` — 
+- `is_dense(n, opens, A)` — 
+- `seq_set(k)` — 
+- `double_set(k)` — 
+- `sin_set(k)` — 
+- `near_count(points, p, eps)` — 
+- `is_continuous(n, opens_X, m, opens_Y, f)` — 
+- `count_continuous(n, opens_X, m, opens_Y)` — 
+- `wrap(x)` — 
+- `wrap_preimage(a_deg, b_deg)` — 圓上的開弧：從角度 a 逆時針到 b（0 ≤ a, b < 360；a > b 表示跨過 0°）。回傳 [0,1) 裡的區間 (lo, hi, lo_closed)。
+- `stereo(x)` — 
+- `stereo_inv(y)` — 
+- `CIRCLE_G(theta)` — 
+- `cone_extend(g, x)` — 
+- `ball_to_cube(x)` — 
+- `cube_to_ball(y)` — 
+- `logistic(x)` — 
+- `logit(y)` — 
+- `peano_points(n, side=0.5)` — 
+- `peano_f(n, t, side=0.5, pts=None)` — 
+- `sup_gap(m, n, side=0.5, samples=4097)` — 
+- `cover_gap(n, side=0.5, grid=40)` — 
+- `d1(x, y)` — 
+- `d2(x, y)` — 
+- `d3(x, y)` — 
+- `dist_to_set(x, A)` — 
+- `urysohn(x, A, B)` — 
+- `tietze(xs, on_C, fvals, M, steps)` — 
+- `tietze_example(steps=6)` — 
+- `geom_sum(k)` — 
+- `hyperbola_gap(x)` — 
+- `check()` — 
+
+## `combkit.basic_fund`
+
+basic_fund.py（由 armstrong_bt 的 codes\utils\bt_fund.py 同步）—— Armstrong《Basic Topology》第 5 章 The fundamental group 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`TAU`、`PROB21`、`KLEIN_T`、`KLEIN_U`、`PI1_TABLE`、`DUNCE`、`BROUWER_F`、`POLY`、`P_OUT`、`POLY_TESTS`、`FTA_P`、`FTA_RADII`、`PROB26`
+
+- `e(theta)` — e^{2πiθ}（θ 以圈為單位）。
+- `straight_line(fx, gx, t)` — 
+- `sphere_homotopy(fx, gx, t)` — 
+- `EX3_ALPHA(s)` — [0,1/2] 逆時針一圈、[1/2,3/4] 逆時針一圈、[3/4,1] 順時針一圈（p. 89）。
+- `EX3_BETA(s)` — 
+- `ex3_F(s, t)` — p. 89 的同倫（相對 {0,1}）：exp 4πis/(t+1)、exp 4πi(2s − 1 − t)、exp 8πi(1 − s)。
+- `disc_twist(r, theta, t=1.0)` — 問題 3：h(r, θ) = (r, θ + 2πr)；F_t = (r, θ + 2πrt)（θ 以弧度）。
+- `loop_mul(a, b)` — 
+- `loop_inv(a)` — 
+- `const_loop(p)` — 
+- `REPARAM_ASSOC(s)` — (α.β).γ = (α.(β.γ))∘f（p. 92）：f = 2s、s + 1/4、(s + 1)/2。
+- `REPARAM_E(s)` — e.α = α∘f：f = 0（s ≤ 1/2）、2s − 1（p. 93）。
+- `REPARAM_INV(s)` — α.α⁻¹ = α∘f：f = 2s、2 − 2s；f(0) = f(1) = 0 ⇒ 和常數 0 相對 {0,1} 同倫。
+- `thm517_H(s, t, F, alpha, p)` — 定理 5.17 的 H：γ(1 − 4s)、G((4s + t − 1)/(3t + 1), t)、γ(2s − 1)，其中 γ(s) = F(p, s)、G(s, t) = F(α(s), t)。
+- `lift_uv(zs, start=None, delta=0.05)` — 書上的做法：把樣本切成幾段，每段整個在 U（離 −1 至少 delta）或 V（離 1 至少 delta）裡，
+- `lift_unwrap(zs, start=0.0)` — 
+- `degree(loop, n=4001)` — 
+- `lift_homotopy(F, m=200)` — 問題 20：每個 t 把 s ↦ F(s, t) 從 0 提升；回傳右邊 F̃(1, t) 的值（應該是常數整數）。
+- `prob21(which, n=3)` — 
+- `aff(a, b, c, d, e_, f_)` — (x, y) ↦ (a x + b y + e, c x + d y + f) 的 3 × 3 矩陣（Fraction）。
+- `amul(A, B)` — 
+- `ainv(A)` — 
+- `klein_relations()` — 
+- `lens_free(p, q, trials=200, seed=3)` — g(z₀, z₁) = (ζ z₀, ζ^q z₁)，ζ = e^{2πi/p}；gᵏ（0 < k < p）沒有固定點 ⇒ 最小位移 > 0。
+- `sphere_pieces(loop, n=2001)` — 定理 5.12：S² = U ∪ V（U = 去北極、V = 去南極），把迴圈切成每段落在 U 或 V 的段數（貪婪）。
+- `retract_G(x, t)` — 
+- `dunce_homology()` — 
+- `strip_boundary_components(N=6, M=2, twist=False)` — [0, N] × [0, M] 的方格帶，x = N 粘回 x = 0（twist 時 y ↦ M − y）。邊界 = y = 0 與 y = M 的水平邊；回傳邊界的連通塊數。
+- `cos_fixed(tol=1e-13)` — [0,1] 上 f = cos 的不動點（二分 cos x − x）。
+- `brouwer_f(x)` — 
+- `brouwer_fixed()` — 
+- `retraction_point(fx, x)` — 從 f(x) 往 x 的方向延伸，碰到單位圓的點（x ≠ f(x)）：x + λ(x − f(x))，λ ≥ 0。
+- `crossings(poly, p, x)` — 
+- `winding_poly(poly, x)` — 
+- `fta_winding(R, n=4001)` — 
+- `mobius_boundary_degree(n=4001)` — Möbius 帶 = [0,1] × [−1,1] 粘 (0, y) ~ (1, −y)，形變收縮到中心圓 y = 0；邊界圓 y = ±1 繞中心圓 2 次。
+- `annulus_twist_loop(n=4001)` — 問題 23：A = {1 ≤ r ≤ 2}，h(r, θ) = (r, θ + 2π(r − 1))；α(s) = (s + 1, 0)、β = hα；α⁻¹β 繞原點的圈數。
+- `check()` — 
+
+## `combkit.basic_homol`
+
+basic_homol.py（由 armstrong_bt 的 codes\utils\bt_homol.py 同步）—— Armstrong《Basic Topology》第 8 章 Simplicial homology 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`FIG82_TRIS`、`FIG82_B`、`FIG85`、`HEX`、`TRI3`、`HEX_TO_TRI`、`FIG88`、`TORUS_Z1`、`TORUS_Z2`、`TORUS_ZD`、`TORUS_ROW1`、`EXPECT`、`HOMOLOGOUS_TESTS`
+
+- `perm_sign(seq)` — 
+- `osimp(seq)` — 有向單形 → (排序後的 tuple, ±1)；有重複的頂點回傳 None。
+- `chain(*terms)` — chain((係數, (v₀, …, v_q)), …)。
+- `add(*cs)` — 
+- `scale(a, c)` — 
+- `sub(c1, c2)` — 
+- `bd_simplex(key)` — 
+- `bd(c)` — 
+- `cycle_of(vs)` — 頂點的圈 v₀ v₁ … v_k v₀ → 1 鏈 (v₀,v₁) + … + (v_k,v₀)。
+- `chain_str(c, names=None)` — 
+- `fig82()` — 
+- `smith_full(A)` — 整數矩陣 A（m × n）→ (D, U, V)，U A V = D 對角、dᵢ | dᵢ₊₁、U、V 可逆。
+- `solve_int(A, b)` — A x = b 的整數解（沒有就回傳 None）。
+- `is_boundary(K, z)` — z（q 鏈）是不是 K 的某個 (q+1) 鏈的邊界；是就回傳那個鏈。
+- `homologous(K, z1, z2)` — 
+- `cycle_rank(K)` — Z₁ 的秩 = E − V + (連通塊數)。
+- `fundamental_cycle(K)` — 可定向閉曲面：所有三角形相容定向的和（例 3）。
+- `cone_d(apex, c)` — 例 4 的 d：σ 不含頂點 apex 時 d(σ) = (apex, σ)，否則 0。
+- `cone_identity_ok(L, apex)` — 在 CL 上檢查 ∂d(σ) + d∂(σ) = σ（每個正維單形）。
+- `ab_vs_H1(K)` — 
+- `mobius_problem3()` — 問題 3：Möbius 帶（圖 6.2 的 5 格長條）的三角形照順序一個接一個相容定向，回傳總和的邊界：
+- `dual_bipartite(K)` — 
+- `torus_problem4_5()` — 問題 4：每對相鄰三角形都不相容——對偶圖是二部圖才做得到（3 × 3 格子是：上、下三角形兩色）；
+- `dunce_hat(m=3)` — 三角形的三條邊照 a a a⁻¹ 粘（圖 5.11）：每邊分 m 段（標 a₀…a_{m−1}），內圈 3m 個新點、一個中心點；
+- `mobius_center(n=3)` — 問題 9：中線是子複形的 Möbius 帶：上 t、中 m、下 b 三排各 n 點，第 n 欄粘回第 0 欄時上下對調。
+- `problem9(n=3)` — 
+- `holed(K, k)` — 挖掉 k 個頂點互不相交的三角形（回溯找第一組）→ 有 k 個邊界圓的曲面。
+- `problem10(K)` — 三個洞的邊界圓 z₁、z₂、z₃：找 λ, μ ∈ {±1} 使 z₃ ~ λz₁ + μz₂。
+- `cross_polytope(n)` — ∂(n+1 維正交多面體) ≅ Sⁿ：頂點 ±eᵢ（i < n + 1），每個坐標選一個號的頂點張成一個 n 單形。
+- `projective(n)` — Pⁿ = Sⁿ／對蹠：正交多面體重分一次再取商（問題 8；條件 (a)(b) 檢查過）。
+- `betti(K)` — 有理係數的 Betti 數（numpy 秩；大複形用，不含撓）。
+- `two_tetra()` — 問題 11(b)：兩個空心四面體沿一條邊粘。
+- `chain_map(s, c)` — 單純映射 s（頂點 → 頂點）誘導的 s_q。
+- `lemma84_ok(K, s)` — 
+- `degree_examples()` — (圓 z ↦ z²：s(六邊形的圈) = 2 × 三角形的圈, 八面體對蹠：s(基本圈) = −基本圈)。
+- `stellar(K, A, v)` — K'：不含 A 的單形不動；A < B 的 B 換成錐 v * (B 邊界上不含 A 的單形)。
+- `chi_map(A, v, c)` — 重分鏈映射 χ：σ 含 A 時把 σ 寫成 (v₀…v_k = A 的頂點, 其餘)，χ(σ) = Σ(−1)ⁱ(v, v₀…v̂ᵢ…v_k, 其餘)；否則 χ(σ) = σ。
+- `theta_map(K1, A, v)` — θ：K' → K，v ↦ A 的第一個頂點，其他不動。
+- `stellar_checks(K, A, v=None)` — 回傳 (χ 是鏈映射, θχ = 1, 同調相同, χ 相同)。
+- `bary_by_stellar(K)` — 依維數由大到小，把 K 的每個單形都做一次星形重分 → 重心重分（f 向量相同）。
+- `fig88()` — χ(v₀, v₁, v₂) = (v, v₁, v₂) − (v, v₀, v₂)；∂χ = χ∂。
+- `chain_homotopy(K, L, s, t)` — 接近的單純映射 s, t：K → L（每個 σ 的 s(σ) ∪ t(σ) 是 L 的單形 = carrier）。
+- `chain_homotopy_ok(K, L, s, t)` — 
+- `close_pair(K)` — K¹ → K 的兩個單純逼近（恆等映射）：重心 Â ↦ A 的最小／最大頂點。
+- `sd_chain(lab, c)` — 1 鏈的重分：(a, b) ↦ (a, ab) + (ab, b)（用 K¹ 的編號）。
+- `named()` — 
+- `homologous_tests()` — Sage 對照用：(複形, z, 預期是不是邊界)。
+- `check()` — 
+- `sage_input()` — 
+
+## `combkit.basic_ident`
+
+basic_ident.py（由 armstrong_bt 的 codes\utils\bt_ident.py 同步）—— Armstrong《Basic Topology》第 4 章 Identification spaces 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`TAU`、`FINITE_EX`、`GLUE_BAD`、`ID2`、`N_T`、`TORUS_ACTIONS`、`SPACES`、`EXPECT`、`QUATS`、`SQ2`、`CRYST`、`P_DIR`、`HAWAII`
+
+- `mobius_partner(x, y)` — R = [0,3] × [0,1]；垂直邊上的點 (0, y) 和 (3, 1 − y) 粘在一起，其他點自成一類。
+- `mobius_point(x, y, R=1.6, w=1.0)` — R 的點 (x, y) 在 𝔼³ 裡的 Möbius 帶上的位置：繞一圈 u = 2πx/3，寬度方向轉半圈。
+- `quotient_topology(X, opens, classes)` — 有限空間 X（opens：開集的 frozenset 列表）依 classes（分割）粘合；回傳商空間的開集（以類別編號的 frozenset 表示）。
+- `torus_classes(n)` — 格點 (i/n, j/n)（0 ≤ i, j ≤ n）依 (i mod n, j mod n) 分類 → {類的大小: 個數}。
+- `cone_point(x, t, v=None)` — 幾何錐：t v + (1 − t) x，v = (0, …, 0, 1)；x 是 𝔼ⁿ 的點（放進 𝔼ⁿ⁺¹ 的 xₙ₊₁ = 0）。
+- `ball_to_sphere(p)` — Bⁿ → Sⁿ：半徑 r 的點送到「離南極 πr 弧度」的地方；r = 1（整個邊界）全部到北極。
+- `glue_bad(x)` — 
+- `fig42_arc(n)` — 
+- `first_arc_within(eps)` — p = 角度 0（= 2π）；第 n 段弧的右端離 p 2π·2^{−n}；回傳第一個 < eps 的 n。
+- `coset_meets(alpha, lo, hi)` — 取 (lo + hi)/2 − alpha 的小數第 d 位四捨五入（d = 1, 2, …），第一個讓 alpha + r 落進 (lo, hi) 的 r。
+- `cube_complex(shape, periodic)` — 方格複形：週期的軸是圓、不週期的軸是線段 [0, L]。胞腔 = (左下角, 方向軸)。
+- `cube_surface(m)` — 立方體 [−m, m]³ 的表面（= S²），每面 (2m)² 個小方格。
+- `act(g, cell, norm)` — g = (A, t)：A[a] = (σ(a), ±1) 表示 A e_a = ±e_σ(a)，x ↦ A x + t。回傳 (像胞腔, 定向的正負號)。
+- `quotient(cx, g)` — 被 Z₂ = {1, g} 作用的商複形；要求：被 g 映到自己的胞腔是逐點固定的（否則不是胞腔作用）。
+- `collapse(cx, parts)` — 把每個子複形 parts[i]（判斷胞腔的函式）各自捏成一點 ('*', i)。
+- `matrices(cx)` — 
+- `smith_diag(M)` — 整數矩陣的 Smith 標準形對角元（非零的，絕對值）。
+- `homology(cx)` — 回傳每一維的不變量（Sage 的寫法：0 代表 ℤ，d > 1 代表 ℤ/d；排序過）。
+- `euler(cx)` — 
+- `name_of(inv)` — 不變量 → 文字，例如 [2, 0] → 'ℤ ⊕ ℤ/2'。
+- `lens_complex(p, q)` — 問題 33 的雙角錐粘成 L(p, q)：頂點 a（所有 aᵢ）、b（b₀ = b_q）；邊 E = [aᵢ, aᵢ₊₁]、Fᵢ = [aᵢ, b₀]；三角形 Tᵢ；一個 3 胞腔。
+- `problem7_table()` — 問題 7 (a)–(c) 與問題 2、Bⁿ/Sⁿ⁻¹ 的同調（(d) 是無限的，見導讀）。
+- `quat_mul(p, q)` — 
+- `quat_to_rot(q)` — v ↦ q v q⁻¹ 在純四元數 (i, j, k) 上的矩陣；q 不必是單位的（除以 |q|²）。可用 Fraction。
+- `rot_path(t)` — 繞 z 軸轉 t：四元數 (cos(t/2), 0, 0, sin(t/2))；t = 2π 時四元數是 −1，旋轉是 I。
+- `steps_to_reach(theta, eps)` — 定理 4.11：每步最多轉 eps（開弧 (−eps, eps)），到 theta 至少要幾步。
+- `gl_path_det(t)` — I 到 diag(1, −1) 的直線路徑 (1 − t)I + t·diag(1, −1) 的行列式 = 1 − 2t：t = 1/2 時掉出 GL(2)。
+- `rot2(a)` — 
+- `refl2(a)` — 對角度 a/2 的直線反射（行列式 −1）。
+- `o2_relations(a=0.7, b=1.9)` — 
+- `o2_not_product()` — 
+- `stabilizer_check(n=3, trials=20, seed=4)` — A e₁ = B e₁ ⇒ A⁻¹B 固定 e₁ ⇒ A⁻¹B = diag(1, C)，C ∈ O(n − 1)。
+- `flow_segments(slope, k)` — 從 (0, 0) 出發、斜率 slope 的直線在單位正方形裡的前 k 段（碰到邊就從對邊進來）。
+- `bottom_hits(N, slope=SQ2)` — 直線 y = slope·x 碰到 y = k（k = 0..N−1）時的 x mod 1：環面上軌道和「底邊圓」的交點。
+- `gap_lengths(N, slope=SQ2)` — 
+- `closest_returns(K, slope=SQ2)` — k = 1..K 裡，k/slope 離整數的距離創新低的 k（回到出發點附近最近的時刻）。
+- `segments_until_closed(p, q)` — 斜率 q/p（最簡）的直線從 (0,0) 出發，在正方形裡走幾段回到原點（= p + q − 1）。
+- `cryst_orbit(key, p=P_DIR, R=3)` — 
+- `dirichlet(key, p=P_DIR)` — {x : |x − p| ≤ |x − g(p)|，所有 g} 的多邊形（精確有理數）→ (頂點, 面積)。
+- `p2_embed(p)` — 
+- `p2_recover(j)` — 從 j(p) 算回 ±p：x² + y² = √((x² − y²)² + 4(xy)²) 是實數才成立的關鍵一步。
+- `kb_e5(x, y)` — 
+- `kb_e4(x, y)` — 
+- `kb_class(i, j, N, M)` — [0, 2π] × [0, π] 的格點 (2πi/N, πj/M)：(0, y) ~ (2π, y)、(x, 0) ~ (2π − x, π)；回傳代表元。
+- `kb_injective(f, N=24, M=12)` — 
+- `check()` — 
+- `sage_input()` — 
+
+## `combkit.basic_surf`
+
+basic_surf.py（由 armstrong_bt 的 codes\utils\bt_surf.py 同步）—— Armstrong《Basic Topology》第 7 章 Surfaces 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`KLEIN_CURVES`、`TORUS_SWAP`、`TORUS_SHIFT`、`CLASS`
+
+- `tris(K)` — 
+- `edges(K)` — 
+- `verts(K)` — 
+- `facets(K)` — O(N) 版的極大單形。
+- `edge_tris(K)` — 
+- **class `_UF`** — 
+  - `.find(x)` — 
+  - `.union(a, b)` — 
+  - `.classes()` — 
+- `components(K)` — 
+- `curve_complex(cyc)` — 
+- `surface_report(K, boundary=False)` — 回傳 (是不是, 理由)。boundary=False：閉組合曲面（§7.2 的四個條件）；True：允許邊界（問題 5）。
+- `induced(order)` — 三角形 (v₀, v₁, v₂) 誘導的邊方向：刪 vᵢ，i 偶數照順序、i 奇數反過來 ⇒ v₀→v₁、v₁→v₂、v₂→v₀。
+- `orient(K)` — (True, {三角形: 有序三元組}) 或 (False, [A₁, …, A_k])：相鄰的 Aᵢ、Aᵢ₊₁ 相容，A_k、A₁ 不相容。
+- `orientable(K)` — 
+- `orientation_signs(K, h)` — 單純同胚 h（頂點的置換）對每個三角形的定向是保持 (+1) 還是反轉 (−1)；K 要可定向。
+- `dual_graph(K, tree=None)` — 
+- `graph_connected(nodes, gedges)` — 
+- `dual_numbers(K)` — (χ(T), χ(Γ), Γ 的秩 1 − χ(Γ), Γ 連通, Γ 是樹)。
+- `sd(K)` — 快速重心重分：(K¹, lab)，lab[frozenset(K 的單形)] = K¹ 的頂點編號。
+- `push(L, lab)` — 子複形 L ⊂ K 推到 K¹ 裡（L¹，用 K¹ 的編號）。
+- `sd2(K)` — 
+- `thicken(K, L)` — N = K² 裡碰到 |L| 的單形（加上面），M = 不碰 |L| 的單形（加上面）。L² 在 K² 裡是滿子複形，所以「碰到」= 有頂點在 L² 裡。
+- `boundary_circles(C)` — 
+- `piece_type(C)` — 有邊界的曲面塊：disc（χ = 1、1 個邊界圓）、cylinder（χ = 0、2 個）、mobius（χ = 0、1 個）。
+- `thicken_type(K, cyc_or_L)` — 
+- `star_chain(K, cyc)` — 引理 7.10：沿 L¹ 走（頂點、邊中點交替），每次加一個閉星形 star(w, K²)：
+- `separates(K, edge_list)` — |K| − |L| 有幾塊：三角形之間只能穿過不在 L 裡的邊。
+- `cyc_edges(cyc)` — 
+- `fundamental_cycles(K)` — 極大樹 + 一條非樹邊 → 一個簡單閉折線（頂點的圈）。
+- `surgery(K, curves)` — 沿幾條互不相交的簡單閉折線做手術：K* = M ∪ (M 的每個邊界圓的錐)。
+- `classify(K)` — 閉組合曲面 → ("S2", 0)、("H", p)、("M", q)。
+- `first_nonseparating(K)` — 
+- `reduce_to_sphere(name)` — 推論 7.12：一直沿不分割的曲線做手術直到 χ = 2；回傳每一步 (χ 前, 加厚的種類, χ 後, 三角形數)。
+- `klein_curves()` — 
+- `TN_split(K)` — §7.3：N(T)、N(Γ) 都在 K² 裡；檢查 (a) 聯集是全部三角形、(b) 交集是一個圈（= N(T) 的邊界圓）、N(T) 是圓盤。
+- `mobius_witness(K)` — 圖 7.12：定向卡住時的三角形圈 → K¹ 裡穿過重心與邊中點的折線，加厚（在 K³ 裡）是 Möbius 帶。
+- `word_H(p)` — 
+- `word_M(q)` — 
+- `word_holes(r)` — 
+- `word_Hr(p, r)` — 
+- `word_Mr(q, s)` — 
+- `word_str(w)` — 
+- `word_info(w)` — 多邊形的邊依序讀；成對的字母要粘起來，單獨的是邊界。回傳 V、E、χ、可定向、邊界圓數、種類 (H/M, 屬, 邊界)。
+- `pi1_ab(w)` — 閉曲面、多邊形的頂點全部粘成一點時 π₁ = ⟨字母 | w⟩；回傳交換化的不變量（0 = ℤ）。
+- `free_rank(w)` — 有邊界的曲面 ≃ 圖：π₁ 是秩 1 − χ 的自由群（問題 27、30）。
+- `polygon_model(K)` — 問題 6：沿對偶圖的生成樹一個個加三角形，得到 n + 2 邊的多邊形；回傳 (三角形順序, 有向邊 [(u, v)])。
+- `polygon_word(K)` — 
+- `polygon_numbers(K)` — (三角形數 n, 多邊形邊數, 粘成的圖 Γ 的點數、邊數, χ(Γ) + 1)。
+- `connected_sum(K1, K2)` — 各挖一個三角形，把三個頂點對齊粘起來（K2 的編號平移到 K1 之後）。
+- `H_complex(p)` — 
+- `M_complex(q)` — 
+- `center_grid(nx, ny)` — nx × ny 的方格環面，每格加中心點切成 4 個三角形（對反射對稱，作用才會是單純的）。
+- `center_action(nx, ny, flip)` — (x, y) ↦ (x + nx/2, −y)（flip，反轉定向）或 (x + nx/2, y)（平移，保持定向），都沒有固定點、g² = 1。
+- `free_quotient(nx=6, ny=3, flip=True)` — 
+- `named()` — 
+- `surgery_samples()` — Sage 對照用：一次手術的結果（和加厚的 N）。
+- `check()` — 
+- `sage_input()` — 
+
+## `combkit.basic_topo`
+
+basic_topo.py（由 armstrong_bt 的 codes\utils\bt_intro.py 同步）—— Armstrong《Basic Topology》書前＋第 1 章（Introduction）的數學（純 Python，不 import manim）
+
+常數：`PHI`、`SAGE_DIR`、`POLYS`、`CUBE_SCHLEGEL`、`HOM_TABLE`、`WRAP_DELTA`、`SUP_EXAMPLE`、`SURFACE_LIST`、`KLEIN`、`ANNULUS_LOOPS`、`CHAPTER_MAP`、`SAGE_POLYS`
+
+- **class `Poly`** — 
+  - `.euler()` — 
+  - `.edge_faces()` — 
+  - `.components()` — 
+  - `.is_polyhedron()` — 書 p. 2 的條件：兩個多邊形相交就交在一條公共邊、每條邊恰在兩個面上、每個頂點周圍的面接成一圈。
+- `vef(name)` — 
+- `graph_components(n, edges)` — 
+- `cycle_rank(n, edges)` — 
+- `spanning_tree(p, root=0)` — 
+- `dual_graph(p, tree)` — 
+- `find_cycle(n, edges)` — 回傳一個圈（頂點序列，首尾不重複）；森林回 None。重邊算一個長度 2 的圈。
+- `staudt(name)` — 
+- `face_angles(p, k)` — 
+- `sph_area_girard(p, k)` — 
+- `sph_area_solid(p, k)` — 第二種算法：從第一個頂點扇形三角化，各三角形用 Van Oosterom–Strackee 的立體角公式。
+- `legendre(name)` — 
+- `hom_f(x)` — 
+- `hom_f_inv(y)` — 
+- `hyperboloid_to_annulus(r, theta, z)` — 
+- `stereo(x, y, z)` — 
+- `stereo_inv(X, Y)` — 
+- `wrap(x)` — 
+- `sup_dist(f, g, n=2001, a=0.0, b=1.0)` — 
+- `surface(handles=0, mobius=0)` — 
+- `mobius_cut(k, c)` — k 個半扭的帶子 [0,1)×[−1,1]，(1, t) ~ (0, (−1)^k t)；沿 |t| = c 剪開（c = 0：沿中線）。
+- `line_graph(n)` — 
+- `grid_graph(n)` — 
+- `circle_graph(n)` — 
+- `spike_graph(n, m)` — 圓（n 個點）在頂點 0 接一根 m 段的刺。
+- `cut_components(graph, v)` — 
+- `cut_points(graph)` — 
+- `winding(loop, n=4000)` — 
+- `regular_solutions()` — 
+- `sage_input()` — 
+- `check()` — 
+
+## `combkit.basic_tri`
+
+basic_tri.py（由 armstrong_bt 的 codes\utils\bt_tri.py 同步）—— Armstrong《Basic Topology》第 6 章 Triangulations 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_DIR`、`TETRA`、`MOBIUS`、`CYL`、`TORUS9`、`KLEIN9`、`BAD_TORUS1_TRIS`、`TRI_PTS`、`EX68`、`OCTA_PTS`、`OCTA`、`ANTIPODE`、`EXPECT`
+
+- `closure(facets)` — 
+- `by_dim(K)` — 
+- `f_vector(K)` — 
+- `euler(K)` — 
+- `facets_of(K)` — 
+- `boundary_edges(K)` — 
+- `is_surface(K)` — 每條邊在 1 或 2 個三角形裡；每點的 link（對面的邊）是一條路徑或一個圈。
+- `strip_complex(n=5, twist=True)` — n 個方格的長條（上排 a₀…a_n、下排 b₀…b_n，每格一條對角線）；最後一欄粘回第一欄（twist 時上下對調）。
+- `grid_surface(twist=False, n=3)` — n × n 格子（每格一條對角線），左右粘、上下粘（twist 時上下粘反向）→ 環面或 Klein 瓶。
+- `cone(K, apex)` — 
+- `p2_from_mobius()` — 
+- `double_torus()` — 兩個 TORUS9：第二個的頂點 +9；把第二個的三角形 (9, 10, 13) 粘到第一個的 (0, 1, 4)，再把兩個三角形都拿掉。
+- `boundary_matrix(K, k)` — 
+- `homology(K)` — 每一維的不變量（Sage 的寫法：0 = ℤ，d > 1 = ℤ/d；排序過）。
+- `barycentric(K)` — K¹：頂點是 K 的單形（frozenset），單形是嚴格遞增的鏈 A₀ < A₁ < … < A_k。
+- `sd_counts(n, m)` — n 維單形（含所有面）做 m 次重心重分後的 f 向量。
+- `sd_geometric(m)` — 正三角形（邊長 1）做 m 次重心重分：回傳 (三角形列表（座標）, mesh)。
+- `subdivide_1d(vs, m)` — 
+- `approx_ok(Kv, s, L, f, samples=60)` — s：Kv 的頂點 → L 的頂點；檢查單純（相鄰頂點的像相鄰或相同）且 s(x) ∈ carrier(f(x))（每段取樣＋f 的像碰到 L 頂點的點）。
+- `approx_list(m, monotone=False)` — Kᵐ → L 的所有單純逼近（頂點對應）；monotone=True 只留不遞減的（K² 上：全部 32 個，其中不遞減的 6 個）。
+- `approx_count(m, monotone=False)` — 
+- `ex68_witness()` — K 本身（不重分）：s(0) = 0、s(1) = 1、s(1/3) 被逼成 2/3；書上的破綻（p. 129）：x = 1/2 時 f = 1/4 的 carrier 是 [0, 2/3]，但 s(1/2) = 3/4。
+- `circle_star_m(deg=2, nK=3, nL=3, max_m=6)` — 圓 = 正 nK 邊形（頂點在 k/nK 圈）；L 同理 nL。f(θ) = deg·θ。找最小的 m 使得 Kᵐ 的每個頂點 u 都有 L 的頂點 v，
+- `maximal_tree(K, root=None)` — 
+- `presentation(K, L_edges=None)` — G(K, L)：生成元 = K − L 的邊 (i, j)、i < j；關係 = K 的每個三角形 (i, j, k)：g_ij g_jk g_ik⁻¹ = 1（L 的邊當成 1）。
+- `abelianize(gens, rels)` — 
+- `bouquet(n)` — n 個三角形共用頂點 0（圖 6.13）。
+- `simplex_boundary(n)` — 
+- `act_sd(K, g, relabel)` — 把頂點上的作用 g 推到重心重分：K¹ 的頂點是 K 的單形（frozenset），g 作用在每個元素上。
+- `orbit_scheme(K, g)` — G = {1, g}：頂點的軌道（取最小代表）、K/G 的單形（頂點換成軌道後的集合）。
+- `prob28_ok(K, g)` — (a) 1 單形的兩個頂點不在同一軌道；(b) 若 v₀…v_k a、v₀…v_k b 都是單形且 a、b 同一軌道，則有 h ∈ G 固定 vᵢ 且 h(a) = b。
+- `octa_quotients()` — K、K¹、K² 的商：(f 向量, χ, 條件 (a)(b))。
+- `moment_curve(k, m)` — x_i = (i, i², …, i^{2m+1})，i = 1..k；任 2m + 2 個點（齊次座標補 1）的行列式都 ≠ 0。
+- `aerial_count(n)` — F₂ = ⟨x, y⟩ 的 Cayley 樹：字長 ≤ n 的元素個數 1 + 4(3ⁿ − 1)/2。
+- `schreier_rank(k)` — F₂ → ℤ_k（x ↦ 1、y ↦ 0）的核：陪集圖有 k 點、2k 邊 ⇒ 秩 = 2k − k + 1 = k + 1。
+- `line_circles_rank(N)` — 實數線 [0, N] 上每個整數 1..N 掛一個三角形（圖 6.19）：生成元數 = 邊 − 點 + 1 = N。
+- `named()` — 
+- `check()` — 
+- `sage_input()` — 
+
+## `combkit.billi_forms`
+
+billi_forms.py —— 撞球軌跡（billiart）的數學：多邊形撞球（展開法、Fagnano 軌道）、橢圓撞球（焦散線、
+
+常數：`DATA`、`SLOPES`、`TRIANGLES`、`ELL`、`ELL_Q`、`PONCELET_N`、`PORISM`、`STADIUM_L`、`LYAP_L`、`LORENTZ_R`、`_S`、`PENT`、`PENT_AFF`、`SQUARE`、`OUTER_START`
+
+- `cross(a, b)` — 
+- `reflect(v, n)` — 
+- `poly_hit(V, p, v, skip=-1)` — 
+- `poly_orbit(V, p, v, n)` — 
+- `fold(u)` — 
+- `square_fold(p, q, x0=0.2, y0=0.0)` — 單位正方形裡方向 (q, p) 的軌道：展開成直線 (x0 + q t, y0 + p t)，t ∈ [0, 2]，在每個整數線上摺回來。
+- `feet(T)` — 
+- `fagnano(T)` — 垂足三角形（頂點依序在邊 BC、CA、AB 上）。
+- `ell_next(p, v, a, b)` — 
+- `ell_orbit(p, v, n, a=ELL[0], b=ELL[1])` — 
+- `joachimsthal(q, v, a=ELL[0], b=ELL[1])` — 
+- `caustic_dir(P, lam, a=ELL[0], b=ELL[1])` — 切共焦曲線 x²/(a² − λ) + y²/(b² − λ) = 1 的方向：vᵀ (D P Pᵀ D − g D) v = 0，取向內且逆時針轉的那個。
+- `winding(P)` — 
+- `poncelet_polygon(lam, phi, n, a=ELL[0], b=ELL[1])` — 
+- `poncelet_lambda(m, n, a=ELL[0], b=ELL[1])` — 橢圓焦散線（0 < λ < b²）中撞 n 次剛好轉 m 圈的 λ。
+- `ellipse_map(a, b, s, pc)` — Birkhoff 座標：s = 角參數（點 (a cos s, b sin s)），pc = cos(出射方向與逆時針切線的夾角)。
+- `stadium_hit(L, p, v)` — 
+- `stadium_orbit(L, p, v, n)` — 
+- `stadium_point(L, s)` — 弧長 s（從 (−L, −1) 逆時針）→ (點, 單位逆時針切線)。
+- `stadium_s(L, q)` — 
+- `stadium_map(L, s, pc)` — 
+- `lyapunov(map_, x0, n=4000, d0=1e-07, period=None, burn=50)` — Benettin：沿軌道把小擾動往前推、每步重新歸一化，平均 log 伸長率。period：s 的週期（相減時取最近的）。
+- `lattice_pt(i, j)` — 
+- `lorentz_orbit(r, p, v, n)` — 
+- `outer_map(V, P)` — T(p) = 2v − p：v 是使整個多邊形落在射線 p → v 右邊的頂點（P 可以是 (N, 2)）。
+- `outer_periods(V, P, nmax=600, tol=1e-09)` — 
+- `outer_periods_grid(V, X, Y, nmax=400, tol=1e-08)` — 整張格點的週期（快速版：T 的頂點只看相鄰兩條邊的直線，W_k = {E_k ≤ 0, E_(k−1) ≥ 0}，E_j(p) = (V_(j+1) − V_j) × (p − V_j)）。
+- `pent_to_regular(P)` — 
+- `sage_input(path)` — 
+- `ell_exact_start()` — 
+- `check()` — 
+
+## `combkit.bounded_variation`
+
+bounded_variation.py（由 apostol_ma 的 codes\utils\ma_bv.py 同步）—— Apostol《Mathematical Analysis》第 6 章 Functions of Bounded Variation and Rectifiable Curves 的數學（場景記作 BV：from combkit import bounded_variation as BV）
+
+常數：`SAGE_DIR`、`PI`、`R601`、`RATS`、`SIN_PARTS`、`SIN_SUMS`、`HARM_N`、`R602`、`BV_ROWS`、`BV_COLS`、`BV_BOARD`、`BV_STAGES`、`R603`、`QUARTERS`、`R604`、`CIRCLE_N`、`R605`、`LOOP`、`CUSP_L`、`R606`
+
+- `var_sum(f, P)` — 
+- `poly_len(X, Y, ts)` — 
+- `var_by_crit(f, a, b, crit)` — 
+- `jump_points(K=12)` — 
+- `jumpy(x)` — f(x) = x + Σ_{1 − 2^{−k} ≤ x} 2^{−k}（右連續、遞增；x 是 Fraction 時回傳精確值）。
+- `jumpy_left(x)` — 左極限 f(x−)。
+- `jump_at(x)` — 
+- `rat_stair(x, N=9)` — 
+- `xcos(x)` — 書上例 1：x cos(π/(2x))、f(0) = 0（連續，但在 [0, 1] 不是有界變差）。
+- `xcos_exact(k)` — f(1/k) = (1/k)·cos(kπ/2) 的精確值（Fraction）。
+- `harmonic_partition(n)` — 
+- `harmonic_sum(n)` — 分割 {0, 1/(2n), …, 1/2, 1} 上的 Σ|Δf|（精確）。
+- `H(n)` — 
+- `x2cos(x)` — 
+- `x2cos_d(x)` — 
+- `x2cos_variation(U=20000.0)` — x² cos(1/x) 在 [0, 1] 的總變差（非書上的數值）。兩法：(1) 在 f' 的零點 x = 1/u（u ≤ U）分割的 Σ|Δf|；
+- `sqrtsin(x)` — 
+- `sqrtsin_partition(n)` — 習題 6.1(b)：0, 1/(π/2 + (n−1)π), …, 1/(π/2), 1；值交替 ±√x。
+- `p603(x)` — 
+- `sin_V(x)` — sin 在 [0, x] 的總變差（0 ≤ x ≤ 2π）。
+- `sin_D(x)` — 
+- `sin_p(x)` — 
+- `sin_n(x)` — 
+- `jump_sin(x)` — 
+- `jump_sin_V(x)` — 
+- `loop_X(t)` — 
+- `loop_Y(t)` — 
+- `loop_speed(t)` — 
+- `pause_phase(t)` — 停頓的路徑 e^{iπ·φ(t)}，t ∈ [0, 3]：φ = t（[0, 1]）、1（[1, 2]）、t − 1（[2, 3]）。
+- `pause_s(t)` — 
+- `cusp_s(t)` — 
+- `cusp_s_inv(s)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.braid_forms`
+
+braid_forms.py —— 辮與結（braidart）的數學：辮子字詞、閉合、Burau 表示、Alexander 與 Jones 多項式、
+
+常數：`DATA`、`WEAVE`、`GCD_P`、`GCD_Q`、`TORUS3D`、`TABLE_MAX`、`ROOTS_MAX`、`TAPESTRY_MAX`、`FOX`、`LISSAJOUS`、`SEIFERT`
+
+- `lp_clean(p)` — 
+- `lp_add(*ps)` — 
+- `lp_mul(p, q)` — 
+- `lp_eval(p, x)` — 
+- `lp_list(p)` — 
+- `lp_from(lst)` — 
+- `lp_mirror(p)` — 
+- `lp_div_exact(p, q)` — p / q（整數係數、整除），否則 ValueError。
+- `alex_normalize(p)` — Alexander 多項式的標準形：對稱（Δ(t) = Δ(1/t)）、Δ(1) > 0；p 只確定到 ±tᵏ。
+- `knot_table(max_c=ROOTS_MAX, min_c=3)` — 
+- `knot(name)` — 
+- `strands(w)` — 
+- `perm(w, n=None)` — 
+- `cycles(w, n=None)` — 
+- `components(w, n=None)` — 
+- `pm_mul(P, Q)` — 
+- `pm_trim(P)` — 
+- `burau(w, n=None, reduced=False)` — 
+- `pm_entry(P, i, j)` — 
+- `alexander(w, n=None)` — 
+- `bracket_A(w, n=None)` — 閉合辮子的 Kauffman 括號（⟨圈⟩ = 1），A 的 Laurent 多項式 {次方: 係數}。
+- `jones_from_bracket(br, writhe)` — V(t) = (−A³)^(−w) ⟨L⟩，A = t^(−1/4) → {2 × (t 的次方): 係數}。
+- `jones_2(w, n=None)` — 
+- `jones_eval(J2, t)` — 
+- `torus_alexander(p, q)` — 
+- `torus_jones_2(p, q)` — V = t^((p−1)(q−1)/2) (1 − t^(p+1) − t^(q+1) + t^(p+q)) / (1 − t²)（正的 T(p, q)，gcd = 1）。
+- `braid_pd(w, n=None)` — 閉合辮子的 PD 碼與各分量的邊（依定向）：(pd, comps)。
+- `pd_signs(pd, comps)` — 每個交叉的正負號：上股由 d → b 是正（KnotTheory：X[a, b, c, d] 正 ⇔ b 是 d 的下一條）。
+- `pd_writhe(pd, comps)` — 
+- `pd_bracket_A(pd)` — Kauffman 括號（⟨圈⟩ = 1）：X[a, b, c, d] = A⟨(a b)(c d)⟩ + A⁻¹⟨(a d)(b c)⟩，邊界收縮法。
+- `pd_jones_2(pd, comps)` — 
+- `arcs(pd)` — 每條邊所屬的弧：上股經過的交叉不切斷，所以 b、d 同一條弧。回傳 {邊: 弧的編號 0…}。
+- `pd_alexander(pd, comps)` — Alexander 多項式（結）：Wirtinger 表現的 Fox 導數取交換化，刪一列一欄取行列式（單位根上數值求值）。
+- `fox(pd, p)` — p 著色：每個交叉 2·(上股的弧) − (下股進) − (下股出) ≡ 0 (mod p)。回傳 (零空間維數, 著色 {邊: 顏色})。
+- `nullspace_mod(rows, m, p)` — 
+- `columns(w, pack=True)` — 每個交叉放在第幾欄。pack：不共用位置的交叉（|i − j| ≥ 2，可交換）可以放同一欄。
+- `smoothstep(s)` — 
+- `braid_layout(w, n=None, pack=True, m=48, h=1.0)` — 畫閉合辮子的片段。座標 (x, y, z)：x 是欄（0…T），y 是位置（1…n），z 是上下（+h 在上、−h 在下）。
+- `braid_curves(w, n=None, pack=True, m=48, h=1.0, frac=1.0)` — 閉合辮子每個分量的閉曲線（版面座標 (x, y, z)，x ∈ [0, T)，每欄 m 點；分量的順序和 braid_pd 相同）。
+- `open_strands(w, n=None, pack=True, m=48, h=1.0)` — 不閉合的辮子：每一股（依起點 1…n）的折線（版面座標 (x, y, z)，x ∈ [0, T]）。回傳 (list, T)。
+- `annulus(P, T, r_out, dr, c=(0.0, 0.0), dtheta=0.02)` — (x, y, z) → 環形：θ = 2πx/T（逆時針），r = r_out − (y − 1)·dr；位置 1 在最外圈（保持定向，不鏡像）。
+- `curve_pd(curves, R=None)` — 閉曲線（list of (m, 3)，最後一點不重複第一點）投影到 R 的前兩列，第三列是深度（大的在前）。
+- `linking_numbers(cp)` — curve_pd 的結果 → L[i, j] = 分量 i 在上、j 在下的交叉的正負號總和（i ≠ j 時就是連結數，L 對稱）。
+- `gauss_linking(C1, C2)` — Gauss 連結積分（數值）：(1/4π) ∮∮ (r1 − r2)·(dr1 × dr2) / |r1 − r2|³。
+- `lissajous(nx, ny, nz, px, py, pz=0.0, m=3000)` — 
+- `torus_curve(p, q, m=3000, R=1.0, r=0.42)` — T(p, q)：繞中心軸 p 圈、繞管子 q 圈（p 股的閉合辮子 (σ1…σ_(p−1))^q）。
+- `borromean(m=2000, a=2.0, b=1.0)` — 
+- `view(az, el)` — 繞 z 轉 az、再往前傾 el（和 geo_art.view 相同）：列 = 畫面的 x、y、深度。
+- `identify(J2, A, max_c=ROOTS_MAX)` — 結表裡 Jones（或其鏡像）與 Alexander 都相同的結 → [(名字, 是否鏡像)]。
+- `lissajous_name(J2, A)` — Lissajous 結的名字：結表裡唯一的那一個；不在表裡但 Jones、Alexander 等於 3_1 # 3_1* 的叫 '3_1#3_1*'。
+- `sage_data()` — 
+- `lucas(n)` — 
+- `check()` — 
+
+## `combkit.bv_forms`
+
+bv_forms.py —— apostolart 第五批（Apostol《Mathematical Analysis》2e 第 6 章「有界變差函數與可求長曲線」）10 張平面作品（41–50）的數學。
+
+常數：`SAGE_JSON`、`PI`、`LEV41`、`S41_M`、`K42`、`CRIT42`、`V42`、`HARM43`、`X2COS_V`、`_X2C`、`M44`、`V44_TOTAL`、`CRIT44`、`Q44`、`JUMPS45`、`C45`、`V45_TOTAL`、`M46`、`L46`、`_CX46`、`_CY46`、`VX46`、`VY46`、`K47`、`LEN47`、`L48`、`N48`、`T_EQ48`、`T_ARC48`、`A49`、`CRIT49`、`V49`、`BOUND49`、`X49`、`P49`、`MIDS50`、`PERIM0`、`SAGE_TOL`
+
+- `var_sum(f, P)` — 
+- `dense_var(f, a, b, n=200001)` — 細格點上的 Σ|Δf|（第二法；分段單調時隨 n 增加趨近 V）。
+- `lev41(d)` — 
+- `jump41(d)` — 
+- `dyadics41(L)` — 
+- `J41(x, depth=90)` — x 是二進分數（Fraction）時給精確值：前 L 層逐層數，第 L 層以後的尾巴 = x (2/3)^L；其他 x 給浮點（加到第 depth 層）。
+- `f41(x)` — 
+- `f41_left(d)` — 
+- `s41_count(m)` — |S_m|：3ʲ < m 的層的點數和（公式）。
+- `graph41(L=10)` — 畫圖用：第 L 層的二進分數切成小段，每段 (a, f(a)) → (b, f(b−))（段內更細的跳都小於 3^{−L−1}）。
+- `T6(x)` — 
+- `dT6(x)` — 
+- `part42(k)` — 
+- `sigma42(k)` — 
+- `harm43(n)` — 
+- `x2cos_V_from(eps)` — x² cos(1/x) 在 [eps, 1] 的總變差（在 f′ 的零點切開）；eps ≥ 1/1100。
+- `f44(x)` — 
+- `V44(x)` — 
+- `D44(x)` — 
+- `p44(x)` — 
+- `n44(x)` — 
+- `f45(x)` — 
+- `f45_left(x)` — 
+- `V45(a, b)` — f 在每個 [k, k+1] 上單調（跳躍的方向和 cos πx 一致），所以 V(a, b) = 在整數點切開的 Σ|Δf|。
+- `V45_left(x)` — V(x−)：左極限（在跳點等於 V(x) − |跳|）。
+- `hypo46(t)` — 
+- `poly46(m)` — 
+- `koch47(k)` — 第 k 層的頂點（複數，閉合：最後一點 = 第一點）。邊長 1 的正三角形、中心在原點、往外長。
+- `card48(t)` — 
+- `s48(t)` — 
+- `s48_inv(s)` — 
+- `f49(x)` — 
+- `df49(x)` — 
+- `V49_crit()` — 
+- `sigma49()` — 
+- `W50(x)` — 
+- `shape50(i, n=400)` — 第 i 個區域的 (x, f, g)。
+- `perim50(i)` — Γ 的長度 = ∫√(1 + f′²) + ∫√(1 + g′²)（f、g 光滑，習題 7.21 的公式）。
+- `sage_values()` — 和 sage_check/bv_forms_sage.py 同樣的數字，由本模組算。
+- `check_sage()` — 
+- `check()` — 
+
+## `combkit.cartpole`
+
+cartpole.py —— 推車上的倒單擺（質點擺錘、無質量桿）：能不能用推車的運動讓擺不倒、甚至指定 θ(t)？
+
+常數：`Q_DEFAULT`、`R_DEFAULT`、`H9`
+
+- **class `CartPole`** — 
+  - `.accel(s, F)` — 
+  - `.force_for_accel(s, a)` — 
+  - `.linear()` — 
+  - `.ctrb_rank()` — 
+  - `.lqr(Q=Q_DEFAULT, R=R_DEFAULT)` — 
+  - `.simulate(ctrl, s0, T, dt=0.001, kicks=())` — 
+  - `.track(th, thd, thdd, kp=100.0, kd=20.0)` — 
+  - `.hold_tilt(th0)` — 
+  - `.flat_plan(D=1.0, T=2.0)` — 
+- `check()` — 
+
 ## `combkit.catalan_forms`
 
 catalan_forms.py —— 卡塔蘭物件的「形狀資料」（catart 平面藝術用；純 Python，不 import manim）。
@@ -1318,6 +2238,167 @@ catalan_forms.py —— 卡塔蘭物件的「形狀資料」（catart 平面藝�
 - `mondrian(tree, x=0.0, y=0.0, w=1.0, h=1.0, depth=0)` — 每個內部節點切一刀，深度偶數直切、奇數橫切；兩邊的面積比＝左右子樹的葉子數比。回傳每個葉子的矩形。
 - `polyominoes(n: int)` — 半周長 n+1：上下兩條格路從 (0,0) 走到 (a,b)（a+b=n+1），只在兩端相遇。回傳 [(a, frozenset 方格 (x, y))]，依寬 a 排序。
 - `block_layout(counts, W: float, H: float, aspect: float=1.0, gap: float=0.8)` — 把幾群格子各排成直欄，群與群之間空 gap 格寬；挑格子最大的列數 r。每群由上往下、由左往右填，格子中心對齊原點。
+- `check()` — 
+
+## `combkit.chaos_forms`
+
+chaos_forms.py —— 混沌與碎形的平面藝術（chaosart）用的點集、格點與數字（numpy；計算都交給 ds_maps、ds_chaos）。
+
+常數：`SAGE_JSON`、`LOGI`、`WINDOW`、`JULIA_R`、`CASCADE`、`SFR`、`ATTR`
+
+- `hist2d(P, box, W, H, weights=None)` — 
+- `bif_density(kind, prange, xrange, W, H, per=4, skip=2000, keep=600, x0=0.2)` — 
+- `lyap_columns(kind, prange, W, n=6000, skip=1000)` — 
+- `julia_c(q, r=JULIA_R)` — 
+- `bulb_centre(q, p=1, steps=60)` — 心臟線上 p/q 泡泡的中心（f_c^q(0) = 0 的根）：從附著點沿外法線走 sin(πp/q)/q² 當初值，再用 Newton（dz/dc 跟著迭代）。
+- `julia_phase(c, q, Z, n=None)` — Z（複數陣列，Julia 集內部的點）迭代 n 步（q 的倍數）後最靠近超吸引週期 0 → c → … 的第幾個點 → 0..q−1。
+- `koch_island(k)` — 
+- `levy(k)` — 
+- `attractor(name, n=2000000, t_end=None)` — 
+- `plane(name)` — 
+- `henon_fix(a=1.2, b=0.4)` — 例 17.3 的映射 x' = a + by − x²、y' = x 的不動點 x = y > 0。
+- `henon_hist(box, W, H, n, chunk=20000000)` — 例 17.3 的 Hénon 映射走 n 步（分批接著走，放大圖要上億點）→ box 裡的計數格。
+- `henon_multi(frames, n, chunk=20000000)` — 同一條軌道同時數好幾個框：frames = [(box, W, H), …] → [計數格, …]。
+- `ifs_hist(maps, probs, box, W, H, n, chunk=20000000, seed=17)` — IFS 的混沌遊戲分批走 n 點（每批換種子、接著上一批的終點）→ 計數格。
+- `sier_maps()` — 
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.chladni_forms`
+
+chladni_forms.py —— 對稱的節線（chladniart）的數學：方板、圓板、正六邊形與正三角形的振動模態（膜的 Laplace 特徵函數），
+
+常數：`DATA`、`SQUARE_GALLERY`、`MIX`、`CIRCLE_GALLERY`、`HERO`、`R2_MAX`、`E1`、`E2`、`NB`、`CLASSES_D6`、`SIZES_D6`、`CHAR_D6`、`CLASSES_D3`、`SIZES_D3`、`CHAR_D3`、`CLASSES_D4`、`SIZES_D4`、`CHAR_D4`
+
+- `square_mode(m, n, X, Y)` — 
+- `chladni(m, n, sign, X, Y)` — 
+- `circle_mode(m, k, X, Y)` — 
+- `bessel_zero(m, k)` — 
+- `tri_lattice_domain(shape, L)` — 內點（邊界上的點是 Dirichlet 的 0，不算未知數）。回傳 (axial 座標 list, xy 陣列, 鄰接 list)。
+- `lattice_modes(shape, L, k)` — 
+- `group_action(shape, L)` — 格點的排列：旋轉 60°（axial (a, b) → (−b, a + b)）與鏡射 (a, b) → (b, a)。三角形用 D₃（旋轉 120°）。
+- `classify(V, action, shape)` — V：(n, d) 的特徵空間基底。回傳 {不可約表示: 投影後的維數}。
+- `eigenspaces(w, tol=1e-07)` — 
+- `lattice_classified(shape, L, k)` — 每個特徵空間：(特徵值, 指標 list, {不可約表示: 維數})；最後一個特徵空間可能不完整，丟掉。
+- `symmetric_member(V, action, shape)` — 特徵空間裡對鏡射 (a, b) → (b, a) 對稱的那個向量（看起來比較整齊）；沒有就回傳第一個。
+- `d4_classify(F)` — F：方形網格（中心對稱）上的函數。D₄ 的元素：旋轉 90°（np.rot90）、鏡射（左右）。
+- `chain_modes(N)` — 
+- `ring_modes(N)` — 
+- `nodal_domains(F)` — 
+- `r2(n)` — 
+- `check()` — 
+
+## `combkit.chroma`
+
+chroma.py —— 色差（chromatic aberration）的合成（numpy＋scipy，不 import manim）。
+
+常數：`BLENDS`
+
+- `channel_shift(mask, amount, angle=0.0)` — 
+- **class `Canvas`** — 一層一層疊：add() 之後遮罩就可以丟掉，所以層數不受記憶體限制。
+  - `.add(mask, color, amount=0.0, angle=0.0, opacity=1.0, blend='normal')` — 
+- `composite(bg, layers, shape)` — layers 的每一項是 (mask, color, amount, angle) 或再加 (opacity, blend)。
+- `radial(img, amount)` — 
+- `to_uint8(img)` — 
+- `check()` — 
+
+## `combkit.class_forms`
+
+class_forms.py —— 類數與二次型（classart）的數學：正定二元二次型的約化、類數、類群（Gauss 合成）、種、
+
+常數：`DATA`、`CLASS_N`、`CM_N`、`SMALL_H`、`WATKINS`、`GROUPS`、`TOPO`、`PERIOD_N`、`R3_N`、`ORBIT_D`、`DUKE_D`、`PRIME_D`、`PRIME_N`、`CL_P`
+
+- `class_numbers(N=CLASS_N)` — h[D]（int32，長度 N + 1）。對每個 a ≤ √(N/3) 一次處理全部 b ∈ [−a, a] 與 c ∈ [a, (N + b²)/(4a)]。
+- `squarefree(N=CLASS_N)` — 
+- `fundamental(N=CLASS_N)` — 
+- `omega(N=CLASS_N)` — 
+- `primes(N)` — 
+- `disc(f)` — 
+- `reduce_form(f)` — 正定型 → 約化型（Gauss 的約化：b 移到 (−a, a]，a > c 時交換）。
+- `compose(f1, f2)` — Cohen《A Course in Computational Algebraic Number Theory》演算法 5.4.7（同判別式的原始型）。
+- `inverse(f)` — 
+- `reduced_forms(D)` — 
+- `class_group(D)` — 
+- `invariants(D)` — 不變因子 n1 | n2 | …（只列 > 1 的）。
+- `element_order(T, i)` — 
+- `cayley_layout(D)` — 把類群寫成 ℤ/n1 × ℤ/n2 × …：找到一組生成元 g_j（階 n_j），每個元素的座標 (k1, k2, …)。
+- `small_class_lists(H=SMALL_H, N=CLASS_N)` — 
+- `idoneal(N=CLASS_N)` — n 使 −4n 的（原始型）類群每個元素的平方都是單位元：判準 = 所有約化型都是 ambiguous（b = 0、b = a 或 a = c）。
+- `topograph(f, depth=6)` — Farey 樹：區域 = 原始向量 ±(p, q)，頂點 = 超基 {u, v, u + v}。從 (1, 0)、(0, 1)、(1, 1) 開始。
+- `river_edges(f, depth=6)` — 不定型：跨過的兩個向量值異號的樹邊（河）。
+- `cf_period(d)` — 
+- `periods(N=PERIOD_N)` — 
+- `r3(N=R3_N)` — 
+- `hurwitz12(N=4 * R3_N)` — 12·H(n)，n ≤ N：H(n) = Σ_{f² | n, −n/f² ≡ 0,1 mod 4} h(−n/f²)/u，u = 3（D = 3）、2（D = 4）、否則 1。
+- `heegner_orbit(D, rmax=0.985)` — −D 的全部（原始）型對應的 τ 落在 |w| < rmax（w = (τ − i)/(τ + i)）裡的，與它的類（約化型的編號）。
+- `duke_points(D)` — 
+- `duke_cells(D, k=4)` — 把 F（在 (x, u) 平面）依 x 分成 k 條等面積的帶，數每條裡的點：均勻時每條約 h/k。
+- `kronecker(D, p)` — (−D/p)，p 是奇質數。
+- `prime_classes(D, N=PRIME_N)` — {p: 類的編號}；類與反類算同一個（取兩者中編號小的）。p | D 的質數略過。
+- `splits_x3_x_1(p)` — x³ − x − 1 在 F_p 有根（−23 的 Hilbert 類域）。
+- `cohen_lenstra(p, K=200)` — 
+- `divisibility_curve(p, N=CLASS_N, pts=60)` — X ↦ 基本判別式 D ≤ X 中 p | h(−D) 的比例（X 取對數等距）。
+- `euler_rows(P, n_max)` — 每個質數 p：n²+n+p 在 n = 0…n_max−1 是不是質數；回傳 (P, 布林矩陣)。
+- `lucky_run(p)` — 
+- `sage_input(path)` — 
+- `check(full=False)` — 
+
+## `combkit.clifford_torus`
+
+clifford_torus.py —— Clifford 環面（math_proj/clifford_torus 專案，1.225.0）：S³ ⊂ ℝ⁴ 的平環面、四維旋轉、
+
+常數：`S2`、`PSI_STAR`、`TABLE`
+
+- `X4(t1, t2, eta=np.pi / 4)` — 
+- `R4(alpha, beta=None)` — (x, w) 平面轉 alpha，(y, z) 平面轉 beta（預設 = alpha）。作用在列向量：X @ R4(...).T。
+- `stereo(X)` — 
+- `fiber(c, t, eta=np.pi / 4)` — Hopf 纖維 θ1 = t + c、θ2 = t（S³ 的大圓）。
+- `curvatures(P)` — P：(N, N, 3) 在 [0, 2π)² 等距格點上的週期曲面。回傳 (H, K, dA)（H = (k1 + k2)/2，dA 已含 (2π/N)²）。
+- `willmore(P)` — 
+- `grid(N)` — 
+- `projected(alpha=0.0, beta=None, N=256, eta=np.pi / 4)` — 
+- `circle_fit(P)` — 空間點 → (平面殘差, 圓殘差, 半徑, 圓心)。
+- `linking(A, B)` — 兩條封閉曲線（(n, 3)，首尾相接）的 Gauss 環繞積分。
+- `check_torus(out=None)` — 
+- `geo(t, p, q, th0=(0.0, 0.0), eta=np.pi / 4)` — 
+- `kappa_tau(p, q)` — 
+- `length(p, q)` — 
+- `shift(p, q)` — 和 (p, q) 測地線平行、距離最遠（半個間距）的那條的起點。
+- `frenet_s3(p, q, n=512, th0=(0.3, 1.1))` — 頻譜微分：速率 v、S³ 裡的曲率 κ、撓率 τ（κ = 0 時 τ 回傳 None）。
+- `windings(P)` — 
+- `rho(th2)` — 
+- `to3(th1, th2)` — 
+- `lox(psi, S, th0=(0.0, np.pi / 2), n=6000)` — S³ 測地線（平面上的直線，方向角 ψ）投影後走三維弧長 S 的那段 → (θ1, θ2)。
+- `r3_geodesic(psi, S, th0=(0.0, np.pi / 2), n=6000, dense=False)` — 三維環面的測地線（三維弧長參數 s）。度量 e^{2f}(dx² + dy²)，f = ln ρ(y)：
+- `tangential_accel(P_of_s, s, h=0.001, d=1e-06)` — 曲線 P(s)（三維弧長參數）在環面切平面上的加速度分量（測地曲率）。P_of_s(s) → (θ1, θ2)。
+- `check_geodesics(out=None)` — 
+- `check()` — 
+
+## `combkit.cover_forms`
+
+cover_forms.py —— 覆疊空間的花窗（coverart）的數學：8 字形（兩個圓的楔和，基本群 F₂ = ⟨a, b⟩）的有限覆疊、
+
+常數：`DATA`、`PSL_PRIMES`、`PSL_HERO`、`STALLINGS`、`COSET_PAIR`、`FAREY_DEPTH`、`CONG_N`、`LATTICE_N`、`GENS`、`INVL`
+
+- `inv(p)` — 
+- `canon(a, b, base=0)` — 
+- `covers(n)` — 
+- `covers_unbased(n)` — 
+- `hall(n)` — 
+- `tree_points(depth=TREE_DEPTH, t=TREE_T)` — 回傳 dict：既約字 → 圓盤上的點 w(0)；字由左往右作用（w = g1 g2 …，點 = g1(g2(…(0)))）。
+- `tree_layout(depth=TREE_DEPTH, step=TREE_STEP)` — Cayley 樹的組合式畫法（不是群作用的等距嵌入）：第 k 層在半徑 tanh(k·step)，
+- `geodesic(z1, z2, m=24)` — Poincaré 圓盤內 z1 到 z2 的測地線（m 點）：把 z1 移到 0，直線段，再移回去。
+- `psl_schreier(p)` — 
+- `fold(words)` — 字母 a、b，大寫是反元素。花束：每個生成元一圈，從基點 0 出發回到 0。
+- `index_of(words)` — 
+- `farey_triangles(depth=FAREY_DEPTH)` — 上半平面的理想三角形（頂點是 ℚ ∪ {∞} 的分數 (p, q)，∞ = (1, 0)）：
+- `to_disk(z)` — 
+- `to_half(w)` — 
+- `reduce_modular(z, maxit=200)` — 向量化：z 化到 F = {|Re z| ≤ ½, |z| ≥ 1}。回傳 (z', (a, b, c, d) 使 z' = (az + b)/(cz + d), 反演的次數)。
+- `cusp_class(ab_cd, N)` — γ = (a b; c d) 把點送進 F；γ⁻¹(∞) = −d/c 的分數 (−d, c)，在 ±(ℤ/N)² 的原始向量中的類別編號。
+- `cusp_classes(N)` — ±(ℤ/N)² 中原始向量的類別（Γ(N) 的尖點）。
+- `sublattices(n)` — 
+- `sigma(n)` — 
 - `check()` — 
 
 ## `combkit.cs_core`
@@ -1390,11 +2471,51 @@ cs_core.py —— freed_cs 的數學模組（SU(2) Chern–Simons 的小計算�
 - `check()` — 
 - `screen_numbers_dims_closed()` — 
 
+## `combkit.cycle_forms`
+
+cycle_forms.py —— 極限環套娃的平面藝術（cycleart）用的曲線、格點與數字（numpy＋numba；計算都交給 ds_lcbif、ds_hilbert：Lynch 第 10、11 章）。
+
+常數：`SAGE_JSON`、`CACHE`、`TAU`、`NEST_R`、`NEST_SCALES`、`FOLD_L`、`EYES_IN`、`EYES_OUT`、`DISP_A`、`DISP_C`、`DISP_EPS`、`REL_MU`、`WAVE_MU`、`EX2_T`、`EX2_H`
+
+- `nest_coeffs(radii=NEST_R)` — 
+- `nest_eps(radii=NEST_R, scale=0.2)` — 
+- `nest(scale, radii=NEST_R)` — 
+- `polar_r(pts, th)` — 
+- `star_ok(pts)` — 閉曲線繞原點的角度單調（星形），polar_r 才有意義。
+- `ring_index(x, y, curves)` — 
+- `hilbert_cells(mmax=9, nmax=9)` — 
+- `formula_ok(mmax=9, nmax=9)` — 
+- `relax()` — 
+- `waves(mus=WAVE_MU, n=2400)` — 
+- `sphere_flow(S, P, t=60.0, h=0.02)` — 
+- `ex2_fate(Q)` — 流完之後的點 Q (m,3) -> (類別, 角度)：類別 0 是原點的穩定焦點（角度繞原點），1 是穩定環 A（角度繞 A 裡面的 (0, 1)）。
+- `ex2_disk(n=1800)` — 圓盤 [-1, 1]² 的 n×n 格（第 0 列是 v = 1）：K 類別（圓外 −1）、A 角度。快取。
+- `ex2_curves()` — 例 11.2：環 A、O（平面座標）、分界線與螺線（圓盤座標）、無窮遠的鞍點角 θ。
+- `ex2_extra(n=10, t=40.0)` — 圓盤上幾條補充的軌跡（從單位圓旁邊均勻取 n 點，往前流）：球面座標 (N,3) 的 list。
+- `quad3()` — 
+- `quad3_cycles()` — 
+- `quad3_d(cs)` — 
+- `homoclinic()` — 
+- `fold_point(L=FOLD_L)` — 
+- `fold_rings(L0s, L=FOLD_L)` — 
+- `eyes()` — dict(lam, kind (1 穩定), pts (m,720,2))：EYES_IN 的內環（左右眼）與外環、EYES_OUT 的外環對。快取。
+- `eyes_melnikov()` — Hopf（焦點 (±1, 0) 的跡 ε(λ + 1) = 0）與同宿（λ = −R(0)，R = ∮x²y dx / ∮y dx 沿 8 字的一半）的 λ；R_MIN 是外環的鞍結點。
+- `divergence(a=H.THM4_A)` — 
+- `disp_sys(a3, eps=DISP_EPS)` — 
+- `disp_map(W=240, Hn=180)` — 
+- `disp_cycles(a3)` — 
+- `disp_thresh()` — 
+- `numbers()` — 
+- `check()` — 
+
 ## `combkit.dde_core`
 
 dde_core.py —— milling_dde 第 D 章（時滯微分方程）的數學模組（純 Python＋numpy／scipy；檔尾 check() 是自我測試）
 
-- `dde_rk4(f, tau, T, phi, x0=None, M=200)` — 解 x'(t) = f(t, x(t), x(t - tau))，t ∈ [0, T]，步長 h = tau / M。
+常數：`LEFT_HISTORY`
+
+- `legacy_interpolation(on=True)` — 切回 2026-11-15 以前的插值（[-h, 0] 用 x0 與右導數）。只給 milling_dde 第 D 章的場景與導讀用：
+- `dde_rk4(f, tau, T, phi, x0=None, M=200, left_history=None)` — 解 x'(t) = f(t, x(t), x(t - tau))，t ∈ [0, T]，步長 h = tau / M。
 - `dde_rk4_varlag(f, lag, T, phi, h=0.01, t_hist=5.0)` — 解 x'(t) = f(t, x(t), x(t - lag(t, x(t))))，純量。
 - `malthus_steps_exact(t, r, tau)` — N'(t) = r N(t - tau)，歷史 N ≡ 1 的精確解（講義式 (5)）。
 - `malthus_roots(r, tau, branches=range(-6, 6))` — λ - r e^{-λτ} = 0 ⇔ (λτ) e^{λτ} = rτ ⇒ λ = W_k(rτ) / τ。
@@ -1412,11 +2533,166 @@ dde_core.py —— milling_dde 第 D 章（時滯微分方程）的數學模組�
 - `screen_numbers()` — 場景字幕與導讀要用的數字（全部由本模組算出；check() 逐一核對）。
 - `check()` — 
 
+## `combkit.delay_forms`
+
+delay_forms.py —— delayart（記憶的方程；etudiant／dde_delay 的 16 張 4K 桌布）的數學。
+
+常數：`HERE`、`DATA`、`SAGE_JSON`、`TOPIC`、`PI`、`NONUNIQ`、`WINDOW`、`KINDS`、`SEI`、`HUTCH_RT`、`SIR`、`SIR_MODELS`、`SIRS`、`SURV`、`EPSD`、`NEUTRAL`
+
+- `cached(name, build)` — data/<name>.npz 存在就讀，否則 build() → dict of arrays，存檔後回傳。
+- `steps_ivp(f, lag, T, phi, x0=None, chunk=None, rtol=1e-11, atol=1e-13)` — x'(t) = f(t, x, x(t − lag(t, x)))，t ∈ [0, T]；lag 是數或函數（≥ chunk）。回傳 ev(t) → (len(t), dim)。
+- `nonunique_exact(t, s)` — 
+- `nonunique_family(M=100)` — 每個 s：從歷史 x_s|[−1, 0] 用 DC.dde_rk4 積分到 T。回傳 (t, X)，X 形狀 (len(S), len(t))。
+- `window_phi(s)` — 
+- `window_solution()` — 
+- `step_piece(t, n, r, tau=1.0)` — P_n(t) = Σ_{k=0}^{n} r^k (t − (k−1)τ)^k / k!（不截斷，給「延伸」用）。
+- `steps_fraction(t, r)` — N' = rN(t − 1)、N ≡ 1 的精確解，用分數算（t、r 是 Fraction 或整數）。
+- `step_derivative(t, j, r, tau=1.0)` — N^{(j)}(t)（右極限）：Σ_{k ≥ j, t > (k−1)τ} r^k (t − (k−1)τ)^{k−j} / (k−j)!；j = 0 再加 1。
+- `neutral_solution(a, T=6.0, M=400)` — x' + a x'(t − 1) + x(t − 1) = 0（b = 0、c = 1、τ = 1），歷史 x ≡ 1。
+- `neutral_jumps(a, K=6, M=400)` — x' 在 t = 0, 1, …, K−1 的跳躍（右極限 − 左極限；左極限用前兩格線性外插）。
+- `lag_t(t, x)` — 
+- `lag_x(t, x)` — 
+- `chain_solve(n, mean, T, ts, rtol=1e-10)` — x' = −∫ k_n(s) x(t − s) ds（Erlang(n) 平均 mean）、歷史 1：線性鏈 y₁' = a(x − y₁)、y_j' = a(y_{j−1} − y_j)、x' = −y_n。
+- `four_kinds()` — 回傳 {鍵: (t, x, 實際用的時滯 d 或 None)}，鍵 = "const"、"time"、"state"、"dist"。
+- `erlang_pdf(s, n, tau=1.0)` — 
+- `erlang_cdf(s, n, tau=1.0)` — 
+- `distributed_quadrature(n, mean, T, h=0.002)` — x'(t) = −[∫₀ᵗ k(s)x(t − s)ds + (1 − F(t))]（歷史 1 那一段積出來是 1 − F），梯形法＋顯式 Euler 的預測校正。
+- `delayed_si()` — S' = −βSI、I' = βS(t − τ)I(t − τ) − γI；t < 0 沒有感染者，I(0) = ε。回傳 (t ≥ 0, S, I)。
+- `sei_chain(n, npts=1801)` — E 拆成 n 段（每段速率 n/τ）：潛伏期 Erlang(n)、平均 τ。回傳 (t, I)。
+- `branch_index(x, y)` — w = x + iy（可為陣列）是 W_k(w e^w) 的第幾個分支 k。y > 0：分界曲線 B_k = {x = −y cot y, y ∈ (2kπ, (2k+1)π)}；
+- `cut_curve(k, n=2000, ymax=None)` — 分界 B_k（y > 0 的那一支）：y ∈ (2kπ, (2k+1)π)，x = −y cot y。
+- `root_loci(ks, taus)` — λ_k(τ) = W_k(−τ)/τ（r = −1）。回傳 (len(ks), len(taus)) 的複數陣列。
+- `crossing(k)` — 第 k 對根（W_k，k ≥ 0）在 τ_k = π/2 + 2kπ 穿過虛軸於 λ = i，Re 的穿越速度 1/(τ_k² + 1)。
+- `hutch_cycles()` — 
+- `sir_placements(M=None)` — {式號: (t, S, I, 總人口)}；R 由 γI 的梯形積分算；(14) 的總人口再加上看不見的 E = ∫_{t−τ}^t βSI。
+- `sirs_run(tau, T=None, h=0.05)` — 
+- `sirs_field()` — 
+- `sirs_re()` — 
+- `sirs_tau_c()` — 
+- `survival_R0(tau, factor=True)` — 
+- `survival_equilibrium(tau)` — 地方病平衡：e^{−dτ}βS* = d、Λ = βS*I* + dS*。R0(τ) ≤ 1 時回傳無病平衡 (Λ/d, 0)。
+- `survival_run(tau, T=None, h=0.1)` — 
+- `survival_runs()` — 
+- `survival_tau_star()` — 
+- `eps_hist(u, tau, delta)` — 研究生 GIF 17 的歷史：三個正弦的和，sup|φ − 1| = δ·amp。
+- `eps_delta()` — 
+- `window_sup(t, x, tau, K=1.0)` — 狀態的範數 ‖x_t − K‖ = max_{θ∈[−τ,0]} |x(t + θ) − K|（格點上的滑動最大值）。回傳 (t ≥ 0 的格點, 範數)；x 從 t = −τ 開始。
+- `newton_neutral(z, a, b, c, tau, it=100)` — 
+- `neutral_guess(a, tau, k)` — e^{−λτ} = −1/a 的第 k 個解（Im ≥ 0）：a > 0 時 λ = (ln a + i(2k+1)π)/τ，a < 0 時 (ln|a| + 2kπi)/τ。
+- `neutral_roots(a, b, c, tau, K)` — 從 k = 0 … K 的漸近位置出發的 Newton 根（Im > 0），去掉重複後依虛部排序。
+- `fk_tau0(a, b, c)` — 向量化的 DC.freedman_kuang_tau0：回傳 (τ₀, ω)；|a| ≥ 1、c² ≤ b² 或 b + c ≤ 0 時 nan。
+- `check_sage(path=SAGE_JSON)` — 讀 sage_check\delay_forms_sage.json（WSL 的 SageMath 10.9 算的）逐項比對；回傳 {項目: 最大差}。
+- `check()` — 
+- `sei_peaks()` — 時滯 SI 與各 n 的 I 高峰（值、時間）。
+
+## `combkit.deriv_forms`
+
+deriv_forms.py —— apostolart 第四批（Apostol《Mathematical Analysis》2e 第 5 章「導數」）10 張平面作品（31–40）的數學。
+
+常數：`SAGE_JSON`、`C31`、`H31`、`ZOOM_W`、`DH33_X`、`LEVEL33`、`K33`、`THIRD`、`TAKAGI_N`、`TAKAGI_LAYERS`、`ROOTS35`、`THETA_FUNS`、`THETA_H`、`T_CUSP`、`EX513`、`LOG_N`、`LOG_X`、`SQ_Z0`、`QUOT_CENTER`、`QUOT_RADIUS`、`EX_PARTIALS`、`GRID40`
+
+- `cube(x)` — 
+- `sec31(h)` — x³ 在 c = 1 的差商（Fraction 直接相減相除）。
+- `fstar31(x)` — 定理 5.2 的 f*：x ≠ 1 時等於差商，x = 1 時補 f′(1) = 3；f*(x) = x² + x + 1。
+- `gap_sq(w)` — x² 在 [−w, w] 上離切線 y = 0 最遠 w²；除以窗的半寬 w。
+- `gap_cbrt(w)` — y = x^{1/3} 在窗 [−w, w]² 裡的部分是 x = y³（|y| ≤ w）：離鉛直切線 x = 0 最遠 w³；除以 w。
+- `xsin(x)` — 
+- `xsin_peaks(w)` — (0, w) 裡差商 sin(1/h) = +1 的最大 h 與 = −1 的最大 h：h = 1/(π/2 + 2kπ)、1/(3π/2 + 2kπ)。
+- `h33(x)` — 
+- `dh33(x)` — h′(x) = 2x sin(1/x) − cos(1/x)（x ≠ 0），h′(0) = 0。
+- `level_solutions(c=LEVEL33, k0=K33[0], k1=K33[1])` — h′(x) = c 在 [1/(k1 π), 1/(k0 π)] 的解（由大到小）：t = 1/x 在每段 [kπ, (k+1)π] 用細格點找變號再 brentq。
+- `tri(x)` — 到最近整數的距離 s(x)。
+- `takagi(x, m=40)` — T_m(x) = Σ_{n<m} s(2ⁿ x)/2ⁿ（m = 40：與 T 相差 ≤ 2⁻⁴¹）。
+- `takagi_q(q, m)` — 有理數 q 的 T_m(q)，Fraction 精確。
+- `takagi_dyadic(n)` — T(2⁻ⁿ) = n/2ⁿ（k ≥ n 的項都是 0），所以 [T(2⁻ⁿ) − T(0)]/2⁻ⁿ = n。
+- `poly35()` — p(x) = Π(x − r) 的係數（高次在前，Fraction）。
+- `dpoly(c)` — 
+- `droots35(k)` — p⁽ᵏ⁾ 的實根（numpy.roots，由小到大）。
+- `theta(name, h)` — a = 0、b = h：f′(c) = [f(h) − f(0)]/h 的 c 除以 h。
+- `f512(t)` — 
+- `g512(t)` — 
+- `df512(t)` — 
+- `dg512(t)` — 
+- `cusp37()` — 
+- `log_taylor(x, n)` — 次數 n 的 Taylor 多項式 Σ_{k=1}^n (−1)^{k+1} x^k/k（定理 5.19 的 n 換成 n + 1）。
+- `log_err(x, n)` — 
+- `log_bound(x, n)` — 0 < x ≤ 1：|R| = |f⁽ⁿ⁺¹⁾(x₁)| xⁿ⁺¹/(n + 1)! = xⁿ⁺¹/[(n + 1)(1 + x₁)ⁿ⁺¹] ≤ xⁿ⁺¹/(n + 1)。
+- `circle_p(t)` — 
+- `circle_v(t)` — 
+- `cycloid(t)` — 
+- `cycloid_v(t)` — 
+- `mean_velocity(pos, a=0.0, b=2 * math.pi)` — 
+- `sq_partials(x, y)` — f = z²：u = x² − y²、v = 2xy。回傳 (D1u, D2u, D1v, D2v)。
+- `ex_u(x, y)` — 
+- `ex_v(x, y)` — 
+- `ex_quot(theta)` — 書上例子在 0 沿方向 θ 的差商 f(z)/z（與 r 無關）：(cos³θ − sin³θ + i(cos³θ + sin³θ)) e^{−iθ}。
+- `quot_abs_range()` — |Q(θ)|² = 2(cos⁶θ + sin⁶θ) = 2 − (3/2) sin²2θ：最小 1/√2（θ = π/4），最大 √2（θ = 0, π/2）。
+- `sage_values()` — 和 sage_check/deriv_forms_sage.py 同樣的數字，由本模組算。
+- `check_sage()` — 
+- `check()` — 
+
+## `combkit.derivatives`
+
+derivatives.py（由 apostol_ma 的 codes\utils\ma_deriv.py 同步）—— Apostol《Mathematical Analysis》第 5 章 Derivatives 的數學（場景記作 DV：from combkit import derivatives as DV）
+
+常數：`SAGE_DIR`、`R501`、`R502`、`R503`、`FIG52`、`R504`、`MVT_C`、`R505`、`R506`、`DIFF_ROWS`、`DIFF_COLS`、`DIFF_BOARD`、`DIFF_STAGES`、`E`、`TAYLOR_E`、`TAYLOR_X1`、`SIN_DEGS`、`R507`、`R508`
+
+- `sec_slope(f, c, x)` — 
+- `wiggle(x)` — w(x) = x + 2x² sin(1/x)、w(0) = 0：w'(0) = 1，但 0 的任何鄰域裡 w' 都取到 −1（非書上）。
+- `wiggle_d(x)` — 
+- `theta_exp(h)` — 
+- `ex512_f(x)` — 
+- `ex512_g(x)` — 
+- `h2(x)` — 
+- `h2_d(x)` — 
+- `sin_taylor(x, deg)` — 
+- `flat(x)` — 
+- `f514(x, y)` — 
+- `u_ex(x, y)` — 
+- `v_ex(x, y)` — 
+- `ex_quot(z)` — 書上例子 f = u + iv 在 0 的差商 f(z)/z。
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.design_forms`
+
+design_forms.py —— 有限幾何與組合設計（designart）的數學：有限體 GF(p^k)、Singer 差集與循環射影平面 PG(2, q)、
+
+常數：`DATA`、`PLANES`、`GRAECO`、`STS`、`HADAMARD`、`PALEY`、`WALSH_N`、`GOLAY_G`
+
+- **class `GF`** — 
+  - `.add(a, b)` — 
+  - `.mul(a, b)` — 
+  - `.chi(a)` — 二次特徵：0 → 0，非零平方 → 1，非平方 → −1。
+- `field(q)` — 
+- `singer(q)` — 
+- `plane_blocks(q)` — 
+- `is_difference_set(D, v, lam=1)` — 
+- `mols(q)` — 
+- `mols_product(A, B)` — 
+- `graeco(n)` — 
+- `is_latin(L)` — 
+- `orthogonal(A, B)` — 
+- `pg32_lines()` — 
+- `sts(v)` — 
+- `is_sts(B, v)` — 
+- `kirkman()` — 
+- `hadamard(kind, n)` — 
+- `is_hadamard(H)` — 
+- `walsh(n=WALSH_N)` — 
+- `golay_octads()` — 
+- `doily()` — 
+- `gq_ok()` — 
+- `paley_graph(q)` — 
+- `write_sage_input(path)` — 
+- `check()` — 
+- `is_sts_like(B, v, k)` — 射影平面：v 條線、每條 k 點、任兩點恰在一條線上。
+
 ## `combkit.dg_core`
 
 dg_core.py —— Tu《Differential Geometry》第 1–2 章（§1–§12）共用的數學（純 numpy／sympy，不 import manim）
 
-常數：`TAU`
+常數：`TAU`、`E11`、`E12`、`E21`、`J2`、`HH`、`_OCTA`、`PI_HALF`、`S2STD`、`CHAR_NUMBERS`
 
 - `near(a, b, tol=6e-05)` — 
 - `gauss(f, a, b, n=240)` — 
@@ -1492,6 +2768,327 @@ dg_core.py —— Tu《Differential Geometry》第 1–2 章（§1–§12）共�
 - `K_coframe(th1, th2, coords)` — 
 - `curvature_forms(om, coords)` — 
 - `frame_forms(S)` — §12.1：S.sym 做 Gram–Schmidt 得 e1、e2，e3 = e1×e2。ω^i_j(∂k) = ⟨∂k e_j, e_i⟩。
+- `check()` — 
+- `christoffel_fn(g, coords)` — sympy 度量 → 數值 Gam(p)，傳回 (n,n,n) 陣列 G[k,i,j] = Γ^k_ij（用上面的 christoffel）。
+- `christoffel_num(gfun, p, h=1e-05)` — 度量函式 gfun(p) → p 點的 Γ[k,i,j]（中心差分）：Γ^k_ij = ½ g^{km}(∂_i g_mj + ∂_j g_mi − ∂_m g_ij)。
+- `GAM_HP(p)` — 半平面 (dx²+dy²)/y² 的 Γ（Ex 13.7）：Γ²₁₁ = 1/y，Γ¹₁₂ = Γ¹₂₁ = −1/y，Γ²₂₂ = −1/y。
+- `GAM_SPHERE(p)` — 單位球 (φ, θ)：Γ^φ_θθ = −sin φ cos φ，Γ^θ_φθ = Γ^θ_θφ = cot φ（半徑 a 也一樣）。
+- `GAM_POLAR(p)` — 平面極座標 (r, θ)：Γ^r_θθ = −r，Γ^θ_rθ = Γ^θ_θr = 1/r（F1）。
+- `g_hp(p)` — 
+- `g_sphere(p, a=1.0)` — 
+- `g_polar(p)` — 
+- `g_disk(p)` — 
+- `fd1(c, t, h=1e-05)` — 
+- `fd2(c, t, h=0.0001)` — 
+- `cov_along(Gam, c, V, t, h=1e-05)` — 沿 c 的協變導數 DV/dt = v̇ᵏ + Γᵏ_ij ċⁱ vʲ（(13.1) 寫成座標框架）；c(t)、V(t) 傳回座標分量。
+- `cov_accel(Gam, c, t, h=0.0001)` — D c'/dt = c̈ + Γ ċ ċ：測地方程 (14.3) 的殘差（0 ⇔ 測地線）。
+- `rk4(f, y0, t0, t1, n=400)` — 
+- `geodesic(Gam, p, v, t1, n=400, t0=0.0)` — 測地方程 (14.3) ÿᵏ + Γᵏ_ij ẏⁱ ẏʲ = 0，初值 (p, v)；傳回 ts、位置 P (n+1, dim)、速度 V (n+1, dim)。
+- `parallel_coord(Gam, c, v0, t0, t1, n=400, h=1e-05)` — 沿 c 平行移動（座標形式）：v̇ᵏ = −Γᵏ_ij ċⁱ vʲ；傳回 ts、V (n+1, dim)。
+- `parallel_frame(W, v0, t0, t1, n=400)` — (14.11) 框架形式：v̇ⁱ + Σ_j ω^i_j(c'(t)) vʲ = 0；W(t) 傳回矩陣 [ω^i_j(c'(t))]（列 i、行 j）。
+- `parallel_angle2(w12, t0, t1, alpha0=0.0, n=400)` — 2 維么正框架：V = cos α e₁ + sin α e₂ 平行 ⇔ α' = ω¹₂(c'(t))；w12(t) 傳回 ω¹₂(c'(t))；傳回 ts、α (n+1,)。
+- `parallel_R3(c, Nfun, V0, t0, t1, n=400, h=1e-05)` — ℝ³ 中曲面上的平行移動：DV/dt = pr(V') = 0 ⇔ V' = −⟨V, (N∘c)'⟩N。c(t) ∈ ℝ³，Nfun(p) 單位法向。
+- `sph(phi, theta, a=1.0)` — 
+- `e_phi(phi, theta)` — 
+- `e_theta(phi, theta)` — 
+- `latitude(phi0, n=121, a=1.0)` — 
+- `exp_sphere(p, v)` — 單位球 Exp_p(v) = cos|v| p + sin|v| v/|v|（v ⊥ p；v 可以是 (...,3) 陣列）。
+- `exp_N(w)` — 北極 N = (0,0,1) 的 Exp：w = (w₁, w₂) ∈ T_N S² ≅ ℝ²（吃 (...,2)）。
+- `exp_N_jac(w, h=1e-06)` — (Exp_N)_* 在 w 的 3×2 Jacobian（中心差分；行 0 = ∂/∂w₁）。
+- `normal_metric_N(X)` — 北極法座標 X = (X₁, X₂) 的度量 g = JᵀJ（F16：g₁₁ 徑向 1，切向 (sin r / r)²）。
+- `great_arc(a, b, n=61)` — 兩單位向量 a、b 間的劣弧點列 (n,3)。
+- `hat(w)` — 
+- `vee(W)` — 
+- `expm(A)` — 矩陣指數（scipy 有就用；沒有就縮放平方＋級數）。
+- `rot_axis(n, ang)` — 
+- `comm(A, B)` — 
+- `Ad(g, X)` — 
+- `so3_inner(X, Y)` — 𝔰𝔬(3) 的雙不變內積 ⟨X, Y⟩ = −½ tr(XY)（＝軸向量內積，F21）。
+- `affine(b, a)` — ax+b 群的元素 [[a, b], [0, 1]]（a > 0）；畫成半平面的點 (x, y) = (b, a)。
+- `affine_ba(g)` — 
+- `hp_geodesic_through(p, q)` — 過 p、q 的半平面測地線：(d, R) 是圓心 (d, 0)、半徑 R 的半圓；垂直線傳回 (x0, inf)。
+- `hp_unit_geodesic(d, R, t, y0=1.0)` — 單位速率參數化：(d + R tanh t, R sech t)；垂直線 R = inf 時 (d, y0 eᵗ)。吃陣列 t，傳回 (...,2)。
+- `hp_arc(p, q, n=81)` — p 到 q 的測地線段點列 (n,2)（半圓用圓心角等分，垂直線用 log y 等分）。
+- `hp_tangent(p, q)` — p 點上、朝 q 走的測地線單位切向（歐氏長度 1；共形，角度與雙曲相同）。
+- `hp_dist(p, q)` — cosh d = 1 + |p − q|² / (2 p_y q_y)。
+- `hp_circle(c, rho)` — 以 c 為心、雙曲半徑 ρ 的圓：歐氏圓心 (c_x, c_y cosh ρ)、歐氏半徑 c_y sinh ρ。
+- `hp_triangle(A, B, C)` — 雙曲（測地）三角形 → (β_A, β_B, β_C), 面積 π − Σβ（Cor 17.8）。
+- `hp_area_poly(verts, n=401)` — 測地多邊形的雙曲面積 |∮ dx / y|（Green：∫∫ dx dy / y² = ∮ dx / y，逆時針）。
+- `hp_area_rect(xr, yr)` — 
+- `kg_coord(Gam, gfun, c, t, h=0.0001)` — 座標中的測地曲率 → (κ̃_g ≥ 0, 有號 κ_g)。DT/ds = (A − ⟨A,ċ⟩ċ/|ċ|²)/|ċ|²，A = cov_accel；
+- `kg_R3(c, Nfun, t, h=0.0001)` — ℝ³ 曲面上的測地曲率 → (κ̃_g, κ_g)，κ_g = ⟨c'', N×c'⟩/|c'|³（n = N×T，外法向 N 時與 kg_coord 同號）。
+- `angle_fn(c1, c2)` — 角度函數（§17.2，FR9）：切向在 e₁、e₂ 上的分量陣列 → atan2 再 unwrap 的連續提升。
+- `secant_angles(p, L, n=400, h=1e-06)` — 17.A：閉曲線 p(t)（t ∈ [0, L]，p(0) = p(L) = O）的割線角。OA 段 t₁ = 0、t₂: 0 → L；AL 段 t₂ = L、t₁: 0 → L。
+- `K_torus(u_, R=2.0, r=1.0)` — 
+- `K_ellipsoid(P, abc=(1.0, 1.0, 2.0))` — x²/a² + y²/b² + z²/c² = 1 上的 K = 1 / (a²b²c² (x²/a⁴ + y²/b⁴ + z²/c⁴)²)；P 是 (...,3)。
+- `K_revolution(f, g, u_, h=0.0001)` — 旋轉面 (f(u) cos v, f(u) sin v, g(u))：K = g'(f'g'' − f''g') / (f (f'² + g'²)²)；f、g 是吃 float 的函式。
+- `total_K_param(P, ur, vr, n=120, h=0.0001)` — 參數曲面 P(U, V) → (...,3)（吃陣列）的 ∫K dA（中心差分算 E,F,G、e,f,g；與法向號無關）。
+- `gb_hp_rect(x0, x1, y0, y1)` — 半平面矩形 [x0,x1]×[y0,y1]（逆時針）的 Thm 17.5 三項：∫κ_g ds = 2π − Σε − ∫K vol。
+- `gb_cap(phi0)` — 單位球北冠 φ ≤ φ0：∫κ_g = 2π sin φ0 cot φ0、∫K = 2π(1 − cos φ0)；FR8 用 (e_φ, e_θ) 時 ∫ω¹₂ = −2π cos φ0。
+- `curve_length(gfun, c, t0, t1, n=200, h=1e-06)` — ℓ(c) = ∫ √(ċᵀ g ċ) dt（Gauss–Legendre；c(t) 傳回座標）。
+- `detour_length(eps)` — 挖洞平面 (−1,−1) → (1,1)：沿對角線走、繞原點半徑 ε 的半圓；長度 2(√2 − ε) + π ε ↓ 2√2（Ex 16.3）。
+- `polar_frame_change(r, th)` — (∂_r, ∂_θ) = (∂_x, ∂_y) A：A = [[cos θ, −r sin θ], [sin θ, r cos θ]]；傳回 (A, A⁻¹)，θ̄ = A⁻¹θ（Prop 16.7）。
+- `sqrt_det_g(gfun, p)` — 
+- `vol_sphere(n)` — |Sⁿ| = 2π^{(n+1)/2} / Γ((n+1)/2)：|S¹| = 2π、|S²| = 4π、|S³| = 2π²、|S⁴| = 8π²/3。
+- `check_ch3()` — 
+- `tensor_mat(v, w)` — 
+- `kron_vec(*vs)` — 
+- `mat_rank(M, tol=1e-09)` — 
+- `is_decomposable(M)` — 
+- `bilin(A, v, w)` — 
+- `template_sum(A, X)` — 
+- `swap_matrix(n, m)` — 
+- `swap_fixed(n, m)` — 
+- `swap_cycles(n, m)` — kron 指標的置換 i·m+j ↦ j·n+i 的循環（每個元素是 0 起算的 (i, j) 在 n×m 格的位置序列）。
+- `tensor_basis(n, m)` — 
+- `coeff_readout(X, k, l)` — 
+- `dual_basis(*es)` — 
+- `hom_from(alpha, w)` — 
+- `pair_tensor(alpha, beta, v, w)` — 
+- `smith_diag(A)` — 整數矩陣的 Smith 標準形對角（非零的不變因子，由小到大，各個整除下一個）。純 Python 整數運算。
+- `zmod_tensor(m, n)` — 照 Def 18.2：Free(Z/m × Z/n) 以 mn 個序對為生成元，關係＝(18.1) 的加法關係（純量關係由加法推得）。
+- `bezout(m, n)` — (g, x, y)：g = gcd(m, n) = m·x + n·y（擴充歐幾里得；4, 6 → (2, −1, 1)）。
+- `kron_map(f, g)` — 
+- `mat_form_map(f, g, X)` — 
+- `levi_civita3()` — 
+- `trilinear(T, u, v, w)` — 
+- `kron3(u, v, w)` — 
+- `tower_dims(n, kmax)` — 
+- `ideal_dim(n, k)` — dim Iᵏ(ℝⁿ)：Iᵏ = Σ_pos T^a ⊗ I² ⊗ T^b，I² = span{v⊗v}（對稱張量）；數值秩。
+- `ext_dims(n)` — 
+- `perm_sign(seq)` — 
+- `wedge_index(n, k)` — 
+- `wedge_coords(*vs)` — k 個 ℝⁿ 向量的楔積在 e_I（字典序）下的座標＝各 k×k 子式。
+- `wedge_area(u, v)` — 
+- `alt_tilde(A, u, v)` — 
+- `plucker_rel(p)` — 
+- `wedge_sq(p)` — 
+- `complement_sign(J, n)` — e_J ∧ e_J′ = ± e_{1…n}（J′ 是 J 的補集、遞增；0 起算）。
+- `pairing_info(B)` — 
+- `pair_det(alphas, vs)` — 
+- `form_image(alphas, v)` — 
+- `shuffles(k, l)` — 
+- `kform(coeffs)` — 常係數 k-形式 Σ c_I e^I（coeffs {(i, j, …): c}，0 起算）→ 吃 k 個向量的函數。
+- `shuffle_terms(alpha, k, beta, l, vs)` — 
+- `alt_full(alpha, k, beta, l, vs)` — 
+- `frame_extension(p)` — 
+- `tangent_proj(p)` — 
+- `normal_quotient(v, p)` — 
+- `mobius_line(theta)` — 
+- `mobius_perp(theta)` — 
+- `mobius_pullback(k, t_)` — 
+- `mobius_monodromy(k)` — 
+- `fig8(t_)` — 
+- `fig8_vel(t_)` — 
+- `lat_speed(phi0)` — 
+- `tn_sum(u_, lam, p)` — 
+- `tn_split(v_, p)` — 
+- `ll_frame(theta)` — L⊕L ⊂ ℝ²⊕ℝ² 的全域框架（H25）：F₁ = (cos(θ/2)u, sin(θ/2)u)、F₂ = (−sin(θ/2)u, cos(θ/2)u)，u = (cos θ/2, sin θ/2)。
+- `dual_transition(g)` — 
+- `hom_transition(g, h, A)` — 
+- `metric_transition(g, G)` — 
+- `vv1_example(p, u_)` — 
+- `cross3(a, b)` — 
+- `dot3(a, b)` — 
+- `vv_product(alpha, k, beta, l, mu, ts)` — 
+- `vv_product_full(alpha, k, beta, l, mu, ts)` — 
+- `vform_wedge(a, b, mu=None)` — (Σ a_I dx^I)·(Σ b_J dx^J) = Σ ±(dx^I∧dx^J) μ(a_I, b_J)（Prop 21.1）。mu 預設普通乘法；矩陣值 wedge 傳 matmul。
+- `matmul(p, q)` — 
+- `lie(p, q)` — 
+- `vform_bracket(a, b)` — 
+- `vform_add(a, b, s=1)` — 
+- `vform_is_zero(a, tol=1e-09)` — 
+- `vform_d(a, coords)` — sympy：d(Σ a_I dx^I) = Σ_k ∂_k a_I dx^k∧dx^I（(21.7) 逐分量）。
+- `vform_pullback(a, F, old_coords, new_coords)` — sympy：f*(Σ a_I dx^I)，F[i] = 舊座標 xⁱ 用新座標表示（Prop 21.8 (i)）。
+- `jacobian(f, p, h=1e-06)` — 
+- `dir_deriv(f, p, X, h=1e-06)` — 
+- `lie_bracket_num(X, Y, p, h=1e-05)` — [X,Y] = (DY)X − (DX)Y（X、Y 是吃點、吐分量的函數）。
+- `d_vv1(P, Q, p, h=1e-05)` — ω = P dx + Q dy（P、Q 吃點、吐 V 中向量）→ dω 的 dx∧dy 係數 ∂ₓQ − ∂ᵧP。
+- `eval_vv1(P, Q, p, X)` — 
+- `d_formula(P, Q, X, Y, p, h=1e-05)` — 
+- `mc_axb()` — ax+b 群 g = [[a, b], [0, 1]]（a > 0）：θ = g⁻¹dg 與 dθ、θ∧θ、[θ,θ]（座標序 (a, b)；dict 的 (0, 1) 是 da∧db 係數）。
+- `axb_exp(t_, X)` — 
+- `R_const(K, X, Y)` — R(X,Y)Z = K(⟨Y,Z⟩X − ⟨X,Z⟩Y)；回傳 2×2 矩陣（第 j 行＝R(X,Y)eⱼ）。
+- `polar_jac(r, th)` — 
+- `polar_metric(r)` — 
+- `nabla_const(Gam, X, Y, p, h=1e-05)` — 常數 Christoffel Γ[k, i, j] 的 ∇_X Y = (DY)X + Γ^k_ij Xⁱ Yʲ。
+- `torsion_num(Gam, X, Y, p, h=1e-05)` — 
+- `sign_table(kmax=2)` — 
+- `check_ch4()` — 
+- **class `XForm`** — 微分形式 {遞增多重指標 tuple（0 起算）: sympy 係數}；+、−、*（楔積）；數字自動當 0-形式。
+  - `.of(q)` — 
+  - `.coef(key=(), at=None)` — 
+  - `.is_zero()` — 
+  - `.deg()` — 
+  - `.subs(d)` — 
+- `xdx(i)` — 
+- `xd(a, X)` — 
+- `fm(rows)` — 
+- `fm_fun(M)` — 
+- `fm_mul(A, B)` — 
+- `fm_add(A, B)` — 
+- `fm_sub(A, B)` — 
+- `fm_scale(s, A)` — 
+- `fm_pow(A, k)` — 
+- `fm_d(A, X)` — 
+- `fm_tr(A)` — 
+- `fm_is_zero(A)` — 
+- `fm_curv(w, X)` — 
+- `fm_gauge(a, w, X)` — 
+- `fm_conj(a, M)` — 
+- `fm_coef(M, key, at=None)` — 
+- `conj(a, X)` — 
+- `J1_A(y_)` — 
+- `j1_curv(x_, y_, bar=False)` — Ω（bar=True 時 Ω̄ = a⁻¹Ωa）在 (x, y) 的 dx∧dy 係數。
+- `j1_gauge()` — 規範項 a⁻¹da 的 dy 係數（dx 係數為 0）。
+- `j2_dinv(x_, y_)` — 
+- `j2_naive(x_, y_)` — 
+- `j3_bianchi(p=(0, 0, 0))` — 
+- `j3_curv(p=(0, 0, 0))` — 
+- `j4_bianchi1(p=(0, 0, 0))` — 
+- `R_const_vec(K, X, Y, Z)` — 
+- `bianchi_cycle(K, X, Y, Z)` — 
+- `Rm_h(h, X, Y, Z, W)` — 
+- `sec_h(h)` — 
+- `rand_rm(seed=5, n=4)` — 隨機 4 階張量，只滿足 (i) R(X,Y)=−R(Y,X) 與 (ii) 後兩變元斜對稱（不滿足 Bianchi）；回傳 callable Rm(a,b,c,d)（指標 0 起算）。
+- `octa_terms(Rm, X=0, Y=1, Z=2, W=3, book=False)` — 四條 Bianchi (22.5)–(22.8)：[(式號, [(標籤, 值)×3])]；Rm 吃四個 X/Y/Z/W 的值（指標或向量）。book=True 用書印的 (22.6)。
+- `octa_vertices(Rm, X=0, Y=1, Z=2, W=3)` — 八面體六頂點：T = Rm(X,Y,Z,W)（上）、Bot = Rm(Z,W,X,Y)（下）、A = Rm(Y,Z,X,W)、B = Rm(Z,X,Y,W)、C = Rm(W,Y,X,Z)、D = Rm(X,W,Y,Z)。
+- `polar_nabla_dtheta(r)` — 
+- `polar_prod(r)` — 
+- `dtheta_norm(r)` — 
+- `metric_curv(g, X)` — sympy：dict(G = Γ[k][i][j], R[l][i][j][k]（R(∂i,∂j)∂k 的 ∂l 分量）, Rm[i][j][k][l] = ⟨R(∂i,∂j)∂k, ∂l⟩, Ric, S)。
+- `j8_cyclic(i, j, k, l, at=(1, 1, 0))` — J8 度量的第二 Bianchi 三個循環項：(i, j, k) = X, Y, Z 的座標指標，l = (V, W) 的指標對；
+- `j8_terms()` — (X, Y, Z) = (∂x, ∂y, ∂z)、V = ∂y、W = ∂z、點 (1, 1, 0)：三個循環項 (−0.5, 0.25, 0.25)。
+- `j8_sec(x_, y_)` — g = dx² + (1+x²)dy² + (1+y²)dz² 的截面曲率 (K(∂x,∂y), K(∂y,∂z))。
+- `ricci_h(h)` — 
+- `scalar_h(h)` — 
+- `sphere_ricci(n, r=1.0)` — 
+- `sphere_scalar(n, r=1.0)` — 
+- `sphere_omega_coord(phi_)` — ω_e 的 (dφ 係數, dθ 係數)。
+- `sphere_gauge(phi_)` — a⁻¹da 的 (dφ 係數, dθ 係數)：dφ 部 = diag(0, −cot φ)。
+- `sphere_conj(phi_)` — a⁻¹ω_e a 的 (dφ 係數, dθ 係數)。
+- `sphere_omega_on(phi_)` — 
+- `cap_area(phi0)` — 
+- `holonomy(phi0)` — 
+- `lat_transport(phi0, t_, v0=(1.0, 0.0), n=None)` — 沿緯線 c(t) = (φ0, t) 平行移動：v' = −ω(c')v，ω(c') = [[0, −cos φ0], [cos φ0, 0]]；回傳 v(t) 的 (e₁, e₂) 分量（RK4）。
+- `sph_frame(phi_, theta_)` — 單位球：p、e₁ = ∂φ（向南）、e₂ = ∂θ/sin φ（向東）、n = e₁ × e₂（外法向）。
+- `lat_vector3(phi0, t_, v0=(1.0, 0.0))` — 
+- `char_coeffs(X)` — det(λI + X) = λ^r + f₁λ^{r−1} + … + f_r：回傳 [f₁, …, f_r]。
+- `power_sums(X, k=None)` — 
+- `newton_residuals(X)` — Σ_k − f₁Σ_{k−1} + … + (−1)^{k−1}f_{k−1}Σ₁ + (−1)^k k f_k，k = 1..r（應全為 0）。
+- `j16_entries(a=None)` — Ω（或 a⁻¹Ωa）的 2×2 元素，每格 {(i, j): 係數}（0 起算，dxⁱ∧dxʲ）。
+- `j16_invariants(a=None)` — 
+- `j17_info()` — 
+- `j18_coeffs(t_, x_)` — 
+- `j18_integral(x_)` — 
+- `j19_info()` — 
+- `sphere_density(zc)` — 
+- `z2_pull_density(zc)` — 
+- `radial_euler(dens, R=None, n=400)` — (1/2π)∫_{|z|<R} dens dA（dens 只依 |z|）；R=None 為整個 ℂ（ρ = tan s 換變數）。
+- `radial_euler_running(dens, n=60)` — 計數器用：ρ = tan(s)，s 從 0 到 π/2 等分 n 段的累積 (1/2π)∫dens dA（最後一個 = 總和）。
+- `j21_pull_curv(u_, v_)` — 
+- `j21_check()` — 
+- `skew_powers(A, kmax=3)` — 
+- `is_sym(M)` — 
+- `is_skew(M)` — 
+- `skew4(a, b, c, d, e, f)` — 
+- `skew_from_upper(vals, n)` — 上三角依列填 vals（(0,1), (0,2), …, (n−2, n−1)），補成斜對稱。
+- `pf(A)` — Pfaffian：沿第一列遞迴展開（數字矩陣或 sympy／XForm 的 list of lists 都可以）；奇數階回傳 0。
+- `crossings(pairs)` — 圓上依序排的點，配對 pairs 的弦交叉數。
+- `perfect_matchings(n)` — {0, …, n−1} 的全部完美配對（字典序）：[(pairs, sign)]，sign = (−1)^{交叉數} = 配對排列的號。
+- `pf_terms(X)` — 
+- `pont_std(X)` — 通行慣例 det(I + X/2π) 依次數展開：[1, f₂(X/2π), f₄(X/2π), …]（斜對稱 X 的奇次為 0）。
+- `pont_tu(X)` — 書 (24.1)：f_{2k}(iX/2π) = (−1)^k f_{2k}(X/2π)。
+- `gauss_eq(h)` — h 是 4×4（形狀算子）：回傳 dict(f2, trO2, pf)＝f₂(Ω)、tr Ω²、Pf(Ω) 的 vol 係數，以及 Om（XForm 矩陣）。
+- `whitney_blocks(x_, y_)` — 
+- `whitney_blocks_tu(x_, y_)` — 
+- `sphere_frame_conn(phi_)` — Ẽ = EᵀdE（E = [e₁ e₂ n]）的 (dφ 係數, dθ 係數)：θ¹ = dφ、θ² = sin φ dθ。
+- `j27_flat()` — 
+- `orient_det(A)` — 
+- `rot2(th)` — 
+- `random_SO(n=4, seed=31)` — 
+- `random_O_minus(n=4, seed=31)` — 
+- `sphere_point(u_, v_, R=1.0)` — 
+- `spheroid_point(u_, v_, a=1.0, c=2.0)` — 
+- `spheroid_K(u_, a=1.0, c=2.0)` — (a sin u cos v, a sin u sin v, c cos u)：K = c²/(c² sin²u + a² cos²u)²。
+- `spheroid_dA(u_, a=1.0, c=2.0)` — 
+- `spheroid_area(a=1.0, c=2.0)` — 
+- `torus_point(u_, v_, R=2.0, r=1.0)` — u 是管子上的角（u = 0 外赤道）、v 繞 z 軸。
+- `torus_dA(u_, R=2.0, r=1.0)` — 
+- `gb_total(kind, **kw)` — (1/2π)∫K dA（K dA 不依 v，所以 = ∫ K dA du 的 u 積分）：sphere → 2、spheroid → 2、torus → 0。
+- `gb_running(kind, n=60, **kw)` — 計數器用：u 從起點掃到終點（球、長橢球：北極→南極；環面：內赤道 −π → 外赤道 0 → 內赤道 π）的累積 (1/2π)∫K dA，長 n+1。
+- `genus_chi(g)` — 
+- `genus_tori(g, R=1.0, r=0.42, overlap=0.6)` — 虧格 g 示意＝g 個環面（大半徑 R、管半徑 r）沿 x 軸排開並融合：回傳中心 x 座標（間距 2R + overlap·r，總寬置中）。
+- `genus_K(px, py, pz, g, R=1.0, r=0.42)` — 虧格 g 示意曲面上一點的「示意 K」：所屬環面的 K（外正內負），在兩環接縫處加一團負曲率（鞍形頸）。
+- `herm(zv, wv)` — 
+- `cp1_h(zc)` — 
+- `cp1_omega(zc)` — 
+- `cp1_curv(zc)` — 
+- `cp1_c1(zc)` — c₁ 形式 (i/2π)Ω 的 dx∧dy 係數 = −1/(π(1+|z|²)²)。
+- `cp1_c1_total()` — ∫_ℂ c₁ 形式 = 2π ∫₀^∞ cp1_c1(ρ) ρ dρ = −1。
+- `chern_cpn(n)` — c(Tℂℙⁿ) = (1+h)^{n+1}：[1, c₁, …, c_n]。
+- `p1_from_chern(c1sq, c2)` — 
+- `realified_cp2()` — c(T ⊗ ℂ) = (1+h)³(1−h)³ 的係數 [1, 0, −3]（截到 h²）。
+- `todd_genus(c1sq, c2)` — 
+- `signature(Q)` — 
+- `hyperbolic_H()` — 
+- `e8_cartan()` — E₈ 的 Cartan 矩陣（正定、det 1）。鏈 1-2-3-4-5-6-7，第 8 點接在 5 上（0 起算：7 接 4）。
+- `k3_form()` — 
+- `series_sqrt_tanh(n=4)` — √t/tanh√t = 1 + t/3 − t²/45 + 2t³/945 − …：前 n 個係數。
+- `L1(p1)` — 
+- `L2(p1, p2)` — 
+- `todd_series(n=4)` — 
+- `rr_curve(d, g)` — 
+- `chi_cp2(d)` — 
+- `check_ch5()` — 
+
+## `combkit.ds_apps`
+
+ds_apps.py —— Lynch《Dynamical Systems with Applications using Python》應用章（第 16、20、21 章共用；第 16 章的場景別名 D16）
+
+常數：`EPS0`、`MU0`、`C_LIGHT`、`FIBER`、`KAPPA`、`B_BOOK`、`_CARD`、`_BUILD`
+
+- `kerr_coef(r2=FIBER['r2'], L=FIBER['L'], lam0=FIBER['lam0'], Aeff=FIBER['Aeff'])` — p. 413：φ_NL = 2π r2 L /(λ0 A_eff) · |E1|²（|E1|² 以瓦計）的係數。
+- `round_trip(L=FIBER['L'], r0=1.45)` — t_R = r0 L / c（p. 413）；r0 是纖芯的折射率（書上沒給數值）。
+- `loss_factor(db_per_km=0.2, L=FIBER['L'])` — 一圈之後剩下的功率比例（p. 412 的 0.2 dB/km）。
+- `coupler(kappa=KAPPA)` — (16.5)、(16.6)：(E1, Eout) = M (E2, Ein)。
+- `maxwell_sympy()` — sympy 驗證 16.1 的推導 -> dict（每一項都應為 True）。
+- `sfr(E, A, B, phi=0.0)` — (16.11)：A + B E exp(i(|E|² − φ))；numpy 向量化。
+- `sfr_real(x, y, A, B)` — (16.10)（φ = 0，A 實數）-> (x′, y′)。
+- `orbit(A, B, E0, n, phi=0.0)` — 直接迭代 [E_0, …, E_n]（純 Python）。
+- `round_trip_path(E, A, B, phi=0.0, n=60)` — 一圈的幾何（非書上）：先沿對數螺線 E·B^s·e^{is(|E|²−φ)}（s: 0→1），再直線加上 A。-> complex (2n,)。
+- `inverse(E, A, B, phi=0.0)` — 習題 16.3：E_n = ((E_{n+1} − A)/B) exp(−i(|E_{n+1} − A|²/B² − φ))。
+- `steady_A2(I, B, phi=0.0)` — 式 (16.12)：|A|² = I(1 + B² − 2B cos(I − φ))。
+- `slope_D(I, B, phi=0.0)` — 式 (16.13)：D = d|A|²/dI = 1 + B² + 2B(I sin(I − φ) − cos(I − φ))。
+- `fix_of_I(I, A, B, phi=0.0)` — 穩態強度 I 對應的不動點 E = A/(1 − B e^{i(I−φ)})（非書上）。
+- `fixed_points(A, B, phi=0.0, I_max=None)` — 一維求根：|A|² = steady_A2(I) 的每一個根 I > 0 給一個不動點（依 I 排序）。I ≤ |A|²/(1−B)²。
+- `fixed_points_2d(A, B, phi=0.0, seeds=40)` — 二維 fsolve（第二法）：起點鋪滿定理 16.1 的圓盤 |E − A| ≤ |A|B/(1−B)，去重後依 |E|² 排序。
+- `jac(E, B, phi=0.0)` — (16.10) 的解析 Jacobian（φ 一般化）。
+- `jac_fd(E, A, B, phi=0.0, h=1e-06)` — 中心差分 Jacobian（第二法）。
+- `wirtinger(E, B, phi=0.0)` — ξ′ = aξ + b ξ̄（式 16.16 一般化）：a = B e^{iθ}(1 + iI)、b = iB E² e^{iθ}，θ = I − φ。
+- `mults(E, B, phi=0.0)` — 倍率（實 Jacobian 的特徵值）：μ² − 2Re(a)μ + |a|² − |b|² = 0。
+- `mults_of_I(I, B, phi=0.0)` — 式 (16.18)：μ² − (1 + B² − D)μ + B² = 0 -> (N,2) complex（給 MultiplierDisk.track）。
+- `regions(B, phi=0.0, I_max=40.0)` — D < 0（雙穩定）與 D > 2(1+B²)（不穩定）的 I 區間與對應的 A² 範圍 -> dict(bis, uns)。
+- `table_row(B)` — 表 16.1 的一列（A² 的單位，前兩個雙穩定區、前兩個不穩定區）。
+- `ramp(B, a2_max, N, phi=0.0, E0=0j, shape='tri', width=None, coef=1.0, ascale=1.0, a_phase=0.0)` — 第二迭代法（見檔頭）。回傳的 P 是「輸入」（A² 或功率），I 是 |E|²。
+- `jumps(P, I, thr=0.5)` — 相鄰兩步 |ΔI| > thr 的地方 -> [(P, I_before, I_after)]。
+- `first_method(B, a2s, burn=600, keep=48, phi=0.0, E0=0j)` — 第一迭代法：每個 A² 從同一個起點走 burn 步，記下之後 keep 步的 |E|²。
+- `prog16c(phi=math.pi, half_N=1999, kappa=0.0225, C=0.345913, Pmax=120.0, printed_down=False)` — Program 16c 照抄（上升那行補括號）。printed_down=True：照印的排版，下降時 E1 沒有 + √κ E2。-> (up (n,2), down (n,2))。
+- `line_break_syntax()` — 非書上的最小例子：行尾是二元運算子、沒有括號 -> SyntaxError；下一行以 + 開頭 -> 合法但是單獨的一句。-> (第一種是否 SyntaxError, 第二種的值)。
+- `prog16a(A=2.2, B=0.15, n=100)` — Program 16a 的格點：mgrid[0:4:n j, -4:4:n j]。
+- `fix_curves(A, B, n=400, xlim=(0.0, 4.0), ylim=(-4.0, 4.0))` — 圖 16.10 的兩條曲線（z1 = 0、z2 = 0）-> (runs1, runs2)，每條是 (m,2) 折線串列。
+- `disc_radius(A, B)` — 定理 16.1：|A|B/(1−B)。
+- `attractor(A, B, n=5000, burn=500, E0=None, phi=0.0)` — 丟掉 burn 步暫態之後的 n 點。
+- `prog16b(A=10.0, B=0.15, n=10000)` — Program 16b：起點 (A, 0)，記下全部 n 點（不丟暫態）。
+- `lyap(A, B, n=60000, burn=1000, phi=0.0)` — 兩個 Lyapunov 指數（切向量＋Gram–Schmidt）。
+- `lyap_fd(A, B, n=60000, burn=1000, d0=1e-09, phi=0.0)` — 最大 Lyapunov 指數：兩條鄰近軌道每步拉回距離 d0（Benettin，第二法）。
+- `ikeda_C(E, A, B, C, phi)` — 習題 16.4、式 (14.8)：A + B E exp(i(φ − C/(1 + |E|²)))。
+- `ex4_lhs_rhs(E_S, A, B, C, phi)` — 習題 16.4：(cos(C/(1+|E_S|²) − φ), (1 + B² − A²/|E_S|²)/(2B))。
+- `ex5_residual(seed=5, trials=200)` — 習題 16.5（雙耦合器環）：照題目的關係一步一步算 E_T(t)，與要證的式子比 -> 最大誤差。
+- `ch12_link(A, B, theta)` — |A + BAe^{iθ}|² 與 A²(1 + 2B cos θ)（第 12 章 Ikeda 時滯方程的非線性項）-> (精確, 一階)。
+- `card_values(part=None)` — 畫面數字：part 是 wave、ring、fixed、mult、ramp、chaos 之一 -> {part: dict}；None -> 全部。
+- `card16(part)` — 
+- `check16()` — 
 - `check()` — 
 
 ## `combkit.ds_bifur`
@@ -1653,6 +3250,66 @@ ds_chaos.py —— Lynch《Dynamical Systems with Applications using Python》�
 - `solve_V_orbit(m, z0, t_end, n=2000)` — 
 - `card_values(*parts)` — 
 - `verify_book_text(md_dir=None)` — 
+- `check()` — 
+
+## `combkit.ds_control`
+
+ds_control.py —— Lynch《Dynamical Systems with Applications using Python》第 19 章「Chaos Control and Synchronization」（場景別名 D19）
+
+常數：`CACHE`、`_MEMO`、`FIG193`、`BOOK_K`、`PROG_K`、`XSTAR_BOOK`、`ESC_A`、`WAIT_EPS`、`PC`、`ROSS_MU`、`GS_G`、`BASIN_G`、`_CARD`、`_PARTS`
+
+- `f(x, mu=4.0)` — 
+- `fp(x, mu, p)` — (f^p(x), (f^p)'(x))。
+- `upo_mu4(p)` — μ = 4：f^p(x) = x 的 2^p 個點（θ = j/(2^p − 1)、j/(2^p + 1)，x = sin²(πθ)）。
+- `mult_mu4(x, p)` — 
+- `Cp(x, mu, p)` — 
+- `Cp_mu4(x, p)` — 
+- `ranges(mu, p, n=2000001)` — |C^p(x)| < 1 的連通區間（0 < x < 1）。
+- `cp_runs(p, mu=4.0, lim=1.0, n=40001)` — 畫圖 19.2 用：C^p 在 |C| ≤ lim 的各段 -> list[(m, 2)]（極點處斷開；每段含插到 ±lim 的端點）。
+- `poles_mu4(p)` — 
+- `zeros_mu4(p)` — 
+- `k_of(xS, mu, p)` — 
+- `prog19a(mu=4, k=0.217, num=60, x0=0.6)` — Program 19a 照抄。
+- `pulse_series(p, k, mu=4.0, x0=0.6, n_free=60, n_total=150)` — x[0] = x0；n < n_free 自由迭代；之後每 p 步的第一步乘 k（Program 19a 的作法）-> (n, x)。
+- `pulse_capture(p, xS, k, mu=4.0, n_ic=1000, seed=19, tol=1e-08, nmax=2000)` — 控制從第 0 步就開著：G(x) = k f^p(x)；幾次 G 之後 |x − x_S| < tol（非書上）。
+- `hen(x, y, a=A0, b=BETA)` — 
+- `hen_orbit(a=A0, b=BETA, x0=0.5, y0=0.6, n=3000, skip=0)` — 
+- `hen_from_X(alpha=A0, beta=BETA, n=3000, skip=0, X0=0.1, Y0=0.0)` — 式 (19.9) 的軌道（ds_maps.henon_orbit）換成式 (19.10)：x = αX、y = αY/β（習題 19.1）。
+- `hen_fixed(a=A0, b=BETA)` — 
+- `hen_J(x, b=BETA)` — 
+- `hen_eig(x, b=BETA)` — 
+- `escape_scan(b=BETA, n_ic=2000, n=10 ** 5, seed=0)` — [−2, 2]² 的隨機起點：每個 a 有幾成 n 步內不逃（有界）、逃走步數的中位數（習題 19.4、19.5；快取 ch19_escape.npz）。
+- `hen_cycle2(a=1.4, b=BETA)` — 週期 2：x1 + x2 = 1 − b、x² − (1−b)x + ((1−b)² − a) = 0（非書上的推導；解答 19.3 的數字）。
+- `cycle2_eig(a=1.4, b=BETA)` — 
+- `closed_loop(K, a=A0, b=BETA)` — 
+- `poles(K, a=A0, b=BETA)` — 
+- `triangle(a=A0, b=BETA)` — Jury 條件：k2 < 1 + b、k2 > −k1 − (2x* + 1 − b)、k2 > k1 + (2x* − 1 + b) -> 三個頂點 (k1, k2)。
+- `in_triangle(K, a=A0, b=BETA)` — 
+- `K_ogy(a=A0, b=BETA)` — 
+- `K_deadbeat(a=A0, b=BETA)` — 
+- `prog19b(k1=-1.8, k2=1.2, num=199, x0=0.5, y0=0.6, xstar=0.8358)` — Program 19b 照抄（a, b = 1.2, 0.4）。
+- `ogy_series(K, x0=0.5, y0=0.6, on=199, off=None, n=400, xstar=None, eps=None, a=A0, b=BETA)` — Z_0 = (x0, y0)；Z_{j+1} 由 Z_j 算：j ≥ on（且 j < off）時 α = α0 − K(Z_j − Z*)（eps 給了只在 |Z_j − Z*| < eps 時推）。
+- `switch_ok(K, start, xstar=XSTAR_BOOK, x0=0.5, y0=0.6)` — 
+- `attractor_pts(n=2000, every=97, burn=1000)` — 
+- `wait_run(K, eps, x0, y0, nmax=10 ** 7)` — 
+- `wait_stats(K, eps, n_ic=2000)` — 
+- `wait_table(K=BOOK_K)` — 
+- `prog19c()` — Program 19c 照抄。
+- `pc_rk4(u0=(15, 20, 30, 10, 20), T=100.0, h=0.001, dt=0.1)` — 
+- `pc_error(X)` — 
+- `pc_bound(t, e0)` — 
+- `cle_pc(drive, T=1000.0, h=0.005, burn=50.0)` — 
+- `prog19d(g=8)` — Program 19d 照抄（g = 8；g = 4 不同步）。
+- `gs_rk4(u0=(2, -10, 44, 30, 10, 20, 31, 11, 22), g=8.0, T=100.0, h=0.002, dt=0.1)` — 
+- `gs_cle(g, T=300.0, h=0.002, burn=100.0)` — 
+- `lyap_bound(y2, y3, c)` — 
+- `gs_sweep()` — 
+- `gs_basins(g)` — 
+- `ex1_sympy()` — 
+- `ikeda_fixed(A, B=0.15)` — 
+- `card_values(part=None)` — 
+- `card19(part)` — 
+- `check19()` — 
 - `check()` — 
 
 ## `combkit.ds_core`
@@ -1906,6 +3563,69 @@ ds_hilbert.py —— Lynch《Dynamical Systems with Applications using Python》
 - `card_values(*parts)` — 
 - `check()` — 
 
+## `combkit.ds_image`
+
+ds_image.py —— Lynch《Dynamical Systems with Applications using Python》第 18 章「Image Processing with Python」（場景別名 D18）
+
+常數：`_IMG`、`BOOK_P`、`EX1_P`、`EX2_P`、`EX_MAPS`、`ROBERTS`、`SOBEL`、`_CARD`、`_PARTS`
+
+- `face()` — scipy.misc.face()：(768, 1024, 3) uint8（書上圖 18.2(a) 的浣熊）。
+- `camera()` — skimage.data.camera()：(512, 512) uint8（CC0；代替 lena.jpg）。
+- `hubble()` — skimage.data.hubble_deep_field()：(872, 1000, 3) uint8（NASA，public domain；代替 Microbes.png）。
+- `downsample(A, f)` — f×f 區塊平均（裁掉除不盡的邊）。
+- `nearest(A, size)` — 最近鄰放大成 size×size（size 是 A 邊長的整數倍）。
+- `prog18a(p=BOOK_P, loops=8)` — Program 18a 照抄（for k in range(1, 9)：8 圈；M.tolist() 的結果沒用到）。
+- `lattice(P, levels)` — P ⊗ P ⊗ … ⊗ P（levels 個）。
+- `lattice_entry(P, i, j, levels)` — 不建矩陣：第 t 層（由粗到細）用 P[i 的第 t 位, j 的第 t 位]（s 進位，s = P 的邊長）。
+- `book_gray(M, gamma=0.2)` — Program 18a 畫面上的灰階：M^γ 再線性拉到 0–1（imshow 的自動範圍）。
+- `motif_tau(q, P)` — τ(q) = ln Σ p^q / ln s（s = 母圖邊長，每格縮成 1/s；第 17 章 (17.3)）。
+- `motif_alpha(q, P)` — α = −τ′(q)、f = qα + τ -> (α, f)。
+- `motif_ends(P)` — (α_min, α_max) = (−ln p_max/ln s, −ln p_min/ln s)。
+- `prog18b(img, threshold=180)` — Program 18b 照抄（逐像素）。-> (個數, 0/1 陣列)。注意書上 width, height, _ = face.shape 其實是 (高, 寬)。
+- `white_mask(img, th=180, strict=True)` — 
+- `green_mask(img, margin=0)` — 
+- `prog18c(img, thr=80)` — Program 18c 照抄（逐像素 pixel[0] > thr；沒有 rgb2gray）。canny 那行照書寫會 ValueError（skimage 0.19.3），記下訊息。
+- `label_bfs(binary, conn=4)` — 自己寫的連通區塊標號（廣度優先；列優先掃描的順序和 ndimage.label 相同）。
+- `cluster_stats(labels, n)` — 面積、重心（列, 行）、面積由大到小的順序。
+- `canny_edges(binary, sigma=2)` — 
+- `dft_matrix(N)` — 
+- `dft_book(x)` — 定義 3 照字面：X_k = Σ_{n=1}^{N} x_n ω_N^{(n−1)(k−1)}（雙重迴圈）。
+- `idft_book(X)` — 
+- `fft_r2(x)` — Cooley–Tukey radix-2（遞迴，N = 2^m）-> (X, 複數乘法次數)。每一層 N/2 個蝴蝶，每個一次乘法。
+- `dft_mults(N)` — 
+- `fft_mults(N)` — 
+- `ft_numeric(f, omega, T=10.0, n=20001)` — 定義 1：∫ f(t) e^{−2πiωt} dt 的數值積分（[−T, T]，梯形）。
+- `prog18d(seed=18, Ns=1000, Fs=800, noise=0.5, fix_t=False)` — Program 18d 照抄（雜訊用固定 seed；fix_t=True：t = arange(Ns)·T）。
+- `tone_amp(f0, amp, k, Ns, dt)` — A sin(2π f0 n dt) 在第 k 格的 2/N·|X_k|（閉式）：sin = (e^{iθn} − e^{−iθn})/(2i)，Σ e^{iφn} = (1 − e^{iNφ})/(1 − e^{iφ})。
+- `peak(xf, A, f0, w=5.0)` — 
+- `scallop(delta)` — 
+- `map181(beta, n=50000, alpha=1.0, X0=None)` — 
+- `prog18e(beta, n=50000)` — Program 18e 照抄（a = 1；X = X + [xn] 的串列；f = linspace(−1, 1, n)、log(|fft(X)²|)）。
+- `spectrum(X)` — 正確的單邊功率譜：ν = k/n（每步幾圈），k = 1…n/2（不含直流）-> (ν, ln P)。
+- `book_f_to_nu(f)` — 
+- `rotation_number(X, Y)` — 繞重心每步轉幾圈（準週期的封閉曲線；不用 FFT 的第二法）。
+- `fold(v)` — 頻率折回 [0, 1/2]（實數訊號的 ν 與 1 − ν、−ν 看起來一樣）。
+- `lyap181(beta, n=50000, burn=1000, alpha=1.0)` — 
+- `lyap181_fd(beta, n=50000, burn=1000, d0=1e-09, alpha=1.0)` — 
+- `period_of(X, tol=1e-09, pmax=60)` — 
+- `ex_orbit(name, n=10000)` — 
+- `ex_lyap(name, n=10000, burn=0)` — 
+- `neuro_fixed18()` — 習題 18.8 的參數：不動點（fsolve）與特徵值（模由大到小）。
+- `acf(X, k)` — 
+- `fft_image(G)` — 
+- `log_mag(F)` — 
+- `radius_grid(N)` — 
+- `lowpass(G, r, kind='ideal')` — 
+- `highpass(G, r)` — 
+- `overshoot(r, N=512, kind='ideal')` — 
+- `kernel_minmax(r, N=512, kind='ideal')` — 
+- `gauss2d(x, y, sigma)` — 
+- `edges_own(G, kind='sobel')` — 自己做：√((a² + b²)/2)，a、b 是兩個核的卷積（Roberts：convolve；Sobel：reflect 邊界）。skimage 0.19.3 的 roberts／sobel 也是除以 √2。
+- `card_values(part=None)` — 
+- `card18(part)` — 
+- `check18()` — 
+- `check()` — 
+
 ## `combkit.ds_lcbif`
 
 ds_lcbif.py —— Lynch《Dynamical Systems with Applications using Python》（Birkhäuser 2018）第 10 章 Local and Global Bifurcations 的數學（別名 D10）
@@ -2058,7 +3778,7 @@ ds_limit.py —— Lynch《Dynamical Systems with Applications using Python》�
 
 ds_maps.py —— Lynch《Dynamical Systems with Applications using Python》離散動力系統（第 13、14、15、17 章共用；別名 D13）
 
-常數：`PHI`、`BIRD`、`HUMAN`、`BEETLE`、`HUMAN5`、`FISH`、`INSECT`、`FISH9`、`KINDS`、`BLOOD`、`DAY`、`IKEDA`、`NEURO`、`INFL`、`_FEIG`、`_C14`、`_CARD14`、`BOX_J`、`BOX_M`、`FIG15_1`、`FIG15_2`、`COEF_Z3`、`COEF_EX10`、`ROOTS_Z3`、`ESC_MODES`、`MINI_C`、`_CARD15`、`_C15`
+常數：`PHI`、`BIRD`、`HUMAN`、`BEETLE`、`HUMAN5`、`FISH`、`INSECT`、`FISH9`、`KINDS`、`BLOOD`、`DAY`、`IKEDA`、`NEURO`、`INFL`、`_FEIG`、`_C14`、`_CARD14`、`BOX_J`、`BOX_M`、`FIG15_1`、`FIG15_2`、`COEF_Z3`、`COEF_EX10`、`ROOTS_Z3`、`ESC_MODES`、`MINI_C`、`_CARD15`、`_C15`、`MOTIFS`、`CANTOR_KEEP`、`SIER_V`、`FERN_BOOK`、`FERN_STD`、`FERN_P`、`TABLE171`、`TABLE172`、`FIG1717`、`EX4`、`EX7`、`EX8`、`EX9`、`DIM_ROWS`、`_CARD17`、`_C17`
 
 - `iterate(f, x0, n)` — 
 - `rec1(m, c, x0, n)` — 
@@ -2214,6 +3934,150 @@ ds_maps.py —— Lynch《Dynamical Systems with Applications using Python》離
 - `mset_area(W=1600, H=740, N=2000)` — 上半平面數像素再乘 2 -> 面積（往大偏：沒逃的像素都算進去）。
 - `card15(part)` — 第 15 章的畫面數字（算一次就記住）。
 - `check15()` — 第 15 章：每個數字、書上錯誤都重算；第二法寫在各段（ref\md\ch15_formulas.md §5）。
+- `cantor_intervals(k, keep='cantor')` — 第 k 階留下的區間 [(a, b), …]（Fraction，由左到右）；keep 是 CANTOR_KEEP 的鍵或 ((a,b), …)（[0,1] 裡留下的子區間）。
+- `ternary_book(x, n)` — p. 435 的演算法（分子乘 3，≥ 分母就減掉、記下商）：x 是真分數 Fraction -> (前 n 位數字, 每一步乘 3 之後的分子)。
+- `ternary_period(x)` — 有理數的三進位展開 -> (前段, 循環節)（數字串列）；有限小數的循環節是 [0]。
+- `in_cantor(x, keep='cantor')` — 精確判斷有理數 x 在不在極限集合裡：沿反函數走（每一步落在哪一段就放大回 [0,1]），走到重複就是在裡面；落在縫裡就不在。
+- `cantor_fn(x)` — Cantor 函數（三進位只有 0、2 的數 -> 把 2 換成 1 讀成二進位）：x 在 Cantor 集裡的有理數 -> Fraction（非書上）。
+- `ex6_sets(n)` — 習題 17.6：f(x) = 1 − 4x（x ≤ 1/2）、4x − 3（x > 1/2）；S_n = 走 n 步都還在 [0,1] 的點（Fraction 區間，由左到右）。
+- `ex6_f(x)` — 
+- `motif_curve(k, motif='koch', z0=0j, z1=1 + 0j)` — 第 k 階的折線（每段換成 motif）-> complex (段數^k + 1,)。motif 是 MOTIFS 的鍵或複數步（和為 1）；角度向左（逆時針）為正。
+- `prog17a(k=6)` — Program 17a 照原樣（第 i 段的方向＝i 的四進位數字對應的角加起來）-> (x, y) 陣列。
+- `island(k, motif='square', sides=4, inward=False)` — 單位正方形（sides=4）或邊長 1 的正三角形（sides=3）的每一邊換成第 k 階的 motif 曲線 -> 閉折線 complex（不重複起點，逆時針）。
+- `shoelace(z)` — 閉折線的有號面積（逆時針為正）。
+- `winding(z, X, Y, chunk=200000)` — 閉折線 z 在點 (X, Y)（同形陣列）的繞數（射線往右）-> int 陣列。
+- `lattice_cells(k, box=(-1.0, 2.0))` — 邊長 3^{-k} 的格子中心 (X, Y)（Koch 方形的邊都在這組格線上，所以每個格子整個在裡面或整個在外面）。
+- `koch_square_area(k)` — Koch 方形第 k 階的面積（Fraction）：書上的級數 1 + 4·3^{-2} + 4·5·3^{-4} + … + 4·5^{k−1}·3^{-2k}。閉式 2 − (5/9)^k（非書上）。
+- `snow_area(k)` — Koch 雪花第 k 階的面積 ÷ (√3/4)（Fraction）：1 + Σ 3·4^{j−1}/9^j。閉式 8/5 − (3/5)(4/9)^k（非書上）。
+- `prog17b(iterates=50000, seed=17)` — Program 17b 照原樣（random 模組，種子 seed）-> (x, y) 陣列。起點在單位正方形裡隨機，可能不在三角形裡；全部的點都畫（沒有丟掉前幾點）。
+- `ifs_points(maps, probs, n, seed=17, z0=(0.0, 0.0), skip=0)` — IFS 的混沌遊戲（定義 17.2）：maps = ((矩陣, 平移), …)，依 probs 隨機選 -> (n, 2)（丟掉前 skip 點）。
+- `sier_maps(V=SIER_V)` — 混沌遊戲的三個映射 x -> (x + V_k)/2（IFS 的寫法）。
+- `chaos_game(n, seed=17, z0=None, V=SIER_V)` — 混沌遊戲（三個頂點機率各 1/3）-> (n+1, 2)，第 0 點是起點（不丟暫態）。
+- `sier_depth(P, m, V=SIER_V, tol=1e-09)` — 點 P (n,2) 是否在第 m 階的 3^m 個三角形裡（重心座標：λ_k ≥ 1/2 就在第 k 個角，放大 2 倍再看；第二法）-> bool (n,)。
+- `sier_triangles(k, V=SIER_V)` — 挖掉中間三角形的第 k 階：(3^k, 3) complex 頂點（圖 17.8 的作法；習題 17.3）。
+- `pascal(rows)` — Pascal 三角形前 rows 列（整數）。
+- `carpet_squares(k)` — Sierpiński 地毯第 k 階留下的 8^k 個正方形：(x0, y0, 邊長)（Fraction；習題 17.4）。
+- `ifs_norms(maps)` — 每個仿射映射的線性部分的奇異值（大的在前）與行列式 -> [(σ1, σ2, det), …]：σ1 < 1 就是壓縮（hyperbolic IFS）。
+- `prog17c(num_points=60000, seed=17)` — Program 17c 照原樣（np.random.choice 選映射，300×300 的格子）-> (fern 陣列, 最小/最大的 cx, cy)。
+- `sim_dim(N, l)` — 定義 17.3：D = ln N / (−ln l)。
+- `moran_dim(ratios, lo=0.0, hi=10.0)` — Σ r_i^D = 1 的根（二分法；比例都相等時就是 ln N/(−ln r)；第二法，非書上）。
+- `box_counts(P, inv, origin=(0.0, 0.0), unit=1.0)` — 點集 P (n,2) 的盒計數：格子邊長 l = unit/inv（inv 是 1/l 的串列），格線過 origin -> 每個 l 的非空格子數（np.array）。
+- `box_cells(P, l, origin=(0.0, 0.0))` — 非空格子的左下角 (m, 2)（資料座標；畫格子用）。
+- `densify(z, h)` — 折線（complex）每段補點，間距 ≤ h -> (m, 2)：讓曲線經過的格子都有點（盒計數用）。
+- `loglog_fit(inv, N)` — 最小平方法：ln N 對 −ln l = ln(inv) -> (斜率, 截距, 相關係數)。
+- `henon17(n=5000, skip=100, x0=0.1, y0=0.1, a=1.2, b=0.4)` — 例 17.3：x' = 1.2 + 0.4y − x²、y' = x -> (n, 2)（丟掉 skip 步）。和第 14 章 x' = 1 − αx² + y、y' = βx 共軛：(x, y) = (αX, αY/β)（非書上）。
+- `sfr_attractor(A=10.0, B=0.15, n=200000, skip=1000)` — 第 16 章的 SFR 映射 E' = A + B E e^{i|E|²}（φ_L = 0）：(點 (n,2), h1, h2)（切向量＋Gram–Schmidt）。面積每步乘 B²（det J = B²）。
+- `ky_dim(h1, h2)` — Kaplan–Yorke 維數 1 + h1/|h2|（h1 > 0 > h2；非書上，數值佐證）。
+- `tau_c(q, p, r=1 / 3)` — 自相似測度、比例都是 r：τ(q) = ln Σ p_i^q / ln(1/r)（式 17.3 的解；例 17.4 的 ln(p1^q + p2^q)/ln 3）。q 可以是陣列。
+- `tau_eq(q, p, r, lo=-200.0, hi=200.0)` — 式 (17.3)：Σ p_i^q r_i^τ = 1 的根（二分法；比例可以不等；第二法）。
+- `Dq_c(q, p, r=1 / 3)` — D_q = τ(q)/(1 − q)；q = 1 時是 D_1 = Σ p ln p / Σ p ln r（資訊維數；正確的號，非書上 p. 449 的寫法）。
+- `alpha_c(q, p, r=1 / 3)` — α(q) = −τ′(q) = −Σ p^q ln p / (Σ p^q · ln(1/r))；f(q) = qα + τ（式 17.6）-> (α, f)。
+- `legendre(alphas, qs, taus)` — 數值 Legendre：f(α) = min_q (τ(q) + αq)（p. 450；第二法）。
+- `cascade_1d(k, p)` — 多重碎形 Cantor：第 k 階 len(p)^k 段的重量（由左到右；圖 17.14 的排法 p1 在左）。
+- `partition(k, p, q)` — 直接加：Z_q(3^{-k}) = Σ μ_i^q（式 17.2）；第二法對照 (p1^q + p2^q)^k。
+- `binom_spectrum(k, groups, r=1 / 3)` — 書上 (α_s, f_s)（例 17.4、解答 17.8、17.9）：groups = ((p1, m1), (p2, m2))（權重, 每階幾段）。
+- `spec_ends(groups, r=1 / 3)` — α_min、α_max 與端點的 f（非書上：端點的 f 是「重量最大（最小）的那幾段」自己的維數 ln m/ln(1/r)，不一定是 0）
+- `multinom_count(k, n)` — 第 k 階裡 n = (n1, n2, n3, n4)（n1+…+n4 = k）那一型的段數 k!/(n1! n2! n3! n4!)（解答 17.10 寫 4!，應為 k!）。
+- `cascade_2d(level, p4)` — 圖 17.17 的影像：2^level × 2^level 的測度（第 0 列在上；p4 = (左上, 右上, 左下, 右下)）。
+- `coarse(M, j)` — 把 2^L × 2^L 的測度併成 2^j × 2^j 的格子（盒子的測度）。
+- `chhabra(M, qs, levels)` — 式 (17.7)、(17.8)（Chhabra 等人的直接法）：在每個 levels（盒子邊長 2^{-j}）算 Σ μ_i(q) ln μ_i(q) 與 Σ μ_i(q) ln p_i，對 ln l 取斜率 -> (α (len(qs),), f)。
+- `prog17d(p1=1 / 9, p2=8 / 9, k=500)` — Program 17d 照原樣（scipy.misc.comb 在新版 SciPy 已移除，改 scipy.special.comb，同一個函數）-> dict(q, tau, q1, Dq1, q2, Dq2, alpha, f)。
+- `split_runs(P, nmax=2000)` — 長點列切成每段 ≤ nmax 點（相鄰兩段共用端點），給 DD.poly_lines。
+- `c2xy(z)` — complex -> (n, 2)。
+- `tri_dist(z, V=SIER_V)` — 點 z 到實心三角形 V 的距離（在裡面是 0）。
+- `pascal_cells(rows)` — Pascal 三角形前 rows 列的奇數位置 -> (m, 2)：第 n 列第 k 個放在 (k − n/2, −n)（畫面上一格一個小方塊）。
+- `local_slopes(inv, N)` — 相鄰兩個格子大小之間的斜率 ln(N_{j+1}/N_j)/ln(inv_{j+1}/inv_j)。
+- `card17(part)` — 第 17 章的畫面數字（算一次就記住）。part：cantor、koch、chaos、dim、box、tau、falpha。
+- `check17()` — 第 17 章：每個數字、書上錯誤都重算，第二法寫在各段（ref\md\ch17_formulas.md §5）。
+- `check()` — 
+
+## `combkit.ds_neural`
+
+ds_neural.py —— Lynch《Dynamical Systems with Applications using Python》第 20 章「Neural Networks」（場景別名 D20）
+
+常數：`CACHE`、`SAGE_JSON`、`_MEMO`、`_CARD`、`FIG202_A`、`LOGIC`、`BOSTON_COLS`、`W_EX3`、`W_EX4`、`W_EX5`、`MEM5`、`W5`、`_NAMES`、`DIGITS`、`DIGIT_KEYS`、`NM_CHAOS`、`NM_BIST`、`X_BOUND`、`_PARTS`
+
+- `sig(x)` — 
+- `phi_a(v)` — 
+- `phi_b(v)` — 
+- `phi_b_book(v)` — 
+- `phi_c(v, a=FIG202_A['c'])` — 
+- `phi_d(v, a=FIG202_A['d'])` — 
+- `dphi_sig(v, a=1.0)` — 
+- `dphi_atanh(v, a=1.0, b=1.0)` — 
+- `dphi_d(v, a=FIG202_A['d'])` — 
+- `perceptron(X, t, eta=1.0, epochs=50)` — Rosenblatt：y = φ_a(w·x + b)；答錯時 w ← w + η(t − y)x、b ← b + η(t − y)。依序走過資料，w0 = 0。
+- `xor_infeasible()` — XOR 沒有一條直線分得開：w·x+b > 0 在 (−1,1)、(1,−1)，< 0 在 (−1,−1)、(1,1)；前兩式相加 2b > 0、後兩式相加 2b < 0，矛盾（證明）。
+- `boston()` — 
+- `boston_xt(cols=(5, 8, 12))` — 
+- `prog20a(seed=0, epochs=10, eta=0.001)` — 照抄 Program 20a（逐筆更新，tanh）；回傳每一次更新後的 (b, w1, w2, w3)。
+- `tanh_opt()` — 
+- `tanh_gd(eta=1.0, n=20000)` — 第二法：批次梯度下降（同一個損失）。
+- `lin_system()` — 
+- `lin_gd(eta, n=40)` — 
+- `boston_all()` — 
+- `mlp_forward(Xb, W1, W2, out='lin')` — 
+- `mlp_loss(Xb, t, W1, W2, out='lin')` — 
+- `mlp_grad(Xb, t, W1, W2, out='lin')` — (20.4)：輸出層 δ_k = (y_k − t_k)φ′(v_k)；隱藏層 g_ji = Σ_k δ_k w_kj φ′(v_j) u_i（批次平均）。
+- `mlp_grad_fd(Xb, t, W1, W2, out='lin', h=1e-06)` — 
+- `mlp_batch(nh, seed=0, eta=0.05, epochs=2000, out='lin', tgt='std', scale=0.1)` — 
+- `xor_mlp(seeds=100, eta=0.1, epochs=5000, scale=0.5)` — 2-2-1 tanh 網路學 XOR（批次、所有 seed 一起算；seed s 用 RandomState(s)）。
+- `hop_a(x, g)` — 
+- `hop_ainv(a, g)` — 
+- `hop_int(a, g)` — 
+- `hop_V(a, W, g, b=None)` — 
+- `hop_V_quad(a, W, g)` — 
+- `hop_rhs(W, g, b=None)` — 
+- `hop_jac(W, g, z)` — 
+- `hop_eq(W, g, box=3.0, seeds=13)` — 
+- `ex3_c(g)` — 
+- `ex4_c(g)` — 
+- `hop_traj(W, g, z0, T=12.0, n=600)` — 
+- `hebb(X)` — 
+- `hsgn(v, x)` — 
+- `energy(s, Wn=W5, N=5)` — 
+- `async_run(x, order, Wn=W5, N=5)` — 
+- `converge(x, order, Wn=W5, N=5, maxsweep=50)` — 
+- `sync_step(x, Wn=W5)` — 
+- `fixed_states(Wn=W5)` — 
+- `name_of(s)` — 
+- `order_outcomes(x, Wn=W5)` — 
+- `prog20b(perm, x=(1, -1, -1, 1, 1))` — 照抄 Program 20b：W = XᵀX/5 − 3I/5、hsgn，**for j in range(4)**（只更新 n[0..3]）。
+- `prog20b_counts(full=False)` — 
+- `digits_X()` — 
+- `recall81(noise=1 / 3, trials=200, seed=20)` — 
+- `recall_demo(key='2', seed=3, noise=1 / 3)` — 一次回憶（非同步、隨機順序）：回傳每改一個神經元之後的狀態（states (k+1, 81)）與能量。
+- `nm_step(x, y, p)` — 
+- `nm_orbit(p, x0, y0, n)` — 
+- `nm_jac(p, z)` — 
+- `nm_jac_fd(p, z, h=1e-06)` — 
+- `nm_fixed(p, lo=-25.0, hi=25.0, n=50001)` — 
+- `nm_fixed_2d(p, box=((-15, 15), (-10, 10)), seeds=9)` — 
+- `nm_cycle2(p, seed=0, tries=300, box=((-15, 6), (-4, 4)))` — 
+- `nm_lyap(p, z0=(0.0, 2.0), n=200000, burn=1000)` — 
+- `nm_lyap_benettin(p, z0=(0.0, 2.0), n=200000, burn=1000, d0=1e-08)` — 
+- `nm_logdet(p, Z)` — 
+- `nm_K_ogy(p=NM_CHAOS)` — 
+- `nm_ogy(eps, n_ic=200, seed=10, nmax=6000, hold=200)` — 習題 20.10（非書上）：只在 |Z − P11| < ε 時把 b1 改成 b1 − K(Z − P11)。回傳每個起點第一次推的那一步（抓不到是 −1）與最大推力。
+- `ogy_series(eps=0.2, x0=0.0, y0=2.0, n=300)` — 
+- `ex188()` — 
+- `nm_ramp(p, par, values, x0, y0, order='sim')` — 
+- `hysteresis(par, lo, hi, n_half, x0, y0, p=None, order='sim')` — 往上掃再往下掃（同一條軌道接著走）；回傳 (up, x_up, down, x_down)。
+- `jump_at(vals, xs, level)` — 第一次越過 level 的參數值（線性內插）。
+- `prog20d()` — 照抄 Program 20d（σ、a = 1、y 用剛算好的 x；b1 從 −5 掃到 5 再掃回來）。
+- `bist_fixed(**kw)` — 
+- `fold_b1()` — h(x; b1) = b1 + 7 tanh x − 4 tanh(0.3(3 + 5 tanh x)) − x：h′ = 0 和 b1 無關（7s − 6s sech²(0.3y) = 1，s = sech²x），
+- `fold_w11()` — w11 的折點：W s − 6 s sech²(0.3y) = 1 且 x = 2 + W tanh x − 4 tanh(0.3y)（消去 W，一維求根）。
+- `loss_lower(par, lo, hi)` — 最下面（x 最小）那支不動點的譜半徑 = 1 的參數值。
+- `ex209()` — 
+- `pas_step(a, gamma, theta, w)` — 
+- `pas_curves(a, gamma=0.0)` — 
+- `pas_bistable(theta=-2.4, gamma=0.0)` — 
+- `pas_ramp(theta=-2.4, gamma=0.0, lo=3.0, hi=7.0, n=4000, a0=-3.0)` — 
+- `pas_bif(theta=4.0, w=-16.0, n_g=400, keep=60, burn=600)` — 
+- `card_values(part=None)` — 
+- `card20(part)` — 
+- `check20()` — 
 - `check()` — 
 
 ## `combkit.ds_ode`
@@ -2285,6 +4149,90 @@ ds_ode.py —— Lynch《Dynamical Systems with Applications using Python》（B
 - `ex14c_tanh(t, x0)` — 
 - `card_values(*parts)` — 
 - `verify_book_text()` — 書上錯誤 1(c)、7 的文字（ref\md 有的時候才查；ref 不進 git）。
+- `check()` — 
+
+## `combkit.ds_oscill`
+
+ds_oscill.py —— Lynch《Dynamical Systems with Applications using Python》第 21 章「Binary Oscillator Computing」（場景別名 D21）
+
+常數：`CACHE`、`SAGE_JSON`、`_MEMO`、`_CARD`、`AMP_ON`、`HH`、`HH_Y0`、`HH_FI_I`、`FHN_TH`、`FHN_GA`、`FHN_EP`、`FHN_AMP_C`、`EX2_BOOK`、`W_HALF`、`W_FULL`、`FULL_SEQ`、`W_MULT`、`COUNT7_W`、`PROG21B_Y0`、`TRANS_C`、`BOOK_MULT`、`FLIP`、`FLIP_Y0`、`FLIP_WIN`、`FLIP_SIGMAS`、`_PARTS`
+
+- `thin_trace(t, u, n=1500)` — 每格保留最小、最大值（照時間先後），點數 ≤ 2n。
+- `hh_rates(V)` — 
+- `hh_inf(V)` — 
+- `hh_rhs(X, t, I)` — 
+- `hh_rest(I=0.0)` — 
+- `hh_jac(X, I, h=1e-06)` — 
+- `hh_hopf()` — 
+- `hh_trace(I, T=150.0, dt=0.05)` — 常數電流 I 從靜止態開始的 V(t)（給畫面：2.0 不放電、2.5 放一次、8 一直放）。
+- `hh_input(t)` — 
+- `prog21a(dt=0.1)` — 
+- `hh_spikes(I, T=1000.0, dt=0.02, method='odeint', y0=HH_Y0)` — 
+- `hh_freq(I, method='odeint')` — 
+- `hh_thresholds()` — 
+- `hh_fI()` — 
+- `fhn_f(u, th=FHN_TH)` — 
+- `fhn_fp(u, th=FHN_TH)` — 
+- `fhn_eq(C)` — 
+- `fhn_jac(u)` — 
+- `fhn_hopf()` — tr J = 0：3u² − 2(1+θ)u + θ + εγ = 0；C = u/γ − f(u)。回傳 (C_H1, C_H2, u_H1, u_H2)。
+- `fhn_rhs(C)` — 
+- `fhn_field(C)` — 給 PhasePlane.field 的 f(p)：p = (u, v)（Program 21b 的寫法；(21.6) 的 (v, w)）。
+- `fhn_run(C, T=1500.0, u0=None, n=15001)` — 
+- `fhn_amp(C, T=3000.0, u0=None)` — 
+- `fhn_period(C, T=1500.0)` — 
+- `fhn_amp_curve()` — 
+- `ex2_rhs(cst=EX2_BOOK)` — 
+- `ex2_field(cst=EX2_BOOK)` — 
+- `ex2_cycle(cst=EX2_BOOK, T=3000.0)` — 
+- `s_couple(v, m=-100.0, c=60.0)` — Program 21b 的 1/(1 + exp(m v + c))；m = −100、c = 60 ⇔ (21.10) 的 1/(1 + e^{100(−v + 0.6)})。
+- `s_book(x, m=100.0, c=0.6)` — (21.10)：1/(1 + e^{m(−x + c)})；S(c) = 1/2（c 是中點）。
+- `circuit(n_in, W, drives, bias=None)` — 
+- `circuit_run(rhs, N, T, y0=None, dt=0.1, method='odeint')` — 
+- `seg_bits(t, X, k, seg, nseg, amp=AMP_ON)` — 
+- `HALF_DRIVE(t)` — 
+- `FULL_DRIVE(t)` — 
+- `MULT_DRIVE(t)` — 
+- `COUNT7_DRIVE(t)` — 
+- `prog21b(fixed=True, method='odeint')` — 
+- `half_sim()` — 
+- `full_sim()` — 
+- `mult_sim()` — 
+- `count7_sim()` — 
+- `transmission()` — 
+- `gate(total, T)` — 
+- `t_window(on, off)` — 要開的總輸入都 > T、要關的都 < T：T ∈ (max off, min on)。
+- `half_window(w1=0.8, w2=0.45, x1=1.5)` — 
+- `full_window(w1=0.8, w2=0.45, x1=1.5)` — 
+- `half_table(T, w1=0.8, w2=0.45, x1=1.5)` — 
+- `full_table(T, w1=0.8, w2=0.45, x1=1.5)` — 
+- `half_ineq_ok(w1, T, x1)` — (21.9) 第三列 ΣIw1 − Ô2x1 < T（ΣI = 2、Ô2 = 1）是否成立；正確的條件 x1 > 2w1 − T。
+- `book_suppress(w1, T, x1)` — 書上 p. 566 的條件 Ô2x1 > T/2 + w1（Ô2 = 1）。
+- `count7_logic(w=None, b=None, x=None)` — 
+- `count7_nobias_infeasible()` — 沒有偏差時 O3（7 個輸入裡 ≥ 4 個才開）：3w ≤ 0.45 且 4w ≥ 0.8 ⇒ w ≤ 0.15 且 w ≥ 0.2，矛盾（證明）。
+- `mult_table()` — 
+- `mult_logic()` — 圖 21.16 的閾值電路（W_MULT 的權重，T 取 (0.45, 0.8) 裡的 0.6）逐列精確求值 -> 16 個 "O1O5O7O8"。
+- `flip_states(IC=1.0, w1=1.0, x1=1.0)` — 邏輯層：自洽的 (Ô1, Ô2)（總輸入 IC − x1·對方 ≥ 0.8 ⇔ 開、≤ 0.45 ⇔ 關）。
+- `flip_run(IC=1.0, w1=1.0, x1=1.0, p1=(950, 1000), p2=(1950, 2000), T=3000.0, method='odeint')` — 
+- `flip_min_pulse()` — 置位脈衝（950 起）最短要多長才切換（二分搜尋，數值）；輸入振子在 C = 1 的週期 ≈ 22.9。
+- `flip_noise(seeds=20)` — 
+- `degrade()` — 半加器的權重全部乘 s：模擬上真值表還對的 s 區間（二分，數值）；logic_lo/hi 是只用振盪閾值 C_H1 的預測（0.8s > C_H1、0.45s < C_H1）。
+- `jj_rhs(k, b)` — 
+- `jj_field(k, b)` — 
+- `jj_eq(k, b=1.2)` — 平衡點 (φ, 0)：sin φ = κ。J = [[0, 1], [−cos φ, −β]]，det = cos φ：φ = arcsin κ 穩定（det > 0）、π − arcsin κ 鞍點；κ = 1 兩個合併（鞍結）。
+- `jj_H(phi, Om)` — 
+- `prog21c(kappa=1.4, b=1.2)` — 
+- `jj_omega_range(k, b=1.2, T=300.0)` — 
+- `jj_period(k, b=1.2)` — 跑動態的週期：φ 每增加 2π 的時間（從後段量）。
+- `jj_retrap(b)` — 往下掃時跑動態消失的 κ_r（鞍點不穩定流形往右那一支：翻過下一個鞍點 ⇔ 跑動態存在）。
+- `jj_beta_star(delta=0.01)` — κ = 1 時：從鞍結點 (π/2 + δ, 0) 往右的軌道回到 π/2 + 2π + δ ⇔ 跑動態還在（β < β*）。
+- `jj_beta_for(kc=0.6965)` — 哪個 β 的回捕電流 κ_r(β) = kc（書上的 κ_c ≈ 0.6965 → β ≈ 0.600；推論圖 21.10 的 β_J）。
+- `jj_sweep(b=0.6, dk=0.01, tau=150.0)` — 
+- `jump_k(ks, rots, up=True)` — 往上掃：第一個在後半段轉滿一圈的 κ；往下掃：第一個轉不滿一圈的 κ。
+- `mem_loop(w0=0.5, T=20.0, t_end=40.0, eta=1.0, Roff=70.0, Ron=1.0, p=10.0, dt=0.01)` — Program 21e 照抄（odeint、rtol 1e-12）。
+- `card_values(part=None)` — 
+- `card21(part)` — 
+- `check21()` — 
 - `check()` — 
 
 ## `combkit.ds_planar`
@@ -2446,6 +4394,188 @@ ds_species.py —— Lynch《Dynamical Systems with Applications using Python》
 - `verify_book_text(md_dir=None)` — 書上錯誤的原文核對（讀 ref\md 的 4.1.md、4.2.md；md_dir 預設是本檔往上兩層的 ref\md，combkit 裡沒有就回傳 None）。
 - `check()` — 
 
+## `combkit.ell_forms`
+
+ell_forms.py —— 有限域上的橢圓曲線（ellipart）的數學：E: y² = x³ + ax + b 在 F_p 上的點、點數與群結構、
+
+常數：`DATA`、`HERO`、`GALLERY_P`、`GALLERY`、`ALL_P`、`CM_CURVE`、`STRIPS`、`STRIP_N`、`ORBIT`、`HURWITZ_P`、`ISO_P`、`ISO_PS`、`REAL`、`PHI2`
+
+- `primes(n)` — 
+- `legendre_table(p)` — 
+- `count(a, b, p)` — 
+- `count_all(p)` — 
+- `points(a, b, p)` — 
+- `add(P, Q, a, p)` — 
+- `mul(k, P, a, p)` — 
+- `order(P, N, a, p)` — 
+- `structure(a, b, p)` — 
+- `generator(a, b, p)` — 
+- `ap_list(a, b, P)` — 
+- `hurwitz(N)` — 
+- `trace_hist(p)` — 
+- `cyclic_walk(a, b, p)` — 
+- `add_Q(P, Q, a)` — 
+- `multiples_Q(a, b, P, k)` — 
+- `add_R(P, Q, a)` — 實數上的加法（float）；同 add_Q。
+- `real_curve(a, b, xlim=(-3.0, 3.0), m=2000)` — 實數點：f(x) = x³ + ax + b ≥ 0 的區間上 y = ±√f。回傳折線的 list（每個分支一條閉合或開放的曲線）。
+- **class `Fp2`** — F_p[i]/(i² + 1)（p ≡ 3 mod 4）；元素是 (u, v) = u + v i，向量化用 numpy 陣列。
+  - `.mul(x, y)` — 
+  - `.add(x, y)` — 
+  - `.const(c)` — 
+- `supersingular_graph(p)` — 
+- `supersingular_count(p)` — Eichler：p ≡ 3 (mod 4) 時超奇異 j 的個數 = ⌊p/12⌋ + {0, 1, 1, 2}[p mod 12 ∈ {1, 5, 7, 11}]。
+- `check()` — 
+
+## `combkit.film_kit`
+
+film_kit.py —— 用 numpy + Pillow + ffmpeg 做「逐格算圖、和音樂對拍」的短片的通用零件（從 back_film 的後室 Level 0–9 影片拆出來）。
+
+常數：`TAU`、`SR`
+
+- `smooth(x)` — smootherstep（Perlin）：0→1，兩端一、二階導數都是 0。x 超出 [0, 1] 會先截斷。
+- `ease_out(x)` — 
+- `hump(p, k=0.6)` — 0 → 1 → 0 的包絡（sin(πp)^k），轉場中間最強。
+- `hexrgb(h)` — 
+- **class `Beats`** — 音樂的時間格：bpm、第一個強拍在影片裡的時刻 downbeat、每小節幾拍。bar(k) 四捨五入到 0.1 毫秒。
+  - `.bar(k)` — 
+  - `.on_frame(t)` — 
+  - `.on_beat(t)` — 
+  - `.snap_downbeat(approx, music_at=0.0)` — 把音樂的起點 music_at 挪最少的量（不到半格），讓 approx（強拍在檔案裡的時刻）+ 起點落在整格上。回傳新的 music_at。
+- `loop_pos(T, start, period, phase=0.0, on=None)` — 循環動畫在影片時刻 T 的位置 t ∈ [0, 1)。on：只有這幾圈（0 起算）保留事件，其餘圈回傳 t + 1
+- `scan_events(flag, a, b, fps=30)` — 逐格掃過 [a, b]，flag(T) 為真的每一段 → ((開始, 結束), …)；畫面、音效、字幕都照這張表就會同一格。
+- **class `Screen`** — 輸出畫面：ow×oh、fps；P(v) 把「720p 的像素數」換成這個解析度（ref_w=1280）。fw：畫面寬幾個單位（高 = fw·oh/ow）。
+  - `.P(v)` — 
+  - `.grid()` — 
+  - `.xx()` — 
+  - `.yy()` — 
+  - `.black()` — 
+- **class `KeyCam`** — 攝影機關鍵格 [(時刻, 縮放, 中心 x, 中心 y), …]（畫面單位）；兩格之間縮放走對數、位置走 smootherstep。
+  - `.at(T)` — 
+- `clamp_cam(z, cx, cy, half_w, half_h)` — 中心限制在場景內（z ≥ 1 時看不到場景外面）。half_w、half_h：場景的半寬、半高（畫面單位）。
+- `shake(T, t0, amp, tau, seed, fps=30)` — 從 t0 起指數衰減的震動 (dx, dy)；每格換一次亂數（同一格永遠一樣）。
+- `view(src, z, cx, cy, ow, oh, us, fill=(0, 0, 0))` — 場景圖 src 在縮放 z、中心 (cx, cy)（畫面單位；us＝場景每單位幾像素）下的 ow×oh 畫面（PIL）。
+- `arr(im)` — 
+- `to_screen(z, cx, cy, x, y, scr)` — 場景座標 (x, y) 在攝影機 (z, cx, cy) 下的畫面像素位置。
+- `pan_of(z, cx, cy, x, scr, lim=0.9)` — 場景 x 在畫面上的左右位置 → 聲像 −lim…+lim（音效跟著東西走）。
+- `rect_mask(scr, x0, y0, x1, y1, f=1.5)` — 矩形遮罩（邊緣 f 個 720p 像素的柔邊），(高, 寬, 1)。
+- `flash(out, a)` — 往白色推 a（0–1）。
+- `chroma_split(out, s)` — 紅往右、藍往左各 s 像素（原地改）。
+- `ripple(img, T, amp, scr, l1=64, l2=23, w1=6.0, w2=-4.0)` — 水波折射：每一列左右錯開（兩個正弦，波長 l1、l2 個 720p 像素），整數像素的 gather。amp < 0.3 時原樣回傳。
+- `vignette(scr, k=0.3, ax=0.8, ay=0.6, pw=1.3, cap=1.6)` — 暗角乘數 (高, 寬, 1)。
+- `bottom_scrim(scr, y0=470, h=190, x_fade=640)` — 字幕的底（0–1）：從 y0 往下 h 漸濃，右半邊淡一半。乘上不透明度後用 out·(1−s) + 顏色·s 疊。
+- `grain(scr, i, sigma=2.2, seed=99)` — 第 i 格的底片顆粒（每格固定）。
+- `portal_zoom(view_a, view_b, p, dur, scr, hx, hy, z0, R, kB, shutter=0.6, samples=8, fade=0.3)` — 衝進 A 畫面裡的一扇窗（中心在畫面中央、半寬 hx、半高 hy 個「單位」，在縮放 1 時）：
+- `floor_slab(scr, c0, c1, line, gap=110, dim=0.55, line_k=0.8, line_w=1)` — slide 用的「樓板」：高 gap 個 720p 像素，c0 → c1 的漸層（調暗 dim），中間一條 line 色的細線。
+- `slide(A, B, p, dur, scr, slab, shutter=0.5, blur_px=3, max_samples=9)` — A 在上、slab、B 在下，整疊往上捲（smootherstep）；按半格快門裡移動的像素數取樣做垂直動態模糊。
+- `glitch(A, B, p, scr, seed)` — 訊號干擾：水平條紋各自錯位、RGB 分離、方塊錯位、掃描線、雜訊；條紋一條條換成 B。
+- `burn_field(scr, seeds=(34, 35), coarse=(27, 48), fine=(90, 160), k_fine=0.45)` — burn 用的雜訊場：兩層放大的亂數 → 排名 → [0, 1) 均勻分布（門檻等速走過）。每個解析度算一次就好。
+- `burn(A, B, p, field, glow, w=0.035, core=(255, 250, 235))` — 門檻掃過雜訊場 field，燒到的地方露出 B；燒的邊緣是 glow 色、最中心接近白。
+- `door(shot_a, shot_b, T, t_flash, t_open, t_end, scr, warm, crack=0.5)` — 閃光（t_flash）→ A 暗掉 → t_open − crack 起門縫透光 → t_open 門往兩邊打開到 t_end，門後是 B；門框一圈 warm 色的光。
+- `lights_out(shot_a, shot_b, T, t0, off, t_on, t_end, scr, pattern, low=0.12, kick=1.12, kick_len=0.05)` — 燈斷斷續續：pattern = [(相對 t0 的開始, 長度), …] 每段亮度 × low，恢復時多亮一下（× kick）→ t0 + off 跳電全黑
+- `flood(A, B, T, p, scr, deep, amp=7.0)` — 水面從畫面下方漲上來（兩個正弦的波面），水面以下是折射過的 B（帶一點 deep 色），水面一道白線；A 跟著變暗 25%。
+- `make_bubbles(scr, n=46, seed=78, glyphs='○◦○泡')` — sink 用的氣泡（字）：(x, 出發的進度, 字級, 速度, 相位, 字)。
+- `sink(A, B, T, p, dur, scr, bubbles, font, amp=(4, 14), shift=260, color=(225, 240, 245))` — 往下沉：A 的水波越來越大、往上漂走並變暗，B 從下方的黑暗浮上來，一串氣泡字往上冒。font(px) → PIL 字型。
+- `iris(A, B, p, center, scr, warm, ring=14.0)` — 以 center（畫面像素）為圓心撐開一個圓，圓裡是 B，圓周一圈 warm 色的光；p = 1 時圓蓋過最遠的角。
+- `text_mask(s, font, px, spacing=0.0, pad=4.0)` — 一行字的灰階遮罩（0–1 的 numpy）：逐字排（可加字距 spacing），基線在 pad + 1.1·px。px、spacing、pad 都是輸出像素。
+- `stamp(out, mask, x, y, rgb, a, anchor='l')` — 把遮罩以不透明度 a、顏色 rgb 貼到 out 的 (x, y)（anchor：l 左、m 中、r 右；y 是上緣）。原地改。
+- `replace_retry(tmp, path, tries=40, wait=0.5)` — 改名；Windows 上剛寫完的檔偶爾被防毒短暫鎖住，等一下再試。
+- `encode(frames, path, ow, oh, fps, crf=17, preset='medium', gop=60)` — frames（uint8 的 (高, 寬, 3) 的 iterable）→ libx264 yuv420p 的 mp4（先寫 .part.mp4 再改名）。
+- `concat(files, out, list_path=None)` — ffmpeg concat demuxer（不重新編碼）。
+- `render_chunks(frame_fn, nframes, ow, oh, fps, build, workers=8, step=90, crf=17, fresh=False, initializer=None, initargs=())` — 把第 0…nframes−1 格分成每 step 格一段，用 workers 個行程平行算（frame_fn(i) → uint8 陣列，要是模組層級的函式才能 pickle），
+- `next_version(folder, stem, suffix='.mp4')` — folder/stem_vN.suffix，N 取下一個沒用過的（絕不覆寫）。
+- `mux(video, audio, out, abr='256k')` — 畫面直接複製、聲音轉 AAC，-shortest、faststart（網路上邊下載邊播）。
+- `load_audio(path, sr=SR)` — 任何 ffmpeg 讀得到的檔（mp3、mp4 的音軌…）→ sr Hz 立體聲 float32（快取；回傳的是複本）。
+- `seg(x, a=0.0, b=None, sr=SR)` — 
+- `fades(x, fi=0.005, fo=0.005, sr=SR)` — 
+- `loop_to(x, dur, xf=0.4, sr=SR)` — 接成 dur 秒（每次接縫交叉淡化 xf 秒）。
+- `filt(x, lo=None, hi=None, sr=SR, order=2)` — Butterworth：只給 hi → 低通，只給 lo → 高通，兩個都給 → 帶通。
+- `reverb(x, rt=1.2, wet=0.45, seed=3, sr=SR)` — 指數衰減的白雜訊脈衝響應（RT60 ≈ rt）做卷積；輸出比輸入長 rt 秒。
+- `db(g)` — 
+- `noise(dur, seed, sr=SR, sigma=0.25)` — 
+- `env_arr(dur, f, sr=SR)` — 包絡 f(秒) 取樣成 dur 秒的 float32 陣列。
+- `onset_grains(x, onsets, pre=0.02, post=0.3, sr=SR)` — 從 x 切出每個起音前後的一小段（腳步、鐘聲的一下一下）。
+- **class `Mix`** — 多軌混音台：每軌 (n, 2)；add(x, t, gain dB, pan, bus, env, note)。pan −1 左、+1 右（等功率），可以是和 x 等長的陣列。
+  - `.add(x, t, gain=0.0, pan=0.0, bus='sfx', env=None, note='')` — 
+  - `.hard_cut(t, ramp=0.006)` — 所有軌在 t 一起斷掉（ramp 秒的極短淡出防爆音）；之後再 add 的聲音不受影響。
+  - `.total(dur=None)` — 
+  - `.level_db(bus, a, b)` — 
+- `level_db(x, a, b, sr=SR)` — [a, b] 秒的 RMS（dBFS）。
+- `loudness(x, sr=SR, tmp=None)` — ffmpeg ebur128 量整合響度（LUFS）。tmp：暫存 wav 的路徑。
+- `master(x, out_wav, sr=SR, target=-16.0, ceiling=-1.0, tmp=None)` — 整體增益到 target LUFS（YouTube 約 −14～−16），超過 ceiling dBFS 的 80% 之後用 tanh 軟限幅。回傳 (原響度, 增益)。
+- `file_onsets(x, sr=SR, hop=0.02, rise=8.0, floor=30.0)` — 音檔裡的起音時刻（秒）：20 ms 一格的 RMS（dB），比 3 格前高 rise dB、離峰值不到 floor dB、又是近 6 格最大的那些。
+- `srt_time(t)` — 
+- `srt(cues)` — [(開始, 結束, 文字), …] → SRT 文字；檢查每一則開始 < 結束、不和下一則重疊。存檔用 utf-8-sig（YouTube、播放器都認得）。
+- `check()` — 
+
+## `combkit.font_forms`
+
+font_forms.py —— fontart（新字型測試桌布）的資料與數學：純 Python，不需要 manimlib。
+
+常數：`HERE`、`FONT_DIR`、`WEIGHTS`、`VARIANT`、`_FIRA_CAND`、`FIRA`、`SAGE_JSON`、`BLOCKS`、`VERT_PUNCT`、`CENTER_PUNCT`、`IROHA`、`KATA`、`GENKI_BREAKS`、`BOPOMOFO`、`TONES`、`MOON_CINNABAR`、`ZEV_VARIANTS`、`ZEV_SAMPLE_STEP`、`ZEV_TEXT`、`ZEV_COMMON`、`ZEV_LATIN`
+
+- `font_path(series='Yo', w='R')` — 
+- `has_glyph(path, idx, ch)` — 
+- `glyph_outline(path, idx, ch)` — (d, upm, advance, (descender, ascender))；d 是字型座標（y 向上）的 SVG path 字串。
+- `glyph_outline_name(path, idx, name)` — 同 glyph_outline，但直接給字形名稱（例如直排替換後的 uniFE41）。
+- `weight_class(series='Yo', w='R')` — 
+- `ink_fraction(series='Yo', w='R', ch='永', px=256)` — 字的墨量 = 點陣灰階總和 / em 方框面積（px²）。
+- `glyph_diff(ch, a=('Yo', 'TW'), b=('Yo', 'TC'), w='R', px=128)` — 兩個字面同一字的點陣差（L1）除以 a 的墨量；0 = 完全相同。
+- `coverage(path, idx, lo, hi)` — 字型在 [lo, hi] 碼位範圍裡有幾個字。
+- `block_chars(path, idx, lo, hi)` — 
+- `vert_map(path, idx)` — GSUB 'vert'（直排替換）：{橫排字形名稱: 直排字形名稱}。
+- `vert_name(ch, series='Yo', var='TW', w='R')` — 直排時用的字形名稱（沒有替換就是原字形）。
+- `run_advance(s, series='Yo', var='TW', w='R')` — 一串字的前進寬總和（em）。
+- `diff_rgba(ch, a=('Yo', 'TW'), b=('Ki', 'TW'), w='R', px=1200, cols=((0, 0, 0), (200, 0, 0), (0, 0, 200)))` — 兩個字面同一字疊在一起的 RGBA 點陣：兩邊都有 = cols[0]、只有 a = cols[1]、只有 b = cols[2]，其餘透明。
+- `pi_digits(n)` — π 的前 n 位數字（含開頭的 3），字串。多算 10 位再截斷，避免最後一位被四捨五入。
+- `catalan(n)` — 
+- `dyck_paths(n)` — 半長 n 的所有 Dyck 路徑（+1 上、−1 下，不低於 0），字典序。
+- `pascal_rows(n)` — 
+- `check()` — 
+- `zev_path(v='N')` — 
+- `zev_installed()` — 
+- `zev_sample()` — N／F 差異排名用的抽樣字（CJK 基本區等距抽樣），也一起放進子集。
+- `zev_subset_path(v='N')` — 可變字型子集化成 ZEV_TEXT＋ZEV_LATIN＋抽樣字（保留三個軸），存在 cache/zev_<v>_sub.ttf。
+- `zev_font(v='N', wght=400, wdth=100, idsp=0)` — 可變字型在 (wght, wdth, IDSP) 的靜態實例（fontTools TTFont）。
+- `zev_outline(ch, v='N', wght=400, wdth=100, idsp=0)` — (d, upm, 前進寬, (descender, ascender))，和 glyph_outline 同格式。
+- `zev_advance(ch, v='N', wght=400, wdth=100, idsp=0)` — 前進寬（em 的倍數）。
+- `zev_run_advance(s, v='N', wght=400, wdth=100, idsp=0)` — 
+- `zev_bitmap(ch, v='N', wght=400, wdth=100, idsp=0, px=256)` — PIL（FreeType 直接讀可變字型、設定三個軸）畫出的灰階點陣，0–1。
+- `zev_location(v='N', wght=400, wdth=100, idsp=0)` — 使用者座標 → 正規化座標：(值 − 預設)/(端點 − 預設)，夾在 [−1, 1]，再經 avar 的分段線性對應。
+- `zev_coords(ch, v='N', wght=400, wdth=100, idsp=0)` — gvar 插值後的輪廓點（不經 instancer）：P = P₀ + Σ_k s_k(L)·Δ_k。
+- `zev_shape(ch, v='N', wght=400, wdth=100, idsp=0)` — 插值後的輪廓，用 skia-pathops 聯集（重疊的筆畫合成一塊）。回傳 pathops.Path（單位 = 字型單位）。
+- `zev_nf_xor(ch, wght=400)` — N 版與 F 版輪廓（各自聯集後）的對稱差面積，字型單位²；0 = 字形完全相同。
+- `zev_nf_same(ch, wghts=(200, 400, 900))` — N、F 在這幾個字重的輪廓都完全相同（對稱差面積 0）。
+- `zev_ink(ch='永', v='N', wght=400, wdth=100, px=256)` — 墨量 = 點陣灰階總和 / em 方框面積。
+- `zev_nf_diff(ch, wght=400, px=128)` — N 版與 F 版同一字的點陣差（L1）除以 N 的墨量；0 = 完全相同。
+- `zev_nf_ranking(chars=None, wght=400, px=128)` — 依 N／F 差異由大到小排序：[(字, 差異)]。chars=None 用等距抽樣（統計用）；給字串就排那些字（畫面用常用字）。
+- `zev_nf_rgba(ch, wght=400, px=600, cols=((0, 0, 0), (200, 0, 0), (0, 0, 200)))` — N、F 疊圖：共同的部分 cols[0]、只有 N cols[1]、只有 F cols[2]。回傳 (PIL RGBA, 只有 N 的像素數, 只有 F 的像素數)。
+- `zev_check()` — 宙黑體：軸、寬度、字距、字重、N／F 差異、字集；回傳摘要。
+- `fonts_installed()` — 
+
+## `combkit.fourier_series`
+
+fourier_series.py（由 apostol_ma 的 codes\utils\ma_fourier.py 同步）—— Apostol《Mathematical Analysis》第 11 章 Fourier Series and Fourier Integrals 的數學（場景記作 FO：from combkit import fourier_series as FO）
+
+常數：`SAGE_DIR`、`PI`、`R1101`、`R1102`、`R1103`、`R1104`、`R1105`、`R1106`、`R1107`、`R1108`、`R1109`、`R1110`、`FO_ROWS`、`FO_COLS`、`FO_BOARD`、`FO_STAGES`
+
+- `quad(f, a, b, points=None, weight=None, wvar=None)` — 
+- `si(x)` — 
+- `saw(x)` — 
+- `square(x)` — 
+- `saw_b(n)` — 
+- `square_b(n)` — 
+- `partial(bfun, n)` — 
+- `fejer(bfun, n)` — 
+- `dirichlet_kernel(n)` — 
+- `fejer_kernel(n)` — 
+- `gibbs_max(n, x1=1.0, m=4001)` — 
+- `weier_g(f, a, b)` — 
+- `cos_coeffs(g, N)` — g 在 [0, 2π] 對 t = π 對稱（偶函數 g(2π − t) = g(t)）：只有 cos 項。a_k = (1/π)∫_0^{2π} g cos kt。
+- `tri(x)` — 
+- `theta(x, N=60)` — 
+- `card_values(code)` — 
+- `check()` — 
+
 ## `combkit.fulton_appendix`
 
 fulton_appendix.py —— Fulton《Young Tableaux》附錄 A（組合變形）與附錄 B（代數簇的拓撲）的計算（純 Python，場景 F56–F65）
@@ -2472,6 +4602,383 @@ fulton_appendix.py —— Fulton《Young Tableaux》附錄 A（組合變形）�
 - `plucker_degree(r, m)` — 
 - `check()` — 
 
+## `combkit.function_sequences`
+
+function_sequences.py（由 apostol_ma 的 codes\utils\ma_funcseq.py 同步）—— Apostol《Mathematical Analysis》第 9 章 Sequences of Functions 的數學（場景記作 FS：from combkit import function_sequences as FS）
+
+常數：`SAGE_DIR`、`PI`、`E`、`LOG2`、`R901`、`R902`、`R903`、`R904`、`R905`、`R906`、`R907`、`R908`、`R909`、`R910`、`FS_ROWS`、`FS_COLS`、`FS_BOARD`、`FS_STAGES`
+
+- `quad(f, a, b, points=None)` — 
+- `sup_gap(fn, f, a, b, n=4001)` — 
+- `ex1(n)` — 
+- `ex1_lim(x)` — 
+- `ex2(n)` — 
+- `ex3(n)` — 
+- `phi(t)` — Schoenberg 的 φ：週期 2；Fraction 進、Fraction 出（精確）。
+- `f12(t, N)` — f_1、f_2 的前 N 項部分和。
+- `curve_points(N, samples=4000)` — 
+- `c_of(a_bits, b_bits)` — 
+- `e910(n, c)` — 
+- `e914(n)` — 
+- `e914_d(n)` — 
+- `sawtooth_partial(N)` — 
+- `typewriter(n)` — I_n：n = 2^m + k（0 ≤ k < 2^m）時 [k/2^m, (k + 1)/2^m]。
+- `osc_coef(n)` — 
+- `bernoulli_list(N)` — 
+- `exp_remainder(n, x=1.0)` — 
+- `binom(a, n)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.fy_shuffle`
+
+fy_shuffle.py —— Fisher–Yates 洗牌、Sattolo、常見的偏差（純 Python，不 import manim；記作 FY）
+
+常數：`SAGE_JSON`、`LETTERS`、`WIKI_ORIG_ROLLS`、`WIKI_DUR_ROLLS`、`WIKI_BITS_TABLE`、`WIKI_SATTOLO`
+
+- `original_steps(items, rolls)` — 
+- `durstenfeld_steps(items, rolls)` — 
+- `shuffle_dist(n: int, variant: str='down')` — 
+- `cycle_count(p)` — 
+- `is_cycle(p)` — 
+- `fixed_points(p)` — 
+- `position_matrix(n: int, variant: str='naive')` — P[a][b]：原本在位置 a 的元素（值 a+1）最後落在位置 b 的機率。
+- `sattolo_chain(cyc: str)` — 維基表格的鏈：ABCD 反覆套用「cyc 的反排列」，第 3 步得到 cyc、第 4 步回到 ABCD。
+- `modulo_counts(source: int, m: int)` — 
+- `reject_expected_tries(source: int, m: int)` — 
+- `log2_factorial(n: int)` — 
+- `max_list_len(bits: int)` — 
+- `pivot_position_dist(n: int)` — 
+- `coin_flip_possible(n: int)` — 
+- `check()` — 
+
+## `combkit.gasket_forms`
+
+gasket_forms.py —— Apollonius 墊片與 Ford 圓（gasketart）的數學：曲率－中心座標 (k, kx, ky) 的 Apollonius 群生成、
+
+常數：`DATA`、`DELTA`、`ROOT`、`HERO_K`、`GALLERY`、`COUNT_K`、`RES_K`、`ARBELOS_R`、`FORD_Q`、`PI_CF`、`ROOTS_N`
+
+- `root_config(q)` — 
+- `gasket(Q, K, skip=())` — Q：4 × 3 的 (k, kx, ky)。回傳 (N, 3) 的圓（含原本的四個）與每個圓的代數（0 是原本的）。
+- `curvatures(q, K)` — 
+- `tree(q, depth)` — 
+- `descartes(q)` — 
+- `root_quadruples(n)` — (−n, n + p, n + q, n + p + q − 2r)，pq = n² + r²、0 ≤ 2r ≤ p ≤ q，四數互質。
+- `reduced_forms_pm(D)` — 
+- `pappus(r=ARBELOS_R, n=40)` — 
+- `arbelos_gasket(K, r=ARBELOS_R)` — 
+- `sphere_caps(K)` — 
+- `invert(C)` — (k, kx, ky) 對單位圓反演：k' = (|kz|² − 1)/k，k'z' = kz/k ·k'/(|z|² − r²)…；過原點的圓（|kz| = 1）去掉。
+- `ford(Q=FORD_Q, lo=0.0, hi=1.0)` — 
+- `farey_parents(p, q)` — p/q（0 < p/q < 1、互質）的兩個 Stern–Brocot 父母 (p₁/q₁, p₂/q₂)：p₁q − pq₁ = −1、p₂ = p − p₁。
+- `cf(x, n)` — 
+- `convergents(terms)` — 
+- `pi_fraction()` — 
+- `check()` — 
+
+## `combkit.geo_forms`
+
+geo_forms.py —— 測地線之花（geoart）的 12 張平面作品用到的數學：曲面上從一點射出的測地線、波前、共軛點、
+
+常數：`TAU`、`DATA`、`PHI`、`TORUS`、`ELL`、`ELL_P`、`ZOLL_A`、`ZOLL_R0`、`PSEUDO_P`、`HP_P`
+
+- `rk4_batch(f, y0, t1, n)` — y 是 (m, k) 陣列（m 個分量、k 條同時積）；傳回 ts (n+1,)、Y (n+1, m, k)。
+- **class `Rev`** — 
+  - `.acc(s)` — 
+  - `.init(u0, v0, psis)` — 
+  - `.fan(u0, v0, psis, L, n)` — 
+  - `.speed2(U, dU, dV)` — 
+  - `.clairaut(U, dV)` — 
+  - `.embed(U, V)` — 
+  - `.normal(U, V)` — 
+  - `.velocity3(U, V, dU, dV, h=1e-06)` — ℝ³ 速度 X_u u' + X_v v'（差分）。
+- `torus(R=2.0, r=1.0)` — 
+- `sphere()` — 
+- `pseudo_g(u)` — 
+- `pseudosphere()` — dg_core.pseudosphere()：(e^{-u} cos v, e^{-u} sin v, acosh(eᵘ) − √(1 − e^{−2u}))，u ≥ 0；度量 du² + e^{−2u} dv²。
+- `catenoid()` — 
+- `zoll_h(x, a)` — 
+- `zoll_dh(x, a)` — 
+- `zoll_embed_margin(a, n=20001)` — min over r of (1 + h(cos r))² − cos² r（≥ 0 才能嵌入 ℝ³ 成旋轉面）。
+- `zoll(a=0.45)` — (1 + h(cos r))² dr² + sin² r dθ²，h(x) = a x (1 − x²)；嵌入成 (sin r cos θ, sin r sin θ, z₀ − z(r))，z' = √((1+h)² − cos² r)。
+- `zoll_period(c, a=0.45, n=240)` — Clairaut 常數 c = sin r · cos ψ 的測地線，r 走一個來回：(Δθ, 長度)。h 是奇函數 ⇒ 與圓球相同：(2π, 2π)。
+- **class `Ellipsoid`** — 
+  - `.point(u, v)` — 
+  - `.grad(X)` — 
+  - `.normal(X)` — 
+  - `.K(X)` — 
+  - `.frame(p)` — 
+  - `.fan(p, psis, L, n)` — 
+- `conj_neighbors(P, Vel, Nrm, ts, tmin=0.2)` — P、Vel、Nrm：(k, n+1, 3)，k 條在 ψ 上等距、首尾相接的扇形。第 i 條的 J ≈ P[i+1] − P[i−1]；
+- `jacobi_t1(Kt, ts)` — 沿測地線取樣的 K(t)（ts 等距）：J'' = −K J、J(0) = 0、J'(0) = 1，第一個零點（RK4 步長 2Δt，中點用樣本）。
+- `cusp_count(t1, rel=1e-06)` — t₁(ψ)（週期、等距）的局部極值個數。
+- `hp_ray(p, psi, t)` — 上半平面：從 p = (x₀, y₀) 沿歐氏方向角 ψ 出發的單位速率測地線在時間 t（吃陣列）的點 (…, 2)。
+- `pseudo_ray(u0, v0, psi, t)` — 偽球面 (u, v)：x = v、y = eᵘ 之後就是半平面的測地線；ψ 的量法同 Rev（∂v 方向是 +x、∂u 是 +y）。
+- `hyp_triangle(p=7, q=2, r=3)` — 角 π/p 在 A = 0、π/q 在實軸上的 B、π/r 在射線 arg = π/p 上的 C；第三邊 BC 是與單位圓正交的圓 (o, ρ)。
+- `disk_fold(z, T, maxit=600)` — 把圓盤裡的點 z（複數陣列）用三面鏡（實軸、arg = π/p 的直線、圓 BC）摺回基本三角形。
+- `sphere_fan(p, psis, ts, e1=None)` — 單位球從 p 射出的大圓：(k, len(ts), 3)。e1 是 p 點的切向基準（預設與 z 軸垂直的方向）。
+- `holonomy(phi0)` — 
+- `transport_angle(phi0, n=2000)` — ℝ³ 數值平行移動（dg_core.parallel_R3）沿緯線 φ₀ 一圈：從 e_φ 出發，回到原處時相對 e_φ 轉過的角（逆 e_φ→e_θ 量，模 2π）。
+- `transport_frame_angle(phi0, theta)` — 沿緯線走到經度 θ 時，平行向量在 (e_φ, e_θ) 框架裡的角：α(θ) = −θ cos φ₀。
+- `ico_vertices()` — 
+- `h3_walls()` — (2,3,5) 基本三角形：5 次軸 P5（頂點）、3 次軸 P3（相鄰面的中心）、2 次軸 P2（邊的中點）；三面牆的單位法向朝內。
+- `sphere_fold(X, W, maxit=60)` — 把單位向量 X (…, 3) 反覆鏡射到三面牆的正側；傳回 (摺好的點, 鏡射次數)。
+- `h3_order()` — 三面牆的鏡射生成的矩陣群：(階, 鏡射個數)。
+- `h3_mirrors()` — 15 面鏡子的單位法向（群裡每個鏡射 I − 2nnᵀ 的 n，取 n 的正負號固定）。
+- `ico_coloring()` — 12 個頂點的 4 著色（相鄰頂點不同色；回溯法）。
+- `torus_conj(k=720, L=9.3, n=4650)` — 環面外赤道上一點的扇形：沿赤道那條（ψ = 0）的第一共軛時間（應為 π√3，因為赤道上 K = 1/3）。
+- `ellipsoid_conj(k=720, L=4.2, n=2100)` — 
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.gifsite`
+
+combkit.gifsite —— 短片 → GIF → 離線網頁（純 Python＋ffmpeg，不需要 manim；場景的寫法見 combkit.draw.gif_base）。
+
+常數：`CSS`、`JS`、`UI`
+
+- `make_gif(mp4, gif, width=640, fps=15, colors=160)` — 
+- `contact_sheet(mp4s, png, frac=0.45, tile='6x7', cell=320)` — 每段短片取 frac 處的一格，拼成總覽圖。
+- `page(title, intro, sections, out, foot='', gif_dir='gifs', links=(), lang='zh')` — links = [(文字, 網址), ...]：導覽列最前面的外部連結（例如其他章、另一種語言）。
+- `home(title, intro, chapters, out, lang='zh')` — 總目錄：chapters = [(標題, 相對網址, 一句話), ...]；intro 裡的字串可含 (文字, 網址) 變成連結。
+
+## `combkit.gillis_bias`
+
+gillis_bias.py（由 gillis_walk 的 codes\utils\gillis56.py 同步） —— Gillis (1956)〈Centrally biased discrete random walk〉的數學模組
+
+常數：`SAGE_JSON`
+
+- `gamma_exact(eps, N)` — γ_0..γ_N，精確分數（eps 給 Fraction）。對稱：只存 m≥0 的機率。
+- `gamma_dp(eps, N)` — 浮點版 γ_0..γ_N（numpy，O(N^2)）。
+- `gamma_hyper(eps, N)` — 式 (1.5)：F(ε/2+1, ε/2+1/2; 1; u) / F(ε/2, ε/2+1/2; 1; u) 的 u^n 係數。
+- `gamma_riccati(eps, N, exact=True)` — 式 (4.6)。γ_0=1 時兩邊的 2εγ_N 抵銷：2Nγ_N=(1+2ε)S_{N−1}−ε−εΣ_{i=1}^{N−1}γ_iγ_{N−i}。
+- `gamma_riccati_full(eps, N)` — 照印的 (4.6)（γ_N 兩邊都有）解出 γ_N，確認和簡化版相同。
+- `B_integral(eps, z)` — 式 (2.20)。
+- `B_series(eps, z, N=400)` — 
+- `c_const(eps)` — γ_N ~ c(ε) N^{ε−1/2}（−1/2<ε<1/2）。由 (1.5) 在 u→1 的奇點（Gauss 公式）推得。
+- `c2_coef(eps)` — 第二項：γ_N ≈ c N^{ε−1/2} [1 − κ N^{−(1/2−ε)}]，κ = (D1/D0) Γ(ε+1/2)/Γ(2ε)。
+- `gamma_asym(eps, N, terms=2)` — 
+- `c_const_raw(eps)` — 同上，未用倍元公式化簡的形式（第二種寫法）。
+- `eps_crit(d)` — 
+- `gamma_d(eps, d, N, g1=None)` — γ^{(d)}_0..N。把第 k 軸分出去：2N 步中有 2n 步落在第 k 軸（機率 C(2N,2n)(1/k)^{2n}((k−1)/k)^{2N−2n}）。
+- `gamma_d_asym(eps, d, N, terms=2)` — d 維漸近：各軸約 N/d 對步；terms=2 時每軸乘上一維的第二項修正 (1 − κ (N/d)^{ε−1/2})。
+- `gamma_d_exact(eps, d, N)` — 式 (4.23) 照字面：d^{−2N} Σ (2N)!/Π(2n_i)! Π γ_{n_i}（含 n_i=0）。
+- `gamma_d_brute(eps, d, N)` — d 維格點上直接 DP（精確分數），用來核對 (4.23)。
+- `Kd_const(eps, d)` — γ^{(d)}_N ~ 2^{1−d} c(ε)^d (N/d)^{−d(1/2−ε)}：各軸分到約 N/d 對步，且 d 個步數都要是偶數（機率 2^{1−d}）。
+- `U_sum(eps, d, N=4000, g=None)` — U = Σ γ^{(d)}_n：前 N 項＋尾巴 Σ_{n>N} K n^{−s}（s = d(1/2−ε) > 1，用 Euler–Maclaurin 前兩項）。返回 (U, 返回機率 1−1/U)。
+- `thm2_seq(lam, N)` — 
+- `simulate(eps, d, pairs, walkers=200000, seed=1)` — 蒙地卡羅：回傳第 2n 步（n=1..pairs）在原點的比例。
+- `path1d(eps, steps, seed=1)` — 一條一維 Gillis 路徑（位置 list，長 steps+1，從 0 出發），固定 seed。
+- `dist_abs(eps, steps)` — 第 steps 步 |X| 的分布 q[0..steps]（eps 給 Fraction 則精確，否則浮點 numpy）。
+- `bessel_abs_density(delta, t, r)` — δ 維布朗運動半徑在時間 t 的密度 f(r) = 2 r^{δ−1} e^{−r²/2t} / ((2t)^{δ/2} Γ(δ/2))。
+- `axis_split(d, N)` — d=2：2N 步中第 1 軸分到 2n 步（且第 2 軸也是偶數）的條件機率 w[n] = C(2N,2n)/2^{2N−1}。d 只支援 2。
+- `check(verbose=True)` — 
+
+## `combkit.gillis_turn`
+
+gillis_turn.py（由 gillis_walk 的 codes\utils\gillis.py 同步） —— Gillis (1960)〈A random walk problem〉的數學模組（純 Python：fractions、numpy、mpmath）。
+
+常數：`DIRS`、`PAPER`、`SAGE_JSON`、`DIRS3`、`TURN3_C`、`TURN3_U`、`SRW3_U`
+
+- `exact_A(a, rmax)` — 
+- `first_return(a, rmax)` — F_r：前 r−1 步都沒回原點、第 r 步回原點的機率（回到原點的那些狀態每一步都拿掉）。
+- `renewal_F(A)` — U = 1 + F U（U_r = A_r）⇒ F_r = A_r − Σ_{j<r} F_j A_{r−j}。
+- `float_A(a, rmax)` — 回傳 (A, M2)：A[r] = 第 r 步在原點的機率，M2[r] = E[X_r² + Y_r²]。
+- `legendre(n, x)` — 
+- `q_poly(n, a)` — a^n P_n(β)，β = (a + 1/a)/2。遞迴：q_{k+1} = [(2k+1)(1+a²)/2 · q_k − k a² q_{k−1}]/(k+1)。
+- `eq1(a, n)` — 
+- `eq1_float(a, n)` — 浮點版（用 a^n P_n 的比例避免溢位）。
+- `A4(a)` — 
+- `a0_formula(n)` — 
+- `kappa(a)` — 
+- `signs_corr(a, kmax=4)` — 第 j 步與第 j+2k 步（同軸）的符號乘積期望值：精確列舉（從第 1 步起）vs (−a²)^k。
+- `G_solve(t1, t2, z, a)` — 
+- `G1_eq9(t1, t2, z, a, as_printed=False)` — 式 (9) 的 G_1。原文 e^{-iθ1} 那一項少了因子 cos θ2（as_printed=True 照原文印的算，會和解出來的不同）。
+- `H_eq10(t1, t2, z, a)` — 
+- `R_quad(z, a, M=256)` — 
+- `R_lines(z, a, M=512, nmax=400)` — 式 (11) 的 7 行（等號連起來的 7 個式子），逐行數值。
+- `R_series(z, a, nmax=400)` — 
+- `R_ellipk(z, a)` — 
+- `nicholson(n, nu)` — 
+- `addition(n, th)` — 
+- `darboux(n, a)` — 
+- `asym13(n, a)` — 
+- `monte_carlo(a, nwalk=200000, r=8, seed=1960)` — 
+- `dist(a, r, tol=1e-12)` — 第 r 步的位置分布 {(x, y): 機率}（浮點 DP；r ≤ 200；小於 tol 的格點不列）。
+- `turn_path(a, r, seed=1960, d0=None)` — 一條 r 步的路徑：(points, turns, dirs)。points 有 r+1 個格點（從原點起），
+- `return_paths(r, d0=0)` — 第 1 步往 DIRS[d0]、第 r 步剛好在原點的所有轉彎序列：list of (turns, points)。
+- `return_prob(a, r)` — 由 return_paths 加總的 A_r（精確分數；第三種算法）。
+- `srw_dist(m)` — 二維簡單隨機走路（四方向各 1/4）m 步的位置分布 {(x, y): 機率}（精確分數）。
+- `srw_A(n)` — 醉漢第 2n 步在原點：Σ_k (2n)!/(k!² (n−k)!²) / 16^n（k = 往東的步數）。
+- `rot45(cell)` — (x, y) ↦ ((x+y)/2, (x−y)/2)：把 α=0 轉彎走路偶數步的格點（x+y 偶數）轉 45°、縮 1/√2，變成醉漢的格點。
+- `cos_moment(j, M=64)` — ⟨cos^{2j} θ⟩（θ 在一圈上平均）：(梯形法數值, 精確 C(2j,j)/4^j)。M > 2j 時梯形法對三角多項式是精確的。
+- `geom_avg(A, B, jmax=400)` — ⟨1/(A − B cos θ)⟩ 三種算法：(幾何級數 Σ_j A^{-1}(B/A)^{2j}⟨cos^{2j}⟩, 閉式 1/√(A²−B²), 梯形法數值)。
+- `U_series(a, N)` — A_4n（n=0..N）的 numpy 陣列：q_n = a^n P_n(β) 一路遞迴，不重算；a=0 也可以（原在 notes/make_figs.py）。
+- `renewal4(U)` — 只看 4 的倍數的續生方程式：U_n = Σ_{j=1..n} F_j U_{n−j}（U_0 = 1）⇒ F_4j（原在 notes/make_figs.py）。
+- `survival(a, rs)` — Pr(T > r) = 1 − Σ_{r' ≤ r} F_{r'}，r 取 rs 裡每一個（浮點；式 (1) ＋ 續生反解，r ≤ 4·25000 約 1 秒）。
+- `trunc_mean(a, R)` — E[min(T, R)] = Σ_{r<R} Pr(T > r)。R → ∞ 時約 R·π(1−a²)/((1+a²) log R)（續生＋Tauberian），所以 E T = ∞。
+- `nbw_float(rmax)` — 不可回頭、可直走（3 個方向各 1/3）的走路：(A, M2)，A[r] = 第 r 步在原點的機率、M2[r] = E|X_r|²（浮點 DP）。
+- `nbw_M2(rmax)` — E|X_r|²（原在 notes/make_figs.py）；閉式 2r − 1.5(1 − 3^{−r})：斜率 (1+1/3)/(1−1/3) = 2。
+- `nbw_A(rmax)` — 第 r 步在原點的機率（r = 2 是 0：不能回頭；r ≥ 4 的偶數都 > 0）；πrA_r → 1（局部 CLT，醉漢是 2）。
+- `nbw_exact(rmax)` — 同一個走法的精確分數 A_r（狀態＝位置＋方向的字典 DP；第二種算法，r ≤ 16 用）。
+- `turn3_exact(rmax)` — 精確分數 A_r（狀態＝位置＋6 個方向的字典 DP；第一種算法，r ≤ 10 用）。
+- `turn3_M2(rmax)` — 三維格子上的浮點 DP（狀態＝位置＋6 個方向）：(A, M2)。M2[r] = E|X_r|² 應恰好 = r（相鄰步的方向不相關）。rmax ≤ 40。
+- `turn3_A(rmax)` — A_r，r = 0..rmax（numpy 陣列）。下一步的軸在另外兩軸中任選、正負號各半，正負號和軸的序列無關 ⇒
+- `turn3_U_integral(z=1.0, dps=20)` — U(z) = Σ A_r z^r 用傅立葉（預解式）算。6×6 → 3×3：只看各軸的 cos θ_j，轉移 Q = (J − I)/2，
+- `turn3_U_grid(z, M=32, full=False)` — U(z)（z < 1）在 M³ 個等距 θ 格點上平均（週期函數，梯形法指數收斂）。
+- `turn3_return(rmax=1000, A=None)` — 回家機率 1 − 1/U(1)，U(1) = Σ_r A_r：部分和（turn3_A 到 rmax）＋ 尾巴。
+- `srw3_return(dps=20)` — Pólya 三維醉漢的回家機率 1 − 1/U(1)，兩種算法：(Bessel 積分 ∫_0^∞ e^{−t} I_0(t/3)³ dt,
+- `crossover_limit(x)` — 𝒜(x) = e^{−x} I_0(x/2)[I_0(x/2) + I_1(x/2)] = lim A_4n，α → 1、n(1−α²) = x 固定。
+- `crossover_table(alphas, xs)` — {(a, x): (n, A_4n)}，n = round(x/(1−a²))，A_4n 用 eq1_float（n 到幾萬都行）。
+- `eq1_mp(a, n, dps=40)` — 式 (1) 的 mpmath 高精度版（a 可為字串，例 "0.9999"）。
+- `crossover_err(a, x, dps=40)` — α = a（字串）、n = round(x/(1−a²))：回傳 (n, x_實際 = n(1−a²), [A_4n − 𝒜(x_實際)]/(1−a²))。
+- `slow_check()` — 三維常數的慢速核對（約 3 分鐘；check() 不跑）：TURN3_U 用兩種方法、SRW3_U 用兩種方法。
+- `summary()` — 
+- `check(verbose=True)` — 
+
+## `combkit.graph_forms`
+
+graph_forms.py —— 有名的圖（graphart）的數學：Petersen 圖、三次籠、Hoffman–Singleton 圖、廣義 Petersen 圖、
+
+常數：`DATA`、`PHI`、`LCF`、`GP_GALLERY`、`CAGES`、`SPECTRA`、`SYMMETRY`、`SRG`、`RAMSEY`、`KNESER`、`SNARKS`、`WANT_AUT`
+
+- `graph(n, E)` — 
+- `adjacency(G)` — 
+- `neighbors(G)` — 
+- `degrees(G)` — 
+- `complement(G)` — 
+- `cycle(n)` — 
+- `complete(n)` — 
+- `circulant(n, S)` — 
+- `lcf(n, code)` — 
+- `gp(n, k)` — 
+- `kneser_sets(n, k)` — 
+- `kneser(n, k)` — 
+- `petersen()` — 
+- `coxeter()` — 
+- `tietze()` — 把 Petersen 圖的一個頂點換成三角形。
+- `hoffman_singleton()` — 
+- `clebsch()` — 
+- `shrikhande()` — 
+- `rook(m, n)` — 
+- `paley(p)` — 
+- `schlafli()` — 27 條線：a_i、b_i（i = 0…5）、c_ij；交於一點的圖是 srg(27,10,1,5)，它的補圖是 Schläfli 圖。
+- `flower_snark(n)` — 
+- `golay()` — 擴張二元 QR 碼（長度 24，位置 0…22 與 ∞ = 23）。回傳 12 列的生成矩陣（GF(2) 的 int 位元）。
+- `octads()` — 
+- `s3622()` — 含 ∞（23）和 0 的 77 個 octad 去掉這兩點：點集 {1, …, 22} 上的 S(3,6,22)。x ↦ 2x mod 23 是它的 11 階自同構。
+- `higman_sims()` — 頂點：0 = 新的點 ∗、1…22 = 點、23…99 = 77 個 hexad。∗ ~ 點；點 ~ 含它的 hexad；hexad ~ 不相交的 hexad。
+- `gf16_log()` — 
+- `gf16_ramsey()` — K16 的邊 {a, b} 著第 log(a ⊕ b) mod 3 色（a − b = a ⊕ b）。回傳三個色類的圖。
+- `named_data()` — 
+- `named(key)` — 
+- `named_pos(key)` — 
+- `distances(G)` — 
+- `diameter(G)` — 
+- `girth(G)` — 
+- `spectrum(G, dec=6)` — 
+- `srg_params(G)` — 
+- `local_graph(G, v)` — v 的鄰域導出的子圖：(頂點數, 邊數, 連通分量數)。
+- `aut_order(G)` — 
+- `aut_orbits(G)` — 
+- `chromatic_poly(G)` — 係數（由低次到高次）。a_j：把頂點分成 j 個非空獨立集的方法數（子集 DP，n ≤ 12）。
+- `atlas7()` — 
+- `chromatic_roots7()` — 853 個圖的色多項式的根（每個圖 7 個，含 0）。
+- `clique_number(G)` — 
+- `independence_number(G)` — 
+- `colorable(G, k)` — k 著色（DSATUR 順序的回溯）；回傳顏色或 None。
+- `chromatic_number(G)` — 
+- `lovasz_coloring(n, k)` — 顏色 = min(S)（若 min(S) ≤ n − 2k），否則第 n − 2k + 1 色（剩下的集合都在 2k − 1 個元素裡，兩兩相交）。
+- `edge_color_search(G, budget=0)` — 三次（或子三次）圖的邊著色：顏色 0、1、2，第 4 色（3）最多用 budget 次。每步挑選擇最少的邊（fail-first）。
+- `edge3_colorable(G)` — 
+- `edge_coloring(G, kmax=4)` — 回傳 (邊色, 第 4 色的邊數)：第 4 色用得最少的 4 邊著色。
+- `ring(m, r=1.0, phase=math.pi / 2)` — 
+- `layout_lcf(n)` — 
+- `layout_gp(n, k, r2=0.55)` — 
+- `layout_petersen_star()` — Kneser 標號的經典畫法：外圈 {a, a+1} 放在第 3a 個位置（相鄰的位置不相交），內圈 {i, i+2} 在 3(i−2) 的位置畫成五角星。
+- `layout_petersen3()` — 以頂點 0 為中心的 3 重對稱畫法：3 個鄰居在內圈（間隔 120°）；距離 2 的 6 個點本身連成一個 6 圈，排成外圈六邊形；
+- `layout_around(G, v, radii=(0.0, 0.45, 1.0))` — 以 v 為中心：鄰居在第一圈、距離 2 的在第二圈（排在它的鄰居旁邊）。
+- `layout_hs(rq=0.56)` — Hoffman–Singleton：τ：P_{h,j} → P_{h,j+1}、Q_{i,j} → Q_{i,j+1} 是沒有不動點的 5 階自同構。
+- `layout_coxeter()` — a_i 外圈、d_i 在 a_i 內側，b_i（{7/2} 星）、c_i（{7/3} 星）左右錯開。
+- `layout_kneser(n, k)` — Kneser 圖 K(n, k) 的 n 重對稱畫法：集合 S 放在 Σ_{x∈S} e^{2πix/n} 的方向，半徑依軌道（x ↦ x+1）排成同心圓，
+- `layout_hs100()` — Higman–Sims：∗ 在中心；22 點依 x ↦ 2x mod 23 的兩個軌道排兩圈；77 個 hexad 依同一個 11 階作用排 7 圈。
+- `all_named()` — 
+- `sage_input(path)` — 寫出 Sage 對照要用的圖（邊表）。
+- `check(full=True)` — 
+
+## `combkit.group_forms`
+
+group_forms.py —— 小群的肖像（groupart）的數學：用乘法表表示有限群（階 ≤ 27）：循環群、二面體群、dicyclic 群、
+
+常數：`DATA`、`ORDER8`、`ORDER12`、`ORDER16`、`ORDER27`、`CHARS`、`QUOTIENTS`
+
+- **class `Group`** — 
+  - `.mul(a, b)` — 
+- `closure(gens, mul, e)` — 
+- `cyclic(n, sid=None)` — 
+- `metacyclic(m, n, r, c=0, name=None, sid=None, tex=None)` — ⟨a, x | a^m, x^n = a^c, x a x⁻¹ = a^r⟩，元素 a^k x^j。
+- `dihedral(n, sid=None)` — 
+- `dicyclic(n, sid=None)` — Dic_n（階 4n）：a^{2n} = 1、x² = a^n、x a x⁻¹ = a⁻¹。
+- `semidirect(mods, A, n, name, sid=None, tex=None)` — (ℤ_{m1} × …) ⋊ C_n，C_n 的生成元以整數矩陣 A 作用。
+- `direct(G, H, name, sid=None, tex=None)` — 
+- `from_perms(gens, name, sid=None, tex=None)` — 
+- `from_matrices(gens, mod, name, sid=None, tex=None)` — 
+- `catalog()` — 
+- `orders(G)` — 
+- `classes(G)` — 
+- `center(G)` — 
+- `generated(G, S)` — 
+- `subgroups(G)` — 
+- `is_normal(G, H)` — 
+- `subgroup_classes(G)` — 
+- `maximal_cyclic(G)` — 
+- `square_map(G)` — 
+- `coset_order(G, N)` — 
+- `character_table(G, seed=0)` — 
+- `regular_gens(G)` — 
+- `write_gap_input(path)` — 
+- `check()` — 
+
+## `combkit.hamilton`
+
+hamilton.py —— Hamilton 路徑與 Hamilton 圈的數學（純 Python＋numpy，不 import manim；記作 HM）
+
+常數：`SAGE_JSON`、`PHI`、`DODECA_HAMILTON`、`MOVES`
+
+- `adj(n: int, edges)` — 
+- `ham_cycles(n: int, edges, limit=None)` — 
+- `ham_cycle(n: int, edges)` — 
+- `ham_path(n: int, edges)` — 
+- `is_hamiltonian(n: int, edges)` — 
+- `is_traceable(n: int, edges)` — 
+- `count_ham_cycles(n: int, edges)` — 
+- `count_ham_paths_digraph(n: int, arcs)` — 
+- `complete(n: int)` — 
+- `cycle_graph(n: int)` — 
+- `platonic(name: str)` — 
+- `dodeca_hamilton()` — 
+- `herschel()` — 
+- `petersen()` — 
+- `bipartition(n: int, edges)` — 
+- `knight_graph(r: int, c: int)` — 
+- `knight_tour(r: int, c: int, closed: bool=False, start: int=0, seed: int=1, tries: int=5000)` — Warnsdorff（每步走「還能走的格子最少」的那格，一樣多時隨機挑），不回溯、失敗就換亂數重來（固定種子，結果每次相同）。
+- `cayley_s4()` — 頂點 = S₄ 的排列（SJ.sjt 的順序之外另編號），邊 = 相鄰對換。回傳 (n, edges, perms)。
+- `line_graph(n: int, edges)` — 
+- `connected(n: int, edges, removed=())` — 
+- `is_eulerian(n: int, edges)` — 
+- `is_biconnected(n: int, edges)` — 
+- `degrees(n: int, edges)` — 
+- `dirac(n: int, edges)` — 
+- `ore(n: int, edges)` — 
+- `closure(n: int, edges)` — 
+- `rahman_kaykobad(n: int, edges)` — 
+- `all_graphs(n: int)` — 
+- `tournaments(n: int)` — 
+- `is_strongly_connected(n: int, arcs)` — 
+- `is_ham_digraph(n: int, arcs)` — 
+- `ham_cycle_polynomial(W)` — 
+- `check()` — 
+
 ## `combkit.harter_demos_selftest`
 
 harter_demos_selftest.py —— 跑 combkit.harter_demos（Harter《PSDS》全書演示庫，第 1–8 章）每一個演示的核對
@@ -2481,6 +4988,1086 @@ harter_demos_selftest.py —— 跑 combkit.harter_demos（Harter《PSDS》全�
 
 hatcher_demos_selftest.py —— 跑 combkit.hatcher_demos（Hatcher《Algebraic Topology》演示庫）每一個演示的核對
 
+
+## `combkit.hatcher_forms`
+
+hatcher_forms.py —— hatcherart（etudiant／hatcher_ch01：Hatcher《Algebraic Topology》第 0–1 章，研究生 58 支演示）16 張桌布的數學。
+
+常數：`HERE`、`SAGE_JSON`、`PI`、`HOPF_SPEC`、`HOMOTOPY`、`RHO`、`WORD_F7`
+
+- `N()` — 
+- `annulus_points(n=900, seed=1)` — 
+- `annulus_flow(P, m=9)` — 
+- `square_points(n=900, seed=2, hole=0.035)` — 
+- `square_flow(P, m=9)` — 
+- `square_edge(P)` — f₁(p) 落在上、下邊（a）→ 0，左、右邊（b）→ 1。
+- `tooth_count(Q, method='fraction')` — 
+- `comb_ball(eps, Q, p=(0.0, 0.5))` — 
+- `word_info(kind, g)` — 
+- `inv_stereo(P)` — 
+- `sphere_cells(k, s=2.6)` — 
+- `hopf_fibres(spec=HOPF_SPEC, n=220)` — 
+- `pair_links(F)` — 
+- `torus(u, v, R=2.0, r=0.8)` — 
+- `bead_centres(n=5, R=2.0)` — 
+- `lift(n, coeffs, m=1200)` — 
+- `fta_image(r, m=2400)` — 
+- `fta_radii()` — 
+- `squash(w, s=0.35)` — 
+- `globe_basis(azim, elev)` — 
+- `limb_view(x, tilt=0.0)` — 視線方向 d ⟂ x（x 與 −x 在輪廓上）：回傳 (azim, elev) 讓 d 是 x 的某個垂直方向（tilt 轉動）。
+- `mob(m, z)` — 
+- `to_disc(z)` — 
+- `psl2_edges(L=12)` — [(音節數, 最後一個音節 'S'|'U'|'V'（V = U²）, 矩陣 (a, b, c, d), 父的編號)]，從單位元開始。
+- `psl2_points(E)` — 每條邊的兩端（圓盤座標）：γ(i)（ℤ₂ 的點，Farey 邊的中點）與 γ(ρ)（ℤ₃ 的點，三角形的中心）。
+- `link_ab(name)` — 
+- `knot_ab(m, n)` — 
+- `earring_lengths(nmax=11, method='reduce')` — 
+- `exp_sums(n)` — 
+- `tree_path(w=WORD_F7, lam=0.47)` — 
+- `trace(perms, w, v=0)` — 
+- `schreier_words(perms=H.SCHREIER_PERMS)` — 
+- `braid(M=None)` — 
+- `plate_field(kind, X, Y)` — 
+- `bs_layout(radius=7)` — 
+- `bs_count_intervals(radius=7)` — 第二種算法：頂點 = 二進區間 [β, β + 2^{−L})（父 = 長度加倍的那個，子 = 兩半），從 [0, 1) 出發 BFS。
+- `to_disc_at(z, z0)` — 
+- `sage_input()` — 
+- `check(verbose=True)` — 
+
+## `combkit.hcore`
+
+hcore.py —— Hatcher《Algebraic Topology》第 0–1 章：研究生 58 支演示選出的 H01–H08 的數學（純 Python，不 import manim）
+
+常數：`PI`、`SUP`、`IRREPS`、`GROUPS`、`HOPF_PAIR`、`V_ALPHA_MAX`、`LIFT_COEFFS`、`FTA_COEFFS`、`_BU`、`TETRA`、`_LS`、`_S`、`_U`、`PRESENT`、`_T180`、`TREE_DIRS`、`SCHREIER_PERMS`
+
+- `inv(w)` — 
+- `reduce(w)` — 
+- `cyclic_reduce(w)` — 
+- `power(w, k)` — 
+- `comm(x, y)` — 
+- `word_tex(w, letters='abcdefghijklmnopqrstuvwxyz')` — 
+- `word_str(w, letters='abcdefghijklmnopqrstuvwxyz')` — 
+- `smith(M)` — Smith 標準形的對角線（整除鏈，含 1，0 在最後）。
+- `exp_matrix(n, rels)` — 
+- `abelianize(n, rels)` — 
+- `ab_tex(n, rels)` — 
+- `simplify(n, rels, max_len=600)` — Tietze 化簡：某生成元在某關係式裡只出現一次就解出來代掉（挑長度增加最少的）。
+- `count_homs(n, rels, G)` — |Hom(⟨x₁…x_n | rels⟩, G)|：小的向量化窮舉，大的回溯＋傳播。
+- `sym(n)` — 
+- `alt(n)` — 
+- `cyclic(n)` — 
+- `perm_group(gens)` — 
+- `dihedral(n)` — 
+- `q8()` — 
+- `frobenius_orientable(name, g)` — |Hom(π₁M_g, G)| = |G|^{2g−1} Σ_χ χ(1)^{2−2g}。
+- `frobenius_nonorientable(name, h)` — |Hom(π₁N_h, G)| = |G|^{h−1} Σ_χ ν(χ)^h χ(1)^{2−h}。
+- `wirtinger(curves, seed=0)` — 閉合 3D 折線（不重複首點）→ (弧數, Wirtinger 關係式, 交叉點)。隨機旋轉（種子 seed）後往 xy 平面投影。
+- `chi(cells)` — 
+- `surface_word(g)` — 
+- `nonorientable_word(h)` — 
+- `polygon_surface(word, method='uf')` — 多邊形依邊字黏合（e02）：角 i = 第 i 條邊的起點。method "uf"＝聯集–查找（研究生），"bfs"＝角的認同圖做廣度優先。
+- `polygon_corners(n, radius=1.0)` — 正 n 邊形頂點（逆時針；第 0 條邊在正上方，和 e02 的畫法一樣）。
+- `homology(cells, bd)` — 胞腔同調 H_k（整係數）：Betti 數與撓係數。bd[k] = ∂_k 的矩陣（C_k → C_{k−1}，形狀 c_{k−1} × c_k）。
+- `betti_Q(cells, bd)` — 
+- `cw_X_with_disks(n)` — 例 0.9 的 X：環面＋n 個經向圓盤（d12 的胞腔結構）：n 個 0-胞、n 條經線弧＋n 個經圓、n 塊環面＋n 個圓盤。
+- `cw_necklace(n)` — Y：n 顆珠子，相鄰相切。n 個切點、每顆珠子一條弧（點 i → i+1）、每顆珠子一個 2-胞（沿弧來回黏，邊界 0）。
+- `cw_wedge(circles, spheres)` — 
+- `cw_S2_mod_S0()` — S²/S⁰：一個 0-胞（兩極黏起來）、經線 B 變成迴圈、一個 2-胞沿 B·B⁻¹ 黏。
+- `cw_S2_plus_arc()` — X = S² ∪ 外面的弧 A：0-胞 N、S；1-胞 B（球面上的經線）、A；2-胞沿 B·B⁻¹。
+- `cw_beads_on_circle(n)` — d12：圓上 n 個點各黏一個 S²（黏貼映射是常值）：n 個 0-胞、n 段弧、n 個 2-胞。
+- `annulus_retract(P, t)` — d01：f_t(p) = p[(1−t) + t/|p|]，粗 O（1 ≤ r ≤ 2）收縮到細 O（r = 1）。
+- `punct_square_retract(P, t)` — e01：單位正方形挖掉中心 c，從 c 往邊界徑向推（sup 範數）：f_t(p) = (1−t)p + t·b(p)。
+- `comb_teeth(Q)` — 
+- `comb_state(x, y, t1, t2)` — e09：先把齒壓下（t1），再把底邊滑到 0（t2）。(0, 0) 全程不動。
+- `comb_pieces(eps, Q, method='fraction', p=(0.0, 0.5))` — 梳子空間 X（齒的分母 ≤ Q）與 B(p, ε) 的交有幾段（e09）。
+- `delaunay(k, seed=15)` — 
+- `delaunay_vef(k, method='count', seed=15)` — 
+- `hopf_fibre(eta, phi, n=160)` — e03：S³ 上 h⁻¹(η, φ) = {e^{iψ}(cos η/2, e^{iφ} sin η/2)}，立體投影（從 z₂ = i）到 ℝ³。
+- `hopf_map(z1, z2)` — 
+- `linking_gauss(A, B)` — 閉合折線（不重複首點）的 Gauss 環繞積分（中點法）。
+- `linking_crossings(A, B, seed=3)` — 第二種算法：隨機方向投影，兩條曲線之間交叉點的符號和的一半（符號照 wirtinger 的 sg；2026-11-16 起和 linking_gauss 同號，之前多了一個負號）。
+- `v_alpha(t)` — 
+- `v_angle(t, u)` — Prop 0.19 證明中 k_tu 的轉角：V 下方（u ≤ |2t−1|）與 u 無關，上方與 t 無關。
+- `loop_angle(n, coeffs, s)` — 
+- `lift_unwrap(theta)` — 
+- `winding_integral(z)` — (1/2πi)∮dz/z（梯形法）。
+- `fta_roots()` — 
+- `fta_winding(r, method='unwrap', n=4000)` — 
+- `bu_f(x)` — f05 的 f: S² → ℝ²（「溫度、氣壓」，研究生的 make_f(3)）。
+- `sph(th, ph)` — 
+- `bu_equator_winding(method='unwrap')` — 
+- `bu_pair()` — f(x) = f(−x) 的點：格點找 |g| 最小，再用 Newton（scipy fsolve）收斂。回傳 (x*, f(x*))。
+- `bu_pair_nelder()` — 第二種算法（研究生的做法）：Nelder–Mead 從多個起點最小化 |f(x) − f(−x)|²，取最好的。
+- `tetra_label(x)` — 
+- `ls_field(x)` — 
+- `ls_labels(x)` — g03 的三個閉集 A₀, A₁, A₂：x 屬於 A_k ⇔ 第 k 個函數最大（種子 2）。
+- `ls_pair(Nt=120, Np=240)` — Borsuk–Ulam 用在 f = (d₁, d₂)（到 A₁、A₂ 的距離）：找 f(x) = f(−x) 的格點，回傳 (x*, 同在的集合)。
+- `view(P, azim, elev)` — 3D → (x, y, 深度)：azim、elev 用度（同 matplotlib view_init），深度 > 0 朝向觀者。
+- `psl2_word_count(L=12, method='matrix')` — ℤ₂*ℤ₃ ≅ PSL₂(ℤ) 的約化字（≤ L 個音節）。matrix：實際乘出來數不同矩陣（g05）；formula：Σ(2^⌊k/2⌋ + 2^⌈k/2⌉)。
+- `farey_triangles(depth=8)` — Farey 鑲嵌：從 (0, 1, ∞) 出發，跨過每條邊得到新三角形（新頂點 = 中位數 (a+c)/(b+d)）。
+- `farey_count(depth=8, method='tree')` — 
+- `to_disk(v)` — (p, q) ∈ P¹(ℚ) → 單位圓上的點（Cayley 變換 z ↦ (z − i)/(z + i)），回傳 (x, y)。
+- `link_curves(name)` — g07 的四組曲線（閉合折線，180 點）。
+- `link_homs(name, G, seed=0)` — 
+- `torus_knot(m, n, N=None, R=2.0, r=0.85)` — g08：K(m, n) 在半徑 R、r 的環面上，經度方向 m 圈、經圓方向 n 圈（N×3，不重複首點）。
+- `knot_hom_counts(m, n, G, method='presentation')` — 
+- `earring_word(n)` — 
+- `tree_words(depth)` — 
+- `tree_pos(w, lam=0.47)` — 
+- `reduced_word_count(n, method='enum')` — 
+- `transitive_pairs(n)` — 
+- `subgroup_count(n, method='enum', k=2)` — F_k 中指數 n 的子群數。enum：可遞置換對 / (n−1)!（f09）；hall：M. Hall 遞迴 a_n = n(n!)^{k−1} − Σ ((n−j)!)^{k−1} a_j。
+- `cover_reps(n)` — 連通 n 葉覆蓋的同構類代表（置換對，同時共軛下取最小）。
+- `class_count(n, method='canon')` — 
+- `is_normal_pair(pair)` — 
+- `monodromy(method='newton')` — g16：p(z) = z³ − 3z，分歧值 w = ±2；繞 +2、−2 的迴圈在纖維 p⁻¹(0) = {−√3, 0, √3} 上的置換。
+- `schreier_tree(perms=SCHREIER_PERMS)` — BFS 極大樹（樹邊 (v, 生成元)）與剩下的邊（Schreier 生成元）。邊 (v, g) 從 v 走到 perms[g][v]。
+- `plate_sdf(x, y, kind='M11')` — g17 的平板（負值 = 板內）：M11 = 中心圓環＋5 條手臂各 2 個洞；M3 = 一排 3 個洞。
+- `plate_holes(kind='M11', n=701)` — 
+- `plate_outlines(kind='M11', n=401)` — 平板邊界的等高線（折線串列，每條 (N, 2)），給畫圖用。
+- `commuting_pairs(G)` — 
+- `free_classes(G, method='orbits')` — T² → K(G,1) 的自由同倫類 = 交換對在共軛下的軌道數（g21）。
+- `bs_tree(radius=7)` — BS(1,2) 的 Bass–Serre 樹：頂點 = 陪集 (x ↦ 2^level·x + c)⟨a⟩（g22），從根出發半徑 radius 的球。回傳 (V, E)。
+- `bs_spot(level, r)` — 畫圖用：第 level 層、餘數 r 的頂點位置（位元反轉排列，g22）。
+- `screen_numbers()` — 
+- `check(verbose=True)` — 
+
+## `combkit.heap_perm`
+
+heap_perm.py —— Heap 演算法（1963）的數學（純 Python，不 import manim；記作 HP）
+
+常數：`SAGE_JSON`、`WIKI_EXTRA`、`WIKI_N4_TRACE`、`WIKI_N5_TRACE`
+
+- `heap_recursive(n: int)` — 
+- `heap_iterative(n: int)` — 
+- `heap_swaps(n: int)` — 
+- `nonadjacent_swaps(n: int)` — 
+- `is_prefix(n: int)` — 
+- `heap_loopk(A: list, k: int, log=None)` — 
+- `final_state(n: int)` — 
+- `loopk_swaps(n: int)` — 
+- `parity_alternates(seq)` — 
+- `wheel_rows(n: int)` — 
+- `check()` — 
+
+## `combkit.hedge_forms`
+
+hedge_forms.py —— Chern–Simons 刺蝟（hedgeart）用的幾何與數字（numpy；不 import manim）。
+
+常數：`SAGE_JSON`、`PI`、`SPEC_PAIR`、`SPEC_TRIAD`、`ADD_N`、`ADD_C`、`HOL_A`、`E3`、`HOL_LAM`
+
+- `qmul(a, b)` — 
+- `qconj(a)` — 
+- `qmat(q)` — 
+- `profile(rho, prof='smooth')` — 1 − f/(nπ) 的形狀：lin = ρ（cs_core 的 f = nπ(1 − ρ)）；smooth = 3ρ² − 2ρ³（兩端斜率為 0，乘積的密度才連續）。
+- `profile_d(rho, prof='smooth')` — 
+- `profile_inv(u, prof='smooth')` — profile 的反函數（u ∈ [0, 1]）：smooth 用三次方程的三角解 ρ = ½ + cos((arccos(1 − 2u) − 2π)/3)。
+- `hedge_q(X, n, c=(0.0, 0.0, 0.0), R=1.0, prof='smooth')` — 
+- `field_q(X, spec, prof='smooth')` — 
+- `spines(X, n, c=(0.0, 0.0, 0.0), R=1.0, prof='smooth')` — 
+- `density(X, spec, h=0.0001, prof='smooth')` — 
+- `density_radial(r, n, R=1.0, prof='smooth')` — 單一刺蝟：ρ(r) = f'(r) sin² f / (2π² r²)，f = nπ(1 − P(r/R))。
+- `degree3d(spec, N=160, L=None, prof='smooth')` — 
+- `adj(q, v)` — 
+- `hopf(X, spec, prof='smooth')` — 
+- `fiber_base(p)` — 
+- `fiber_curves(p, n, m=1200, R=1.0, prof='smooth')` — 
+- `linking(C1, C2)` — 閉曲線 C1、C2（(m,3)）的 Gauss 環繞數 (1/4π)∮∮ (r1 − r2)·(dr1 × dr2)/|r1 − r2|³（中點法）。
+- `fiber_points(lat=(0.55, 1.15, 1.7, 2.35), nlon=8)` — S² 上 len(lat) 圈緯度（極角，弧度）× nlon 個經度的點；回傳 [(極角編號, 經度編號, p)]。
+- `lens_values(p)` — 
+- `fricke(x, y, z)` — 
+- `pants_density(t1, t2, th)` — 
+- `hol_path(lam, m=2000)` — 回傳 (m + 1, 4) 的 g(s)，s = 0..1；g' = −λ a(s) g（四元數 RK4）。
+- `stereo(q)` — 
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.hopf`
+
+hopf.py —— hopf_alg 的數學模組（不需要 manim）：有限維 Hopf 代數的結構常數、檢查公理、解出對極，以及維基條目裡的每一個例子。
+
+常數：`TOL`、`S3_ELEMENTS`、`SWEEDLER_MUL`、`POINCARE`、`LIE_DIM`、`REP_C`、`REP_X`
+
+- `close(a, b)` — 
+- `nice(z)` — 複數 → 印出來好看的數（整數、實數或複數）。
+- **class `FinHopf`** — 
+  - `.vec(i)` — 
+  - `.el(name)` — 
+  - `.mul(a, b)` — 
+  - `.comul(a)` — 
+  - `.mul2(T, U)` — 
+  - `.counit(a)` — 
+  - `.antipode(a)` — 
+  - `.etaeps()` — 
+  - `.conv(F, G)` — (F⋆G)(e_i) = Σ delta[i,j,k] F(e_j) G(e_k)。
+  - `.axioms()` — 
+  - `.is_hopf()` — 
+  - `.is_comm()` — 
+  - `.is_cocomm()` — 
+  - `.solve_antipode()` — id⋆S = η∘ε 與 S⋆id = η∘ε 對 S 是線性的：寫成 (2d², d²) 的方程組。回傳 (S, rank)。
+  - `.antihom_S()` — S(ab) = S(b)S(a) 對所有基底。
+  - `.S_order(kmax=24)` — 
+  - `.dual()` — H*：乘法來自 Δ 的轉置、餘乘法來自 ∇ 的轉置；單位 = ε、餘單位 = 1、對極 = Sᵀ。
+  - `.group_likes(values=(0, 1, -1))` — 
+  - `.primitives()` — 
+  - `.is_hopf_sub(vectors)` — 
+  - `.terms(T)` — 
+  - `.name_of(v)` — 
+- `cyclic(n)` — Z_n：元素 0…n−1、名字 g^k。回傳 (元素, 乘法, 名字)。
+- `S3()` — S3：元素是 (0,1,2) 的排列，(p∘q)(i) = p(q(i))；名字 e、(12)、(13)、(23)、(123)、(132)。
+- `group_algebra(G, name='KG')` — 
+- `function_algebra(G, name='K^G')` — 基底 δ_g（在 g 是 1、其他是 0 的函數）：δ_gδ_h = [g=h]δ_g，Δδ_g = Σ_{ab=g} δ_a⊗δ_b，ε(δ_g) = [g=e]，S(δ_g) = δ_{g⁻¹}。
+- `set_group_check(G)` — 集合版：Δ(x) = (x, x)，再 (S×id)、再相乘 → x⁻¹x = e（每一個 x 都一樣），另一邊 xx⁻¹ = e。
+- `taft(n, names=None)` — g^a x^b 的指標 a + n·b。q = e^{2πi/n}；n = 2 時 q = −1，就是 Sweedler 的四維 Hopf 代數。
+- `sweedler()` — 
+- `wiki_connecting_axiom(H, S)` — 維基寫的 ν_k^{ij} τ_j^m μ^n_{im} = ν_k^{jm} τ_j^i μ^n_{im}：只說 id⋆S = S⋆id，沒說兩邊都等於 η∘ε。
+- `binom_coproduct(n)` — 
+- `antipode_poly_check(n)` — Σ_k C(n,k) S(x^k) x^{n−k} = Σ_k C(n,k)(−1)^k x^n = 0（n ≥ 1）。
+- `exp_grouplike(N)` — e^{tx} = Σ t^n x^n / n!：Δ(e^{tx}) 的 x^i⊗x^j 係數 = C(i+j,i)/(i+j)! = (1/i!)(1/j!)，所以 Δ(e^{tx}) = e^{tx}⊗e^{tx}。
+- `char_p_frobenius(p)` — 
+- `shuffle_delta(w)` — Δ(字) = Σ_{位置子集 I} w_I ⊗ w_{I^c}（字母是本原元素：Δa = a⊗1 + 1⊗a）。回傳 {(左, 右): 係數}。
+- `T_antipode(w)` — 
+- `words_check(alphabet=('a', 'b'), L=4)` — 長度 ≤ L 的字：Δ(uv) = Δ(u)Δ(v)、餘結合、對極公理 Σ S(w₁)w₂ = ε(w)；交換 ⟺ 只有一個字母。
+- `commutator_primitive()` — [a,b] = ab − ba 也是本原的：Δ(ab − ba) = (ab − ba)⊗1 + 1⊗(ab − ba)。
+- `e_list(xs, K)` — e_0 … e_K：∏(1 + x t) 的係數。
+- `h_list(xs, K)` — h_0 … h_K：∏ 1/(1 − x t) 的係數。
+- `p_list(xs, K)` — 
+- `alphabet_split_check(xs, ys, K)` — 把變數分成兩堆 x、y：h_k(x∪y) = Σ h_i(x)h_{k−i}(y)；e 一樣；p_k(x∪y) = p_k(x) + p_k(y)（本原）。
+- `eh_identity(xs, K)` — Σ_{i=0}^{k} (−1)^i e_i h_{k−i} = 0（k ≥ 1）：這正是對極公理 Σ S(h_i) h_{k−i} = 0。
+- `antipode_h(K=6)` — 在 Q[h_1, h_2, …] 裡由對極公理遞迴解 S(h_k)，再和 (−1)^k e_k（用 h 表示）比較。回傳 S(h_1..h_K) 的 sympy 式子。
+- `poincare(name)` — ∏(1 + t^d) 的係數串列（第 k 個 = dim H^k）。
+- `graded_square_coeff(deg)` — (x⊗1 + 1⊗x)² 裡 x⊗x 的係數：(x⊗1)(1⊗x) + (1⊗x)(x⊗1) = (1 + (−1)^{deg·deg}) x⊗x。奇數次 → 0（和 x² = 0 相容）。
+- `power_cross_coeff(k, p=0)` — y 是偶數次本原元：Δ(y^k) 裡 y^{k−1}⊗y 的係數 = k（特徵 p 時取 mod p）。不為 0 ⇒ y^{k−1} ≠ 0 推得 y^k ≠ 0。
+- `hopf_theorem_check()` — 
+- `connected_counterexample()` — 維基的 Hopf 定理少了「連通（A⁰ = K）」：KZ₂ 放在 0 次是有限維、交換、餘交換，卻不是外代數（1 − g 不冪零）。
+- `sweedler_rep(H=None)` — ρ(c^a x^b) = ρ(c)^a ρ(x)^b；回傳 [ρ(1), ρ(c), ρ(x), ρ(cx)]。
+- `is_rep(H, rho)` — 
+- `tensor_rep(H, r1, r2)` — a·(m⊗n) = Δ(a)(m⊗n) = Σ a₁m ⊗ a₂n。
+- `dual_rep(H, r)` — (a·f)(m) = f(S(a)m)：矩陣是 ρ(S a) 的轉置。
+- `evaluation_checks()` — M*⊗M → K（f⊗m ↦ f(m)）是模同態；M⊗M* → K（m⊗f ↦ f(m)）不是。回傳 (左邊成立, 右邊成立, 反例 a 的名字)。
+- `matrix_groupoid(n)` — 基底 e_ij（指標 i·n + j）：e_ij e_kl = δ_jk e_il；Δe_ij = e_ij⊗e_ij；ε(e_ij) = 1；S(e_ij) = e_ji。
+- `weak_checks(n=2)` — 
+- `self_test()` — 
+
+## `combkit.impact_pendulum`
+
+impact_pendulum.py —— 彈簧磚塊（質量 m）下面掛單擺 m2，被天花板上的另一個單擺 m1 撞擊：混合（hybrid）系統
+
+常數：`PAR`、`S0`
+
+- **class `ImpactPendulum`** — 
+  - `.mass_matrix(q)` — 
+  - `.forces(q, qd)` — 
+  - `.gap(q)` — 
+  - `.gap_grad(q)` — 
+  - `.rhs(t, s, K=0.0)` — 
+  - `.energy(s)` — 
+  - `.impact(s)` — 
+  - `.simulate(s0=S0, T=12.0, dt_out=0.01)` — 
+  - `.simulate_penalty(s0=S0, T=4.0, K=200000.0, dt_out=0.01)` — 
+  - `.positions(s)` — 
+- `check()` — 
+
+## `combkit.implicit_extremum`
+
+implicit_extremum.py（由 apostol_ma 的 codes\utils\ma_implicit.py 同步）—— Apostol《Mathematical Analysis》第 13 章 Implicit Functions and Extremum Problems 的數學（場景記作 IM：from combkit import implicit_extremum as IM）
+
+常數：`SAGE_DIR`、`PI`、`S2`、`S3`、`R1301`、`R1302`、`R1303`、`R1304`、`R1305`、`R1306`、`R1307`
+
+- `det2(A)` — 
+- `det3(A)` — 
+- `cramer(A, b)` — 
+- `jac(F, p, h=1e-06)` — 
+- `jdet(F, p)` — 
+- `newton(F, x0, y, steps=40)` — 
+- `hess(f, p, h=0.0001)` — 
+- `classify(A, B, C)` — 
+- `minors(M)` — 
+- `poly_area(pts)` — 
+- `f_sq(x, y)` — 
+- `f_exp(x, y)` — 
+- `f_fold(x, y)` — 
+- `f_polar(r, t)` — 
+- `g_polar(x, y)` — 
+- `F_circle(x, y)` — 
+- `F_quint(x, y)` — 
+- `g_quint(x)` — 
+- `f_book(x, y)` — 
+- `f_cubic(x, y)` — 
+- `e8a(x, y)` — 
+- `e8b(x, y)` — 
+- `e8c(x, y)` — 
+- `e8d(x, y)` — 
+- `q_ell(x, y)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.infinite_series`
+
+infinite_series.py（由 apostol_ma 的 codes\utils\ma_series.py 同步）—— Apostol《Mathematical Analysis》第 8 章 Infinite Series and Infinite Products 的數學（場景記作 SE：from combkit import infinite_series as SE）
+
+常數：`SAGE_DIR`、`PI`、`GAMMA`、`LOG2`、`ZETA2`、`ZETA_HALF`、`PHI`、`R801_N`、`R801`、`R802`、`R803`、`D_N`、`R804`、`R805`、`R806`、`R807`、`EX828`、`R808`、`R809`、`PRIMES`、`R810`、`SE_ROWS`、`SE_COLS`、`SE_BOARD`、`SE_STAGES`
+
+- `partial(terms)` — 
+- `H(n)` — 
+- `Hf(n)` — 調和數（浮點，大的 n 用 mpmath.harmonic）。
+- `cesaro(sums)` — 
+- `floor_(x)` — 
+- `ex1(n)` — 
+- `tail_sup(f, n, horizon=400)` — 
+- `tail_inf(f, n, horizon=400)` — 
+- `ex4(n)` — n² sin²(nπ/2)：奇數 n² 、偶數 0（精確）。
+- `ex87f(n)` — 
+- `ex813(n_terms)` — 
+- `fib(n_terms)` — 
+- `altharm_terms(n)` — 
+- `d_n(n)` — 
+- `kempner_block(k)` — 
+- `nfact_ratio(n)` — 
+- `odd2(n)` — 非書上：a_n = 2^{(−1)^n − n}。
+- `abel_identity(a, b, n)` — (9)：Σ_{k≤n} a_k b_k 與 A_n b_{n+1} − Σ A_k(b_{k+1} − b_k)（a、b 是 1 起算的函數）。
+- `unit_walk(x, n)` — 
+- `walk_circle(x)` — 
+- `alt_sq(n)` — 
+- `rearr_pq(p, q, blocks)` — 交錯調和：p 個正項接 q 個負項，重複 blocks 次的部分和。
+- `riemann_greedy(lo, hi, n_terms)` — Riemann 重排（交錯調和）：部分和超過 hi 就改加負項、低於 lo 就改加正項。回傳 (項的串列, 部分和, 每輪的 (正項數, 負項數))。
+- `f_pq(p, q)` — 
+- `f_iter(m, n)` — 
+- `f_geo(m, n)` — 
+- `arrangement_sums(f, order, checkpoints)` — 
+- `diag_order(K)` — 
+- `square_order(P)` — 
+- `cauchy(a, b, n)` — Cauchy 乘積的 c_0..c_n（a、b 是 0 起算的串列或函數）。
+- `d_div(n)` — 
+- `prod_partial(factors)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.ising_forms`
+
+ising_forms.py —— 二維 Ising 模型（isingart）的數學：Swendsen–Wang 叢集演算法、棋盤式 Metropolis（淬火）、
+
+常數：`DATA`、`CACHE`、`TC`、`KC`、`FK_L`、`TRIO`、`TRIO_L`、`QUENCH`、`PEIERLS`、`DOS_LS`、`LY_L`、`LY_TS`、`BINDER_LS`、`BINDER_TS`、`CORR_L`
+
+- `sw_step(S, beta, rng)` — 
+- `sw_run(L, T, sweeps, seed=0, start=None)` — 
+- `cached_sw(name, L, T, sweeps, seed)` — 
+- `quench(L, T, sweeps, seed=0)` — 
+- `dos(L, with_m=False)` — 環面 L × L 的 g(B)（with_m 時是 g(B, n↓)）。逐點加入自旋的轉移矩陣：第 0 列 s0 固定，狀態是最後 L 個自旋。
+- `dos_list(L)` — 
+- `logZ_from_dos(L, K)` — 
+- `kaufman_logZ(L, K)` — Kaufman (1949)：m = n = L 的環面。Z = ½(2 sinh 2K)^{N/2} Σ_{i=1}^4 Z_i。
+- `onsager_f(K)` — −βf = ½ ln 2 + (1/2π)∫₀^π ln[cosh²2K + (1/k)√(1 + k² − 2k cos 2θ)] dθ，k = 1/sinh²2K。
+- `onsager_u(T)` — 
+- `onsager_c(T, h=0.0001)` — 
+- `onsager_m(T)` — 
+- `exact_c(L, T)` — 由 g(B) 算比熱（每個格點）：c = (⟨E²⟩ − ⟨E⟩²)/(N T²)。
+- `fisher_zeros(L)` — 
+- `lee_yang_zeros(L, T)` — 
+- `mccoy_wu(N)` — 
+- `diag_corr(S, nmax)` — 
+- `binder(L, Ts=BINDER_TS, sweeps=3000, burn=300, seed=0)` — 
+- `check()` — 
+
+## `combkit.kac`
+
+kac.py —— Kac (1974)「A stochastic model related to the telegrapher's equation」的數學（純 Python，不 import manim）
+
+常數：`_K`
+
+- `discrete_walk(n_paths, n_steps, a=A0, dt=0.1, v=V0, rng=None, both=True)` — 位置（以格點數為單位）陣列 (n_paths, n_steps+1)。第一步往初始方向；both=True 時一半往左出發。
+- `recursion(phi_vals, n_steps, p)` — (8)(9)：F_n^+(x) = (1−p)F_{n−1}^+(x+vΔt) + p F_{n−1}^−(x+vΔt)，F^- 對稱。回傳 (Fp, Fm)，形狀 (n+1, len)。
+- `forward_probs(n, p)` — 從原點往右出發、走 n 步後（位置 k, 目前方向 ±）的機率：前向機率流（和後向遞迴獨立的算法）。
+- `mean_disp(n, p)` — E[S_n]/(vΔt) = Σ_{k=0}^{n−1} (1−2p)^k（從右出發）。
+- `telegraph_multiplier(xi, t, a=A0, v=V0)` — 
+- `Fpm_multiplier(xi, t, a=A0, v=V0)` — (11)(12) 的模態 e^{−iξx}：d/dt (u⁺,u⁻) = M (u⁺,u⁻)，M = [[−iξv−a, a],[a, iξv−a]]，初值 (1,1)。
+- `solve_fourier(phi, x, t, a=A0, v=V0)` — 
+- `heat_kernel(x, t, D)` — 
+- `heat_mass_outside(v, t, D)` — 熱方程（點源）跑到光錐 |x| > vt 外的質量。
+- `green(x, t, a=A0, v=V0)` — 連續部分 p(x,t) = (a e^{−at}/2v)[I₀(aρ) + (t/ρ) I₁(aρ)]，ρ = √(t² − x²/v²)，|x| < vt。
+- `atom_weight(a, t)` — 
+- `green_mass(t, a=A0, v=V0)` — 連續部分的總質量（數值積分）＋兩個原子：應為 1。
+- `poisson_pmf(k, a, t)` — 
+- `parity_mean(a, t)` — 
+- `randomized_time(a=A0, t=1.0, n=10000, rng=None)` — 
+- `kac_mc(phi, x, t, a=A0, v=V0, n=200000, rng=None)` — Kac 公式 (26) 的蒙地卡羅：½⟨φ(x+vT)⟩ + ½⟨φ(x−vT)⟩。回傳 (估計, 標準誤)。
+- `mu1(t, a=A0)` — 
+- `mu2(t, a=A0)` — 
+- `msd(t, a=A0, v=V0)` — 
+- `mu_n_exact(n)` — μ_n(t) = n!·L⁻¹[S^{−p}(S+2a)^{−q}]（(43)）：sympy 部分分式後逐項反變換。回傳 sympy 式子（符號 t、a）。
+- `mu_n(n, t, a=A0)` — 
+- `laplace_g(S, xi, a=A0, v=V0)` — 
+- `tele2d_radial(r, t, s2=0.02, a=A0, v=V0)` — 二維電報方程、高斯初值（每方向變異數 s2）、零初速：F(r) = ∫ k J₀(kr) Φ(k) m(k,t) dk / 2π。
+- `wave2d_radial(r, T, s2=0.02, v=V0)` — 
+- `screen_numbers()` — 每一個上畫面或進導讀的數字（a = v = 1 除非另註）。
+- `check()` — 
+
+## `combkit.kac_forms`
+
+kac_forms.py —— kacart（醉漢與電報，etudiant／kac_telegraph）的數學。純 Python，不 import manim。
+
+常數：`HERE`、`SAGE_JSON`、`GRID_P`、`BF_T`、`STRIP_A`、`RIDGE_A`、`RIDGE_XI`、`WAKE_T`、`MSD_A`、`SUM_Q`、`_LX`、`_CX`、`_HX`、`DISC_R`
+
+- `walks(n_paths, n_steps, p, seed)` — 
+- `runs(path)` — 
+- `keep_prob(p, n)` — 
+- `fpm_hat(xi, t, a=A, v=V)` — 
+- `fpm_solve(phi, x, t, a=A, v=V)` — F⁺、F⁻（實數）。t 是一串時刻時回傳 (len(t), len(x))。
+- `lat_phi(x)` — 
+- `lattice_vs_pde(dt)` — 回傳 (格點 x, 遞迴 F⁺, 遞迴 F⁻, 精確 F⁺, 精確 F⁻, 最大誤差)。
+- `comb_phi(x)` — 
+- `fg_rows(ts, xs, chunk=200)` — F = (F⁺+F⁻)/2、G = (F⁺−F⁻)/2 在時刻 ts、位置 xs 的值 (len(ts), len(xs))。
+- `right_start(x, t, a=A, v=V)` — 全部往右出發：ρ⁻ = (a e^{−at}/2v) I₀(ar)，ρ⁺ 的連續部分 = (a e^{−at}/2v) (vt + x)/(vr) I₁(ar)，r = √(t² − x²/v²)。
+- `backward_F(x, t, a=A, v=V)` — φ = δ：F⁺(x, t) = p_R(−x)、F⁻(x, t) = p_R(x)（連續部分；F⁺ 的原子在 x = −vt、F⁻ 的在 +vt，各重 e^{−at}）。
+- `G_point(x, t, a=A, v=V)` — 
+- `hill_phi(x)` — 
+- `strip_rows(a, ts, xs, chunk=300)` — 
+- `mult_rows(xis, ts, a=RIDGE_A)` — 
+- `mult_real(xi, t, a=A, v=V)` — 第二種算法：過阻尼 cosh/sinh、臨界 (1 + at)、振盪 cos/sin，全用實數。
+- `poisson_rows(M=CLOCK_M, a=A, t=CLOCK_T, seed=9, kmax=9)` — {k: [每列的碰撞時刻（排序）]}；列數 round(M·P(N(t) = k))。給定 N = k 時碰撞時刻是 k 個均勻次序統計量。
+- `dice_exact(x, lo=1.0, hi=2.0)` — F(x, 2) = P(x + vT ∈ [lo, hi])（T 對稱）：連續部分的累積積分＋落在區間裡的原子（閉區間）。
+- `dice_mc(n, seed=None)` — 同一批隨機化時間算所有 x（共用亂數）：回傳 (xs, 估計, 標準誤)。
+- `swarm(n=2400, seed=77)` — 
+- `coin_rows(n=14, seed=11, a=A, dt=COST_DT, t=COST_T)` — 離散法：每列 t/Δt 個亂數 u_k，u_k < aΔt 就掉頭。回傳 [(方向序列 (steps,), 掉頭的位置)]。
+- `clock_rows(n=14, seed=12, a=A, t=COST_T)` — Poisson 法：每列一串指數分布的等待時間，加到超過 t 為止。回傳 [(碰撞時刻, 最後一個（超過 t 的）時刻)]。
+- `draws_per_path(n=40000, seed=5, a=A, t=COST_T)` — Poisson 法每條路徑用掉的亂數個數（= N(t) + 1）的蒙地卡羅平均與標準誤。
+- `heat_out(t, a=A, v=V)` — 
+- `msd_cross(a, v=V)` — 
+- `partial_sums(q, n=40, S=1.0)` — 
+- `cobweb(q, n=60, bound=3.0)` — s_{n+1} = 1 − q s_n（S = 1）的蛛網圖：(s₀, s₀) → (s₀, s₁) → (s₁, s₁) → …；|s| > bound 就停。
+- `disc_profiles()` — 
+- `fft2_min(kind, t=0.5, s2=0.02, n=1024, L=6.0)` — 第二種算法：二維 FFT（格子 n×n、[−L, L)²）直接解，回傳 (最小值, 最小值所在的半徑)。
+- `NUM()` — 
+- `fmt3(v)` — 三位有效數字（畫面用）。
+- `check()` — 
+
+## `combkit.kin_boltz`
+
+kin_boltz.py —— Tong《Kinetic Theory》第 2 章前半（§2.1–2.3：Liouville、BBGKY、Boltzmann 方程、H 定理）的數學（純 Python，不 import manim）。
+
+常數：`KB`、`AR`、`DB_EXAMPLE`、`PENDULUM_DEMO`
+
+- `summary_a()` — 
+- `fn_norm(N, n)` — 
+- `square(center=(0.0, 0.0), side=0.5, n=400)` — 
+- `flow(system, pts, t, gamma=0.5)` — 
+- `blob_frames(system, center, side, npts, ts, gamma=0.5)` — 一團點（正方形邊界 npts 點）在各時刻 ts（tuple）的位置：list of (npts, 2)。畫動畫用，一次積分。
+- `shoelace_area(pts)` — 
+- `divergence(system, gamma=0.5)` — 
+- `jacobian_det(system, x0, t, gamma=0.5)` — 
+- `elastic_collision(v1, v2, nhat)` — 
+- `invariants(v1, v2, w1, w2)` — 
+- `db_ratio(logf, v1, v2, w1, w2)` — 
+- `b_of_theta(theta, R=1.0)` — 
+- `dsigma_domega(R=1.0)` — 
+- `dsigma_numeric(theta, R=1.0, h=1e-06)` — |d(b^2)/d cos(theta)| / 2，數值微分。
+- `scatter_mc(n, R=1.0, seed=0)` — 
+- `broadwell_rate(n, k=1.0)` — 
+- `broadwell_exact(a0, t, k=1.0)` — 
+- `broadwell_ode(a0, ts, k=1.0)` — 
+- `H_broadwell(a, b)` — 
+- `H_coarse(speeds, dv=0.1, vmax=4.0)` — 
+- `md_relax(n_seeds=20, tmax=3.0, dt=0.05)` — 
+- `md_reverse(tstar, seed=1, dt=0.05, record=True)` — 
+- `kac_ring(N=500, m=50, steps=1000, seed=0, reverse_at=None)` — 
+- `kac_stosszahl(mu, t)` — 
+- `check(fast=False)` — 
+
+## `combkit.kin_bump`
+
+kin_bump.py —— Tong《Kinetic Theory》第 1 章 Things Bumping Into Other Things 的數學（純 Python，不 import manim）。
+
+常數：`KB`、`AMU`、`ATM`、`N2`、`AR`、`COS2_INTEGRAL`、`REAL`
+
+- `maxwell(v, T, m)` — 
+- `mean_speed(T, m)` — 
+- `rms_speed(T, m)` — 
+- `rel_speed_rms(T, m)` — 
+- `mean_rel_speed(T, m)` — 
+- `moment_quad(k, T, m)` — 
+- `sample_speeds(n, T, m, rng=None)` — 
+- `number_density(P, T)` — 
+- `mean_free_path(n, d, dim=3, moving=False)` — 
+- `relaxation_time(l, vrel)` — 
+- `survival(t, w)` — 
+- `tau_at_T(T, n=None, d=N2['d'], m=N2['m'])` — 
+- `walk_exact(N, m)` — 
+- `walk_gauss(N, m)` — 
+- `diffusion_kernel(x, t, D, dim=1)` — 
+- `D_random_walk(l, tau, dim=3)` — 
+- `rms_displacement(D, t, dim=3)` — 
+- `eta_kinetic(m, n, l, vbar)` — 
+- `eta_angle_quad(m, n, l, T)` — 第二法：動量流 = n ∫d^3v f(v) (v cos th) · m (l cos th)（每單位速度梯度），對 v 與 th 直接積分。
+- `kappa_kinetic(cV, l, vbar)` — 
+- `diffusion_estimates(m, n, l, vbar)` — 
+- `summary()` — 
+- `maxwell2d(v, v2=1.0)` — 
+- `disk_theory(N=50, L=1.0, d=0.03, v2=1.0)` — 
+- **class `HardDisks`** — 二維等質量硬球、週期邊界、事件驅動（每步全對算碰撞時間，設預測上限避免漏掉別的映像）。
+  - `.run(tmax, t_skip=0.0, dt_grid=0.05, record_events_until=None)` — 
+  - `.positions_at(t)` — 
+  - `.tagged_segments(i, t0=0.0, t1=None)` — 第 i 顆的轉折點（未折疊座標，含起訖）：[(t, xy), ...]；只在 record_events_until 之內。
+  - `.msd(lags)` — 
+  - `.vacf(lags)` — 
+- `disk_sim(name='anim')` — 
+- `disk_stats()` — 統計模擬的摘要（給場景與講義）：平均自由路徑、自由時間、速率二次動差、D 的兩種估計。
+- `check(fast=False)` — 
+
+## `combkit.kin_hydro`
+
+kin_hydro.py —— Tong《Kinetic Theory》第 2 章後半（§2.4–2.6：守恆律、理想流體與聲波、鬆弛時間近似、輸運係數、Navier–Stokes）的數學（純 Python，不 import manim）。
+
+常數：`KB`、`AR`、`REAL_AR`
+
+- `maxwell_moment(k)` — 
+- `maxwell_moment_quad(k)` — 
+- `maxwell_moment_mc(k, nsamp=400000, seed=0)` — 
+- `mixed_moment_quad()` — 
+- `heat_moment(quad=False)` — 
+- `pressure_tensor(nsamp=200000, seed=0)` — 
+- `invariant_table()` — 
+- `euler_matrix()` — 
+- `sound_speed(T, m, gamma=5.0 / 3.0)` — 
+- `newton_sound(T, m)` — 
+- `adiabatic_T(rho_ratio, T0)` — 
+- `bgk_decay(t, tau)` — 
+- `rta_eta(n, T, tau)` — 
+- `rta_kappa(n, T, tau, m)` — 
+- `rta_eta_quad(n, T, tau)` — 第二法：Π_xz = -m n τ (∂_z u_x)(m/k_BT)<v_x^2 v_z^2>_0 ⇒ η = n k_B T τ · <u_x^2 u_z^2>（數值積分）。
+- `rta_kappa_quad(n, T, tau, m)` — 第二法：q_z = -(1/2) m n τ (∂_zT/T)(1/3)<v^4 (m v^2/2k_BT - 5/2)>_0 ⇒ κ = (1/6) n τ k_B^2 T/m · heat_moment（數值積分）。
+- `ce_hard_sphere(T, m, d)` — 
+- `prandtl(eta, kappa, m)` — 
+- `compare_ch1()` — 
+- `ns_matrix(k, eta=REAL_AR['eta'], kappa=REAL_AR['kappa'])` — 
+- `ns_modes(k, eta=REAL_AR['eta'], kappa=REAL_AR['kappa'])` — 
+- `ns_modes_pert(k, eta=REAL_AR['eta'], kappa=REAL_AR['kappa'])` — 
+- `k_of_f(f)` — 
+- `attenuation_length(f, eta=REAL_AR['eta'], kappa=REAL_AR['kappa'])` — 
+- `shear_decay(t, k, nu)` — 
+- `shear_fd(k_index=1, nz=64, nu=1.0, tmax=0.05)` — 第二法：∂_t u = ν ∂_z^2 u 在 [0, 2π) 週期格點上顯式差分（初值 sin(k z)）；回傳 t = tmax 的振幅比（對 e^{-ν k^2 tmax}）。
+- `summary_b()` — 
+- `check(fast=False)` — 
+
+## `combkit.kin_resp`
+
+kin_resp.py —— Tong《Kinetic Theory》第 4 章（Linear Response）的數學（純 Python，不 import manim）。
+
+常數：`KB`、`HBAR`、`E_CH`、`M_E`、`TONG`、`CU`
+
+- `chi_osc(w, w0=1.0, gamma=0.5)` — 
+- `poles(w0=1.0, gamma=0.5)` — 
+- `pole_track(w0=1.0, gammas=None)` — 
+- `chi_t(t, w0=1.0, gamma=0.5)` — 
+- `chi_t_fourier(t, w0=1.0, gamma=0.5)` — 
+- `chi_t_residue(t, w0=1.0, gamma=0.5)` — 
+- `osc_extrema(w0=1.0, gamma=0.5)` — 
+- `lorentz_parts(x, eps)` — 
+- `kk_re_from_im(w, w0=1.0, gamma=0.5, cut=None, L=400.0)` — 
+- `kk_im_from_re(w, w0=1.0, gamma=0.5, L=400.0)` — 
+- `kk_fft(w0=1.0, gamma=0.5, L=400.0, n=2 ** 20)` — 第二法：Re χ = H[Im χ]（離散 Hilbert，FFT）。回傳 (ω, Re 重建)。
+- `sum_rule(w0=1.0, gamma=0.5)` — 
+- `f_sum(w0=1.0, gamma=0.5)` — 
+- `chi_debye(w, chi0=1.0, tau=1.0)` — 
+- `chi_trap(w, kappa=None, m=None, gam=None)` — 
+- `trap_response()` — 
+- `power_formula(W, F0=1.0, w0=1.0, gamma=0.5)` — 
+- `power_ode(W, F0=1.0, w0=1.0, gamma=0.5, n_settle=60, n_avg=10)` — 
+- `power_trap(f_hz=10.0, F0=1e-12)` — 
+- `chi_JJ(w, k, D=1.0)` — 
+- `chi_rhoJ(w, k, D=1.0)` — 
+- `nB(w, beta=1.0)` — 
+- `kubo_spectral(E, O, beta, w, eps)` — 
+- `kubo_time(E, O, beta, w, eps, tmax=None, n=20001)` — 第二法：C(t) = i<[O(t), O(0)]>，再 ∫_0^∞ e^{iωt - εt} C(t) dt（梯形）。
+- `kubo_osc(w, w0=1.0, beta=1.0, eps=0.05, N=40)` — 
+- `random_system(n=6, seed=2)` — 
+- `spectral_lines(E, O, beta)` — 每一對 (m, n)：躍遷頻率 ω = E_n - E_m、χ'' 的權重 π|O_mn|²(p_m - p_n)、S 的權重 2π p_m|O_mn|²。
+- `psd_trap(f)` — 
+- `psd_exact(w)` — 含質量的雙邊譜 (2k_BT/ω) Im χ = 2k_BTγ/|κ - mω² - iγω|²。
+- `psd_sim(seed=0, dt=0.0001, nseg=128, nper=4096)` — 
+- `fit_corner(f, S, fmax=1000.0)` — 對數空間擬合 S = A/(f_c² + f²)（f < fmax）⇒ f_c；平台 A = k_BT/(π²γ) ⇒ γ、κ = 2πγf_c、D = k_BT/γ。
+- `quantum_table(T=300.0)` — 
+- `green_kubo_D()` — 
+- `drude(w, sigma0=1.0, tau=1.0)` — 
+- `drude_numbers()` — 
+- `drude_fsum(sigma0=1.0, tau=1.0)` — 
+- `summary()` — 
+- `check(fast=False)` — 
+
+## `combkit.kin_stoch`
+
+kin_stoch.py —— Tong《Kinetic Theory》第 3 章（Stochastic Processes）的數學（純 Python，不 import manim）。
+
+常數：`KB`、`R_GAS`、`G`、`NA_TRUE`、`BEAD_WATER`、`BEAD_AR`、`PERRIN`、`TRAP_KAPPA`
+
+- `bead(p)` — 
+- `summary_a()` — 
+- `msd_ou(t, D, tau, v0=None)` — 
+- `msd_ou_quad(t, D, tau)` — 
+- `vel_corr(t1, t2, D, tau, v0=0.0)` — 
+- `ou_paths(n, nsteps, dt, D, tau, seed=0, v0=None)` — 
+- `brownian_paths(n, nsteps, dt, D, seed=0)` — 
+- `msd_sim(x)` — 
+- `white_noise(n, dt, D=1.0, gam=1.0, seed=0)` — 
+- `gauss_moment(k)` — 
+- `wick_pairings(k)` — 
+- `noise_moments(N=1000000, seed=0)` — 
+- `Z_discrete(J, dt, D=1.0, gam=1.0)` — 
+- `Z_mc(J, dt, D=1.0, gam=1.0, N=200000, seed=0)` — 
+- `ew_sim(L=128, nsteps=4000, dt=0.05, seed=0, n_rep=200, keep=0)` — 
+- `ew_width2(L, t, dt=None)` — 
+- `tracer_sim(seed=1, N=40, M=25.0, tmax=60.0, L=1.0, d=0.03, Dbig=0.16, dt_grid=0.1, snap_until=20.0)` — 
+- `tracer_predicted(N=40, M=25.0)` — 
+- `tracer_equipartition(n_seeds=10)` — 
+- `heat_kernel(x, t, D=1.0, dim=1)` — 
+- `heat_moments(t, D=1.0)` — 熱核 (3.18) 的動差：每分量 <x^2> = 2Dt、<x^4> = 12 D^2 t^2（= 3<x^2>^2）；三維 <|x|^4>/<|x|^2>^2 = 5/3。第二法 quad。
+- `km_moments(Vp, dt, gamma=1.0, D=1.0)` — 一步 δx ~ N(-V' dt/γ, 2D dt) 的前四個原點動差（解析）：<δx>/dt、<δx^2>/(2D dt)、<δx^4>/dt（→ 0）。
+- `km_sample(Vp, dt, gamma=1.0, D=1.0, n=10 ** 6, seed=0)` — 第二法：抽 n 個一步位移（Langevin 的 Euler 一步）。
+- `fp_operator(Vp, x_edges, gamma=1.0, D=1.0)` — (3.28) 一維的有限體積離散（Scharfetter–Gummel 通量，零流量邊界）：dP/dt = A P（P 是格點機率，Σ P = 1）。
+- `fp_evolve(Vp, x_edges, P0, t, gamma=1.0, D=1.0)` — 
+- `fp_spectrum_fd(kappa=1.0, gamma=1.0, D=1.0, L=8.0, n=800, k=4)` — 第二法：FP 算子（諧振位能）的前 k 個特徵值 → 0、λ、2λ…（λ = κ/γ）。
+- `mehler_trap(x, t, x0, kappa=1.0, gamma=1.0, D=1.0)` — (3.28) 在 V = κx^2/2 的解：平均 x0 e^{-λt}、變異數 (D/λ)(1 - e^{-2λt})，λ = κ/γ。
+- `trap_numbers(x0_nm=200.0)` — 主例光鑷 κ = 1 pN/μm：長度單位 63.6 nm、時間單位 9.44 ms；x0 = 200 nm 在 t = γ/κ 時的平均與標準差（nm）。
+- `sediment(p=None)` — 沉降大氣：穩態 e^{-z/l}，l = k_BT/(Δm g)；平衡時間尺度 l^2/D（秒）。
+- `V_cubic(x)` — 
+- `kramers_rate(kT, gamma=1.0)` — V = x^2/2 - x^3/3：谷 0、峰 1、障高 1/6、V''(0) = 1、|V''(1)| = 1 ⇒ r = ω_min ω_max/(2πγ) e^{-ΔV/kT}。
+- `mfpt_exact(kT, x_star=2.0, x0=0.0, gamma=1.0)` — 平均首達時間（從 x0 到吸收點 x_star，左邊反射）：(γ/kT) ∫_{x0}^{x*} dy e^{V(y)/kT} ∫_{-∞}^{y} e^{-V(z)/kT} dz。
+- `mfpt_mp(kT, x_star=2.0, x0=0.0)` — 第二法：mpmath 的二重積分。
+- `escape_sim(kT=0.1, n=2000, dt=0.01, seed=0, x_star=2.0, tmax=600.0)` — 第三法：n 條過阻尼 Langevin（γ = 1）從谷底出發，首次到 x_star 的時間（秒數無因次）。
+- `escape_paths(kT=0.1, n=12, dt=0.02, seed=3, x_star=2.0, tmax=150.0, every=5)` — 畫圖用：n 條過阻尼 Langevin 軌跡（每 every 步存一點），到 x_star 之後為 NaN。回傳 (t, X)，X 形狀 (格數, n)。
+- `escape_table()` — 
+- `velocity_kernel(v, t, v0)` — (3.35) 的解（一維，單位 sqrt(k_BT/m)、τ_v）：平均 v0 e^{-t}、變異數 1 - e^{-2t}。
+- `underdamped_cloud(gamma, n=2000, dt=0.005, tmax=20.0, x0=2.0, v0=0.0, seed=0, every=40)` — Kramers 方程 (3.36) 的粒子法（m = k_BT = κ = 1）：x'' = -γx' - x + sqrt(2γ) ξ。
+- `mean_x_exact(t, gamma, x0=2.0, kappa=1.0)` — <x(t)>：x'' + γx' + κx = 0、x(0) = x0、x'(0) = 0 的解（欠阻尼或過阻尼）。
+- `mean_x_smol(t, gamma, x0=2.0, kappa=1.0)` — Smoluchowski（γ 大、積掉速度）：x0 e^{-κt/γ}。
+- `U_harm(x, kappa=1.0, gamma=1.0, D=1.0)` — (3.43)：U = -(1/2γ)V'' + (1/4Dγ^2)(V')^2，V = κx^2/2 ⇒ κ^2x^2/(4Dγ^2) - κ/(2γ)。
+- `schrod_spectrum_fd(kappa=1.0, gamma=1.0, D=1.0, L=10.0, n=1000, k=4)` — 第二法：-D ∂^2 + U 的前 k 個能階（有限差分）→ 0、λ、2λ…（零點能被 -κ/2γ 抵消）。
+- `osc_kernel(x, x0, t, kappa=1.0, gamma=1.0, D=1.0)` — 虛時間傳播子 <x|e^{-tH}|x0>，H = -D∂^2 + U（質量 1/2D 的諧振子，Ω = λ = κ/γ，含常數 -λ/2）。
+- `path_prefactor_check(x, x0, t, sign=-1, kappa=1.0, gamma=1.0, D=1.0)` — P = e^{sign·[V(x) - V(x0)]/2γD} × osc_kernel；sign = -1（正確）應等於 mehler_trap，sign = +1（書 77 印的）不等。回傳比值。
+- `jacobian_slices(N, theta0, a=1.0)` — 離散化的 det(1 + A^{-1}B)：N 格、下三角（對角 θ0、下方 1）乘 a/N（a = κT/γ）。第一法 numpy det；解析 (1 + θ0 a/N)^N → e^{θ0 a}。
+- `b_mult(x)` — 
+- `stationary_is(kind, x, gamma=1.0, kappa=1.0, D=0.25)` — γx' = -κx + b(x) f，b = sqrt(1+x^2)：穩態（未歸一）。
+- `stationary_stats(kind, gamma=1.0, kappa=1.0, D=0.25)` — <x^2> 與 P(|x|<1)（數值積分）。
+- `ito_strat_sim(n=20000, dt=0.004, tmax=12.0, seed=0, D=0.25)` — 同一組亂數：Euler–Maruyama（Itô）對 Heun（Stratonovich），dx = -x dt + b(x) sqrt(2D) dW，從 0 出發跑到 tmax。回傳 (x_ito, x_strat)。
+- `summary_b()` — 
+- `check_b(fast=False)` — 第二輪（§3.2）的檢查：每個數字至少兩種算法。
+- `check(fast=False)` — 
+
+## `combkit.klein_forms`
+
+klein_forms.py —— Indra 的珍珠（kleinart）的數學：Möbius 變換、Schottky 群、Klein 群的極限集、
+
+常數：`DATA`、`DUST`、`GALLERY`、`HERO`、`SIX`、`MASKIT_Q`、`CUSP_GALLERY`、`RILEY_Q`、`CUSP_FILE`
+
+- `mobius(M, z)` — 
+- `mat(a, b, c, d)` — 
+- `inv(M)` — 
+- `tr(M)` — 
+- `circle_image(M, c, r)` — Mumford–Series–Wright 的公式：新圓心 = M(c − r²/conj(d/c' + c))（c' 是矩陣的 c），半徑 = |M(c + r) − 新圓心|。
+- `fixed_points(M)` — 
+- `pair_circles(c1, r1, c2, r2)` — z ↦ c2 + r1 r2/(z − c1) 把 |z − c1| = r1 送到 |w − c2| = r2，外部到內部。
+- `schottky(circles)` — circles：[(c, r)]，順序 a 的源（C_A）、b 的源（C_B）、a 的像（C_a）、b 的像（C_b）。
+- `tiles(gens, circ, depth=7, rmin=0.001)` — 圓 circ[k] 是生成元 k 的像圓（2m 個生成元，k 的反元素是 (k + m) % 2m）。字 w = g_{i1} … g_{in}（約化），
+- `schottky_n(pairs)` — pairs：[((c, r)（源）, (c', r')（像）)]，m 對 → gens = [g_1 … g_m, g_1⁻¹ … g_m⁻¹]，circ 依同樣順序（像圓、源圓）。
+- `fuchsian_kissing()` — 四個和單位圓正交、依序相切的圓（圓心 ±√2、±i√2，半徑 1）；a 是沿實軸的雙曲平移 [[cosh t, sinh t], [sinh t, cosh t]]，
+- `loxodromic_chain(k, n=40, c=0.35 + 0j, r=0.18)` — 斜駛變換 g（不動點 ±1，乘數 k）作用在一個圓上：g^j(C)，j = −n … n。
+- `grandma(ta, tb)` — 《Indra's Pearls》方框 21：tab = (ta tb − √(ta² tb² − 4(ta² + tb²)))/2，
+- `gens_of(a, b)` — 
+- `word_matrix(gens, w)` — 
+- `limit_curve(gens, eps=0.002, maxlev=60, maxseg=4000000, window=None, margin=0.5)` — 書第 7 章的 DFS（Algorithm 7.3）：每個生成元 k 有三個「端點」——
+- `maskit(mu)` — 
+- `riley(rho)` — 
+- `riley_word(p, q)` — Keen–Series 的 Farey 字：W_{p/q} = X Y^{ε₁} X^{ε₂} Y^{ε₃} ⋯ Y^{ε_{2q−1}}，ε_k = (−1)^⌊kp/q⌋。
+- `riley_poly(p, q)` — Farey 多項式 Φ_{p/q}(ρ) = tr W_{p/q}（X = [[1, 1], [0, 1]]、Y = [[1, 0], [ρ, 1]]），整數係數，常數項在前。
+- `farey_list(Q)` — 0/1 … 1/1 之間分母 ≤ Q 的分數，連同它在 Stern–Brocot 樹上的兩個父母 (左, 右)。
+- `farey_traces(ta, tb, tab, Q)` — 跡用 numpy 多項式（係數陣列，常數項在前）或複數都可以。W_{0/1} = a、W_{1/1} = ab，
+- `maskit_trace_polys(Q=MASKIT_Q)` — Maskit：tr a = −iμ、tr b = 2、tr ab = −iμ − 2i（由矩陣直接算）。回傳 {(p, q): 係數}（μ 的多項式）。
+- `farey_words(Q)` — Farey 字（生成元編號 0 = a、1 = b）：W_{0/1} = a、W_{1/0} = b、W_{1/1} = ab，W_m = W_l W_r。
+- `maskit_cusps(Q=MASKIT_Q)` — Q = MASKIT_Q 時讀 data/klein_cusps.json（算一次要 2–3 分鐘；check() 逐一驗證存的尖點），沒有檔案就算；其他 Q 直接算。
+- `compute_cusps(Q)` — 尖點 μ_{p/q}：tr W_{p/q}(μ) = ±2 的根中虛部最大的（邊界上的那個）。依分母由小到大算，起點有兩種：
+- `riley_roots(Q=RILEY_Q)` — Riley 切片（Keen–Series）：全部 0 ≤ p/q ≤ 1、q ≤ Q 的 Farey 多項式 Φ_{p/q}(ρ) = −2 的根（Φ_{0/1} = 2 + ρ 給 −4、
+- `flow(kind, n_lines=24, steps=220)` — 四種 Möbius 變換的流線（不動點在 ±1）：橢圓（繞不動點轉）、雙曲（沿圓弧從 −1 流到 1）、
+- `sage_input(path)` — 
+- `check()` — 
+
+## `combkit.landau`
+
+landau.py —— Tong《Solid State Physics》第 1 章「磁場裡的量子粒子」的數學（純 Python，不 import manim）
+
+常數：`DATA`、`TWO_PI`、`E_CH`、`H_PL`、`HBAR`、`M_E`、`ALPHA`、`RYD_EV`、`G_P`、`G_N`、`AE_EXP`、`AE_SIG`、`MU_B`、`MU_B_EV`、`GAAS`、`R_K`、`SX`、`SY`、`SZ`、`G_COEF`
+
+- `si_numbers()` — 
+- `cyclotron(t, v, B=1.0, start=(0.0, 0.0), heading=0.0)` — 解析圓周（q = m = 1、B 沿 +z、順時針）。回傳 (x, y, vx, vy)。
+- `tong_orbit(t, X=0.8, Y=0.3, R=1.0, B=1.0, t0=0.0)` — Tong (1.4)：x = X + R sin ω(t−t₀)、y = Y + R cos ω(t−t₀)（順時針）。回傳 (x, y, vx, vy)。
+- `strip_demo(m, B=1.0)` — L03 的長條疊加：m 個 ks = linspace(−4, 4, m)（m = 1 時只有 k = 0），權重 e^{−k²/2}Δk。回傳 (ks, w)。
+- `cyclotron_center(v, B=1.0, start=(0.0, 0.0), heading=0.0)` — 
+- `lorentz_ode(t, v, B=1.0, start=(0.0, 0.0), heading=0.0)` — 數值積分 ẍ = B ẏ、ÿ = −B ẋ（DOP853）。回傳 (x, y, vx, vy)。
+- `canonical_p(x, y, vx, vy, B=1.0, gauge='landau')` — 
+- `gauge_alpha(x, y, B=1.0)` — 
+- `euler_lagrange_sympy()` — L = ½(ẋ²+ẏ²) + q(ẋA_x + ẏA_y)，A = (0, Bx)：回傳 (EL_x, EL_y) 減去 (1.3) 後的式子（應化簡為 0）。
+- `lattice_H(n=111, h=0.1, B=1.0, gauge='sym')` — Peierls 哈密頓量 (Hψ)(r) = Σ_e −t[e^{−iθ_{r→r+e}} ψ(r+e) − ψ(r)]，t = 1/2h²，θ = ∫A·dl（直線段，精確積分）。
+- `A_field(x, y, B=1.0, gauge='sym')` — 
+- `packet0(X, Y, B=1.0, r0=(0.0, 1.5), k=(1.5, 0.0), gauge='sym')` — 迴旋相干態：對稱規範下 e^{−|r−r0|²/4l²} e^{iA_sym(r0)·r} e^{ik·r}（機械速度 k）；landau 規範再乘 e^{−iα}。
+- `packet_run(n_frames=25, n=111, h=0.1, B=1.0, R=1.5, use_cache=True)` — 
+- `landau_energy(n, B=1.0)` — 
+- `center(k, B=1.0)` — 
+- `potential_k(x, k, B=1.0)` — 
+- `landau_psi(n, k, x, B=1.0)` — 歸一的 Hermite 函數 φ_n(x − k l²)（l = 1/√B）。
+- `fd_levels(k=0.0, B=1.0, n_levels=4, L=10.0, N=1200)` — 
+- `strip_sum(x, y, ks, w, B=1.0)` — 
+- `strip_gauss_closed(x, y, s=1.0, B=1.0)` — ∫ dk e^{−k²/2s²} e^{iky} φ₀(x − k/B)（B = 1 時的閉式；一般 B 先換成 l 單位）。
+- `degeneracy_SI(B, area)` — 
+- `ky_count(Lx, Ly, B=1.0)` — 
+- `torus_H(L, n_phi, t=1.0)` — L×L 環面（格距 1），每個小方格通量 α = n_phi/L²（以 Φ₀ 計）；Landau 規範＋接縫相位，所有方格（含接縫）都是 α。
+- `torus_levels(n_phi, L=48, n_levels=3, t=1.0)` — 
+- `torus_scan(n_list=tuple(range(2, 15)), L=48, use_cache=True)` — 
+- `lll_state(M, x, y, B=1.0)` — 
+- `sym_state(n, M, x, y, B=1.0)` — 第 n 個 Landau 能階、L_z = M ≥ 0 的態：r^M e^{iMθ} L_n^M(r²/2l²) e^{−r²/4l²}（歸一）。
+- `ring_radius(M, B=1.0)` — 
+- `radial_peak(M, B=1.0)` — 
+- `radial_prob(M, r, B=1.0)` — 
+- `density_partial(M_max, r, B=1.0)` — 2πl² Σ_{M=0}^{M_max} |ψ_M(r)|² = Q(M_max+1, r²/2l²)（正規化不完全 Gamma）。
+- `density_partial_sum(M_max, r, B=1.0)` — 同上，逐項相加（第二種算法）。
+- `states_in_disc(R, B=1.0)` — 
+- `lll_poly(roots, x, y, B=1.0)` — 
+- `roots_path(s)` — L04 的三個根：s ∈ [0, 1] 各自沿小圓移動。回傳三個複數。
+- `lattice_energy(psi, h, B=1.0, gauge='sym')` — 
+- `lz_numeric(psi, X, Y, h)` — ⟨L_z⟩ = ⟨−i(x∂_y − y∂_x)⟩（中央差分）。
+- `hbar_wc_meV(B, m_eff=GAAS['m_eff'])` — 
+- `filling(B, n=GAAS['n'])` — 
+- `B_at_nu(nu, n=GAAS['n'])` — 
+- `landau_fan_meV(B, n_levels=6, m_eff=GAAS['m_eff'])` — 
+- `EF0_meV(n=GAAS['n'], m_eff=GAAS['m_eff'])` — B = 0 的費米能（不計自旋）：2πħ²n/m*。
+- `fermi_meV(B, n=GAAS['n'], m_eff=GAAS['m_eff'])` — T = 0、能階沒有寬度：最高的（部分填滿的）能階 = floor(ν)。ν 剛好是整數時取右極限（B 稍大）。
+- `fermi_meV_numeric(B, n=GAAS['n'], m_eff=GAAS['m_eff'], width=0.004)` — 第二種算法：每個能階是寬 width·ħω_c 的高斯，裝 eB/h 個態；二分法找 E_F 使總數 = n。
+- `qhe_toy(B, gamma=0.15, ext=0.08, n=GAAS['n'], sxx_scale=0.5)` — 示意模型（不是講義內容）：每個 Landau 能階展寬成高斯（寬 γħω_c），只有中心 ±ext·ħω_c 的態「延展」能導電。
+- `qhe_plateaus(B_lo=1.0, B_hi=14.0, n_pts=2601, **kw)` — 示意模型的平台範圍：{ν: (B_min, B_max)}（ρ_xx = 0 且 ρ_xy = h/νe² 的 B 區間，T）。
+- `ab_energy(n, Phi, r=1.0)` — 
+- `ab_ground(Phi)` — 
+- `ab_lattice(N, Phi, r=1.0)` — N 點環（格距 a = 2πr/N，t = 1/2a²），每條鍵 Peierls 相位 Φ/N；回傳排序後的特徵值。
+- `ab_lattice_closed(N, Phi, n, r=1.0)` — 
+- `flux_tube_A(x, y, Phi=1.0, R0=0.3)` — 
+- `loop_integral(xs, ys, Phi=1.0, R0=0.3)` — 
+- `winding(xs, ys)` — 
+- `enclosed_flux(xs, ys, Phi=1.0, R0=0.3, n=801)` — Green 定理的另一種算法：B × (曲線內部 ∩ 通量管) 的面積（格點計數，正向＝逆時針）。
+- `loop_path(s, kind='around', n=1200)` — 場景用的封閉曲線（逆時針）：around 圈住原點的歪圓；outside 不圈住；double 繞兩圈；cut 切過通量管（R0 = 0.3）。
+- `slit_geometry()` — 雙狹縫（畫面座標的參考值）：源在 (−4, 0)、狹縫 (0, ±0.6)、螢幕 x = 4、螺線管在 (0.6, 0)（牆後、兩條路徑之間）。
+- `two_path_phase(Phi, y_screen=0.0)` — 兩條路徑（源 → 上／下狹縫 → 螢幕點）的 q∫A·dx 之差（上減下；ħ = q = 1）。等於 −Φ（上路徑在螺線管上方往右走＝順時針）。
+- `slit_intensity(y, Phi, spacing=1.0)` — 遠場：上路徑減下路徑的相位 = −k d y/L + q∫_上A − q∫_下A = −2πy/Δy − Φ（two_path_phase = −Φ），
+- `fringe_shift(Phi)` — 條紋滑動的間距數（大小；方向往 −y）。
+- `cap_flux(theta_c, g=1.0)` — 
+- `cap_flux_numeric(theta_c, g=1.0)` — 
+- `dirac_phases(theta_c, qg)` — 路徑 C（緯度 θ_c）用北邊曲面 S 與南邊曲面 S′ 算的相位（ħ = 1）。差 = qg。
+- `A_north(theta, r=1.0, g=1.0)` — 
+- `A_south(theta, r=1.0, g=1.0)` — 
+- `alpha_NS(phi, g=1.0)` — 
+- `curl_r(Aphi, theta, r=1.0, d=1e-05)` — B_r = (1/r sinθ) ∂_θ(sinθ A_φ)（中央差分）。
+- `cone_sweep(T, b, v, chi)` — 
+- `monopole_traj(kappa=-2 * math.sqrt(2), b=1.0, v=1.0, T=40.0, n=2001)` — ẍ = κ ẋ × x / r³（κ = qg/4π，m = 1；F = q ẋ × B、B = g x/4πr³）。t = 0 在最近點 x = (b, 0, 0)、ẋ = (0, v, 0)。
+- `bloch(theta, phi)` — 
+- `precess(theta, phi, omega, t)` — 電子（q = −e、g = 2）在 B ẑ：H = (ω/2)σ_z，Bloch 向量方位角 φ + ωt、傾角不變。回傳 (n, 3)。
+- `precess_expm(theta, phi, omega, t)` — 
+- `C2_exact()` — 
+- `C3_exact()` — Laporta–Remiddi (1996) 的解析式。
+- `g_partial(k, alpha=ALPHA)` — 到第 k 階的 g = 2(1 + Σ_{j≤k} C_j (α/π)^j)；k = 0 是 Dirac 的 2。
+- `g_gaps(kmax=3)` — 
+- `zeeman_n2(B)` — 
+- `zeeman_mult()` — 
+- `screen_numbers()` — 
+- `build()` — 
+- `check()` — 
+
+## `combkit.landau_forms`
+
+landau_forms.py —— landauart（磁場裡的量子，etudiant／landau_qhe 的 16 張桌布）的數學。
+
+常數：`HERE`、`DATA`、`SAGE_JSON`、`TWO_PI`、`FAN_SPEEDS`、`FAN_HEADINGS`、`FAN_TIMES`、`TONG_XYR`、`EXB`、`HERM_NS`、`HERM_KS`、`STRIP_M`、`BUTTERFLY_Q`、`RING_MMAX`、`HEX_A`、`ZERO_SHELLS`、`GOLDEN`、`HALL_GAMMAS`、`HALL_B`、`FLUX_LOOPS`、`AB_NS`、`KAPPA`、`CONE_BS`、`CONE_RS`、`SPIN_BETAS`、`SPIN_THETAS`、`ZEEMAN_NS`、`ZEEMAN_BMAX`
+
+- `fan_orbit(v, heading, n=721)` — 
+- `fan_points(t)` — 
+- `isochrone_angle(heading, t)` — 同一時刻、同一出發方向的粒子都在從原點出發、角度 heading − t/2 的射線上（圓周角定理）。
+- `momentum_arrows(n=24)` — Tong (1.4) 的軌道上 n 個等時點：回傳 (P, mẋ, p_Landau, p_sym)，各 (n, 2)。
+- `exb_orbit(rho, y0, t, E=EXB['E'], B=EXB['B'])` — ẍ = Bẏ、ÿ = E − Bẋ（E 沿 +y、B 出紙面），起點 (0, y0)、初速 (v_d(1 − ρ), 0)，v_d = E/B。
+- `exb_ode(rho, y0, t, E=EXB['E'], B=EXB['B'])` — 
+- `exb_guiding(rho, y0, E=EXB['E'], B=EXB['B'])` — 
+- `exb_rows()` — 03 的列：由下往上，每列 (ρ, y0)；列高 2ρ v_d/B，列間距 gap。
+- `strip_field(m, x, y)` — Σ_k w_k e^{iky} φ₀(x − k)：x (nx,)、y (ny,) → (nx, ny) 的 |ψ|²（外積＋矩陣乘法）。
+- `harper(p, q, kx=0.0, ky=0.0)` — ψ_{m+1} + ψ_{m−1} + 2cos(2π α m + k_y) ψ_m = E ψ_m，α = p/q，ψ_{m+q} = e^{i q k_x} ψ_m（q×q）。
+- `harper_bands(p, q)` — Chambers：det(E − H(k)) = P(E) − 2(cos q k_x + cos q k_y)（差一個號），所以能帶的兩端在 k = (0, 0) 與 (π/q, π/q)。
+- `gap_chern(p, q)` — 能隙 r（下面有 r 個能帶）的 t_r：r ≡ p t (mod q)、|t| ≤ q/2（q 偶數、r = q/2 的能隙閉合，回傳 0）。
+- `butterfly(Q=BUTTERFLY_Q)` — 回傳 (lo, hi, t)：(Q+1, Q) 的能帶兩端（列 j 是 α = j/Q；列 0、Q 不用）與 (Q+1, Q+1) 的能隙標記 t。
+- `landau_fan_lattice(alpha, n)` — α → 0 的 Landau 極限：E ≈ −4 + 4πα(n + ½)（ω_c = 4πα，有效質量 1/2）。
+- `ring_of(r)` — |ψ_M(r)|² ∝ u^M e^{−u}/M!（u = r²/2）在 u ∈ [M, M+1) 時以 M 最大：圓環 M 是 √(2M) ≤ r < √(2M+2)，面積 2π l_B²。
+- `hex_zeros(shells=ZERO_SHELLS, a=HEX_A)` — 三角格點 i a₁ + j a₂（a₁ = (a, 0)、a₂ = (a/2, a√3/2)）裡六角距離 max(|i|, |j|, |i + j|) ≤ shells 的點（「晶體」）。
+- `sunflower_zeros(N=37)` — 向日葵螺旋 r_k = √(2k + 1) l_B、θ_k = k × 黃金角（「液體」）：半徑 r 以內約 r²/2 個零點，密度也是 1/2π l_B²。
+- `lll_log_amp_phase(zeros, X, Y, B=1.0)` — f(w) = Π(w − a_j) e^{−|w|²/4l²}：回傳 (log|ψ|, arg ψ)。
+- `hall_curves()` — 
+- `hall_plateaus(gamma)` — 
+- `cone_chi(b, v=1.0, kappa=KAPPA)` — 
+- `cone_turns(b, v=1.0, kappa=KAPPA)` — t ∈ (−∞, ∞) 繞 Ĵ 轉過 π/sin χ 弧度 = √(b²v² + κ²)/(2bv) 圈。
+- `cone_traj(b)` — 
+- `axis(beta_deg)` — 
+- `precess_axis(nvec, s0, w, t)` — ds/dt = ω n × s 的解（Rodrigues）：s cos ωt + (n × s) sin ωt + n (n·s)(1 − cos ωt)。回傳 (len(t), 3)。
+- `precess_axis_expm(nvec, s0, w, t)` — H = (ω/2) n·σ，ψ(t) = e^{−iHt} ψ₀，Bloch 向量 ⟨σ⟩（第二種算法）。
+- `spin_start(theta_deg)` — 
+- `zeeman_mult_n(n)` — 
+- `zeeman_mult_poly(n)` — 生成多項式 Σ_l (x^{−l} + … + x^{l})(x^{−1} + x)：係數 = 重數（numpy 卷積）。
+- `check(verbose=True)` — 
+- `sage_input()` — Sage 腳本用的參數（寫進 sage_check/landau_forms_in.json）。
+
+## `combkit.lattice_forms`
+
+lattice_forms.py —— 格與球堆積（latticeart）的數學：二維格的約化、Voronoi 胞、θ 級數、根格與 Leech 格、
+
+常數：`DATA`、`REDUCE_BASES`、`LLL_DIM`、`LLL_BITS`、`ROOT`、`THETA`、`GAUSS_R`、`VIS_R`、`LAT3`、`KISS`
+
+- `gauss_reduce(b1, b2)` — 
+- `tau_of(b1, b2)` — 
+- `voronoi_2d(b1, b2)` — 以 ±b1、±b2、±(b1+b2)、±(b1−b2) 為鄰居的半平面交（約化基底時這些已經足夠）。
+- `gso(B)` — 
+- `gso_log2(B)` — log₂‖b_i*‖，用整數 Gram 行列式 d_i 精確算（log₂ d_i − log₂ d_{i−1}）/2。
+- `gso_log2_fast(d)` — 由 lll() 回傳的 d 算 log₂‖b_i*‖。
+- `lll(B, delta=Fraction(99, 100))` — 整數版 LLL（Cohen《A Course in Computational Algebraic Number Theory》演算法 2.6.7，de Weger）：
+- `is_lll_reduced(B, delta=Fraction(99, 100))` — 
+- `hnf(B)` — 列空間的 Hermite 標準形（上三角、主元為正、主元上方的元素在 [0, 主元)）。
+- `knapsack_basis(n=LLL_DIM, seed=29, bits=None)` — Goldstein–Mayer 型的隨機格：第一列 (q, 0, …, 0)、其他列 (x_i, e_i)，q 是大質數（LLL 的典型測試）。
+- `cartan(name)` — 
+- `short_vectors(G, bound)` — Fincke–Pohst：xᵀGx ≤ bound 的全部整數向量（含 0 與 ±），回傳 (向量, 範數)。
+- `theta(name, N)` — 
+- `sigma(k, n)` — 
+- `leech_theta(N=6)` — θ_Leech(q) = Σ_n a_n q^n（q^n ↔ 範數 2n）= E12 − (65520/691)Δ；E12 = 1 + (65520/691)Σσ11(n)q^n。
+- `leech_min_vectors()` — Leech 格（座標乘 √8）：形狀 (±2⁸, 0¹⁶)（八元組上偶數個負號）、(∓3, ±1²³)、(±4, ±4, 0²²)。
+- `leech_pair_table()` — 取兩個正交的最短向量 a、b（⟨a, b⟩ = 0），數 196 560 個最短向量 x 的 (⟨x, a⟩, ⟨x, b⟩)（座標 ×√8，內積 ∈ {0, ±8, ±16, ±32}）。
+- `center_density(G, mu=None)` — 
+- `kissing(G)` — 
+- `r2_counts(M)` — r₂(n)，n ≤ M：x² + y² = n 的整數解個數（直接數）。
+- `gauss_circle(R=GAUSS_R, samples=4000)` — 
+- `visible(R=VIS_R)` — 
+- `voronoi_3d(name)` — Voronoi 胞 = ∩ {x : x·v ≤ |v|²/2}，v 取所有係數在 [−2, 2] 的非零格向量；用 scipy 的半空間交。
+- `f_vector3(U, faces)` — 
+- `stacking(seq='ABC', rows=7, cols=9)` — 六角層 A、B、C 的球心（單位：球直徑 1）；B 移 (½, √3/6)，C 移 (1, √3/3)。
+- `sage_input(path)` — 
+- `check()` — 
+
+## `combkit.lattice_levy`
+
+combkit.lattice_levy —— 整數晶格上的長程跳躍（Lévy flight）：常返與暫留、首次回返、更新方程（1.224.0）。
+
+常數：`HERE`、`CACHE`、`SAGE_JSON`、`SEED`、`STORY_ALPHA`、`STORY_T`、`ALPHAS`、`EXAMPLE_STEPS`
+
+- `zeta1(alpha)` — ζ(1+α)：歸一化常數。
+- `pmf(n, alpha)` — P(ξ = n)；n = 0 時為 0。
+- `rel_prob(n, alpha)` — P(ξ = n) / P(ξ = 1) = |n|^{−(1+α)}（通知２ 第 1 節的滑桿）。
+- `c_alpha(alpha)` — 1 − φ_α(k) ~ c_α |k|^α，0 < α < 2。
+- `A_alpha(alpha)` — u_t ~ A_α t^{−1/α}，0 < α < 2。
+- `one_minus_phi(k, alpha)` — 1 − φ_α(k)，0 ≤ |k| ≤ π（以 2π 為週期折回）。小 k 也保有相對精度。
+- `phi(k, alpha)` — 
+- `kgrid(kmin=1e-18, per_decade=3, order=24)` — [kmin, π] 的幾何分段 Gauss–Legendre 節點與權重。
+- `return_probs(alpha, T, chunk=4096)` — u_0 … u_T。大 T 存快取（cache/u_<α>_<T>.npy）。
+- `green_at_one(alpha)` — U(1) = Σ u_t = E[N_0]（造訪原點的期望次數，含起點）。α < 1 才有限。
+- `return_probability(alpha)` — 最終回到原點的機率 F(1) = 1 − 1/U(1)。α ≥ 1 為 1（常返）。
+- `first_return_direct(u)` — u_t = Σ_{j=1}^t f_j u_{t−j} 逐項解出 f（O(T²)，T 幾千以內）。
+- `series_inverse(a, n)` — 冪級數 1/a(z) 的前 n 項（FFT＋Newton 疊代）。
+- `renewal(u)` — 由 u 求 f（首次回返）與 Q（存活）：F = 1 − 1/U，Q = 1/((1−z)U)。
+- `exact_alpha1(tmax)` — α = 1：φ = 1 − 3x + 3x²/2（x = k/π），u_t = ∫_0^1 φ^t dx 是有理數。回傳 Fraction 的 u、f、Q。
+- `sample_steps(rng, alpha, size)` — P(ξ = ±n) = 1/(2ζ n^{1+α})：zipf 的 |n| 乘上隨機正負號。
+- `mc_first_return(alpha, M=20000, T=1000, seed=SEED, chunk=2000)` — M 名漫步者各走 T 步：回傳首次回返時間（沒回來記 0）與 X_2 = 0 的比例。α ≥ 0.5（再小 int64 會溢位）。
+- `spacetime_demo(T=40, alpha=1.0, seed=SEED)` — 「兩種隨機漫步的差別」：同一組種子下，±1 漫步與 Lévy 漫步的 X_0 … X_T。
+- `example_path()` — 
+- `propagator(alpha, t, N=1 << 14)` — p_t(x)，x = −N/2 … N/2−1（在 Z_N 上做 DFT，等於把 X_t 對 N 取模；畫面範圍內誤差可忽略）。
+- `stable_density(alpha, x)` — 標準化對稱 α-穩定密度（特徵函數 exp(−|k|^α)）：(1/π)∫_0^∞ cos(kx) e^{−k^α} dk。
+- `riemann_terms(alpha, h, nmax=40)` — 第 3 節的 Riemann sum：u_n = nh 與 (1 − cos u)/u^{1+α}。
+- `story()` — 片尾的數字：第 20000 號漫步者（α = 1.2）重新收容後第一百萬步還沒回家的機率等。
+- `check(full=False)` — 
+- `plot(out='preview_sim.png')` — 
+
+## `combkit.lebesgue_integral`
+
+lebesgue_integral.py（由 apostol_ma 的 codes\utils\ma_lebesgue.py 同步）—— Apostol《Mathematical Analysis》第 10 章 The Lebesgue Integral 的數學（場景記作 LB：from combkit import lebesgue_integral as LB）
+
+常數：`SAGE_DIR`、`PI`、`GAMMA_E`、`LOG2`、`R1001`、`R1002`、`R1003`、`R1004`、`R1005`、`R1006`、`R1007`、`R1008`、`R1009`、`R1010`、`LB_ROWS`、`LB_COLS`、`LB_BOARD`、`LB_STAGES`、`R1010_ZL2`
+
+- `quad(f, a, b, points=None)` — 
+- `step_lower(f, a, b, N, decreasing=False)` — [a, b] 的 N 等分；每段取下方的值（遞增函數取左端、遞減函數取右端）。回傳 (每段的值, 積分)。
+- `trunc_int(s, n)` — 
+- `dct_seq(n)` — 
+- `altstep(x)` — 
+- `altstep_int(b)` — 
+- `si(x)` — 
+- `abs_sinc_int(n)` — ∫_0^{nπ} |sin x / x| dx（一段一段 [kπ, (k + 1)π] 積）。
+- `F_sinc(y)` — 
+- `saw_partial(n)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.lever_spring`
+
+lever_spring.py —— 槓桿＋彈簧（彈簧端點走圓周）的精確非線性模型與它的理論（numpy + scipy，不需要 manim）。
+
+- **class `Lever`** — 
+  - `.l0()` — 
+  - `.omega_lin()` — 
+  - `.P(th)` — 
+  - `.Q()` — 
+  - `.ell(th)` — 
+  - `.dell(th)` — 
+  - `.tilt(th)` — 彈簧偏離鉛直的角度 φ（P 在 Q 的右邊為正）。
+  - `.V(th)` — 
+  - `.dV(th)` — 
+  - `.E(th, w)` — 
+  - `.rhs(t, y)` — 
+  - `.torque_vector(th)` — 由 r × F 直接算的力矩（彈簧力作用在 P，重力 −Mg 作用在質心）。
+  - `.simulate(th0, w0=0.0, t_end=40.0, n=4001, rtol=1e-12, atol=1e-12)` — 
+  - `.linear(th0, t)` — 
+  - `.turning_points(th0)` — 由靜止於 th0 釋放：回傳 (θ_min, θ_max)，其中 V(θ) = V(th0)。靠近分界線時步進會跳過窄縫，改用 period(tp=…)。
+  - `.period(th0, tp=None)` — T = √(2I) ∫ dθ / √(V(θ0) − V(θ))，以 θ = c + r sin u 去掉端點奇異性。tp = (θ_min, θ_max) 可直接給定。
+  - `.landmarks()` — 
+- `V_gen(L, th, l0, tau)` — 
+- `dV_gen(L, th, l0, tau)` — 
+- `d2ell(L, th)` — 
+- `theta_min_closed(L, th0)` — τg = 0、θ0 在 θ = 0 的井裡（θ0 > θ_b）：另一個轉折點。V = ½k(ℓ − ℓ0)² ⇒ ℓ(θ_min) = 2ℓ0 − ℓ(θ0)。
+- `genus2_roots(L, th0)` — y² = (ℓ² − ℓmin²)(ℓmax² − ℓ²)(A² − (ℓ − ℓ0)²) 的 6 個根（A = |ℓ(θ0) − ℓ0|）。
+- `period_ell(L, th0)` — τg = 0：週期寫成 genus-2 超橢圓曲線上全純微分 ℓ dℓ/y 的週期，用 ℓ = ℓ0 + A sin s 去端點奇異。
+- `crit_amplitude(L)` — τg = 0：θ0 > θ_c 時由靜止釋放會越過位壘 θ_b（V(θ_c) = V(θ_b)）。
+- `saddle_rate(L)` — τg = 0：位壘 θ_b 的不穩定特徵值。V''(θ_b) = −k(ℓ0 − ℓmin)xR/ℓmin。
+- `bifurcation_set(L, n=20001)` — V'(θ) = V''(θ) = 0 解出 (ℓ0, τg)。回傳 (θ, ℓ0(θ), τg(θ))；分母為 0 的地方是 nan。ℓ0、τg 用 L 的 x、k、H，不用 L.tau_g。
+- `cusps(L, n=20001)` — 分岔集合的尖點（參數速度 |d(ℓ0, τg)/dθ| 的局部極小且接近 0）。回傳 [(θ, ℓ0, τg), ...]。
+- `n_equilibria(L, l0, tau, n=1441)` — V'(θ) = 0 在圓上的解數（l0、tau 可為同形狀陣列）。
+- `homoclinic(L, side=+1, eps=1e-08)` — 從位壘鞍點沿不穩定流形 (1, λ_s) 往 side 那一井出發，積到 θ' = 0。
+- `melnikov_Fc(L, gam, Om, loop=None, side=+1)` — I = 1 的 θ'' = −V' − γθ' + F cos Ωt：Melnikov 函數有簡單零點 ⇔ F > F_c = γK / |2∫θ̇ sin Ωt dt|。
+- `forced_lyap(L, Fs, Om, gam, n_per=400, n_trans=150, steps=200, th0=0.2)` — θ'' = −V'(θ)/I − γθ' + F cos Ωt，一整批 F 同時走固定步長 RK4（每週期 steps 步）＋變分方程。
+- `check(verbose=True)` — 
+
+## `combkit.limit_forms`
+
+limit_forms.py —— apostolart 第三批（Apostol《Mathematical Analysis》2e 第 4 章「極限與連續」）10 張平面作品（21–30）的數學。
+
+常數：`SAGE_JSON`、`SQRT2`、`PELL`、`SQ_RHO`、`SQ_ROWS`、`EPS22`、`LINE_M`、`THOMAE_N`、`THOMAE_X0`、`THOMAE_DELTAS`、`CASS_LEVELS`、`CASS_BOX`、`CASS_BALL`、`WRAP_T`、`P27_COEF`、`K27`、`SINE_N`、`DOTTIE`、`COS_ALPHA`、`NEWTON_SEEDS`、`COS_SEEDS`、`JUMP_Q`
+
+- `pell(n)` — (aₙ, bₙ)：aₙ + bₙ√2 = (1 + √2)ⁿ（整數乘法）。
+- `ratios(n=8)` — 
+- `cauchy_N(eps, n=30)` — 最小的 N 使 m > k ≥ N ⇒ |r_m − r_k| < eps（暴力比 m, k ≤ n）。
+- `sqrt2_err(n)` — |aₙ/bₙ − √2| = 1/(bₙ(aₙ + bₙ√2))（因為 aₙ² − 2bₙ² = ±1）。
+- `sqrt2_ticks(h, Q)` — (√2 − h, √2 + h) 裡分母 ≤ Q 的最簡分數 [(p, q)]（整數比較，不經過浮點）。
+- `best_delta(eps)` — |x − 2| < δ ⇒ |x² − 4| < ε 的最大 δ：右邊 (2 + δ)² = 4 + ε 比左邊 (2 − δ)² = 4 − ε 緊。
+- `rule_delta(eps)` — 課本式的推導 |x² − 4| = |x − 2||x + 2| < 5|x − 2|（當 |x − 2| < 1）⇒ δ = min(1, ε/5)。
+- `f_xy(x, y)` — 
+- `line_limit(m)` — xy/(x² + y²) 沿 y = mx（x ≠ 0）是常數 m/(1 + m²)。
+- `f_411b(x, y)` — 習題 4.11(b)：(xy)² / ((xy)² + (x − y)²)。
+- `line_limit_411b(m, xs=(0.001, 1e-05, 1e-07))` — 沿 y = mx 走向原點的值（數值）：m ≠ 1 → 0，m = 1 → 1。
+- `thomae_points(N=THOMAE_N)` — [0,1] 裡分母 ≤ N 的最簡分數 m/n 與 h = 1/n：[(x, h, n)]（0 = 0/1、1 = 1/1 的 h 都是 1）。
+- `count_above(eps)` — {x ∈ [0,1] : h(x) ≥ eps} 的個數 = 分母 ≤ 1/eps 的最簡分數（Farey 數列 F_N 的長度）——有限個。
+- `simplest_open(lo, hi)` — 開區間 (lo, hi)（0 ≤ lo < hi，Fraction）裡分母最小的有理數：Stern–Brocot 遞迴（同 topo_forms.simplest_between）。
+- `qmin_near(delta)` — (x₀ − δ, x₀ + δ)，x₀ = 1/√2，裡分母最小的有理數 m/n；這個窗裡 h ≤ 1/n。
+- `cassini(X, Y)` — |z² − 1| = |z − 1|·|z + 1|（Cassini 卵形線的「高度」）。
+- `band_components(a, b)` — 理論：f⁻¹((a, b)) 的連通成分數。b ≤ 1：兩塊（各圍住 ±1）；否則一塊（含 a < 1 < b：經過原點附近接起來）。
+- `cassini_oval(c, m=1200)` — 等高線 |z² − 1| = c 的折線（極座標 r² = cos 2θ ± √(c² − sin² 2θ)）：c < 1 兩個卵形、c = 1 雙紐線、c > 1 一圈。
+- `cassini_ball_image()` — f 在開圓盤 |z| < 6/5 上的值域：最小 0（在 ±1 取到）、上確界 (6/5)² + 1 = 61/25（在 ±(6/5)i，不在開圓盤裡，取不到）。
+- `wrap_arc(t, s)` — 長 2π 的線段 [0, 2π)（弧長 s = 2πx）彎成曲率 t 的圓弧：起點 (0,0)、起點切線朝右。
+- `circ_gap(n)` — xₙ = 1 − 1/n：|e^{2πixₙ} − e^{0}| = 2 sin(π/n)。
+- `p27(x)` — (T₅(x) + x)/2 = 8x⁵ − 10x³ + 3x：p(−1) = −1、p(1) = 1，中間有 4 個極值。
+- `crossings(k)` — p(x) = k 在 [−1, 1] 的根（numpy.roots，取實根）。
+- `last_crossing(k)` — Apostol 證明裡的 c = sup{x ∈ [−1,1] : p(x) ≤ k}：就是最大的根。
+- `p27_extrema()` — p′(x) = 40x⁴ − 30x² + 3 = 0 ⇒ x² = (15 ± √105)/40；回傳 [(x, p(x))]（由左到右）。
+- `sine_zeros(k)` — y = sin(1/x) 的零點 x = 1/(kπ) → 0：(0, 0) 是曲線的聚點，又在線段上，所以集合連通。
+- `sine_length(n)` — 曲線在 [1/(nπ), 1/π] 上的弧長：u = 1/x 代換後 ∫_π^{nπ} √(1 + u⁴cos²u)/u² du（mpmath 分段積分）。
+- `newton_iter(x0, n)` — 習題 4.68(b)：f(x) = (x + 2/x)/2（Fraction 精確）。
+- `cos_iter(x0, n)` — 
+- `cos_steps(tol=1e-06, x0=1.0)` — 實際要幾步 |xₙ − p| < tol；以及定理 4.48 證明的界 c αⁿ/(1 − α) < tol 保證的步數（c = |x₁ − x₀|）。
+- `jump_rationals(N=10)` — (0,1) 的有理數依分母、再依分子排：1/2, 1/3, 2/3, 1/4, 3/4, 1/5, …（分母 ≤ N）。第 k 個跳 2⁻ᵏ。
+- `jump_F(x, K=None)` — F(x) = Σ_{q_k < x} 2⁻ᵏ（嚴格小於：左連續，F(c) = F(c−)）。
+- `jump_F_right(x, K=None)` — F(x+) = Σ_{q_k ≤ x} 2⁻ᵏ。
+- `jumps_at_least(eps, K=None)` — 跳 ≥ eps 的點數（實際）；習題 4.63 的上界是 (F(1) − F(0))/eps。
+- `sage_values()` — 和 sage_check/limit_forms_sage.py 同樣的數字，由本模組算。
+- `check_sage()` — 
+- `check()` — 
+
+## `combkit.limits_continuity`
+
+limits_continuity.py（由 apostol_ma 的 codes\utils\ma_limits.py 同步）—— Apostol《Mathematical Analysis》第 4 章 Limits and Continuity 的數學（場景記作 ML：from combkit import limits_continuity as ML）
+
+常數：`SAGE_DIR`、`SQRT2`、`R401`、`SQRT2_NS`、`SQRT2_Q`、`PELL`、`RATIOS`、`R402`、`R403`、`CUBE_MAX_X`、`CUBE_MAX`、`R404`、`KEEP_ROWS`、`KEEP_COLS`、`KEEP_BOARD`、`KEEP_STAGES`、`ROOT_TRACK`、`CUBIC_ROOT`、`R405`、`R406`、`NEWTON`、`COS_ITER`、`DOTTIE`、`ALPHA_COS`、`R407`、`FIVE`、`FIVE_F`、`JUMP_Q`、`R408`
+
+- `seq401(n)` — 
+- `n_for_eps(eps)` — 
+- `sqrt2_q(n)` — B(√2; 1/n) 裡分母最小的有理數（定理 4.4 的 xₙ）。
+- `pell(n)` — 
+- `cauchy_N(eps, terms=RATIOS)` — 
+- `delta_rule_sq(eps)` — 
+- `best_delta_sq(eps, p=2)` — 
+- `along_line(m)` — 
+- `ex417_gap(x)` — 
+- `preimage_sq(lo, hi, lc=False, rc=False)` — f(x) = x² 對區間 (lo, hi)（0 ≤ lo < hi，Fraction 的平方數）的逆像。
+- `image_sq_sym(r)` — f(x) = x² 對 (−r, r) 的正像 [0, r²)。
+- `cubic(x)` — 
+- `bisect_root(f, a, b, depth)` — 
+- `topo_sine(n=2000, x0=0.004)` — 拓撲學家的正弦曲線（圖 4.5）：線段 [−1, 0]×{0} 與 (x, sin(1/x))，x ∈ [x0, 1]（x 用 1/x 等距取點，免得振盪處太稀）。
+- `local_delta(p, eps)` — 
+- `newton_iter(n, x0=Fr(1))` — 
+- `cos_bound(n)` — 
+- `one_sided(f, c=0.0, side=1, tol=0.001)` — 數值單側極限：在 c + side·h（h = 10⁻³..10⁻⁹ 的幾何序列，每個尺度取 40 點）看值是否收斂；不存在回傳 None。
+- `jump_F(x, strict=True)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.little_forms`
+
+little_forms.py —— 多項式的根與特徵值（littleart）的數學：大量多項式的根、矩陣特徵值的點雲與隨機矩陣的分布。
+
+常數：`DATA`、`LW_DEG`、`LW_BOX`、`DRAGON_Z`、`ZO_DEG`、`UNITY`、`BOH_N`、`GIN`、`GUE_N`、`MP_C`、`KAC_N`、`SZEGO_N`、`ALG`、`SURMISE`
+
+- `poly_roots(C)` — 
+- `coef_batches(alphabet, n, lead=1, batch=1 << 16, const=None)` — 首項 lead、其餘 n 個係數（a_{n−1} … a_0）取自 alphabet；const 給定時常數項固定。依字典序分批產生。
+- `hist_add(H, Z, box)` — 
+- `root_hist(alphabet, degs, box, W, H, lead=1, const=None)` — 
+- `dragon(z, depth=20)` — Σ_{k<depth} a_k z^k，a_k = ±1：逐位加倍（2^depth 個點）。
+- `bohemian(kind, n=None, M=400000, seed=34)` — 
+- `ginibre(N, M, real=False, seed=1)` — 
+- `eks_real(N)` — Edelman–Kostlan–Shub（1994）系理 5.2：N 偶數 E = √2 Σ_{k=0}^{N/2−1} (4k−1)!!/(4k)!!；
+- `hermite_functions(N, x)` — φ_0 … φ_{N−1}（∫ φ_j φ_k = δ_jk）：φ_{k+1} = √(2/(k+1)) x φ_k − √(k/(k+1)) φ_{k−1}。
+- `gue_density(N, x)` — 
+- `semicircle(t)` — 
+- `mp_density(c, x)` — 
+- `narayana_moment(c, k)` — 
+- `wishart(N, c, M, seed=2)` — 
+- `random_poly_roots(kind, n=KAC_N, M=2000, seed=3)` — 
+- `real_root_count(A)` — 每個多項式（a_0 … a_n）的實根個數：Sturm 序列太慢，用 companion 特徵值的虛部 < 1e−9·|根|。
+- `kac_expected_real(n, m=200001)` — Kac 密度在 [−1, 1] 上積分，再乘 2（t ↦ 1/t 對稱）；端點附近用 t = tanh(s) 換變數。
+- `surmise(beta, s)` — 
+- `spacings(beta, N=240, M=300, seed=5, bulk=0.5)` — GOE（β=1）、GUE（2）、GSE（4）矩陣，或 Poisson（β=0）。用半圓律的累積分布展開，取中間 bulk 的最近鄰間距。
+- `szego_roots(n, dps=None)` — 
+- `szego_curve(m=2000)` — |z e^{1−z}| = 1、|z| ≤ 1：極座標 z = r e^{iθ}：log r + 1 − r cos θ = 0，對每個 θ 解 r ∈ (0, 1]。
+- `erfc_zeros(k=4)` — erfc(w) = 0 的零點在第二、三象限（−1.35 ± 1.99i, …）；起點 √(2πm)·e^{i(135° − 10°/m)}，再用 findroot（Newton）。
+- `has_rational_root(coeffs)` — 有理根 p/q：p | a_0、q | a_n，用整數精確代入 Σ a_i p^(n−i) q^i = 0。
+- `is_irreducible_numeric(coeffs, roots, tol=1e-06)` — 整係數 coeffs（最高次在前、原始）：可約 ⇔ 有有理根，或（n = 4）有大小 2 的根子集 S 與 b | a_n，
+- `algebraic_numbers(dmax=ALG[0], H=ALG[1])` — 回傳 (根, 次數, 高度) 的陣列，與每個 (次數, 高度) 的不可約多項式個數（首項 > 0、原始、高度恰為 h）。
+- `sample_polys(alphabet, n, k, seed)` — 
+- `sage_input(path)` — 
+- `match_roots(a, b)` — 兩組根的最大配對距離（貪心：逐一找最近的）。
+- `match_mult(mine, exact, tol=1e-07)` — 依精確根的重數比對：重數 m 的根 r 取我的最近 m 個值，它們的平均要在 tol 內（重根的平均是穩定的），
+- `check()` — 
+
+## `combkit.lobe_forms`
+
+lobe_forms.py —— 切削穩定葉的平面藝術（lobeart）用的格點、曲線與數字（numpy；計算都交給 milling_core、dde_core：milling_dde 專案）。
+
+常數：`SAGE_JSON`、`OM`、`K_SD`、`RIDGE_AD`、`HOPF`、`FLIP`、`STABLE`
+
+- `lobe_map(aD=0.05, mode='down', nO=480, nw=240, w_hi=0.006, Om=OM)` — 第 0 列是 w 最小（w_hi/nw）。
+- `ridge_whi(aD)` — 02 每條稜線的切深上限：淺浸入的臨界切深深，上限跟著放大；至少 3 mm（深浸入時瓣之間的峰很高）。
+- `ridge(aD, nO=360, nw=96)` — 
+- `k1_full()` — 
+- `turning_lobes(n_lobes=12)` — 
+- `chatter_freq(argmu, Omega)` — 
+- `sims()` — 三個點的時域模擬（MC.simulate，400 齒、每齒 100 步）。快取。
+- `mult_loci(Omega, ws, aD=0.05, mode='down')` — 
+- `mathieu_grid(A, E, steps=3000)` — x'' + (a + ε cos t) x = 0 從 t = 0 到 2π，兩組初值一起積（RK4）：回傳 tr Φ（形狀同 A）。
+- `mathieu_map(na=640, ne=360, a_rng=(-1.0, 6.5), e_rng=(0.0, 6.0))` — 
+- `dmathieu_map(eps, nd=480, nb=400, d_rng=(-1.0, 5.0), b_rng=(-1.5, 1.0))` — 
+- `lambert_loci(taus, branches=range(-6, 6))` — 
+- `hutch_loop(rtau)` — 
+- `numbers()` — 
+- `check()` — 
 
 ## `combkit.milling_core`
 
@@ -2515,6 +6102,579 @@ milling_core.py —— milling_dde 第 M 章（銑削顫振）的數學模組（
 - `screen_numbers()` — 場景字幕與導讀要用的數字（全部由本模組算出；check() 逐一核對）。
 - `check()` — 
 
+## `combkit.mobius_angel`
+
+mobius_angel —— 用數學公式做的莫比烏斯帶（「莫比烏斯天使」：米白金邊、金葉、眼睛、紫色的扭轉處），體素化成假 3D 像素圖（numpy＋Pillow，不需要 manim）
+
+常數：`NAVY`、`CREAM`、`PURPLE`、`TAU`
+
+- `twist_angle(u: np.ndarray, k: float | None=0.45)` — θ(u)：帶子寬度方向和外法向的夾角。k=None 平均扭轉；k>0 扭轉集中在 u = 0（＝2π）附近。θ(2π) − θ(0) = π。
+- `mobius_frame(u: np.ndarray, rx: float=30.0, rz: float=40.0, k: float | None=0.45, twist_at: float=0.55)` — 中心線 C(u)、寬度方向 b(u)、曲面法向 n(u)（沿中心線），都是 (N, 3)。座標 x 右、y 深度、z 上。
+- `mobius_point(u, v, w: float=12.0, **frame_kw)` — P(u, v) = C(u) + v·w·b(u)。u、v 同形狀的陣列。
+- `voxelize(points: np.ndarray, colours: np.ndarray, depth_key: np.ndarray | None=None)` — 曲面取樣點 (N, 3)（x 右、y 深度、z 上，單位＝體素）＋顏色 (N, 3) → 體積 [z, y, x, rgba]（z = 0 是地面）。
+- `angel_variation(variant: int=0)` — 花紋的細節參數。variant = 0 是原本的花紋；其他整數照同一套規則、細節微妙不同：
+- `angel_texture(s, v, front, L, s_bottom, w, var: dict | None=None)` — 帶子上的花紋。s：沿中心線的弧長（體素，s = 0 是扭轉中心），v ∈ [−1, 1]，front：這一層是不是朝正面的那面。
+- `mobius_angel_volume(k: float | None=0.45, twist_at: float=0.55, rx: float=30.0, rz: float=40.0, w: float=12.0, thickness: float=1.0, nu: int=3600, nv: int=96, nt: int=9, light: float=0.18, variant: int=0)` — 莫比烏斯天使的體積 [z, y, x, rgba]。k=None：扭轉平均；k>0：扭轉集中（越小越集中）。
+- `ortho_views(vol: np.ndarray)` — 體積的四個正投影（RGBA，原生像素）：TOP（從上往下）、SIDE（沿 +x 看）、FRONT（從 −y 看）、BACK（從 +y 看，左右鏡射）。
+- `view_sheet(views, path=None, labels=('TOP', 'SIDE', 'FRONT', 'BACK'), scale: int=5, bg=NAVY, label_colour=CREAM)` — 四視圖排成一列（深藍底、分隔線、底下標字），像素用最近鄰放大。path 給了就存檔。
+
+## `combkit.mod_forms`
+
+mod_forms.py —— 模形式的色相圖（modart）的數學：Eisenstein 級數 E_k、判別式 Δ、j 不變量、模 λ 函數的 q 展開與求值，
+
+常數：`DATA`、`NTERMS`、`TAU_N`、`PART_N`、`J_N`、`EK`、`CM_D`、`CM_J`
+
+- `sigma(k, n)` — 
+- `eisenstein(k, N=NTERMS)` — 
+- `delta(N=TAU_N)` — τ(n), n = 1…N：Δ = q · (∏(1 − qⁿ)³)^8，∏(1 − qⁿ)³ = Σ (−1)^k (2k + 1) q^{k(k+1)/2}（Jacobi）。
+- `j_coeffs(N=J_N)` — j = E4³/Δ。Δ = q·D(q)，D = Σ τ(n+1) qⁿ；j = q⁻¹ E4³/D。
+- `partitions(N=PART_N)` — 
+- `reduce(tau, maxit=400)` — 
+- `weight(name)` — 
+- `evaluate(name, tau)` — 
+- `invariant(name, tau)` — 
+- `to_disk(t)` — 
+- `to_half(w)` — 
+- `domain_rgb(F, cols, nb=12, step=1.0, light=0.35, bg=None, mask=None)` — 相位分 nb 個色相帶（沿 cols 循環），log|F| 每 step 一條明暗交替的帶。
+- `cm_points()` — 
+- `check()` — 
+
+## `combkit.multivariable_calculus`
+
+multivariable_calculus.py（由 apostol_ma 的 codes\utils\ma_multivar.py 同步）—— Apostol《Mathematical Analysis》第 12 章 Multivariable Differential Calculus 的數學（場景記作 MV：from combkit import multivariable_calculus as MV）
+
+常數：`SAGE_DIR`、`PI`、`S3`、`R1201`、`R1202`、`R1203`、`R1204`、`R1205`、`R1206`、`R1207`、`R1208`、`MV_ROWS`、`MV_COLS`、`MV_BOARD`、`MV_STAGES`
+
+- `grad(f, p, h=1e-06)` — 
+- `jac(F, p, h=1e-06)` — 
+- `dirq(f, c, u, h)` — 
+- `matmul(A, B)` — 
+- `matvec(A, v)` — 
+- `f_axes(x, y)` — 
+- `f_parab(x, y)` — 
+- `f_wiggle(x, y)` — 
+- `f_mixed(x, y)` — 
+- `f_norm2(x, y)` — 
+- `f_xe(x, y)` — 
+- `f_sq(x, y)` — 
+- `si(x)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.neuro_forms`
+
+neuro_forms.py —— 神經的節拍（neuroart）用的格點、曲線與數字（numpy／scipy；計算都交給 ds_oscill、ds_neural：Lynch 第 20、21 章）。
+
+常數：`SAGE_JSON`、`HH_I`、`HH_T`、`LOOP_I`、`JJ`、`MEM_T`、`HOP_G`
+
+- `hh_runs(Is=HH_I, T=HH_T, dt=0.025)` — 
+- `hh_loops(Is=LOOP_I)` — 
+- `fhn_hopf()` — 
+- `fhn_field(C)` — 
+- `fhn_C()` — 
+- `fhn_cycles(Cs=None)` — 
+- `adder()` — 
+- `multiplier()` — 
+- `jj_run(k, b, T=200.0, z0=(0.0, 0.0), n=20001)` — 
+- `mem_loops(Ts=MEM_T, w0=0.5)` — 
+- `recall_seed(key, start=0)` — 從 start 往上找第一個「1/3 的格子翻面之後，非同步回憶回到原數字」的種子。
+- `recall_frames(keys=D20.DIGIT_KEYS, n_frames=8)` — 
+- `hop_landscape(g=HOP_G, n=400, lim=0.985)` — 
+- `hop_paths(g=HOP_G, starts=None, T=14.0)` — 
+- `nm_bif(b_rng=(-6.0, 1.5), nb=1600, n=2000, burn=600)` — 
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.nv_core`
+
+nv_core.py —— Saiphet & Braun, PRA 111, 022604 (2025) 的數學：自旋 1 NV 鏈的精確小系統計算（純 numpy／scipy）。
+
+常數：`TWO_PI`、`HERE`、`DATA`、`MU0`、`MU_B`、`H_PLANCK`、`G_S`、`D_ZFS`、`B_SPLIT`、`B_Z`、`OMEGA`、`J0_PAPER`、`DT`、`PRESETS`、`R_LIST`、`I3`、`TRUNC_CHIS`、`_CACHE`
+
+- `spin1()` — 
+- `site_op(op, i, N, d=3)` — 
+- `j0_mhz_nm3(g=G_S)` — J_0/2π = μ0 (g μ_B)² / (4π h)，單位 MHz·nm³（論文寫 2π×52）。
+- `q_factor(axis=(1, 1, 1), direction=(1, 1, 0))` — q = 3 (r̂·ẑ)² − 1（同一組 NV）。論文的鏈方向 (1,1,0)、主軸 [111] → q = 1。
+- `c_dip(r, q=1.0, j0=J0_PAPER)` — 最近鄰（或間距 r）偶極強度 C/2π（MHz）= J_0 q / r³。
+- `magic_angle()` — q = 0 的角度 arccos(1/√3)（度）。
+- `levels_lab(b)` — 實驗室座標單顆 NV 的能階（不加驅動）：D S_z² + b S_z → (|+1⟩, |0⟩, |−1⟩) 的能量（rad/μs）。
+- `nv_axes()` — 鑽石的 4 種 NV 主軸（單位向量）。
+- `odmr_lines(B_vec_mT)` — 弱場（長軸近似）下 4 組 NV 的 ODMR 共振頻率（MHz）：D/2π ± γ_e |B·ẑ|，γ_e = g μ_B / h。回傳 shape (4, 2)。
+- `b_field_mT()` — 2 g μ_B B_z = 2π×407 MHz 對應的 B_z（mT）。
+- `single_h(preset='eq', omega_mult=1.0)` — 
+- `hamiltonian(N, r, preset='eq', omega_mult=1.0, full_dip=False)` — N 顆 NV 的鏈（旋轉座標）：Σ 單顆 (3) ＋ 全對全偶極 (5)。間距 r（nm），鏈方向 (1,1,0)、主軸 [111]（q = 1）。
+- `pair_op(A, i, B, j, N)` — A 作用在第 i 顆、B 作用在第 j 顆的算符（直接做 Kronecker 積，不做矩陣乘法）。
+- `psi0(N)` — 
+- `jz_total(N)` — 
+- `evolve_pure(H, psi, ts)` — 對角化 H，回傳 ts 各時刻的態（列）。
+- `dephasing_matrix(N, gamma)` — L_i = S_z^{(i)} 的去相位在計算基底是逐元素乘：dρ_ab/dt = −(γ/2) Σ_i (m_a^i − m_b^i)² ρ_ab。
+- `evolve_rho(H, N, gamma, ts, dt=DT, rho0=None)` — 主方程 (9)(10)，L_i = S_z：Strang 分裂（半步去相位 → 精確么正一步 → 半步去相位），每步 dt。
+- `evolve_rho_rk4(H, N, gamma, T, h=0.0001)` — 第二法：直接 RK4 積分主方程（慢，只給 check 用）。
+- `rabi_curve(ts, preset='eq', omega_mult=1.0)` — 單顆 NV 從 |0⟩ 出發的 ⟨S_z⟩(t) 與三個布居。
+- `rabi_transfer_time(preset='eq', omega_mult=1.0)` — 二能階近似下完全翻到 |−1⟩ 的時間 π/Ω_R，Ω_R = 2 · c Ω / √2 = √2 c Ω。
+- `lab_frame_check(T=0.5, h=4e-06)` — 式 (1)（實驗室座標，含 cos ωt 驅動）直接積分，比較 (3)（c = 1/2）的 |−1⟩ 布居。
+- `vectorize_rho(rho, N, d=3)` — |ρ⟩⟩：每個位置的 (i, i') 合併成一個 d² 維指標（式 (8)），回傳長度 d^(2N) 的向量。
+- `unvectorize_rho(v, N, d=3)` — 
+- `bond_svals(x, N, d, cut)` — 
+- `mps_svals(psi, N, d=3)` — 純態每條鍵的 Schmidt 係數（奇異值），list 長度 N−1。
+- `mpdo_svals(rho, N, d=3)` — 
+- `opee(rho, N, d=3, cut=None, normalize=True)` — 式 (12)：S_op = −Σ λ² log₂ λ²，λ 是 |ρ⟩⟩ 在中間鍵的奇異值。normalize=True 時先除以 Σλ² = Tr ρ²（混態才有差）。
+- `ent_entropy(psi, N, d=3, cut=None)` — 純態的糾纏熵（log₂），式 (A1)。
+- `to_mps(x, N, d, chi=None)` — 左正交 MPS（逐步 SVD）；chi 給定時每條鍵只留 chi 個奇異值。回傳 (張量 list, 每條鍵被截掉的奇異值 list)。
+- `from_mps(tensors)` — 
+- `truncate_chain(x, N, d, chi)` — 每條鍵只留 chi 個奇異值後重建的向量，與 (11) 的 ε = √(Σ 被截掉的 s²)（所有鍵合計）。
+- `truncation_error(rho, N, chi, d=3)` — MPDO 每條鍵截到 chi：回傳 (相對 Frobenius 誤差 ‖ρ−ρ_χ‖/‖ρ‖, ⟨S_z⟩/N 的誤差, ε 式 (11) 除以 ‖ρ‖)。
+- `max_bond(N, d)` — 中間鍵的最大可能維度 d^(N//2)。
+- `qfi(rho, J)` — 式 (13)：F_Q = 2 Σ_{kl} (p_k − p_l)² / (p_k + p_l) |⟨k|J|l⟩|²（ρ 對生成元 J 的 QFI）。
+- `qfi_pure(psi, J)` — 
+- `sld(rho, J)` — 式 (14) 的 SLD：∂ρ = −i[J, ρ]，在 ρ 的本徵基底 L_kl = 2 (∂ρ)_kl / (p_k + p_l)。
+- `qfi_variational(rho, J, L)` — 式 (15) 方括號裡的量：2 Tr(ρ' L) − Tr(ρ L²)；L = SLD 時等於 F_Q，其他 L 都比較小。
+- `ghz_qfi(N)` — (|0…0⟩ + |−1…−1⟩)/√2 對 J_z 的 QFI（= N²，Heisenberg 極限）與每顆等量疊加的乘積態（= N，SQL）。
+- `compute_data(verbose=True)` — 產生場景要用的全部曲線（約 1–2 分鐘）。
+- `compute_truncation()` — 截斷誤差（t = 0.2 μs、N = 4 的 MPDO 每條鍵截到 χ）：
+- `update_data(path=DATA)` — 只重算 compute_truncation() 的部分，併進現有的 npz（不重跑 N = 7）。
+- `save_data(path=DATA)` — 
+- `load_data(path=DATA)` — 
+- `summary()` — 
+- `check(verbose=True)` — 
+
+## `combkit.orbit_forms`
+
+orbit_forms.py —— 多體舞蹈（orbitart）的數學：平面 n 體問題（G = 1）、8 字形編舞與 Šuvakov–Dmitrašinović 的週期三體軌道
+
+常數：`DATA`、`FIG8`、`ZOO`、`MASSES`、`ALPHAS`、`MU`、`MU_EM`、`MU_J`、`KEPLER_E`、`POWERS`、`PYTHAG`、`ZOO_FILE`
+
+- `nbody_rhs(m)` — 
+- `nbody(m, X0, V0, T, n_out=2000, rtol=1e-12, atol=1e-12)` — 
+- `flow_end(m, y0, T, rtol=1e-12)` — 
+- `energy(m, X, V)` — 
+- `angmom(m, X, V)` — 
+- `fig8_state()` — 
+- `suvakov_state(p1, p2)` — 
+- `refine_periodic(p1, p2, T, it=12, tol=1e-10, rtol=1e-12)` — Gauss–Newton（有限差分的 Jacobian，12 × 3）。回傳 (p1, p2, T, 最後的殘差範數)。
+- `zoo_refined(compute=False)` — {名字: (p1, p2, T, 殘差)}：ZOO 的初值經 refine_periodic 修正後收斂（殘差 < 1e-8）的。存在 data/orbit_zoo.json（算一次約半小時）。
+- `circular_velocities(m, X)` — 中心構形 X 的剛體旋轉速度：加速度 a_i = −ω² (x_i − c)，速度 ω J (x_i − c)。
+- `lagrange_state(m=MASSES, s=1.0, alpha=1.0)` — 
+- `euler_ratio(m=MASSES)` — x₁ = 0、x₂ = 1、x₃ = 1 + λ：(a₃ − a₁)/(x₃ − x₁) = (a₂ − a₁)/(x₂ − x₁)（加速度和到質心的距離成正比）。
+- `euler_quintic(m=MASSES)` — Moulton 的五次方程（第二種算法）：(m₁+m₂)λ⁵ + (3m₁+2m₂)λ⁴ + (3m₁+m₂)λ³ − (m₂+3m₃)λ² − (2m₂+3m₃)λ − (m₂+m₃) = 0。
+- `euler_state(m=MASSES, alpha=1.0, s=1.0)` — 
+- `cr3bp_rhs(mu)` — 
+- `omega(mu, x, y)` — 
+- `jacobi(mu, x, y, vx=0.0, vy=0.0)` — 
+- `lagrange_points(mu)` — 
+- `cr3bp(mu, s0, T, n_out=4000, rtol=1e-11, events=None)` — 
+- `lyapunov_orbit(mu, x0, guess)` — 對 x 軸對稱：從 (x₀, 0) 以 (0, ẏ₀) 出發，第一次再穿過 x 軸時 ẋ = 0 → 週期 2t。回傳 (ẏ₀, 週期)。
+- `lyapunov_family(mu, L='L1', n=10, step=0.004, first=0.003)` — 
+- `kepler(e, a=1.0, n=600)` — 
+- `hodograph(e, a=1.0, n=600)` — GM = 1：速度向量的端點。圓心 (0, e/√p)、半徑 1/√p（p = a(1 − e²)）。
+- `kepler_numeric(e, a=1.0, n=2000)` — 數值積分一圈（第二種算法），從近日點出發。
+- `power_rhs(k)` — 
+- `power_orbit(k, r0=1.0, vt=None, T=60.0, n_out=6000)` — vt：初始切向速度（預設是圓軌道速度的 0.8 倍：r0^{k/2}）。
+- `apsidal(k)` — 
+- `apsidal_numeric(k, eps=0.001)` — 近圓軌道（速度 = 圓軌道速度 × (1 + eps)）：從近心點到遠心點的轉角。
+- `pythag(T=PYTHAG['T'], n_out=14000, rtol=1e-13)` — 
+- `binary_energy(m, X, V, i, j)` — 
+- `sage_input(path)` — 
+- `check()` — 
+
+## `combkit.perm_forms`
+
+perm_forms.py —— 排列多面體的平面藝術（permart）用的幾何與數字（numpy＋scipy；不 import manim）。
+
+常數：`SAGE_JSON`、`ZONO_ORDER`
+
+- `proj(V)` — 
+- `hull_faces(P)` — 
+- `fvector(P)` — 
+- `rot(az, el)` — 
+- `solid()` — 
+- `facet_subset(face)` — 這一面的頂點有共同的「位置子集 S 拿最小的 |S| 個值」；回傳 S（位置 1..4）。
+- `axis_class(S)` — 
+- `hex_tiles(r)` — 
+- `honeycomb(r, R)` — 
+- `covolume(n)` — 
+- `walk(kind, n)` — 
+- `steps(seq, closed=False)` — 
+- `barcode(kind, n)` — 
+- `coxeter(n)` — 
+- `mahonian(n)` — 
+- `weak_order(n, spread=None)` — 回傳 pos{w: (x, y)}（y = 逆序數，x ∈ [−½, ½]·同層寬度）與邊 [(w, w', k)]（交換位置 k, k+1，k 從 1 起）。
+- `fubini_grid()` — 75 個有序分割依塊數 1, 2, 3, 4 排（1 + 14 + 36 + 24）；每個給 (塊數, 各位置所在的塊 0..k−1)。
+- `zonotope_steps(order=ZONO_ORDER, n=4)` — 
+- `unfold(seed)` — 隨機 DFS 生成樹展開；回傳 {面編號: 2 維多邊形} 與樹的邊，或重疊時回傳 None。
+- `net(tries=400, w=13.2, h=6.3)` — 
+- `staircase(n)` — 
+- `syt_all(shape)` — 形狀 shape 的全部標準楊表（list of list of rows）；由最大的數放在角落遞迴。
+- `hook_walk(shape, rng)` — Greene–Nijenhuis–Wilf：均勻抽一個標準楊表。
+- `edelman_greene(T, n)` — T：階梯形 δ_n 的標準楊表。每次取最大數所在的角落 (i, j)（i + j = n − 2）記下 s_{j+1}，
+- `is_reduced_w0(word, n)` — 
+- `reduced_word_count(n)` — 
+- `stanley(n)` — 
+- `sorting_network(n, seed)` — 
+- `wiring(n, word)` — pos[v][t]：值 v（0..n−1）在第 t 步之後的位置（t = 0..N）。
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.perm_hedron`
+
+perm_hedron.py —— 排列多面體（permutohedron）的數學（純 Python＋numpy，不 import manim；記作 PH）
+
+常數：`SAGE_JSON`、`PLACE_COLORS`
+
+- `vertices(n: int)` — 
+- `edges(n: int)` — 
+- `degree(n: int)` — 
+- `edge_count(n: int)` — 
+- `coord_sum(n: int)` — 
+- `edge_length2(a, b)` — 
+- `edge_places(a, b)` — 
+- `ordered_partitions(n: int)` — {1..n} 的所有有序分割，每塊是 frozenset（元素是「位置」1..n）。
+- `face_vertices(blocks)` — 
+- `face_dim(blocks)` — 
+- `stirling2(n: int, k: int)` — 
+- `T(n: int, k: int)` — 
+- `ordered_bell(n: int)` — 
+- `face_counts(n: int)` — [f_0, f_1, …, f_{n−1}]：由有序分割數出來。
+- `facets(n: int)` — 
+- `facet_vertex_count(n: int, s: int)` — 
+- `rado_inside(x, tol: float=1e-09)` — 
+- `zonotope_vertices(n: int)` — Σ_{i<j} [e_i, e_j] 的所有「頂點候選」：每條線段取一端（i 或 j 得 1 分）→ 得分向量，再加 (1, …, 1)。
+- `lattice_gens(n: int)` — 
+- `tile_index(x, n: int)` — x 在哪一塊（平移向量 L ∈ A*_{n−1} 的整數組合）：試 −5..5 的係數，嚴格在內部才算。
+- `act(g, v)` — g 是位置的排列（0 起算）：新頂點的第 i 個坐標 = v[g[i]]。
+- `check()` — 
+
+## `combkit.permuto_ham`
+
+permuto_ham.py —— 排列多面體 P_n（S_n 對相鄰換位 s_1 … s_{n−1} 的 Cayley 圖）的 Hamilton 圈：全部列舉，按圖的自同構分類
+
+- `permutohedron(n)` — 
+- `ham_cycles(G)` — 
+- `edgeset(c)` — 
+- `word(G, c)` — 
+- `automorphisms(G)` — 
+- `canon_word(w)` — 
+- `doubly_adjacent(w)` — 
+- `classify(n=4)` — 
+- `tutte_layout(perms, G)` — 
+- `draw(ax, perms, G, pos, c, title='', labels=False, color='crimson')` — 
+- `check()` — 
+
+## `combkit.pers_forms`
+
+pers_forms.py —— 持續同調的條碼（persart）的數學：點雲（圓、8 字形、環面、Klein 瓶、球面、三個圓）、
+
+常數：`DATA`、`CIRCLE`、`FIG8`、`TORUS`、`KLEIN`、`SPHERE`、`THREE`、`NOISES`、`LOOM`
+
+- `lcg(seed, k)` — 
+- `circle(n, noise=0.0, seed=1, r=1.0, c=(0.0, 0.0))` — 
+- `figure8(n, noise=0.0, seed=2)` — 
+- `torus(n, seed=3, R=2.0, r=1.0)` — 均勻（依面積）取樣：拒絕法用 (R + r cos v)/(R + r) 的接受率。
+- `klein(n, seed=4, R=2.0, r=1.0)` — ℝ⁴ 裡的 Klein 瓶：((R + r cos v) cos u, (R + r cos v) sin u, r sin v cos(u/2), r sin v sin(u/2))。
+- `sphere(n, seed=5)` — 
+- `three_circles(n, seed=6)` — 
+- `maxmin(P, k)` — 
+- `rips(P, rmax, maxdim=2)` — 
+- `persistence(P, rmax, maxdim=2)` — 
+- `betti(bars, r)` — 
+- `sublevel(f)` — 一維 H0 sublevel 持續：依值由小到大加入點，合併時較年輕（最小值較高）的分量死亡（elder rule）。
+- `random_walk(n=WALK_N, seed=WALK_SEED)` — 11 的函數：14 個隨機相位的正弦波（振幅 k^−0.6）之和，取 n 點（名字沿用，不是漫步）。
+- `clouds()` — 
+- `check()` — 
+
+## `combkit.point_topology`
+
+point_topology.py（由 apostol_ma 的 codes\utils\ma_topo.py 同步）—— Apostol《Mathematical Analysis》第 3 章 Elements of Point Set Topology 的數學（場景記作 MT：from combkit import point_topology as MT）
+
+常數：`SAGE_DIR`、`TOL`、`INF`、`X34`、`Y12`、`R301`、`DISK_PT`、`R302`、`S303_SMALL`、`S303_BIG`、`R303_FIRST`、`R304`、`EX32`、`EX32_IN_S`、`SIN_TRACK`、`LISS_TRACK`、`CANTOR_PT`、`RB_X`、`RB_R`、`R306`、`COVER_01`、`GREEDY`、`R307`、`BALL_AREA`、`METRIC_TEX`、`R308`、`TOPO_ROWS`、`TOPO_COLS`、`TOPO_BOARD`、`_R8`、`TOPO_STAGES`
+
+- `dot(x, y)` — 
+- `norm(x)` — 
+- `norm1(x)` — 
+- `norminf(x)` — 
+- `vadd(x, y)` — 
+- `vsub(x, y)` — 
+- **class `Interval`** — 
+  - `.empty()` — 
+  - `.contains(x)` — 
+  - `.key()` — 
+  - `.tex()` — 
+- **class `IntervalSet`** — 
+  - `.of(ivs)` — 
+  - `.contains(x)` — 
+  - `.is_empty()` — 
+  - `.union(other)` — 
+  - `.complement()` — 
+  - `.inter(other)` — 
+  - `.minus(other)` — 
+  - `.interior()` — 
+  - `.closure()` — 
+  - `.boundary()` — 
+  - `.is_open()` — 
+  - `.is_closed()` — 
+  - `.is_bounded()` — 
+  - `.components()` — 
+  - `.component_of(x)` — 
+  - `.max_radius(x)` — 
+  - `.tex()` — 
+- `iv(s)` — '(0,1)'、'[0,1)'、'{2}'、'(-inf,0]'、'(1/3,1/2)' → Interval。
+- `ivset(*strs)` — 
+- `kick_out_n(x)` — ⋂(−1/n, 1/n)：x > 0 第一次不在 (−1/n, 1/n) 裡的 n（1/n ≤ x）。
+- `first_rational(comp, N=400)` — ℚ⁺ 的蛇形清單（第 2 章 A207：1, 1/2, 2, 1/3, 3, …）裡第一個落在開區間 comp = (a, b) 的有理數 → (有理數, 號碼)。
+- `inv_n(N)` — 
+- `ball_count(points, x, r, exclude_center=False)` — 
+- `sin_points(N=2000)` — 
+- `bisect_track_1d(points, a=1, depth=8)` — 
+- `lissajous_points(N=2000)` — 
+- `bisect_track_2d(points, a=1, depth=6)` — J₁ = [−a,a]²（第 0 項，邊長 2a），之後每次切成 4 塊取點最多的（同樣多依左下、右下、左上、右上）。
+- `cantor_level(k)` — 
+- `ternary(x, k)` — 
+- `simplest_between(lo, hi)` — 開區間 (lo, hi)（0 ≤ lo < hi，Fraction 或 hi = INF）裡分母最小的有理數（Stern–Brocot 遞迴）。
+- `rational_ball(x=RB_X, r=RB_R)` — 
+- `disk_t_range(a, b)` — 
+- `cover_15(N)` — 
+- `greedy_subcover(intervals, a, b)` — 用開區間蓋住 [a, b]：從 a 開始，每次在蓋住目前這一點的區間裡挑右端最遠的。
+- `heine_borel_Q(used, A=None)` — 
+- `metric(kind, p=None)` — 
+- `ball_outline(kind, r=1.0, center=(0.0, 0.0), n=200, p=None)` — 球 B(center; r) 的邊界（list of (x, y)，逆時針，n 點）。
+- `sqrt2_ceils(K=5)` — √2 的小數無條件進位到 k 位（k = 1..K）：都在 (√2, √3) 裡、都是有理數、往 √2 擠。
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.poly_forms`
+
+poly_forms.py —— 多面體與四維正多胞體（polyart）的數學：六個四維正多胞體、單純形／超立方體／正軸體、
+
+常數：`DATA`、`PHI`、`REGULAR`、`FAMILY_N`、`SCHLEGEL_DELTA`、`RINGS`、`ZONO`、`SLICES`、`SLICE_S`、`NAMES`、`PLATONIC`、`ARCHIMEDEAN`、`EVEN4`、`NETS_FILE`
+
+- `unit(v)` — 
+- `dedupe(P, dec=6)` — 
+- `affine_coords(V)` — V 在仿射包裡的座標：以重心為原點的正交基（列是基向量）。
+- `hull(V)` — 刻面：(頂點指標的 frozenset, 單位外法向量 n（原座標）, h)，n·x = h。用所有點判斷共面，不靠三角化。
+- `extreme_points(V)` — 凸包的頂點（指標，由小到大）。
+- `face_levels(V, facets=None)` — 各維的面（頂點集合）：k 維面 = (k+1) 維面與刻面的交集中維數是 k 的。
+- `f_vector(V, facets=None)` — 
+- `min_edges(V, rtol=1e-06)` — 
+- `simplex(n)` — 
+- `cube(n)` — 
+- `cross(n)` — 
+- `cell24()` — 
+- `cell600()` — 
+- `cell120()` — 600 胞體的 600 個四面體胞的重心（對偶）。
+- `duoprism(p, q)` — 
+- `regular(key)` — 
+- `simple_roots_A(n)` — 
+- `simple_roots_B(n)` — 
+- `simple_roots_F4()` — 
+- `simple_roots_of(R, v=None)` — 非晶體的根系也適用：正根中不能寫成其他正根的非負組合的就是單根。
+- `simple_roots(t)` — 
+- `refl(a)` — 
+- `coxeter_plane(S)` — 
+- `rings_of(P2, dec=4)` — 
+- `petrie(key)` — 
+- `family_petrie(kind, n)` — 
+- `family_f(kind, n)` — 公式：f_k(Δ_n) = C(n+1, k+1)，f_k(□_n) = 2^{n−k} C(n, k)，f_k(◇_n) = 2^{k+1} C(n, k+1)。
+- `schlegel(V, k=0, delta=0.3, facets=None)` — 從刻面 k 外面一點 p = c + δ·R·n 做中心投影到刻面所在的超平面。回傳 3D 座標、4D 深度（離刻面的距離）、刻面。
+- `schlegel_limit(V, k=0)` — 視點 p = c + δ·R·n 要在刻面 k 的外側、其他刻面的內側（只看得到這一個刻面）：δ 的上限。
+- `qmul(a, b)` — 
+- `qconj(a)` — 
+- `hopf_map(q, u)` — h(q) = q u q̄（u 是純四元數），在右陪集 q⟨ζ⟩ 上是常數。
+- `hopf_decagons()` — 
+- `hopf_pole()` — S² 上 12 個底點（正二十面體）的一個面心 b，取 h(p) = b 的 p 當投影極點：沒有十邊形經過它，圖形有 3 重對稱。
+- `stereo(Q, p)` — S³ → ℝ³：從 p 投影到 p 的正交補空間（基是 B 的列）。
+- `mirrors(g)` — 單位鏡面法向量，排成鏈 0 —p— 1 —q— 2（p ≥ q）；基本腔室是 {x : a_i·x ≥ 0}。
+- `orbit(v, gens, limit=200)` — 
+- `wythoff_point(g, rings)` — 
+- `wythoff(g, rings)` — 
+- `snub_point(g)` — 
+- `snub(g)` — 
+- `order_face(V, idx, n)` — 
+- `solid(V)` — 3D 凸多面體：只留凸包的頂點（重新編號），面從外面看逆時針。
+- `solid_f(S)` — 
+- `vertex_config(S, v=0)` — 
+- `kaleidoscope()` — {(g, rings 或 'snub'): 頂點}，g = T、O、I。
+- `uniform(cfg)` — 
+- `face_counts(S)` — 
+- `edge_over_radius(S)` — 
+- `any_overlap(polys, eps=1e-06)` — 
+- `unfold_search(S, seed=0, tries=400, aspect=1.25)` — 找不重疊、最緊湊的展開圖：回傳 (根, [(父, 子)], 旋轉角, 得分)，面用重心的字串表示（和面的編號無關）。
+- `place_tree(S, root_key, pairs, th=0.0)` — 依存下來的樹把面攤平；回傳每個面（依 S["F"] 的順序）的 2D 多邊形，置中、轉 th。
+- `make_nets(tries=500)` — 搜尋 13 個 Archimedes 多面體的展開圖，存到 data/poly_nets.json（只在檔案不存在時用）。
+- `nets()` — {頂點組態: (每個面的 2D 多邊形, 樹的邊數)}。
+- `generators(name)` — 
+- `zonohedron(G)` — 面：對每個法向 ±m（兩個生成元的外積），面中心 Σ sign(g·m) g/2，面是共面生成元的 zonogon。
+- `face_shape(S, fi)` — 四邊形：兩邊夾角（銳角，度，取到 0.1）；多邊形：邊數。
+- `prism(n)` — 
+- `antiprism(n)` — 
+- `lattice_polys()` — {0,…,4}³ 中隨機取 6–14 個格點的凸包（共面的多，f-向量落在 Steinitz 區域內部）。
+- `steinitz_points()` — 
+- `slice_setup(key)` — (頂點, 邊, 方向 d, h_max)。8、600：頂點先（d 是一個頂點）；24、120：胞先（d 是一個刻面的法向量）。
+- `slice4(V, E, d, t, tol=1e-09)` — 
+- `slices()` — 
+- `sage_input(path)` — 寫出 Sage 對照要用的輸入：隨機格點多面體的點、兩個極帶狀多面體的生成元（有理近似；一般位置，組合型不變）、截面的高度。
+- `check()` — 
+
+## `combkit.poster_layout`
+
+poster_layout.py —— 海報的隨機版面（numpy，不 import manim）。座標是設計稿像素：左上角為原點、y 向下。
+
+常數：`LAYOUTS`
+
+- `stream(seed: int, k: int)` — 
+- `pick(rng, v)` — 
+- `inside(box, W, H)` — 
+- `disc_inside(c, r, W, H, n=64)` — 
+- `overlap(a, b)` — 
+- `letters(word, aspect, W, H, rng, height=(280, 420), layout='zigzag', bleed=0.35, max_overlap=0.12, tries=300)` — 
+- `circles(W, H, rng, count=(3, 5), radius=(250, 520), bleed=0.6, tries=300)` — 
+- `check()` — 
+
+## `combkit.prime_forms`
+
+prime_forms.py —— 素數的星空（primeart）的數學：Gauss 質數與 Eisenstein 質數、Ulam 與 Sacks 螺旋、
+
+常數：`DATA`、`GAUSS_R`、`EIS_R`、`ULAM_N`、`SACKS_N`、`RACE_X`、`GOLD_N`、`BIG_X`、`ZERO_T`、`CHECKS`、`DIGITS`
+
+- `sieve(n=BIG_X)` — 
+- `is_prime_table(n)` — 
+- `primes(n=BIG_X)` — 
+- `prime_pi(x)` — 
+- `li(x)` — 
+- `gaussian_primes(R=GAUSS_R)` — 
+- `eisenstein_primes(R=EIS_R)` — 
+- `ulam(N=ULAM_N)` — 
+- `race(X=RACE_X, q=4, A=(3,), B=(1,))` — 
+- `goldbach(N=GOLD_N)` — 
+- `singular_series(N=GOLD_N)` — 
+- `gaps()` — 
+- `record_gaps()` — 
+- `last_digits()` — 
+- `zeta_zeros(T=ZERO_T)` — 
+- `psi(x)` — ψ(x) = Σ_{p^k ≤ x} log p（x 是陣列）。
+- `psi_explicit(x, K)` — ψ₀(x) ≈ x − Σ_{前 K 對 ρ} 2 Re(x^ρ/ρ) − log 2π − ½ log(1 − x⁻²)。
+- `unfolded_spacings()` — 
+- `check()` — 
+
+## `combkit.pulsating`
+
+pulsating.py（由 pulsating_am 的 codes\utils\pam.py 同步）—— pulsating_am 的數學模組（Zhang & Fodor, PRL 131, 238302, 2023）
+
+- **class `Params`** — 全部自訂（論文沒給；階段 0 於 2026-11-17 定案）。長度單位：讓 ρ0 π σ0² = 0.9 落在 ρ0 ≈ 1.4。
+  - `.with_(**kw)` — 
+- `params(rho0, eps=10.0, **kw)` — 依密度選 dt：ρ0 ≥ 1.65 時重疊深、排斥硬，用 1e-3（2e-3 會發散）。
+- `sigma(theta, p)` — 式 (2)：σ(θ) = σ0 (1 + λ sin θ)/(1 + λ)。
+- `U(a, U0=1.0)` — 排斥位能 U(a) = U0 (a^-12 − 2 a^-6)（a < 1），否則 0。
+- `dU(a, U0=1.0)` — U'(a) = 12 U0 (a^-7 − a^-13)（a < 1；在 a = 1 連續地降到 0）。
+- **class `State`** — 
+  - `.N()` — 
+  - `.copy()` — 
+- `rates(p, st)` — 確定性速度（vx, vy, vθ）。
+- `rates_brute(p, st)` — 暴力 O(N²)（numpy）：核對用。
+- `init_state(p, N, seed=0, theta=None, relax_steps=3000)` — 隨機位置 → 只用排斥、限制步幅地鬆弛（去掉大重疊）；相位預設隨機（或給 theta(x, y) 函數）。
+- `min_gap(p, st)` — 最近一對的 a = r/(σi+σj)（鬆弛後應該 > 0.8，否則一開始的力太大）。
+- `run(p, st, t_end, sample_dt=0.5, obs_dt=0.05, seed=1, keep_frames=True, progress=False)` — 從 st 積分到 st.t + t_end（st 會被更新）。回傳 dict：
+- `kuramoto_pair(delta0, eps, t)` — 只看同步項的兩顆：Δ' = −2ε sin Δ，Δ(t) = 2 arctan[tan(Δ0/2) e^{−2εt}]。
+- `adler_period(omega, K)` — θ' = ω − K cos θ 的週期 2π/√(ω² − K²)（K < ω）；K ≥ ω 時卡住，回傳 inf。
+- `hydro_homog(eb, rho0, D_th, omega)` — 式 (7) 的均勻解（c = 0）：回傳 (R², Ω)；無序時 R² = 0、Ω = ω。
+- **class `Hydro`** — 式 (7) 的參數（本系列自訂；D_th = 1 讓有序線 ε̄ρ0 = 2、CW/CCW 線 ε̄ρ0 = 6 和 Fig. 4(a) 的位置相近）。
+  - `.c(rho0)` — 
+  - `.with_(**kw)` — 
+- `hydro_F(psi, R, eb, h)` — 均勻解的 ψ 方程 ψ' = Ω − c F(ψ) 裡的 F。
+- `hydro_state(eb, rho0, h, npsi=721)` — 均勻態的分類：'D'（無序）、'A'（arrested）、'CW'、'CCW'；回傳 (類別, R, 平均轉速)。
+- `hydro_rhs_homog(t, y, eb, rho0, h)` — 均勻（無梯度、無噪音）的式 (7)，給 solve_ivp 核對 hydro_state。
+- `hydro_run(eb, rho0, h, n=128, size=100.0, t_end=200.0, dt=0.01, noise=True, seed=0, frame_dt=0.5, A0=None, progress=False)` — 二維週期盒子上的式 (7)：擬譜法，線性部分（α + iω − D k²）用積分因子精確處理，非線性與噪音用 Euler。
+- `defects(A)` — 相位場的缺陷：每個格點方塊繞一圈的相位變化 / 2π（+1、−1、0）。週期邊界。
+- `particle_field(x, y, theta, L, cell=2.0)` — 粒子 → 粗粒化相位場 A = 每格 Σ e^{iθ}（格寬約 cell，週期邊界）。空格補 0（defects 會當成相位 0）。
+- `particle_defects(x, y, theta, L, cell=2.0)` — 粒子畫面裡的缺陷：粗粒化後 defects() 的 +1、−1 個數（低密度、無序時雜訊也會算成缺陷，只在有序背景裡可靠）。
+- `check()` — 
+
+## `combkit.pulsating_raster`
+
+pulsating_raster.py（由 pulsating_am 的 codes\utils\pam_raster.py 同步）—— 把粒子畫成點陣圖（numpy＋Pillow，不用 manim）；之後場景用 combkit ds_draw.FrameFlip 換幀。
+
+常數：`BG`、`ANCHORS`、`_M1`、`_M2`、`_LAB`
+
+- `phase_rgb(theta)` — θ（任意實數）→ sRGB（0–1），形狀 (..., 3)。
+- `particles(x, y, theta, L, sigma, size=720, ss=2, bg=BG, alpha_bg=255, crop=None)` — 畫粒子：每顆一個實心圓（半徑 = σ(θ)），顏色 = 相位。ss 倍超取樣後縮小（反鋸齒）。
+- `color_wheel(size=200)` — 相位色輪（圖例）。
+
+## `combkit.pulsating_sound`
+
+pulsating_sound.py（由 pulsating_am 的 codes\utils\pam_sound.py 同步）—— pulsating_am 的音效（在 codes\ 底下 import：from combkit import pulsating_sound as PS）
+
+常數：`SRC`、`CACHE`、`RATE`、`PROC_VERSION`、`BED`、`SFX`
+
+- `enabled()` — 
+- `prepare(key)` — 回傳處理好的 wav 路徑（有快取就直接用；SFX 改了會自動重做）。
+- `length(key)` — 處理後的長度（秒），給場景估算留白用。
+- `at_progress(run_time, rate_func, s)` — 一個 run_time 秒、用 rate_func 的動畫，進度到達 s（0–1）的時刻（秒）。
+- `cue(scene, key, at=0.0, gain=0.0)` — 在「場景現在的時間 + at 秒」放一個音效。要在 self.play 之前呼叫（at 是這次 play 裡的秒數）。
+- `cue_series(scene, key, times, gain=0.0, min_gap=0.15, max_n=16)` — 一串事件（例如相圖上的點陸續出現）：相鄰太近的省略，最多 max_n 聲，越後面越輕一點。
+- `beats(scene, t0, period, n, key='beat', gain=0.0)` — 脈動對齊：從 at = t0 起每 period 秒一聲，共 n 聲。
+- `phase_hits(ts, theta, level=1.5707963267948966)` — 相位 θ(t)（未取模、遞增為主）每次越過 level + 2πk 的時刻（線性內插）。
+- `bed(scene, key, duration, at=0.0, fade_in=1.0, fade_out=1.5, gain=0.0)` — 鋪底：剪成剛好 duration 秒（不夠就循環），頭尾淡入淡出；聲音不會超出這段時間。
+- `play(scene, *anims, sfx=None, at=0.0, **kw)` — cue 加 play：PS.play(self, FadeIn(x), sfx="question")。
+- `check(verbose=True)` — 
+- `preview()` — 
+
+## `combkit.pulsating_subs`
+
+pulsating_subs.py（由 pulsating_am 的 codes\utils\pam_subs.py 同步）—— 從場景做字幕檔（.srt）：空跑場景記下每句 PV.say 的時間，數學式 $...$ 轉成 Unicode 文字
+
+常數：`PAD`、`GAP`、`GREEK`、`SYM`、`SUP`、`SUB`、`ACCENT`
+
+- `dry_run(scene_cls, **scene_kw)` — 空跑 scene_cls：時間和真的 render 一樣（每次 play／wait 都是 1/fps 一格往前，最後一格會超過一點），
+- `tex2text(s)` — 
+- `caption_text(parts)` — 
+- `stamp(t)` — 
+- `wrap(text, width=42)` — 英文等有空白的字幕：超過 width 個字就在空白處折成兩行，兩行長度盡量平均（字幕最多兩行；很長的句子每行會超過 width）。
+- `srt(lines, pad=PAD, gap=GAP, texts=None)` — PV.LOG 的每句 → SRT 文字。每段從開始念到念完後 pad 秒，不超過下一句開始前 gap 秒。
+- `voice_offsets(video, lines, voice_dir=None, sr=8000, step=1)` — 每句配音（前 1.5 秒）在成品聲音裡、字幕開始前後 1–2 秒內做互相關 → [實際位置 − 字幕開始]（秒）。
+- `check()` — 
+
+## `combkit.pulsating_voice`
+
+pulsating_voice.py（由 pulsating_am 的 codes\utils\pam_voice.py 同步）—— pulsating_am 的配音（edge-tts；在 codes\ 底下 import：from combkit import pulsating_voice as PV）
+
+常數：`EDGE_TTS`、`CACHE`、`RATE`、`VOICE`、`SPEED`、`PEAK`、`PAD`、`LOG`、`READ`、`SYMBOL`、`DEMO_LINES`、`VOICES`
+
+- `enabled()` — 
+- `read_math(tex)` — 一段 LaTeX（不含 $）→ 中文念法。
+- `speakable(*parts)` — 字幕的各段（中文、"$數學$"）→ 一句要念的話。
+- `synth(text, voice=None, speed=None)` — 合成（有快取就直接用）→ 處理好的 wav 路徑。
+- `duration(path)` — 
+- `wait_voice(scene, extra=0.0)` — 等到目前這句念完（加 PAD 留白）。
+- `say(scene, *parts, speak=None, wait=True, run_time=0.6, voice=None, **kw)` — 字幕＋配音。先等上一句念完，再換字幕、同時開始念。wait=True 時念完才回來；回傳這句的長度（秒）。
+- `say_len(*parts, speak=None, voice=None)` — 不放進場景，只回傳念這句要幾秒（安排動畫長度用）。
+- `check()` — 
+- `demo()` — 
+
+## `combkit.quasi_forms`
+
+quasi_forms.py —— 準晶與非週期鋪磚（quasiart）的數學：de Bruijn 的多重網格（五重網格 → Penrose 菱形鋪磚，
+
+常數：`DATA`、`PHI`、`PENROSE_GAMMA`、`PENROSE_R`、`AMMANN_GAMMA`、`AMMANN_R`、`GALLERY`、`WORDS`、`RULES`、`WORD_N`
+
+- `directions(n)` — 
+- `multigrid(n, gamma, R)` — 
+- `penrose(R=PENROSE_R)` — 
+- `ammann(R=AMMANN_R)` — 
+- `tile_kind(n, rs)` — 菱形的形狀編號 1, 2, …：奇數 n 時兩個方向的夾角是 2πd/n，偶數 n（n/2 個方向）時是 πd/(n/2)·…；
+- `vertices(tiles)` — 頂點（以整數提升 K 為鍵）：位置、K、以及每個相鄰菱形在這個頂點的角（弧度）。
+- `vertex_types(tiles, rmax, unit=math.pi / 5)` — 
+- `perp(K)` — Penrose：垂直空間 Σ K_j e_j^⊥（e_j^⊥ 的角是 4πj/5）與指標 Σ K_j。
+- `diffraction(P, kmax, m=301)` — 
+- `robinson(gen)` — Robinson 三角形（0：細的半菱形、1：粗的半菱形），由 10 個 0 型三角形的輪子開始。
+- `substitution(rules, start, n)` — 
+- `rudin_shapiro(n)` — 
+- `word(name, n=WORD_N)` — 
+- `floor_k_alpha(k)` — ⌊kα⌋，α = 2 − φ = 1/φ²：用 ⌊kφ⌋ = (k + ⌊√(5k²)⌋)//2 精確計算（整數運算）。
+- `fibonacci_cp(n)` — 切割投影：ℤ² 中沿斜率 1/φ 的直線、寬度 |e₁·v| + |e₂·v| 的帶裡的格點路徑。
+- `complexity(w, n)` — 
+- `waves(X, Y, n=5, k=2 * np.pi)` — 
+- `fib(n)` — 
+- `check()` — 
+
 ## `combkit.raney_examples`
 
 raney_examples.py —— 用程式「製造」Raney (1960) 的例子（純 Python，不需要 manim）
@@ -2539,6 +6699,137 @@ raney_examples.py —— 用程式「製造」Raney (1960) 的例子（純 Pytho
 - `ex_sum_one(rng)` — 
 - `ex_cards(rng)` — 
 - `examples_markdown(seed: int=7, count: int=3)` — 
+
+## `combkit.real_complex`
+
+real_complex.py（由 apostol_ma 的 codes\utils\ma_numbers.py 同步）—— Apostol《Mathematical Analysis》2e 書前＋第 1 章（The Real and Complex Number Systems）的數學（純 Python，不 import manim）
+
+常數：`SAGE_DIR`、`PI`、`TOL`、`STRUCTS`、`STRUCT_TEX`、`AXIOM_NAMES`、`BOARD`、`BOARD_STAGES`、`INF`、`PRIMES_6`、`EUCLID_NUMBERS`、`EX119A_SUP`、`I_PAIR`、`PSEUDO`、`EX127`、`EX128B`、`EXT_TABLE`、`CSTAR_TABLE`、`CHAPTERS`、`DEPS`、`COURSES`
+
+- `zmod_orders(p)` — 窮舉 Z_p 上的全序（p! 種排法；公理 6、9 自動成立），數滿足公理 7、8 的個數。
+- `z5_chain()` — 假設 0 < 1；公理 7（兩邊加 1）一直用：0<1、1<2、2<3、3<4、4<0（模 5），遞移得 0 < 0。
+- `ext_add(a, b)` — 
+- `ext_mul(a, b)` — 
+- `ext_div(a, b)` — 
+- `sub_gcd(a, b)` — 定理 1.6 的證明：(a, b) → (a − b, b)（大的減小的），追蹤係數；回 (steps, d, x, y)，d = a·x + b·y。
+- `ext_gcd(a, b)` — 輾轉相除（第二法）：回 (d, x, y, divisions)。
+- `euclid_rect(a, b)` — a×b 長方形（寬 a、高 b）一直切下最大的正方形：回 [(x, y, 邊長)]（左下角座標）。
+- `factor(n)` — 
+- `is_prime(n)` — 
+- `fib(n)` — 
+- `binet(n)` — 
+- `e_trap(k)` — 
+- `pell_step(r)` — 
+- `pell_seq(n)` — 
+- `q_hole(r, n)` — 
+- `v2(n)` — 
+- `approx_witness(a)` — 
+- `ex119a(N)` — 
+- `ex119b()` — 
+- `archimedes_n(x, y)` — 
+- `digits(x, n, base=10, rule='floor')` — 
+- `digits_greedy(x, n, base=10)` — 照定理 1.20 的文字：a_0 是 ≤ x 的最大整數；a_k 是使 r_{k−1} + a_k/base^k ≤ x 的最大整數。
+- `nested(x, n, base=10)` — 
+- `repeating_to_fraction(prefix, rep)` — 
+- `terminates(x)` — 
+- `factorial_base(x)` — 
+- `cs_parts(a, b)` — 
+- `minkowski(a, b)` — 
+- `chebyshev(a, b)` — 
+- **class `Pair`** — 定義 1.26：複數＝實數的有序對。座標用 Fraction 時運算是精確的。
+  - `.inv()` — 
+  - `.conj()` — 
+  - `.abs2()` — 
+  - `.abs()` — 
+  - `.to_complex()` — 
+- `arg(z)` — 
+- `arg_tan(z)` — 習題 1.35 的分段公式（第二法）。
+- `n12(z1, z2)` — 
+- `cexp(z)` — 
+- `Log(z)` — 
+- `cpow(z, w)` — 
+- `roots(z, n)` — 
+- `ccos(z)` — 
+- `csin(z)` — 
+- `ccos_xy(z)` — 
+- `csin_xy(z)` — 
+- `acos_two(w)` — 
+- `pseudo_order(kind, r=2)` — 在 |a|,|b| ≤ r 的 Gauss 整數上測公理 6–9；回 {k: (成立?, 第一個反例)}。
+- `stereo(z)` — 
+- `stereo_inv(P)` — 
+- `cap_height(r)` — 
+- `demoivre(n)` — 
+- `P_coeffs(m)` — 
+- `P_roots(m)` — 
+- `cot_sums(m)` — 
+- `basel_bounds(m)` — 
+- `sine_product(n)` — 
+- `prerequisites(n)` — 
+- `longest_chains()` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.riemann_stieltjes`
+
+riemann_stieltjes.py（由 apostol_ma 的 codes\utils\ma_rs.py 同步）—— Apostol《Mathematical Analysis》第 7 章 The Riemann–Stieltjes Integral 的數學（場景記作 RS：from combkit import riemann_stieltjes as RS）
+
+常數：`SAGE_DIR`、`PI`、`GAMMA`、`R701_N`、`R701`、`R702`、`R703_N`、`R703`、`HARM_N`、`STIR_N`、`PRIME_X`、`R704`、`R705_N`、`R705`、`R706`、`R707`、`R708`、`GAUSS_X`、`R709`、`THOMAE_N`、`R710`、`RS_ROWS`、`RS_COLS`、`RS_BOARD`、`RS_STAGES`
+
+- `uniform(a, b, n)` — 
+- `tags(P, mode='mid')` — 
+- `rs_sum(f, alpha, P, ts)` — 
+- `darboux(bounds, alpha, P)` — 
+- `bounds_mono(f)` — 
+- `bounds_crit(f, crit=())` — 
+- `floor_(x)` — 
+- `saw(x)` — 
+- `sq(x)` — 
+- `cube(x)` — 
+- `ident(x)` — 
+- `step3(x)` — α：0（x < 1）、1（x = 1）、3（x > 1）在 [0, 2]（非書上）。
+- `f703(x)` — 
+- `alpha0(x)` — 書上 §7.8 的例子：α_0(x) = 0（x ≠ 0）、α_0(0) = −1。
+- `f_book2(x)` — f(0) = 2、其餘 1。
+- `floor_plus(x)` — 
+- `H(n)` — 
+- `euler_I(N)` — I_N = ∫_1^N ((x))/x² dx = Σ_{j=1}^{N−1} [log((j+1)/j) − 1/(j+1)]（逐段積分）。
+- `primes_upto(n)` — 
+- `prime_pi(x)` — 
+- `theta(x)` — 
+- `pi_over_t(x)` — ∫_2^x π(t)/t dt（π 是階梯函數，逐段 log）。
+- `sinpi(x)` — 
+- `stair26(x)` — 習題 7.26：f(0) = 0；2^{−n−1} < x ≤ 2^{−n} 時 f(x) = 2^{−n}。
+- `F26(x)` — F(x) = xA(x) − A(x)²/3，A(x) = 2^{−[−log x/log 2]}（習題 7.26(b)）。
+- `heav(x, c=0.5, at=0)` — 
+- `F708(x)` — F(x) = ∫_0^x t d(t + [t]) 在 [0, 2]。
+- `F_floor2(x)` — F(x) = ∫_0^x [2t] dt 在 [0, 1]。
+- `g734(x)` — 
+- `g734_d(x)` — 
+- `gauss_f(x)` — 
+- `gauss_g(x)` — 
+- `thomae(x)` — Fraction 或 float；x = p/q（最簡）→ 1/q，f(0) = 1；無理（float 視為不是有理）→ 0。
+- `thomae_sup(a, b)` — [a, b]（Fraction）裡分母最小的有理數 p/q 的 1/q。
+- `thomae_upper(n)` — 
+- `farey_len(q)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.ring_barcode`
+
+ring_barcode.py —— 環形道路塞車的時空「條碼」（jamcode 專案的數學層；純 numpy，不用 manim）
+
+常數：`KMH`、`MAIN`、`BIG`、`COARSE`、`SWEEP_N`、`MORNING_SEEDS`、`PLATES`
+
+- `sim(cfg: RO.Config=MAIN, t_end: float=540.0, output_dt: float=0.15)` — 
+- `speed_field(s, W, H, t0=0.0, t1=None, frame=0.0, value=None, times=None)` — (H, W) 陣列；value(i) 回傳第 i 個輸出時刻每輛車的值（預設 = 車速）。車與車之間沿環線性內插。
+- `deviation_field(s, W, H, t0=0.0, t1=None, frame=0.0)` — 
+- `world_lines(s, t0=0.0, t1=None, frame=0.0, every=1)` — 
+- `phase_path(s, car=0, t0=0.0, t1=None)` — 
+- `jam_count(s, times)` — 
+- `density_sweep(ns=SWEEP_N, t_end=300.0)` — 
+- `morning(seed)` — 
+- `numbers()` — 畫面上用到的數字。c 都是實驗室座標的塞車波速（負 = 往後退），km/h。
+- `check()` — 
 
 ## `combkit.ring_numerals`
 
@@ -2615,6 +6906,341 @@ rmt_moments.py —— 隨機矩陣的動差與卡塔蘭數（純 Python，不需
 - `walk_to_dyck(walk: list[int])` — 樹形閉路徑 → Dyck 字：走到新頂點記 U，回到已到訪的頂點記 D。
 - `walk_pairing(walk: list[int])` — 樹形閉路徑裡同一條邊的兩次經過配成一對（第 t 步是邊 walk[t]–walk[t+1]）。
 
+## `combkit.rnt`
+
+rnt.py —— 延伸篇：Garcia-Millan & Pruessner《Run-and-tumble motion: field theory and entropy production》（arXiv:2012.02900v1）的數學
+
+常數：`PI`、`BASE`、`FIG3`、`FIG3_AD`、`MC_SPECS`、`TELE_T`、`G1_WK`、`PARTIAL_N`、`NMAX_TEST`、`TT`、`LR_XY`、`MEHLER_XYS`
+
+- `ou_kernel(y, x, tau, k, D)` — 
+- `heat_kernel(y, x, tau, D)` — 
+- `prop_24b(y, x, tau, **p)` — 
+- `prop_24e(y, x, tau, **p)` — 
+- `prop_24c(y, x, tau, fixed=False, **p)` — (24c)：照印的＝熱核 ×(1 + w(y−x)/2D + (−α/2 + w(k(x+y) − α(y−x))/4D)τ)；
+- `prop_24f(y, x, tau, **p)` — 
+- `u_fun(n, x, L)` — (8) Hermite 函數 u_n(x) = e^{−x²/2L²} He_n(x/L)。
+- `ut_fun(n, x, L)` — (9) ũ_n(x) = He_n(x/L)/(√(2π) n!)。
+- `bprop(kind, dt, m, printed=False, **p)` — 附錄 B 的 (B.1)–(B.6)（係數，不含 δ）；dt = t − t'。printed=True：(B.3)(B.4) 照印的 (t'−t')（＝ 0）。
+- `bprop_numeric(kind, dt, m, **p)` — 時間序積分（獨立算法）：裸線 e^{−rate·(時間長)}（(15) 的極點 → 衰減率 nk 或 nk + α），每個頂點在 (t', t) 內任一時刻，
+- `prop1_hermite(y, x, tau, printed=False, nmax=80, **p)` — (B.7)：(1/L²)Σ_m u_{m+1}(y) ũ_m(x)[B3 + B4]_m(τ) × ½ ＝ (24b) 的 w 項。
+- `prop1_closed(y, x, tau, **p)` — (24b) 裡正比於 w 的那一項。
+- `m0_phi(t, alpha)` — 
+- `mean_sx(t, x0, sigma0=1, **p)` — ⟨σx⟩(t) = σ0 x0 e^{−(k+α)t} + w(1 − e^{−(k+α)t})/(k+α)。
+- `mean_x(t, x0, sigma0=1, **p)` — (C.2)：x0e^{−kt} + σ0 w(e^{−αt} − e^{−kt})/(k − α)。
+- `mean_x2(t, x0, sigma0=1, **p)` — (C.3) 的穩定寫法：x0²e^{−2kt} + 2Dφ(2k) + 2σ0x0w·[e^{−(k+α)t} − e^{−2kt}]/(k−α) + (2w²/(k+α))[φ(2k) − [e^{−(k+α)t} − e^{−2kt}]/(k−α)]。
+- `mean_x2_printed(t, x0, **p)` — 照印的 (C.3)（k ≠ α、k > 0）。
+- `m1_phi(t, x0, **p)` — (26b) = (⟨x⟩ + ⟨σx⟩)/2。
+- `m0_phi_stat()` — 
+- `m1_phi_stat(**p)` — 
+- `m2_phi_stat(**p)` — 
+- `x2_stat(**p)` — 
+- `msd(t, x0, **p)` — R²(t) = ⟨x²⟩ − 2x0⟨x⟩ + x0²（右行出發）。
+- `msd_stat(x0, **p)` — (C.4)。
+- `msd_tele(t, w=1.0, alpha=2.0)` — 第 5 章電報方程（walk_var.tele_var，換向率 γ = α/2）＝ 本篇 k = D = 0、x0 = 0。
+- `vel_phi(t, x0, **p)` — (D.2)：[w⟨x⁰_φ⟩ − k⟨x_φ⟩]/⟨x⁰_φ⟩。
+- `vel_phi_stat(**p)` — 
+- `two_time_factor(delta, k, alpha, printed=False)` — 
+- `xx_two_time(t, tp, x0, printed=False, **p)` — (F.3)：e^{−k(t−t')}⟨x²(t')⟩ + w·factor(t−t')·⟨σx⟩(t')；printed=True 用照印的時間因子。
+- `moments_ode(t, x0, sigma0=1, **p)` — 第二法：y = (⟨σ⟩, ⟨x⟩, ⟨σx⟩, ⟨x²⟩) 的線性 ODE（σ² = 1）。
+- `xx_ode(t, tp, x0, **p)` — 第二法：z(s) = ⟨x(s)x(t')⟩，dz/ds = −kz + w v，v = ⟨σ(s)x(t')⟩，dv/ds = −αv；初值 z = ⟨x²⟩(t')、v = ⟨σx⟩(t')（都由 ODE 算）。
+- `stat_coeff(n, **p)` — (w/√(kD))ⁿ Π_{j=1}^{n} 1/(j + p_j/k)，p_j = α（j 奇）、0（j 偶）。
+- `p_stat(x, species='all', printed=False, nmax=None, **p)` — (G.3)（'all'）、(G.7)（'phi'；printed=True 不乘 ½）、'psi' = P_φ(−x)。mpmath 求和。
+- `p_stat_partial(x, N, species='all', **p)` — 部分和：只加 n ≤ N（numpy He_n）。
+- `p_stat_d0(x, w, k, alpha)` — (G.4)：D = 0 的穩態 P(x) = kΓ(½ + α/2k)/(√π wΓ(α/2k)) [1 − (kx/w)²]^{α/2k − 1}，|x| < ξ。
+- `p_phi_d0(x, w, k, alpha)` — 
+- `fp_stationary(n=2000, X=None, **p)` — 兩種粒子的穩態 FP：有限體積、Scharfetter–Gummel 通量（零通量邊界、守恆）；歸一化取代一列。→ (x, P_φ, P_ψ)。
+- `fp_cached(n=2000, **p)` — 
+- `sigma_phi(x, w, k, D)` — (37)：σ_φ(x) = (w − kx)²/D − k。
+- `sigma_psi(x, w, k, D)` — 
+- `sigma_neg_interval(**p)` — 
+- `epr_total(**p)` — (38)：αw²/(D(k+α))。
+- `epr_from_moments(**p)` — (36) 用 (27)：2[(w²m0 − 2wk m1 + k²m2)/D − k m0]。
+- `epr_free(w, D)` — 
+- `epr_fp(n=2000, **p)` — 穩態 FP 數值解的兩種積分：(Σ_s ∫P_s σ_s dx（局部 (37) 形）, 擴散部分＋轉向部分（Schnakenberg 形）)。
+- `epr_parts(n=2000, **p)` — Schnakenberg 的分解：(擴散 Σ_s ∫J_s²/(D P_s) dx, 轉向 (α/2)∫(P_φ − P_ψ) ln(P_φ/P_ψ) dx)；和 = (38)。
+- `logratio_34(x, y, w, k, D)` — (34)：(y − x)(w − k(x+y)/2)/D。
+- `logratio_24b(x, y, tau, **p)` — 
+- `logratio_33(x, y, tau, **p)` — (24e) 的正反比 W(x→y, φ→ψ)/W(y→x, ψ→φ)，W(y→x, ψ→φ) = W(−y→−x, φ→ψ)（鏡射）。
+- `gen_test(f, x, version='exact', tau=1e-05, **p)` — (35) 的核 Ẇ 作用在測試函數 f（要能吃 numpy 陣列）：∫dy Ẇ(x→y) f(y)。
+- `epr_from_24c(**p)` — 假如照印的 (24c) 求 Ẇ：σ 變成 w(w − kx)/D − k，總和 2[(w²m0 − wk m1)/D − k m0] = αw²/(D(k+α)) − k（多減一個 k）。
+- `simulate(N, T, dt, seed, rec_dt=0.1, x0=0.0, sigma0=1, epr=False, burn=0.0, **p)` — N 個粒子，固定種子。每步：以機率 1 − e^{−α dt/2} 在步內均勻時刻轉向一次（拆兩段精確 OU 步進）。
+- `trajectory(T=8.0, dt=0.01, seed=3, x0=0.0, sigma0=1, **p)` — 一條軌跡（畫圖用）：t、x、σ、累加的 log 似然比 S(t)（每 dt 一點；畫圖時自己抽 ≤ 60 點）。
+- `mc(name)` — 
+- `mc_epr_rates(name='epr')` — (中點 log 似然比 S/T 的平均, 標準誤, 轉向估計 (2w/D)·flips/T 的平均)。
+- `mc_at(name, t)` — 
+- `mc_hist(name, t, edges)` — 
+- `he(n, x)` — 
+- `hermite_orth(nmax=6, nodes=40)` — (A.2)：∫e^{−x²/2}He_n He_m dx /(√(2π) n!) → 單位矩陣。
+- `hermite_eigen_resid(n)` — (A.3)：H'' − xH' + nH 的係數（應全為 0）。
+- `hermite_recur_resid(n)` — (A.4)：He_{n+1} − (xHe_n − He_n') 的係數。
+- `u_eigen_resid(n, L, xs=(-0.7, 0.2, 1.1))` — (7)(8)：u'' + (xu)'/L² + (n/L²)u（差分），相對大小。
+- `mehler_sum(x, y, s, nmax=60)` — (A.5) 左邊：e^{−x²/2}Σ sⁿ/n! He_n(x)He_n(y)。
+- `mehler_closed(x, y, s)` — 
+- `summary()` — 場景卡與講義用的全部數字（字串；check() 逐一用第二法核對）。
+- `check()` — 
+
+## `combkit.root_forms`
+
+root_forms.py —— 根系與 Weyl 群（rootart）的數學：A–G 型與 H₃、H₄ 的根系（由單根做反射閉包）、Cartan 矩陣與逆矩陣、
+
+常數：`DATA`、`PHI`、`HERO`、`GALLERY`、`RANK2`、`SPHERE`、`BRUHAT`、`A2_WEIGHTS`、`G2_WEIGHTS`、`CRYSTALS`、`YOUNG`、`INVERSE`、`ALCOVE_K`、`ALL_TYPES`
+
+- `simple_roots(t)` — 
+- `reflect(x, a)` — 
+- `roots(t)` — 
+- `coefficients(t, R=None)` — 
+- `positive(t)` — 
+- `heights(t)` — 
+- `cartan(t)` — 
+- `cartan_inverse(t)` — 
+- `reflection_matrix(a)` — 
+- `coxeter_plane(t)` — 
+- `exponents(t)` — 
+- `height_exponents(t)` — 
+- `weyl_order(t)` — 
+- `weyl_group(t)` — 全部元素（矩陣）與長度（BFS 距離）。
+- `bruhat_covers(t)` — 
+- `sphere_length(t, X)` — 
+- `alcove_length(t, X)` — 
+- `chamber_index(t, X)` — 點 x 所在的有限 Weyl 腔室：以正根的符號向量編號（0…|W|−1，依長度排序）。
+- `alcove_counts(t, K=ALCOVE_K)` — 
+- `bott_counts(t, K=ALCOVE_K)` — 
+- `fundamental_weights(t)` — 
+- `freudenthal(t, lam)` — V(λ) 的權與重數；λ 是基本權座標。回傳 dict：_wkey(權) → (權向量, 重數)。
+- `weyl_dimension(t, lam)` — 
+- `plane2(t)` — A₂、G₂ 的 ℝ³（和為 0）平面的正交基。
+- `tableaux(shape, n)` — 形狀 shape、元素 1…n 的半標準 Young 表（列遞增、行嚴格遞增），每個是 tuple of rows。
+- `f_op(T, i)` — Kashiwara 的 f_i：讀字（由下到上逐列、左到右），括號規則（i+1 是「(」、i 是「)」），把最右邊沒配對的 i 改成 i+1。
+- `crystal_edges(shape, n)` — 
+- `tableau_weight(T, n)` — 
+- `tname(t)` — 
+- `check()` — 
+
+## `combkit.rps`
+
+rps.py —— n 種猜拳＋環境回饋（arXiv:1710.11249）與研究生的延遲延伸（純 Python，不 import manim）
+
+常數：`X_MID`、`X_NEAR`、`X_EDGE`、`W_UNI`、`TAU_GRID`、`DATA`、`VARIANTS`、`X4`、`W_EX`、`X_MUI`、`BUILDERS`
+
+- `payoff(n=N3, a=1.0)` — n 元猜拳：每個物種克制前一個（P_{i,i−1} = +a）、被下一個克制（P_{i,i+1} = −a）。0 起算、指標循環。
+- `payoff_w(P, w, mu)` — P^w_ij = P_ij + μ_i w_i − μ_j w_j（μ 純量時就是論文的 P_ij + μ(w_i − w_j)）。
+- `rhs_xw(x, w, mu=MU0, a=1.0)` — 式 (1)：回傳 (x', w')（原座標，單一狀態）。
+- `D(x)` — 
+- `H(x, w, mu=MU0)` — 
+- `H_log(lx, lw, mu=MU0)` — 用 log x、log w 算 H（陣列，最後一軸是物種）。
+- `Pi(x)` — 
+- `log_simplex(y)` — Π⁻¹ 的對數：log x，x = (e^{y_1}, …, e^{y_{n−1}}, 1)/(1 + S)。
+- `Pi_inv(y)` — 
+- `g_field(Y, n=N3, mu=MU0, a=1.0)` — 式 (3)：y_i' = (Px)_i − (Px)_n + μ_i w_i − μ_n w_n、z_i' = x_n − x_i。Y = (y, z)，形狀 (..., 2(n−1))。
+- `g_jacobian(Y, n=N3, mu=MU0, a=1.0)` — g 的解析 Jacobian（單一狀態）。∂x_j/∂y_l = x_j(δ_jl − x_l)。
+- `divergence_numeric(Y, n=N3, mu=MU0, h=1e-06)` — 中心差分的 ∇·g（和解析 Jacobian 的跡獨立）。
+- `divergence_sympy(n)` — ∇·g 的精確化簡（sympy；X_j = e^{y_j}，∂/∂y_j = X_j ∂/∂X_j）。回傳化簡後的式子（應為 0）。
+- `yprime_sympy(n)` — 核對式 (3)：s_i − s_n（由 P^w 直接算）＝ x_1 + x_{i−1} − x_{n−1} − x_{i+1} + μ(w_i − w_n)，z_i' = x_n − x_i。回傳是否全部成立。
+- `make_field(variant, n, muv, tau, beta=BETA0, a=1.0)` — 對數座標的向量場 f(Y, Yd)（批次，Y 形狀 (B, d)；Yd 是延遲狀態）。共同項在 y_i' = (…)_i − (…)_n 裡抵消，所以省略。
+- `simulate(variant='V0', n=N3, mu=MU0, tau=0.0, x0=None, w0=None, T=100.0, dt=0.05, beta=BETA0, a=1.0, every=None, tail_from=None, hook=None, m0=None)` — 批次固定步長 RK4。tau、x0、w0、mu 可以是批次陣列（B 由它們的形狀決定）。延遲項 Y(t−τ) 用三次 Hermite
+- `solve(x0=X_MID, w0=None, mu=MU0, T=100.0, t_eval=None, rtol=1e-12, atol=1e-12, n=None)` — 原模型 (y, z) 座標的高精度解（scipy DOP853，和 simulate 的 RK4 獨立）。回傳 (t, lx, lw)。
+- `solve_dde_steps(variant, x0=X_MID, w0=None, mu=MU0, tau=1.0, T=10.0, beta=BETA0, rtol=1e-11)` — 逐段法（method of steps）：每段長 τ，延遲項取上一段的 DOP853 稠密輸出。和 simulate 的 Hermite-RK4 獨立。回傳 (lx, lw) 在 T。
+- `x_traj(x0=X_MID, w0=None, mu=MU0, T=60.0, num=600, variant='V0', tau=0.0, dt=0.02)` — 給場景：原座標的軌道 (t, x, w)，形狀 (num, n)。
+- `static_rps(x0, T=40.0, num=400, n=None)` — μ = 0、只有 x 的猜拳（圖 01）：x_i' = x_i (Px)_i。回傳 (t, x)。
+- `var_w(x, w)` — Var_w(x) = Σ w_i x_i² − (Σ w_i x_i)²（w 加權的變異數，≥ 0）。
+- `Hdot_formula(variant, x, w, xd=None, wd=None, m=None, mu=MU0)` — 命題一：H' 的精確式（V1、V2、V3、V5；V0 是 0）。
+- `volume_ratio(x0=X_MID, w0=None, mu=MU0, ts=(0, 5, 10, 20, 40), rtol=1e-12)` — Liouville（圖 06）：變分方程 M' = Dg·M 的 det M（(y,z) 座標，應恆為 1），以及 (x,w) 座標的體積比
+- `ensemble_volume(x0=X_MID, w0=None, mu=MU0, T=10.0, eps=0.0001, coords='yz')` — 獨立方法：起點周圍 2(n−1) 維小單體（d+1 個頂點）跟著流走，體積比 = |det(邊向量)|_T / |det|_0。
+- `recurrence_records(x0=X_MID, w0=None, mu=MU0, T=2000.0, dt=0.05, t_min=5.0, variant='V0', tau=0.0)` — 圖 07／16：在 (x, w) ∈ R^{2n} 裡和起點的距離，每次刷新最小值就記一筆（取相鄰兩步線段上的最近點，避免取樣漏掉）。
+- `diversity_bound(Hval, n=N3, mu=MU0)` — 由 H 推出的保證下限：log(1/x_i) ≤ H − (n−1)log(n−1) − μ n log n。回傳 x_i 的下限。
+- `mode_s(n, k)` — 
+- `mode_freqs(n=N3, mu=MU0)` — 原模型在中心的特徵值 λ（每個模態 k = 1..n−1 兩個）：nλ = i(−s ± √(s² + μ))。
+- `periods(n=N3, mu=MU0)` — 兩個週期（快、慢）：2π/|λ|，k = 1 模態。n = 3、μ = 0.1：10.54、337.0。
+- `center_jacobian(n=N3, mu=MU0, h=1e-07)` — 式 (1) 在中心的 Jacobian（座標 x_1..x_{n−1}, w_1..w_{n−1}；中心差分，和閉式獨立）。
+- `char_F(L, n=N3, k=1, mu=MU0, tau=1.0, variant='V1', beta=BETA0)` — 第 k 模態的特徵函數 F(Λ) 與 F'(Λ)（Λ = nλ，e = e^{−Λτ/n}，p = −2i sin(2πk/n)）：
+- `char_roots(n=N3, k=1, mu=MU0, tau=1.0, variant='V1', beta=BETA0, re=(-1.0, 2.0), im=(-4.0, 4.0), grid=(31, 61))` — 盒子裡的特徵根 Λ（依實部由大到小）。V1–V4：格點起點的向量化 Newton；V0、V5 是多項式（np.roots）。
+- `rightmost(n=N3, mu=MU0, tau=1.0, variant='V1', beta=BETA0)` — 所有模態 k = 1..n−1 的最右根：回傳 (Re λ = Re Λ/n（成長率）, Λ, k)。
+- `track_root(n=N3, k=1, mu=MU0, taus=(1.0,), branch=-1, variant='V1', beta=BETA0)` — τ → 0 延拓：從 Λ(0) = i(−s + branch·R) 出發，沿 taus（遞增）用 Newton 追蹤同一個根。回傳 Λ 陣列。
+- `rhp_bound(n, k, mu, variant='V1', beta=BETA0, tau=1.0)` — 右半平面根的模上界（|e^{−Λτ/n}| ≤ 1）再加一點餘裕。
+- `rhp_count_winding(n=N3, k=1, mu=MU0, tau=1.0, variant='V1', beta=BETA0)` — 輻角原理：右半圓盤 {Re Λ ≥ 0, |Λ| ≤ ρ} 邊界上 F 的繞數 = 右半平面的根數（和穿越公式、Newton 獨立）。
+- `rhp_count_formula(n=N3, mu=MU0, tau=1.0)` — 穿越計數公式（V1/V2，模態 k = 1..n−1 加總）。每個 s ≠ 0 的模態（R = √(s²+μ)，r = √(s²−μ)）：
+- `tau_c(n=N3, mu=MU0, k=1)` — 第一次向左穿越 τc = πn/(s + r)，r = √(s² − μ)（μ ≥ s² 時沒有向左穿越，回傳 None）。
+- `crossings(n=N3, k=1, mu=MU0, tau_max=40.0)` — k 模態（V1/V2）的根穿過虛軸的所有 τ ≤ tau_max：Λ = iν、sin(ντ/n) = 0。
+- `dLdtau_small(n=N3, k=1, mu=MU0)` — τ → 0⁺ 時 Λ± = i(−s ± R) 的 Re dΛ±/dτ = μ(R ∓ s)/(2nR)（兩個都 > 0）。回傳 (Λ₊ 的, Λ₋ 的)。
+- `fate_B_equilibrium(n=N3, mu=MU0, k=0)` — 環境停在頂點 k（w = e_k）時，P^{e_k} x = 0、Σx = 1 的內部平衡（n = 3、k = 0：(1, 1+μ, 1−μ)/3）。
+- `fate(minlx_tail, thresh=-5.0)` — 命運分類：後段 min log x > thresh 為 B（物種留在中間），否則 A（衝向邊界）。
+- `prop1_check(variant, tau=1.0, T=30.0, dt=0.01, x0=X_MID, mu=MU0)` — 命題一：沿數值解用 Simpson 積分 H' 公式，和 H(T) − H(0) 比。回傳 (ΔH, ∫公式 dt)。
+- `small_delay(taus=(0.05, 0.1, 0.2, 0.4), T=1000.0, dt=0.01, variant='V2', x0=X_MID, mu=MU0, every=1.0)` — 命題二：沿延遲解比較實際 ΔH 與定律 ∫ μnτ Var_w(x) dt（V1 用 G = H − μnτ w·x）。
+- `growth_fit(tau=3.0, variant='V1', eps=1e-09, T=700.0, window=(200.0, 700.0), mu=MU0, n=N3, dt=0.05)` — 中心附近的非線性延遲解：log‖(x,w) − 中心‖ 在 window 內的最小平方斜率（和最右根 Re λ 比）。
+- `n4_counterexample(T=4000.0, dt=0.05)` — n = 4、μ = 0、x₀ = (.4,.15,.3,.15)、w₀ 均勻：D(x) 守恆，但 w 衝向邊界。回傳 (t, 累積 min log w, D(x) 的變動幅度)。
+- `n4_drift_rate()` — 獨立方法：x 的軌道是週期的（x₁x₃、x₂x₄ 守恆），log(w₁/w₂) 每週期漂移 ⟨x₂⟩ − ⟨x₁⟩。回傳 (週期, ⟨x₁⟩ − ⟨x₂⟩)。
+- `v3_raw_drift(tau=1.0, T=6.0, x0=X_MID, mu=MU0, method='steps')` — V3 若不扣平均（x_i' = x_i s_i，s = P^w x^τ）：Σx 會離開 1。原座標積分，回傳 max_{t≤T} |Σx − 1|。
+- `count_param_sets()` — 穿越計數公式的 270 組參數：n ∈ {3,4,5} × μ ∈ 9 個 × τ ∈ 10 個（避開剛好在穿越點的 τ）。
+- `count_check(sets=None)` — 穿越計數公式 vs 輻角原理（全部模態加總）。回傳 (組數, 不相等的組數, 與穿越點的最小距離)。
+- `build(names=None)` — 
+- `load(name)` — 讀 data\rps_<name>.npz（phase、ode、mui、delay、horizon、spectrum）；不存在時請先 python utils/rps.py --build。
+- `screen_numbers()` — 每一個上畫面或進導讀的數字（n = 3、μ = 0.1、起點 X_MID、w₀ 均勻，除非 key 另註）。需要 data\rps_*.npz。
+- `check()` — 
+
+## `combkit.rps_forms`
+
+rps_forms.py —— 猜拳的裁判（rpsart）的數學：16 張桌布用到的計算。
+
+常數：`HERE`、`DATA`、`SAGE_JSON`、`SAGE_IN`、`MU`、`C3`、`V_UNIT`、`_BINV`、`_TET`、`STATIC_A`、`T_LIN0`、`FIG_STARTS`、`T_FIG`、`T_FENCE`、`T_N4`、`N4_STARTS`、`EPS`、`FIL`、`T_DIV5`、`MUS9`、`X_C`、`T_MUI`、`T_V11`、`CLOUD_TAUS`、`CLOUD_BOX`、`SAGE_TAUS`、`SAGE_BOX`
+
+- `bary(X)` — 
+- `inv_bary(px, py)` — 平面點 → 重心座標 (..., 3)（三角形外會有負的分量）。
+- `polygon(n, r=1.0)` — 
+- `poly_proj(X)` — 
+- `tetra_proj(X, yaw=0.62, pitch=0.42)` — 正四面體的頂點（立方體的四個角）繞 z 轉 yaw、再繞 x 傾 pitch，正交投影到 (x, z)。
+- `static_start(a)` — 
+- `static_period(x0, T=80.0, num=80001)` — 兩種算法：(1) 單體平面上繞中心的轉角累積到 2π；(2) 第一次回到起點附近（距離的局部極小）。
+- `static_orbits()` — 
+- `fig_orbits()` — 
+- `fence()` — 
+- `D_field(px, py)` — 
+- `fence_numbers()` — 
+- `fence_curve()` — 圍欄 D(x) = cap：D 的等高線就是 μ = 0 的閉軌（x₁x₂x₃ 守恆），起點在中心到 X_EDGE 的線段上（brentq）。
+- `n4_orbit()` — 
+- `first_return(t, x, t_min=3.0, tol=0.015)` — 第一次回到起點附近（距離的局部極小且 < tol）的時間與索引。
+- `n4_family()` — 10 個起點（第一個是 X4）、μ = 0、T = 600：回傳 [(t, lx, lw, 一個週期的索引)]。
+- `clr_disc(lx, s=2.0)` — 單體內部 → 單位圓盤：中心化對數比 u_i = log x_i − 平均，投影到 120° 的三個方向（頂點 1 朝上），
+- `eps_triangle(eps, m=400)` — {x_i ≥ ε} 的邊界（閉合，3m 點）。
+- `flatten_orbit()` — 
+- `filament()` — 
+- `filament_guides(k=5)` — 圓盤徑向直徑上 k 個起點的軌道（各走 T = 12，約一圈），畫成底下的導引線。回傳 (y 的 list)。
+- `div5_orbits()` — 
+- `div5_H_at(level=1e-06, n=5, mu=MU)` — 下限 log(1/x) ≤ H − (n−1)log(n−1) − μ n log n 等於 log(1/level) 的 H（閉式）與 brentq（第二種算法）。
+- `petal(mu)` — 
+- `mui_orbits()` — 
+- `delay_orbits()` — 
+- `root_cloud()` — k = 1 模態的根 Λ（k = 2 是共軛），λ = Λ/3。回傳 (τ, λ) 兩欄的陣列（含共軛）。
+- `count_grid(taus, mus, n=3)` — R.rhp_count_formula 的向量化版本（V1/V2，模態 k = 1..n−1 加總）。
+- `tau_c_curve(mus)` — 
+- `fate_points()` — 
+- `fate_B_eqs(mu=MU)` — 
+- `sqrt_fit()` — H² = a + b t 的最小平方：(1) np.polyfit；(2) 閉式（共變異／變異）。回傳 b₁、b₂、R²₁（1 − SS_res/SS_tot）、R²₂（相關係數平方）。
+- `sage_input()` — 寫 sage_check\rps_in.json（只有參數，Sage 不 import 本專案）。
+- `sage()` — 
+- `check()` — 
+
+## `combkit.rt_trap`
+
+rt_trap.py —— 延伸篇三：陷阱環境中的跑-轉運動（L. Angelani, arXiv:2303.03078v2）的數學（純 Python，不 import manim）。
+
+常數：`ERRATA`
+
+- `lam(alpha=1.0, v=1.0, gamma=1.0)` — 
+- `lam_diff(D, gamma)` — 
+- `ballistic_weight(t, alpha=1.0, gamma=1.0)` — (17) 兩根 delta（從沒翻滾、也沒被捕）各自的重量。
+- `p_active(x, t, alpha=1.0, v=1.0, gamma=1.0)` — (17) 的連續部分：|x| < vt 時 e^{-(γ+α/2)t}/2 · [α/(2v) I0(αΔ/2v) + αt/(2Δ) I1(αΔ/2v)]。
+- `p_blocked(x, t, alpha=1.0, v=1.0, gamma=1.0)` — 原文 (19)。
+- `p_blocked_quad(x, t, alpha=1.0, v=1.0, gamma=1.0)` — 第二法：(18) P_B = γ ∫_0^t P(x,t') dt'（含 delta 的貢獻 γ/(2v) e^{-(γ+α/2)|x|/v}）。
+- `pb_st_inf(x, alpha=1.0, v=1.0, gamma=1.0)` — 
+- `survival_inf(t, gamma=1.0)` — 
+- `tau_inf(gamma=1.0)` — 
+- `msd_inf_laplace(s, alpha=1.0, v=1.0, gamma=1.0)` — 
+- `msd_inf(t, alpha=1.0, v=1.0, gamma=1.0)` — (32)。gamma = 0 時改用 (33)。
+- `msd_free(t, alpha=1.0, v=1.0)` — 
+- `msd_inf_limit(alpha=1.0, v=1.0, gamma=1.0)` — 
+- `msd_diff(t, D, gamma)` — 
+- `laplace_solve(s, alpha=1.0, v=1.0, gamma=1.0, a=0.0, b=None)` — x > 0 的分段解（對稱，J(0+) = 1/2）。區段：[0,a) γ=0、[a,b) γ、[b,∞) γ=0；a=0 略去第一段；b=None 陷阱到無窮。
+- `profile(x, sol)` — laplace_solve 的解在 x（可為陣列，用 |x|）的 P~ 值。
+- `coeff_semi_paper(s, alpha=1.0, v=1.0, gamma=1.0, a=1.0)` — 原文 (47)(48)：(A+^(I), A-^(I), A-^(II))。
+- `coeff_finite_paper(s, alpha=1.0, v=1.0, gamma=1.0, a=1.0, b=4.0)` — 原文 (65)–(69)：(A+^(I), A-^(I), A+^(II), A-^(II), A-^(III))。
+- `phi_semi(s, alpha=1.0, v=1.0, gamma=1.0, a=1.0)` — 原文 (52)；s 可為 mpmath 複數。
+- `phi_finite(s, alpha=1.0, v=1.0, gamma=1.0, a=1.0, b=4.0)` — 原文 (72)；為避免 e^{2cL} 溢位，分子分母同除 e^{2cL}（代數相同）。
+- `phi_diff_semi(s, D=1.0, gamma=1.0, a=1.0)` — (55)。
+- `phi_fp(s, alpha=1.0, v=1.0, a=1.0)` — (57)：[-a, a] 兩端完全吸收的首達時間 LT。
+- `phi_fp_diff(s, D=1.0, a=1.0)` — 
+- `tau_semi(alpha=1.0, v=1.0, gamma=1.0, a=1.0)` — (53)。
+- `tau_wave(v=1.0, gamma=1.0, a=1.0)` — 
+- `tau_diff(D=1.0, gamma=1.0, a=1.0)` — 
+- `tau_fp(alpha=1.0, v=1.0, a=1.0)` — 
+- `tau_fp_diff(D=1.0, a=1.0)` — 
+- `pb_st_semi(x, alpha=1.0, v=1.0, gamma=1.0, a=1.0)` — 
+- `pb_st_finite(x, alpha=1.0, v=1.0, gamma=1.0, a=1.0, b=4.0)` — 
+- `small_s_AB(alpha=1.0, v=1.0, gamma=1.0, a=1.0, b=4.0)` — 原文 (74)(75)。
+- `phi_time(t, kind='semi', alpha=1.0, v=1.0, gamma=1.0, a=None, b=None, dps=30, method='dehoog')` — 捕獲時間分佈 φ(t)，數值反 Laplace（mpmath de Hoog）。t 必須避開 a/v、b/v 的跳躍點附近。
+- `survival_time(t, kind='finite', alpha=1.0, v=1.0, gamma=1.0, a=None, b=None, dps=30)` — 存活機率 S(t)（還沒被捕）：反 Laplace (1 − φ~(s))/s（de Hoog）。有限區時 ≈ A/√(πt)。
+- `mean_capped(tm, kind='finite', alpha=1.0, v=1.0, gamma=1.0, a=None, b=None, dps=30)` — E[min(T, tm)] = ∫_0^tm 存活 dt：反 Laplace (1 − φ~(s))/s²。有限陷阱區時隨 √tm 長大（平均發散）。
+- `phi_curve(kind='finite', T=10.0, dt=0.002, alpha=1.0, v=1.0, gamma=1.0, a=None, b=None)` — 畫圖用的 φ(t)：精確輸運格點（跳躍乾淨，不像 Talbot 在跳躍後有波紋）。回傳 (t_mid, phi)。
+- `trajectory_at(traj, t)` — trajectory() 的結果在時間 t 的 (x, sigma, stuck)；stuck = 已被捕（t ≥ 最後一點且 trapped）。
+- `swarm(n, tmax, alpha=1.0, v=1.0, gamma=1.0, a=0.0, b=None, seed=0)` — n 條 trajectory（畫粒子群用；第 i 條用種子 seed+i，可重現）。
+- `lattice_solve(alpha=1.0, v=1.0, gamma_fn=None, T=10.0, dt=0.005, X=None, snap_times=())` — dx = v dt 的格點：每步 P_R 右移一格、P_L 左移一格（精確輸運），再做 dt 內的翻滾混合與捕獲（精確指數）。
+- `simulate(n, alpha=1.0, v=1.0, gamma=1.0, a=0.0, b=None, tmax=50.0, rng=None)` — n 個粒子同時跑，回傳 (捕獲時間, 捕獲位置)；到 tmax 還沒被捕的時間記 inf、位置記當時位置。
+- `trajectory(alpha=1.0, v=1.0, gamma=1.0, a=0.0, b=None, tmax=20.0, rng=None)` — 單一粒子：回傳 (ts, xs, sigs, trapped) —— 段端點（每次翻滾、碰邊界都記一點）。
+- `msd_frac_laplace(s, alpha=1.0, v=1.0, gamma=1.0, D=1.0, nu=0.2)` — (87)。
+- `msd_frac_B(t, gamma=1.0, D=1.0, nu=0.2)` — (90) 第二式：2γD t^{1+ν}/Γ(2+ν) · 1F1(1; ν+2; −γt)。
+- `msd_frac_B_first(t, gamma=1.0, D=1.0, nu=0.2)` — (90) 第一式：2γD t^{1+ν} e^{-γt}/Γ(2+ν) · 1F1(ν+1; ν+2; γt)（Kummer 轉換的另一邊）。
+- `msd_frac_B_quad(t, gamma=1.0, D=1.0, nu=0.2)` — (95)：2γD t^ν/Γ(ν+1) ∫_0^t e^{-γτ}(1−τ/t)^ν dτ（第二法）。
+- `msd_frac(t, alpha=1.0, v=1.0, gamma=1.0, D=1.0, nu=0.2)` — 
+- `msd_frac_long(t, alpha=1.0, v=1.0, gamma=1.0, D=1.0, nu=0.2)` — (94) 的前兩項。
+- `msd_frac_short(t, gamma=1.0, D=1.0, nu=0.2, v=1.0)` — (97) 的兩項。
+- `stable_S(nu, size, rng=None)` — 單邊 ν-穩定變數，E[e^{-kS}] = e^{-k^ν}（Kanter 表示）。
+- `simulate_frac_msd(ts, n=200000, alpha=1.0, v=1.0, gamma=1.0, D=1.0, nu=0.2, rng=None)` — 蒙地卡羅 MSD：跑-轉到被捕（無限陷阱區，捕獲時間 Exp(γ)），之後從被捕時刻起做次擴散：
+- `summary()` — 場景與講義用到的數字（預設參數 α=v=γ=1，a=λ，b=4λ）。
+- `check(verbose=False, mc=True)` — 
+
+## `combkit.rt_vicsek`
+
+跑-轉（run-and-tumble）＋ Vicsek 對齊的混合模型。
+
+- **class `RTVicsek`** — 
+  - `.displacement()` — 
+  - `.adjacency(only_swimming=True)` — 
+  - `.step()` — 
+  - `.run(n)` — 
+  - `.order()` — 
+  - `.tumbling_fraction()` — 
+  - `.clusters()` — 距離 < r 連起來的群集大小（大到小）。
+- `msd_persistent(n, v0, p, eta)` — w = 0、瞬間翻滾的離散持續隨機行走：MSD(n) 的精確式。
+- `simulate(w, n_steps=1500, n_avg=500, seed=0, **kw)` — 回傳 (φ 時間序列, 末段平均 φ, 平均翻滾比例, 最大群集比例的末段平均)。
+- `check()` — 
+
+## `combkit.sa_levy`
+
+combkit.sa_levy —— 一維自避 Lévy flight（長程自避行走）的 Monte Carlo（1.228.0，整理自 math_proj/sa_levy）。
+
+常數：`CAP`、`EMPTY`、`SCAN_ALPHAS`、`SCAN_NS`、`SCAN2`
+
+- `zeta1(alpha)` — 
+- `pmf(n, alpha)` — 
+- `run(alpha, N, n_meas=20000, thin=None, burn=None, seed=1)` — 
+- `reject_sample(alpha, N, M=2000000, seed=5)` — 
+- `batch_err(x, nb=50)` — 分批平均的標準誤差（處理自相關）。
+- `run2(alpha, N, n_meas=20000, thin=20, burn=None, seed=1)` — 兩條獨立鏈：D[:, k] = 內部 ⟨log|ω_{i+m}−ω_i|⟩（m = ms[k] = 1, 2, 4, …, N），J = Z_{2N}/Z_N² 的估計。
+- `exact_Z23(alpha)` — Z_2 = 1 − u_2，Z_3 = 1 − 2u_2 − u_3 + Σ_n p(n)³（u_t = 自由走路 t 步回原點的機率）。
+- `nu_int(R)` — run2 的輸出 → (m, ν_int(m) = [D(2m) − D(m)]/log 2)，m 取兩者的幾何平均 √2·m。
+- `scan(alphas=SCAN_ALPHAS, Ns=SCAN_NS, n_meas=300000, thin=50, nb=30, processes=18, save=None, verbose=True)` — α × N 掃描（大 N 先跑）。預設值就是正式掃描：最大一格（N = 16384）單核約 9 小時。回傳 dict（同 scan2.npz）。
+- `theory_nu(a)` — 平均場 1/α（α < 1/2）、短程 1（α > 1）；中間沒有精確值（nan）。
+- `analyze(S, m_ref=1024, n_fit=512)` — scan 的結果（或 np.load('scan2.npz')）→ {α: dict(N, ms, nui, enui, nue, enue, ge, ege, g, eg, nu, enu, J, acc)}。
+- `plot(S, out='salevy.png', m_ref=1024)` — 四格圖：(a) ν_int(m) 平台 (b) ν(α) 對理論、Flory、ε 展開 (c) γ_eff(N) (d) γ(α) 對 αν。
+- `check()` — 
+
+## `combkit.sand_forms`
+
+sand_forms.py —— 沙堆的恆等元（sandart）用的 Abelian sandpile 計算（numpy；不 import manim）。
+
+常數：`SAGE_JSON`、`HERO_N`、`FAMILY_N`、`RECT`、`INV_N`、`BURN_N`、`PILE_K`、`DOUBLING_K`、`LAT_N`、`GROUP_N`、`SQ`、`TRI`
+
+- `stabilize(z, odo=False)` — 
+- `add(a, b)` — 
+- `c_max(m, n=None)` — 
+- `identity(m, n=None, k=6)` — 
+- `burning(m, n=None)` — 
+- `burn(c)` — 燃燒演算法：c + β，一輪一輪地倒（每格 ≥ 4 就倒一次）。回傳 (遞迴?, 每格在第幾輪倒（1 起算；沒倒是 0）)。
+- `inverse(c)` — 
+- `center_pile(N, lattice='sq')` — 無限格子上中心放 N 粒。回傳 (穩定組態, odometer)（蜂巢格回傳 ((A, B), (uA, uB))）。
+- `tri_stabilize(z, odo=False)` — 三角格（軸座標 (a, b)：鄰居 (±1, 0)、(0, ±1)、(1, −1)、(−1, 1)），門檻 6。
+- `hex_stabilize(A, B, odo=False)` — 蜂巢格：A(a, b) 的鄰居是 B(a, b)、B(a − 1, b)、B(a, b − 1)；B(a, b) 的鄰居是 A(a, b)、A(a + 1, b)、A(a, b + 1)。門檻 3。
+- `lattice_xy(kind, shape)` — 格點 [i, j] 的平面座標（最近鄰距離 1）。sq：x = j、y = −i；tri：x = a + b/2、y = b√3/2（a = i、b = j）；
+- `lcg_sites(V, count, seed)` — 
+- `avalanches(m, n, count, warm, seed, keep)` — 從 c_max 開始一次加一粒（位置用 lcg_sites），每次倒完再加下一粒。前 warm 粒不記。
+- `log_hist(x, per_decade=4)` — 正值的 log 分箱（每十倍 per_decade 箱，邊界取整數）：回傳 (箱的邊界（比箱數多一個）, 每箱的密度 = 個數 / 箱寬 / 總數, 個數)。
+- `laplacian(m, n=None)` — 
+- `det_exact(M)` — Bareiss 演算法（整數，精確）。
+- `order_formula(m, n=None)` — 
+- `group_orders(ns=GROUP_N)` — 
+- `numbers()` — 
+- `check()` — 
+- `invariant_factors()` — Sage 算的 n × n 方格沙堆群的不變因子（從 data/sand_forms_sage.json 讀；沒有 json 時回傳 None）。
+
 ## `combkit.schubert`
 
 schubert.py —— Fulton《Young Tableaux》第 9–10 章（場景 F46–F55）的計算（純 Python，不依賴 manim）
@@ -2657,6 +7283,285 @@ schubert.py —— Fulton《Young Tableaux》第 9–10 章（場景 F46–F55�
 - `poly_str(f, var='x')` — {(2,1,0): 1, (1,1,1): 2} → 'x_1^{2}x_2+2x_1x_2x_3'（字典序由大到小）。
 - `check()` — 
 
+## `combkit.set_notions`
+
+set_notions.py（由 apostol_ma 的 codes\utils\ma_sets.py 同步）—— Apostol《Mathematical Analysis》第 2 章 Some Basic Notions of Set Theory 的數學（場景記作 MS：from combkit import set_notions as MS）
+
+常數：`SAGE_DIR`、`TOL`、`EVENS10`、`SUB4`、`E`、`PAIR_DEFS`、`PAIR_TEX`、`PAIR_TABLE`、`FIG21`、`INF`、`SMALL_F`、`REL22`、`REL22_PRED`、`REL22_TABLE`、`REL22_NOTE`、`WRAP`、`EX23`、`ASSOC`、`SMALL_A`、`SMALL_B`、`VENN_REGIONS`、`EX25`、`DEMORGAN_INF`、`MULT235`、`EX221`、`ALG_NEW`、`_ALG_TEX5`、`ALG_NEW_TEX`、`ALG_NPOLYS`、`DIAG_NAMES`、`FLIP_NAMES`、`CANTOR_F`、`DEF_LADDER`、`LADDER_STAGES`、`COUNT_BOARD`、`COUNT_STAGES`
+
+- `hf_universe(k)` — 
+- `pair_distinct(key, k)` — 
+- `kur_parts(a, b)` — 
+- `cart(A, B)` — 
+- `vline_hits(key, x)` — 
+- `dom(pairs)` — 
+- `rng(pairs)` — 
+- `is_function(pairs)` — 
+- `converse(pairs)` — 
+- `sector_image(alpha)` — 
+- `cubic_converse(y=0.0)` — 
+- `ex23(key, x)` — 
+- `ex25_regions(key, side=0)` — 
+- `ex25g_ok()` — 習題 2.5(g)：(A−B)∪B = A ⇔ B ⊆ A。在所有 {0,1,2} 的子集合上窮舉。
+- `img_sq(a, b)` — 
+- `pre_sq(c, d)` — 
+- `ex223()` — 
+- `subseq(n)` — 
+- `injections(n, m)` — 
+- `Z_list(n)` — 
+- `Z_index(z)` — 
+- `powers2(n)` — 
+- `squares(n)` — 
+- `hilbert(n)` — 
+- `is_prime(n)` — 
+- `thm216_k(n, in_A=is_prime)` — 
+- `f23(m, n)` — 
+- `f23_inv(v)` — 
+- `f23_range(N)` — 
+- `snake(m, n)` — 
+- `snake_inv(k)` — 
+- `disjointify(sets)` — 
+- `phi(n)` — 
+- `qplus_list(n)` — 
+- `qplus_index(p, q)` — 
+- `alg_heights(hmax=5)` — 
+- `diag_rows(n=8)` — 
+- `diag_y(rows)` — 
+- `flip01_rows(n=8)` — 
+- `flip01_diag()` — 
+- `cantor_D()` — 
+- `ex217(a)` — 
+- `card_values(code)` — 
+- `check()` — 
+
+## `combkit.shuffle_forms`
+
+shuffle_forms.py —— 洗牌的偏差（shuffleart）用的機率表與排列（numpy；不 import manim）。
+
+常數：`SAGE_JSON`、`DECK`、`SORT_N`、`RIFFLE_K`、`RIDGE_K`、`TV_NS`、`TV_KS`、`OVER_K`、`MOD_S`
+
+- `mpow(M, k)` — 
+- `naive_step(n, i, num=float)` — 
+- `naive_matrix(n, num=float)` — 
+- `fy_matrix(n, num=float)` — 
+- `naive_counts(n)` — 字典序的 n! 個排列（值 1..n 的序列），各自出現的次數。
+- `mod_rows(S=MOD_S, ms=None)` — 
+- `bubble_matrix(n, num=float)` — 
+- `insertion_matrix(n, num=float)` — 
+- `merge_matrix(n, num=float)` — 
+- `quick_matrix(n, num=float)` — 第一張當基準點；其餘每張以 1/2 進左疊（保持原順序），左右兩疊遞迴。
+- `coin_sort(kind, a, coin)` — 
+- **class `_More`** — 
+- `coin_sort_enum(kind, n)` — 走遍所有硬幣序列（深度優先、重播前綴），精確的位置表（Fraction）與排列分布。
+- `riffle_matrix(n, num=float)` — GSR：切在 c 的機率 C(n, c)/2^n；上疊第 a 張落在 b 的機率 C(b, a)·C(n−1−b, c−1−a)/C(n, c)。
+- `riffle_enum(n)` — 走遍 2^n 個「上疊佔的位置」集合 S（每個機率 1/2^n）：精確的位置表與一次 riffle 的排列分布。
+- `eulerian(n)` — A(n, r)，r = 1..n（r 個上升序列 = 逆排列有 r − 1 個下降）。
+- `rising(p)` — 上升序列個數：值 v + 1 出現在 v 的左邊就要多開一條（p 是 0..n−1 的排列，p[位置] = 牌）。
+- `rising_exact(n, k)` — 
+- `rising_dist(n, k)` — 
+- `riffle_tv(n, k)` — 
+- `tv_map(ns=TV_NS, ks=TV_KS)` — 
+- `riffle_perm_dist(n, k)` — k 次 riffle 的排列分布（一次的分布自己卷積 k 次；p[位置] = 牌）。
+- `overhand_matrix(n, p=0.5, num=float)` — 位置 a 的牌所在的那一疊是 [s, e]：洗完位置 = (n − 1 − e) + (a − s)。
+- `overhand_enum(n, p=Fraction(1, 2))` — 
+- `faro_out(n=DECK)` — out-shuffle：上半 0..n/2−1 到偶數位、下半到奇數位；位置 i → 2i mod (n − 1)，最後一張不動。
+- `faro_in(n=DECK)` — in-shuffle：下半的第一張變成最上面；位置 i → 2(i + 1) mod (n + 1) − 1。
+- `cycles(p)` — 
+- `order(p)` — 
+- `weave(p, K)` — W[c, k] = 牌 c（原位置 c）洗 k 次後的位置，k = 0..K。
+- `crossings(path)` — path 是圓上點的閉合走法（點編號 = 圓上的順序）；兩條弦（沒有共同端點）交叉 ⇔ 端點交錯。
+- `sattolo_cycles(n=6)` — 回傳 [(排列, 走法, 交叉數)]；排列 p[位置] = 牌（0 起算），走法從 0 出發沿 i → p[i]。
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.sil_bare`
+
+sil_bare.py —— 文字剪影 GIF 的「去背版」：只留人物主體，透明背景、沒有任何介紹文字；關鍵字約兩倍、字更小。
+
+常數：`HERE`、`OUT`、`VERSIONS`、`KW2`
+
+- `words_for(member)` — 
+- `scene(member, outfit)` — 
+- `put(img, tok, x, y, s, rgb, level, pal, ang=0.0, w='B')` — level 0–1：不改透明度，而是把顏色往深底色調暗（GIF 沒有半透明）。
+- `frame(version, member, outfit, t)` — 
+- `save_tgif(frames, out, fps=20, scale=1.0, colors=255)` — RGBA 畫格 → 透明 GIF：全部畫格共用一個調色盤（索引 255 保留給透明），覆蓋 < 50% 的像素算透明。
+- `make(version, member, outfit, n=100, fps=20)` — 
+- `check()` — 
+
+## `combkit.sil_gif`
+
+sil_gif.py —— 24 套立繪的文字剪影，各做 3 種 5 秒無縫循環 GIF（1280×720，Pillow，只用字）：
+
+常數：`HERE`、`BOX`、`OUT`、`VERSIONS`
+
+- `put(img, tok, x, y, s, rgb, alpha=1.0, ang=0.0, w='B')` — 
+- `scene(member, outfit)` — (人物格子, 輪廓點, 字塊, 詞序, 調色盤, 整張畫布的覆蓋率格子)。
+- `backdrop(member, outfit)` — 底色漸層＋右邊的文字（每格都一樣，先畫好）。
+- `colour(pal, k)` — 
+- `frame(version, member, outfit, t)` — 
+- `name(member, outfit)` — 
+- `make(version, member, outfit, n=100, fps=20)` — 
+- `check()` — 
+
+## `combkit.sil_text`
+
+sil_text.py —— MyGO!!!!!／Ave Mujica 十位團員的「文字剪影」與「文字邊緣」：每張立繪的剪影用該團員的關鍵字填滿，外輪廓用關鍵字沿線排一圈。
+
+常數：`HERE`、`ROOT`、`SRC`、`OUT`、`PALETTES`、`MEMBERS`、`KEYWORDS`
+
+- `hexrgb(h)` — 
+- `lum(rgb)` — 
+- `contrast(a, b)` — 
+- `palettes()` — 
+- `palette_for(member, outfit)` — 
+- `font(series, w, px)` — 
+- `keywords()` — 
+- `available()` — 素材（使用者的剪影資料夾）和字型都在才能畫；別台電腦沒有時 check() 略過。
+- `outfits()` — [(團員, 服裝, 剪影檔)]，依樂團、團員、服裝排序。
+- `load_alpha(path)` — 
+- `fit_box(alpha, box)` — 人物外框（透明度 > 0.5）等比縮放放進 box=(x0, y0, x1, y1)：回傳 (scale, ox, oy, 外框)。
+- `fill_cells(alpha, box, cell)` — 格子（畫面像素）：回傳 [(x, y)]（覆蓋率 ≥ 0.5 的格子中心，由上而下、由左而右）。
+- `contour_path(alpha, box, step)` — 外輪廓 → [(x, y, 切線角)]，依弧長每 step 像素一點；只留長度 > 8 step 的輪廓，最長的先。
+- `stream(words)` — 關鍵字 → 一格一格的「字塊」：漢字、假名一格一個；英數字兩個一格（不然拉丁字母會排得很稀）；空白略過；詞與詞之間一個「・」。
+- `glyph_ok(ch)` — 
+- `put(img, ch, x, y, px_size, rgb, angle=0.0, series='Yo', w='R')` — 一個字塊以 em 方框中心放在 (x, y)；兩個拉丁字母的字塊並排置中。angle 為畫面上的旋轉（弧度，逆時針）。
+- `plate(member, outfit, sil_path, out)` — 
+- `name(member, outfit)` — 
+- `check()` — 
+
+## `combkit.six_circles`
+
+six_circles.py —— 六圓定理（Evelyn、Money-Coutts、Tyrrell 1974）：三角形 ABC，在 A 角放一個切兩邊的圓，
+
+常數：`ORDER`、`EXAMPLE`
+
+- `triangle(P)` — 
+- `side_between(i, j)` — 頂點 i、j 之間那條邊的編號（= 第三個頂點的編號：邊 a 對 A）。
+- `corner_circle(T, k, d)` — 
+- `chain_alpha(T, a1, n=7)` — 
+- `d_of_alpha(T, al)` — 
+- `chain_geo(T, d1, n=7)` — 
+- `alpha_range(T, n=6)` — α₁ 使得 α_i ∈ [0, π/2 − β_對邊]（切線長 d_i ≤ s − 對邊：圓不越過第三邊）。α_i = ±α₁ + 常數，所以是區間。
+- `malfatti(T)` — 
+- `fake_chain(T, d1, w=1.5, n=7)` — 「假」鏈：每條邊上改用 L = d₁ + w·d₂ + 2√(r₁r₂)（w = 1 才是真的相切）。
+- `random_triangle(rng)` — 
+- `numbers()` — 
+- `check()` — 
+
+## `combkit.sjt`
+
+sjt.py —— Steinhaus–Johnson–Trotter 演算法（plain changes）的數學（純 Python，不 import manim）
+
+常數：`WIKI_N3`、`WIKI_EVEN`
+
+- `sjt_recursive(n: int)` — 
+- `sjt(n: int)` — 
+- `sjt_greedy(n: int)` — 
+- `parity(p)` — 
+- `inversions(p)` — 
+- `johnson_next(p)` — 
+- `sjt_johnson(n: int)` — 
+- `even_states(n: int)` — 
+- `sjt_even(n: int)` — 
+- `swap_index(p, q)` — 
+- `moved_value(p, q)` — 
+- `moves_by_value(n: int)` — 
+- `is_hamiltonian_cycle(seq)` — 
+- `rank(p)` — 
+- `unrank(n: int, r: int)` — 
+- `inversion_vector(p)` — 
+- `factorial_number(c)` — 
+- `reflected_gray(n: int)` — (c_1, …, c_n)，c_i ∈ [0, i−1]；c_n 走得最快，方向由 c_2 + … + c_{n−1} 的奇偶決定。
+- `same_parity_list(n: int, par: int=0)` — 
+- `even_scan_cost(n: int)` — 每一步把要動的數 m 找出來要看 n − m + 1 個數（由 n 往下）。回傳 (總代價, 步數, 平均)。
+- `inverse(p)` — 
+- `permutohedron_vertices(n: int)` — 
+- `permutohedron_edges(n: int)` — 
+- `project(v)` — 
+- `bell_violations(seq)` — 
+- `particle_orders(xs, vs)` — 粒子 i（值 i+1）在 x_i + v_i t（t ≥ 0）；依時間列出由左到右的順序（只在有人超車時改變）。
+- `max_particle_orders(n: int)` — 
+- `heap(n: int)` — 
+- `check()` — 
+
+## `combkit.smash`
+
+smash.py —— 粉碎積（smash product）X∧Y 的數學（純 Python＋numpy，不 import manim）
+
+- `pset(n: int)` — 
+- `smash_class(x, y)` — 
+- `smash_set(nx: int, ny: int)` — 
+- `smash_size(nx: int, ny: int)` — 
+- `wedge_size(nx: int, ny: int)` — 
+- `product_size(nx: int, ny: int)` — 
+- `swap_map(nx: int, ny: int)` — 
+- `assoc_map(nx: int, ny: int, nz: int)` — ((x, y), z) ↦ (x, (y, z))；基點 ↦ 基點。在 (X∧Y)∧Z 的類上定義，檢查它是良定義的雙射。
+- `unit_map(nx: int)` — X∧S⁰ → X：(x, 1) ↦ x，基點 ↦ 0。
+- `maps_star(na: int, ny: int)` — 
+- `curry(f: dict, nx: int, na: int, ny: int)` — 
+- `uncurry(g: tuple, nx: int, na: int)` — 
+- `smash_maps(nx: int, na: int, ny: int)` — 所有保基點的映射 X∧A → Y（dict：類 → 值）。
+- `adjunction_counts(nx: int, na: int, ny: int)` — 
+- `flat_domain_smash(k1: int, k2: int)` — 
+- `sq_to_disk(x: float, y: float)` — 
+- `sq_to_sphere(x: float, y: float)` — 
+- `torus_uv_to_square(u: float, v: float)` — u, v ∈ [0, 2π)：u = 0（一條經線）與 v = 0（最內圈的緯線）是楔和 S¹∨S¹，送到正方形的邊 x = ±1、y = ±1。
+- `torus_to_sphere(u: float, v: float)` — 
+- `injectivity_gap(f, N: int=24)` — 
+- `collapse_point(x: float, y: float, t: float, bx: float=0.0, by: float=0.0, width: float=1.6)` — I×I 的點在「壓掉 X∨Y」動畫的時刻 t ∈ [0, 1] 的位置（平面座標，正方形是 [0,1]²）。
+- `collapse_components(bx: float, by: float, N: int=60)` — I×I（[0,1]²）的格點，去掉 x = bx 或 y = by 那兩條線（壓成基點的 X∨Y），數剩下的連通塊。
+- `smash_cells(X, Y)` — 
+- `reduced_chi(X)` — 
+- `sphere_smash(m: int, n: int)` — 
+- `smash_chain(C, D)` — 
+- `smash_groups(C, D)` — 
+- `reduced_kunneth(C, D)` — 約化 Künneth：H̃_n(X∧Y) = ⊕_{p+q=n} H̃_p⊗H̃_q ⊕ ⊕_{p+q=n−1} Tor(H̃_p, H̃_q)。
+- `check()` — 
+
+## `combkit.soft_photon`
+
+soft_photon.py —— 軟光子因子分解恆等式（Peskin–Schroeder §6.5）與它的置換群計數證明
+
+- `soft_sum(a)` — 
+- `rhs(a)` — 
+- `cycle_orders(a)` — 
+- `tail_formula(order)` — 
+- `prefix_formula(order)` — 
+- `integral_check(a, n_mc=200000, seed=0)` — t_i ~ Exp(a_i) 獨立：P(t_{σ(n)} < … < t_{σ(1)}) = ∏a · ∏_k 1/(a_{σ(1)}+…+a_{σ(k)})（最後發生的是 σ(1)）。
+- `check()` — 
+
+## `combkit.spin_forms`
+
+spin_forms.py —— 自旋玻璃的超度量樹（spinart）的數學：Sherrington–Kirkpatrick 模型
+
+常數：`DATA`、`TREE_K`、`RMT_N`、`GAP_BETAS`、`PARISI_E0`
+
+- `lcg_uniform(seed, k)` — x ← (1103515245 x + 12345) mod 2^31，u = (x + ½)/2^31；回傳 k 個。
+- `sk_couplings(N, seed)` — 
+- `spins(n)` — 2^n × n 的 ±1：第 x 列的第 i 個是 1 − 2·(x 的第 i 個位元)。
+- `energies(J)` — (E_a + E_b − a J_ab b) 的矩陣：列 = 前 N1 個自旋的組態、欄 = 後 N2 個；組態 x = a + 2^N1·b。
+- `flat(E)` — 矩陣 → 依組態編號 x = a + 2^N1·b 排的一維陣列。
+- `gray(n)` — 
+- `fields(J)` — 全部組態的局部場 h = J σ（2^N × N）。
+- `local_minima(J, Ef=None, chunk=1 << 20)` — 單一自旋翻轉下的局部極小值（σ_i h_i ≥ 0），分塊算（N = 24 也不會吃光記憶體）。
+- `descent(J, Ef)` — 最陡下降：每個組態翻轉讓能量下降最多的自旋（ΔE_i = 2σ_i h_i），直到局部極小。回傳 (終點, 盆地大小 dict)。
+- `barrier_tree(J, Ef, K, fold=False)` — 最低的 K 個局部極小值之間的能障。組態依能量由低到高加入；加入 v 時和已加入的鄰居合併。
+- `fwht(a)` — 
+- `popcount(x)` — 
+- `overlap_dist(Ef, beta, N)` — P_J(q)：q = 1 − 2d/N，d = 兩個獨立 Gibbs 複本的 Hamming 距離。回傳 (q, P)。
+- `thermo(Ef, betas, N)` — 
+- `glauber_gap(J, beta)` — 
+- `gauss(f, a=1.0, b=0.0)` — E_z f(a z + b)：在 x = a z + b 上用細格點的梯形法（低溫時 f 在寬約 1 的區間內變化，a 可以很大）。
+- `rs_q(T, h=0.0)` — RS 方程 q = E tanh²(β(√q z + h)) 的非零解（h = 0、T ≥ 1 時是 0）。brentq。
+- `at_line(h)` — AT 線：給 h，找 T 使 β² E sech⁴(β(√q z + h)) = 1（q 是 RS 的解）。brentq。
+- `rs_thermo(T)` — 
+- `rsb1(T)` — 1RSB（h = 0、q0 = 0）：固定 m 時 q1 = E[cosh^m tanh²]/E[cosh^m]（不動點），再對 m 解 ∂Φ/∂m = 0（brentq）。
+- `rsb1_eq(T, q1, m)` — 1RSB 的兩條方程的殘差（積分形式）：q1 = E[cosh^m tanh²]/E[cosh^m]；
+- `ground_energy(J)` — 窮舉的基態能量（分塊算，不存整個矩陣）。
+- `ground_states(Ns=GS_NS, samples=GS_SAMPLES)` — 
+- `brute(J)` — 直接的雙重迴圈（第二種算法）：全部組態的能量，依編號 x。
+- `check()` — 
+
 ## `combkit.sprite_dance`
 
 combkit.sprite_dance —— 「短片當舞者」的合成器（harterart《萬花筒之舞》的做法；純 Python＋numpy＋Pillow＋ffmpeg，不需要 manim）。
@@ -2676,6 +7581,39 @@ combkit.sprite_dance —— 「短片當舞者」的合成器（harterart《萬�
 - `text_img(s, size, color=INK, glow=(125, 249, 255), font=FONT)` — 發光文字 → RGBA float 陣列（0–1）。
 - `paste_text(canvas, ti, cx, cy, a, k, anchor='c')` — 把 text_img 的結果以透明度 a 疊上；anchor="c" 置中、"l" 靠左。
 - `render_video(out, sprites, total, clips, k=1.0, fps=30, bg=None, overlay=None, t_from=0.0, t_to=None, fade=0.8)` — 逐格合成並用 ffmpeg 寫成 mp4（libx264、crf 18）。overlay(canvas, t) 可以再畫字幕之類的東西。
+
+## `combkit.sprite_stack`
+
+sprite_stack —— sprite stacking（疊切片的假 3D 像素圖）：四視圖 → 切片條 → 任意角度的轉盤圖（numpy＋Pillow，不需要 manim）
+
+常數：`OUTLINE`、`DEMOS`
+
+- `remove_background(rgba: np.ndarray, tol: int=28)` — Return RGBA array with transparent background.
+- `find_views(sheet: np.ndarray, order: str='auto')` — Locate the four views [top, side, front, back], dropping tiny specks and text labels.
+- `strip_outline(v: np.ndarray, dark: int=70)` — Replace 1px dark outer contour pixels with their interior neighbor's color.
+- `one_palette(views: list[np.ndarray], n: int)` — Quantize all four views onto one shared palette of n colors without dithering.
+- `fit(v: np.ndarray, w: int, h: int)` — 
+- `edge_colour(view: np.ndarray, row: int, i: int)` — 
+- `match_top(top: np.ndarray, side: np.ndarray)` — Return 'down' or 'up' so dark cabin/window pixels sit over the tallest span of the side view.
+- `carve(top: np.ndarray, side: np.ndarray, front: np.ndarray, back: np.ndarray, shade: float=0.0, round_: bool=False)` — Visual-hull carve into slices [z, y, x, rgba], z=0 on the ground.
+- `views_to_slices(sheet: np.ndarray, *, slices: int | None=None, top_nose: str='auto', side_nose: str='left', order: str='auto', colours: int=24, shade: float=0.2, dark_thresh: int=70, bg_tol: int=28, round_: bool=False)` — 
+- `render_stack_image(vol: np.ndarray, angle_deg: float, squash: float=0.75, spacing: float=1.0, shadow: bool=True, outline: bool=True)` — Render one crisp 1x art-pixel frame of the stacked volume for visual verification.
+- `thin_runs(vol: np.ndarray, min_run: int=3)` — Slice ranges holding a part with no 2x2 block (a 1px post, rope, antenna or rail) for at
+- `build_preview(vol: np.ndarray, views: list[np.ndarray], out_path: Path)` — Save a crisp visual check sheet: 4 views + 4 turntable angles + exploded stack.
+- `compute_normals(vol: np.ndarray)` — Estimate outward 3D unit normals per occupied voxel, packed as RGBA uint8.
+- `detect_emissive(vol: np.ndarray)` — Detect small bright/vivid surface accents (headlights, windows, neon) as an RGBA emissive volume.
+- `to_data_uri(arr: np.ndarray)` — 
+- `build_html_viewer(vol: np.ndarray, views: list[np.ndarray], out_path: Path, title: str)` — 
+- `main()` — 
+- `outlined(v: np.ndarray, colour=OUTLINE)` — 原生像素的 RGBA 視圖外面加 1px 深色外框（四周各多 1 px）。
+- `make_sheet(views, scale: int=8, gap: int=48, outline: bool=True)` — 四個原生像素的 RGBA 視圖（TOP、SIDE、FRONT、BACK）→ 一列、白底、放大 scale 倍的 4 視圖圖（RGBA 陣列）。
+- `save_strip(vol: np.ndarray, path)` — 體積 [z, y, x, rgba] → 一條橫向切片 PNG（地面在最左）。
+- `load_strip(path, count: int)` — 讀回切片條；寬度必須是 count 的整數倍（原作的提醒：換切片數時不會悄悄切錯）。
+- `turntable_frames(vol: np.ndarray, frames: int=48, scale: int=6, bg=None, start_deg: float=0.0, squash: float=0.75, spacing: float=1.0, shadow: bool=True, outline: bool=True)` — 轉一圈的 frames 張圖（PIL RGBA；bg 給 RGB 就鋪底色變 RGB）。每張同樣大小，放大用最近鄰，像素保持銳利。
+- `save_turntable_gif(vol: np.ndarray, path, frames: int=48, scale: int=6, bg=(232, 238, 246), ms: int=70, small_limit: int=5 * 2 ** 20, **render)` — 轉盤 GIF。超過 small_limit（5 MB）時另存 <名稱>_small.gif（降尺寸），照 combkit 的 GIF 慣例。回傳寫出的路徑。
+- `lighthouse_views(d: int=18, h: int=44)` — 紅白條紋燈塔（圓的，雕刻時用 round_=True）。回傳 [top, side, front, back]，切片數用 h + 2。
+- `dutch_rabbit_views(L: int=32, W: int=16, H: int=24)` — 荷蘭兔（前半白、後半深色、白鼻樑、深色臉頰）。雕刻時用 round_=True。回傳 [top, side, front, back]，切片數 H + 2。
+- `demo_volume(name: str='lighthouse')` — 示範物件的體積（已雕好）：'lighthouse' 或 'dutch_rabbit'。
 
 ## `combkit.sym_abel`
 
@@ -3764,6 +8702,114 @@ tikz_trees.py —— 平面樹（有根、子樹有順序）的 TikZ 畫法（�
 - `plane_tree_layout(pt, dx: float=0.42, dy: float=0.5, center: bool=True)` — 回傳 (preorder, pos)：preorder[v] = (父節點, 深度)，pos[v] = (x, y)；頂點按前序（第一次到訪）編號。
 - `plane_tree_prims(pt, dx: float=0.42, dy: float=0.5, labels=True, color: str='cA', label_style: str='font=\\tiny,gray!70!black')` — 平面樹的圖元。labels=True 標前序編號 0,1,2,…；也可以給一個字串或串列（例如 "ijk"）當頂點名稱；False 不標。
 
+## `combkit.tiling_forms`
+
+tiling_forms.py —— 北極圈（tilingart）的數學：Aztec 鑽石的均勻隨機骨牌鋪磚（domino shuffling，Elkies–Kuperberg–Larsen–Propp）、
+
+常數：`DATA`、`GROWTH`、`BOX`、`BOXES`、`KAST_N`、`RECT_MAX`、`DIRS`
+
+- `aztec(n, seed=0)` — 
+- `aztec_grid(tiling, n)` — 
+- `frozen(G)` — 四個角的凍結區：從鑽石的頂端（N）、底端（S）、右端（E）、左端（W）開始，同方向的格子 flood fill。
+- `aztec_count(n)` — 
+- `kasteleyn_aztec(n)` — 黑格（x + y 偶數）× 白格；鄰格是橫的給 1、直的給 i。
+- `rect_count(m, n)` — 
+- `arctic(t)` — 
+- `plane_partition(a, b, c, seed=0)` — 均勻隨機（coupling from the past）：從全 c 與全 0 兩個極端同時跑，用同一串亂數，直到相遇。
+- `macmahon(a, b, c)` — 
+- `lozenges(H, c)` — 平面分割 H（a × b）的立方體堆疊，在等角投影下的三種菱形（頂面、左面、右面）。
+- `check()` — 
+
+## `combkit.topo_forms`
+
+topo_forms.py —— apostolart 第二批（Apostol《Mathematical Analysis》2e 第 3 章「點集拓撲」）10 張平面作品（11–20）的數學。純 Python＋numpy、mpmath，附 check()。
+
+常數：`SAGE_JSON`、`INF`、`LP_P`、`SVC_K`、`SVC_LABEL_LEVELS`、`HARM_N`、`ALPHA`、`ORBIT_N`、`CANTOR_K`、`CANTOR_PT`、`LIN_K`、`LIN_HOLE`、`HB_N`、`HB_COVER`、`MET_A`、`MET_R`、`METRICS`、`MET_AREA1`、`PADIC_TRI`
+
+- `lp_norm(v, p)` — 
+- `lp_outline(p, m=1600)` — |x|ᵖ + |y|ᵖ = 1 的封閉曲線（超橢圓參數式），p = INF 是正方形。
+- `lp_area(p)` — 面積 4 Γ(1 + 1/p)² / Γ(1 + 2/p)（p = INF 時是 4）。
+- `lp_area_num(p)` — 第二法：4 ∫₀¹ (1 − xᵖ)^{1/p} dx（mpmath 數值積分）。
+- `lp_e1e2(p)` — ‖e₁ + e₂‖_p = 2^{1/p}；p < 1 時 > 2 = ‖e₁‖ + ‖e₂‖，三角不等式不成立。
+- `svc_remaining(k)` — 第 k 步之後剩下的 2ᵏ 個閉區間（第 j 步從每段挖掉正中間長 4^{−j} 的開區間）。
+- `svc_components(K=SVC_K)` — 前 K 步挖掉的開區間 [(a, b, j)]：第 j 步 2^{j−1} 個，長 4^{−j}。它們就是開集 U = [0,1] − C 的成分區間。
+- `simplest_between(lo, hi)` — 開區間 (lo, hi)（0 ≤ lo < hi，Fraction）裡分母最小（同分母取分子最小）的有理數：Stern–Brocot 遞迴。
+- `harm_isolation(m, n, N=2000)` — (1/m, 1/n) 到 P 的其他點（m′, n′ ≤ N）的最近距離（暴力），證明它是孤立點。
+- `harm_isolation_formula(m, n)` — 最近的鄰居在同一行或同一列：min(1/m − 1/(m+1), 1/n − 1/(n+1))。
+- `orbit_gaps(N, alpha=ALPHA)` — n = 1..N 的 nα mod 1 放在圓周（長 1）上，相鄰兩點之間的弧長（依位置排序，從最小的點開始）。
+- `gap_exponents(N)` — 每段間隔都是 αʲ：回傳整數 j 的陣列（mpmath 50 位驗證誤差 < 1e−40）。
+- `orbit_ngaps(N)` — 
+- `bw_points(N=BW_N)` — (cos n, sin 2n)，n = 1..N（落在 8 字形 y = ±2x√(1 − x²) 上）。
+- `bw_track(P, depth=BW_DEPTH)` — J₁ = [−1,1]²，之後每次切成 4 塊（閉方塊），取點最多的（同樣多依左下、右下、左上、右上）。
+- `cantor_bars(k)` — Cantor 三分集第 k 層的 2ᵏ 個閉區間。
+- `cantor_squares(k)` — C_k × C_k：4ᵏ 個邊長 3^{−k} 的閉方塊（左下角）。
+- `base3(x, k)` — x ∈ [0,1) 的三進位前 k 位（字串）。
+- `in_cantor_level(x, k)` — 
+- `lindelof_balls(K=LIN_K)` — 回傳 [(k, 中心 x, 中心 y, 半徑)]（Fraction）：第 k 層的球 B(p; 2^{−k})，p ∈ 2^{−k}ℤ²，
+- `lindelof_counts(K=LIN_K)` — 
+- `lin_margin(K=LIN_K)` — 證明裡的界：到 U 的邊界距離 d ≥ (1 + 1/√2)·2^{−K} 的點 x，一定被第 K 層以前的某個球蓋住。
+- `lin_covered(X, Y, K=LIN_K)` — X, Y 的每一點是否落在某個留下的（開）球裡。
+- `lin_dist_boundary(X, Y)` — 
+- `union_cover(N)` — (1/n, 2/n)，n = 2..N 的聯集：回傳互斥開區間的串列（應該只有 (1/N, 1) 一段）。
+- `greedy_subcover(intervals, a, b)` — 用開區間蓋住 [a, b]：從 a 開始，每次在蓋住目前這一點的區間裡挑右端最遠的。
+- `min_subcover(intervals, a, b)` — 第二法：BFS（每一層是「目前蓋到的最右端」，所有區間都試），最少要幾個。
+- `covers_closed(intervals, a, b)` — 這些開區間是否蓋住 [a, b]（端點全部檢查：在所有端點與中點上測）。
+- `metric_dist(kind, X, Y, a=MET_A)` — 
+- `ball_area(kind, r, a=MET_A)` — B(a; r) 的面積（公式）。
+- `ball_area_grid(kind, r, n=2000, a=MET_A)` — 第二法：在 [−2, 2]² 的 n×n 格點中心數落在球裡的。
+- `vp(n, p=PADIC_P)` — 
+- `padic_dist(x, y, p=PADIC_P)` — 
+- `padic_digits(n, p=PADIC_P, d=PADIC_D)` — 
+- `padic_pos(n, p=PADIC_P, d=PADIC_D, R=1.0)` — 第 k 位數字決定第 k 層往哪個子圓走（最低位最先）：n 落在半徑 R t^d 的小圓中心。
+- `padic_discs(p=PADIC_P, d=PADIC_D, R=1.0)` — [(層 k, 餘數 n mod pᵏ, 圓心, 半徑)]：球 {y : |y − n|_p ≤ p^{−k}} = n + pᵏℤ_p。
+- `sage_values()` — 和 sage_check/topo_forms_sage.py 同樣的數字，由本模組算。
+- `check_sage()` — 
+- `check()` — 
+
+## `combkit.topo_letters`
+
+topo_letters.py —— 拓撲字體（topofont）：52 個字母的細骨架，以及粗字母到骨架的形變收縮（numpy＋scipy＋contourpy，不 import manim）。
+
+常數：`W`、`LETTERS`、`GRID`、`_ONE`、`HOMOTOPY`、`BETTI`、`STROKES`
+
+- `graph_betti(ch)` — 
+- `degrees(ch)` — 
+- `crossings(ch)` — 不同筆畫在端點以外相交的次數；要是 0，字母才是嵌入平面的圖。
+- `tube_betti(ch, w=W)` — 只看點陣：粗字母的連通分支數、補集的連通分支數減 1。
+- `tube_rings(ch, w=W)` — 粗字母的邊界（封閉折線）；外框逆時針或順時針不拘，後面只用順序。
+- `fibres(ch, w=W, ds=0.012, reach=0.9)` — 每條邊界回傳 (B, T)。最近點跳動的地方，往兩邊留一段窗，窗內的目標改沿骨架走過交點。
+- `best_fibres(ch, w=W, ds=0.012)` — 試幾個窗長，回傳纖維兩兩不交叉、跳動最小的那組。
+- `at_time(B, T, t)` — 
+- `check_fibres(ch, w=W, F=None)` — 量測：T 相鄰兩點的最大距離、纖維兩兩交叉的數目、纖維離開粗字母的最大量、T 離骨架的最大距離。
+- `extent(ch, w=W)` — 
+- `word_layout(word, gap=0.34, space=1.0)` — 回傳 ([(ch, dx)], 總寬)：把字母局部座標加上 dx 就排成一行，左端在 0。
+- `letters_dict(w=W)` — 
+- `check()` — 
+
+## `combkit.tree_forms`
+
+tree_forms.py —— Butcher 樹林（treeart）的數學：有根樹、樹的階乘 γ(t)、對稱因子 σ(t)、α(t) = n!/(σγ)、
+
+常數：`DATA`、`FOREST_N`、`BIG_N`、`MOSAIC_N`、`COUNT_N`、`CUT_TREE`、`CIRCLE_N`、`METHODS`、`EXPLICIT`
+
+- `key(t)` — 
+- `normal(t)` — 
+- `trees(n)` — 
+- `depth(t)` — 
+- `count_trees(n)` — a(n+1) = (1/n) Σ_{k=1}^{n} (Σ_{d|k} d·a(d)) a(n−k+1)。
+- `order(t)` — 
+- `gamma(t)` — 
+- `sigma(t)` — 
+- `alpha(t)` — 
+- `psi(t, A)` — 
+- `phi(t, A, b)` — 
+- `method_order(A, b, pmax=7)` — 
+- `cuts(t)` — 可容許切法：一組邊（以子節點的路徑表示），任兩條不在同一條從根出發的路徑上。
+- `stability(A, b)` — 
+- `r_eval(num, den, z)` — 
+- `layout(t)` — 根在 (0, 0)，往上長；葉子之間間距 1，父節點在子節點的中間。回傳 (點 list, 邊 list, 寬)。
+- `check()` — 
+
 ## `combkit.tu_appx`
 
 tu_appx.py —— Tu《An Introduction to Manifolds》附錄 §A–§E 用到的數學（純 Python，不 import manim，也不 import 別的 tu_ 模組）
@@ -4296,6 +9342,37 @@ tu_core.py —— Tu《An Introduction to Manifolds》第 1、2 章（§1–§7�
 - `screen_numbers()` — 
 - `check()` — 
 
+## `combkit.voice`
+
+voice.py —— ManimGL 自動配音：旁白文字 → 語音（快取）→ 動畫配合語音長度 → 同名 .srt 字幕檔
+
+常數：`EDGE_TTS`、`RATE_HZ`、`PEAK`、`PAD`、`SEC_PER_CHAR`
+
+- `cache_dir()` — 
+- `enabled()` — 
+- `speakable(text)` — 含 $...$ 的句子 → 要念的話。
+- `caption(text)` — 含 $...$ 的句子 → 字幕文字（數學轉 Unicode）。
+- `synth(text, voice='zh-TW-HsiaoChenNeural', rate='-5%', engine='auto')` — 要念的話 → 處理好的 wav（有快取就直接用）。回傳 (wav 路徑, 實際用的引擎)。
+- `duration(path)` — 
+- `stamp(t)` — 
+- `srt(lines, pad=PAD, gap=0.05)` — [dict(t=開始, d=長度, text=字幕)] → SRT 文字。每段到念完後 pad 秒，不超過下一句開始前 gap 秒。
+- **class `Line`** — 一句旁白：start＝開始的場景時間，duration＝語音長度（秒）。
+  - `.end()` — 
+  - `.left(minimum=0.1)` — 這句還剩幾秒（給接下來的動畫當 run_time；至少 minimum）。
+- **class `VoiceMixin`** — 放在 Scene 前面：class S(VoiceMixin, Scene)。也可直接用 VoiceScene。
+  - `.wait_voice(extra=0.0)` — 等到上一句念完（加 PAD 留白）。
+  - `.start_voice(text, speak=None, voice=None, rate=None, subtitle=None)` — 先等上一句念完，再開始念這句（不等它念完）。回傳 Line。
+  - `.voice(text, speak=None, voice=None, rate=None, subtitle=None)` — with self.voice("...") as v: 這段動畫配著這句；離開時等到念完。
+  - `.say(text, **kw)` — 念一句、念完才往下（沒有動畫）。回傳 Line。
+  - `.voice_lines()` — 
+  - `.tear_down()` — 
+- **class `_FakeScene`** — 不用 ManimGL 的假場景：只有時間、wait、add_sound。
+  - `.get_time()` — 
+  - `.wait(d)` — 
+  - `.play(run_time=1.0)` — 
+  - `.add_sound(path, time_offset=0.0)` — 
+- `check(net=False)` — 
+
 ## `combkit.walk1d`
 
 walk1d.py —— 《Elements of the Random Walk》第 1 章的數學（純 Python，不 import manim）
@@ -4620,7 +9697,7 @@ walk_crit.py —— 《Elements of the Random Walk》第 9 章 Scaling of walks 
 - `kernel_mass_book(eps, d=1)` — 書上的核對 d 維空間積分 = (ε/d)^{d/2}（數值，d = 1 的一維積分取 d 次方）。
 - `gauss_I(T=GAUSS_T, h=GAUSS_H)` — (9:S-11)：(2π)^{N/2}/√det T · exp(½ hᵀT^{−1}h)。
 - `gauss_I_quad(T=GAUSS_T, h=GAUSS_H)` — 同上，2×2 直接數值積分（dblquad）。
-- `gauss_moment(T, a, b, n=20)` — ρ ∝ exp(−½xᵀTx) 下的 ⟨x₁^a x₂^b⟩（2×2；Gauss–Hermite 張量求積，對多項式精確）。
+- `gauss_moment(T, a, b, n=20, h=(0.0, 0.0))` — ρ ∝ exp(−½xᵀTx + h·x) 下的 ⟨x₁^a x₂^b⟩（2×2；Gauss–Hermite 張量求積，對多項式精確）。
 - `wick4(C, r, s, t, u)` — (9:S-20)：⟨x_r x_s x_t x_u⟩ = C_rs C_tu + C_rt C_su + C_ru C_ts。
 - `wick4_book(C, r, s, t, u)` — 照書上 (9:S-19) 第三行括號裡的 ⟨x_r x_s⟩（應為 ⟨x_t x_u⟩）再微分得到的結果。
 - `wick_count(m)` — 
@@ -5308,6 +10385,88 @@ walk_var.py —— 《Elements of the Random Walk》第 5 章 Variations on the 
 - `mortal_laplace(t, p0=1.0, p1=0.1)` — Talbot 反轉 Σ A^m B = B/(1 − A)，A = p0/(p0+p1+λ)、B = 1/(p0+p1+λ)（第三種）。
 - `check()` — 
 
+## `combkit.wedge_sum`
+
+wedge_sum.py（由 wedge_sum 的 codes\utils\wedge.py 同步）—— 楔和（wedge sum）X∨Y 的數學（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_JSON`、`MODELS`、`LETTERS`、`DIRS`、`SANOV_AB`、`SANOV_BA`、`SANOV_COMM`、`INDEX2`、`INDEX3`
+
+- `glue_segments(how: str)` — X = 0–1–2，Y = 3–4–5；end：2 ~ 3；mid：1 ~ 3（Y 的端點黏到 X 的中點）。
+- `cut_pieces(G: AC.Graph)` — 
+- `wedge_facets(F, G)` — F 的頂點 0 與 G 的頂點 0 黏起來；G 的其他頂點改成 max(F)+1 起。
+- `wedge_many(*Fs)` — 
+- `f_vector(F)` — 
+- `chi(F)` — 
+- `groups(F)` — 
+- `rose_chi(n: int)` — 
+- `surface_minus_point_chi(g: int)` — 
+- `reduced_words(r: int, n: int)` — 
+- `count_reduced(r: int, n: int)` — 
+- `ball_size(n: int)` — 
+- `tree_pos(w: str, L: float=1.0, lam: float=0.44)` — 
+- `tree_words(depth: int)` — 
+- `lift_path(w: str)` — 
+- `hall_counts(r: int, K: int)` — 
+- `subgroup_counts(K: int)` — 
+- `schreier_rank(k: int, n: int)` — 
+- `grid(m: int)` — 
+- `grid_tree(m: int)` — 
+- `non_tree(m: int)` — 
+- `square_edges(m: int, r: int, c: int)` — 
+- `bad_square(m: int)` — 
+- `fundamental_cycles(m: int)` — 每條非樹邊 + 樹上連接兩端的路徑（邊編號的集合）。
+- `simple_cycles(m: int)` — 
+- `spanning_tree_count(m: int)` — 
+- `loop_k(k: int, wiggle: float=0.3, n: int=801)` — 
+- `sum_loop(f, g)` — 
+- `winding(z)` — 
+- `s2_degree(k: int, m: int, N: int=400)` — ∫∫ sinΘ · det ∂(Θ, Φ)/∂(θ, φ) dθ dφ / 4π（中點法）；Φ 的偏導與 φ 無關，φ 的積分 = 2π。
+- `equator_complex(n: int)` — 
+- `equator_relative(n: int)` — (Sⁿ, 赤道) 的相對同調：去掉 n−1 維以下的胞腔，只剩第 n 維的兩個胞腔、微分零。
+- `torus_cw()` — 
+- `wedge_s1s1s2_cw()` — 
+- `smash_reduced(C, D)` — 
+- `reduced_chi(cells)` — 
+- `missed_circles(eps: float)` — 
+- `missed_brute(eps: float, nmax: int=100000)` — 
+- `earring_circle(n: int, N: int=120)` — 
+- `comm_word(N: int)` — 
+- `kill(w: str, x: str)` — 
+- `torus_wedge_torus()` — 
+- `torus_sum_torus()` — 
+- `G(rank, *tors)` — 
+- `check(verbose: bool=False)` — 
+
+## `combkit.wigner_forms`
+
+wigner_forms.py —— 角動量的織錦（wignerart）的數學：Wigner 3j、6j、9j 符號、Clebsch–Gordan 係數、Wigner 小 d 矩陣、
+
+常數：`DATA`、`HERO3J`、`FAMILY3J`、`SLICE3J`、`PR_SETS`、`MAP6J`、`CG_J`、`DWAVE_J`、`LSJJ_L`、`RACAH`、`DSMALL`
+
+- `fact(n)` — 
+- `w3j_exact2(a, b, c, x, y, z)` — 兩倍整數的 3j：(sign, Fraction)。
+- `w3j_exact(j1, j2, j3, m1, m2, m3)` — 
+- `w3j(*args)` — 
+- `w6j_exact2(a, b, c, d, e, f)` — 
+- `w6j_exact(*js)` — 
+- `w6j(*js)` — 
+- `cg_exact(j1, m1, j2, m2, J, M)` — 
+- `cg(*args)` — 
+- `w9j(a, b, c, d, e, f, g, h, i)` — 
+- `map3j(j1, j2, j3)` — 
+- `map3j_j(j1, j2)` — 列 = j3 從 j1 + j2 往下到 |j1 − j2|，欄 = m1 從 −min 到 min：(j1 j2 j3; m1 −m1 0)。
+- `map6j(j1, j2, j4, j5)` — 列 = j6 由大到小、欄 = j3 由小到大；不允許（三角條件不成立）的是 NaN。
+- `cg_matrix(j1, j2)` — 
+- `racah_matrix(a, b, c, J)` — 重耦合 ((a b)x, c) J ↔ (a, (b c)y) J 的正交矩陣：
+- `ls_jj(l, J)` — 兩個 (l, s = ½) 粒子：LS 基底 |(l l)L, (½ ½)S; J⟩ ↔ jj 基底 |(l ½)j1, (l ½)j2; J⟩ 的矩陣
+- `jy(j)` — 
+- `wigner_d(j, beta)` — d^j_{m'm}(β) = ⟨j m'| exp(−iβJ_y) |j m⟩，列 m' = j…−j、欄 m = j…−j。
+- `wigner_d_racah(j, mp, m, beta, dps=50)` — 
+- `tetra(*js)` — 邊長 ℓ = j + ½ 的四面體（AB=j1、AC=j2、BC=j3、CD=j4、BD=j5、AD=j6）：(V, 內二面角 dict 邊→角)。V² ≤ 0 時回傳 (0, None)。
+- `ponzano_regge(*js)` — 
+- `pr_curve(j1, j2, j3, j4, j5, j6_range)` — 6j 和 Ponzano–Regge 沿著 j6 變化。
+- `check()` — 
+
 ## `combkit.young_extras`
 
 young_extras.py —— youngart（Fulton《Young Tableaux》全書 60 張 4K 藝術桌布）用到、可以重複使用的計算（Python＋numpy）
@@ -5531,6 +10690,40 @@ formulas.py —— 常用公式的 Tex 物件
 - `recurrence_formula(font_size: float=40)` — 論文式 (5)：遞迴關係。
 - `size_colored(text: str, size: int, font_size: float=40)` — 用「size 點群組」的顏色畫一段 Tex。
 
+## `combkit.draw.amoe_art`
+
+amoe_art.py —— 變形蟲與熱帶曲線（amoeart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `density_rgb(cnt, stops, gamma=1.0, eq=True)` — 
+- `trop_items(curve, col, width=2.4, R=80.0)` — 
+- **class `AmoePlate`** — 
+
+## `combkit.draw.apostol_art`
+
+apostol_art.py —— apostolart（Apostol 第 2 章：集合論的基本概念）的畫法：純色底、無光暈。
+
+常數：`_NEW`、`_NEW3`、`_NEW4`、`_NEW5`、`_NEW6`
+
+- `box_frame(xr, yr, c=(0.0, 0.0), w=13.2, h=6.3)` — xr = (x0, x1)、yr = (y0, y1) 一定放得下；多出來的方向兩邊平均放寬，保持等比例。c 是 at() 的座標。
+- `bubble_circles(n, c=(0.0, 0.0), R=1.0, depth=0)` — n 的二進位第 i 位是 1 ⇔ 編號 i 的集合是元素。元素排在一圈上（一個元素時放中間），一樣大、互不重疊。
+- `quad_curve(p, q, bend=0.2, m=40)` — 
+- `arrow_head(p, q, size=0.06, width=0.75)` — 
+- `clip_disc(P, R)` — 
+- `digit_ramp(plate)` — 
+- **class `ApostolPlate`** — 
+- `semi_arch(a, b, h, y0=0.0, m=120)` — 
+- `band_image(fr, dist, radii, cols, bg, ss=2)` — 回傳 base(W, H) 函數（給 paths 的 base=）：每個像素取 ss×ss 個樣本平均。
+- `cobweb_path(xs)` — 
+- `ramp_items(P, stops, k=60, w=2.0)` — 
+- `level_image(fr, F, edges, cols, bg, ss=2)` — 回傳 base(W, H)（給 paths 的 base=）：F(X, Y) 落在 [edges[i], edges[i+1]) 的像素塗 cols[i]，其餘（含 nan）塗 bg；ss×ss 取樣平均。
+- `clip_rect(P, box)` — 
+- `seg_in_box(p, slope, box)` — 
+- `rect(x0, x1, y0, y1)` — 
+- `bow_tie(p, slope, h)` — 
+- `polyline_len(P)` — 
+
 ## `combkit.draw.art_kit`
 
 藝術桌布共用工具（walkart；combkit 的 combkit/draw/art_kit.py 是同一份）：
@@ -5579,6 +10772,168 @@ formulas.py —— 常用公式的 Tex 物件
 - `keyed_reveal(m, keys, w=0.03)` — 把 m 的「長出來」換成依 key（0–1）一個個出現：keys 是陣列時對 m 的子物件，純量時對 m 本身。
 - `animate_plate(base, cfg=None)` — 把 Plate 子類別包成動畫版（最後一格＝桌布）。cfg：together、A(scene)、B(scene)、drift、
 - `render_video(cls, res, fps, outdir, stem, crf=16)` — 一個行程裡直接渲染成 mp4（不用 manimgl 指令）；呼叫前同樣要讓 manimlib 以「寫檔」初始化。
+
+## `combkit.draw.artkit`
+
+artkit.py —— 第 4 章起的美術底層（使用者 2026-11-03：「越漂亮越好」）
+
+常數：`ASSETS`、`BG_PATH`、`ART`、`ROLE`、`SLATE`、`KPOS`、`KNEG`、`NIGHT`、`OCT_POS`、`OCT_FACES`
+
+- `make_backdrop(path=BG_PATH, w=1920, h=1080, seed=7)` — 生成背景圖（決定性：同一 seed 同一張）。
+- `backdrop()` — 
+- `glow(mob, color=None, layers=5, spread=7.0, peak=0.22)` — 回傳 VGroup(halo, mob)。halo 是 layers 層加粗描邊，越外越淡；mob 本身不變。
+- `panel(mob, color=ART['foam'], buff=0.22, radius=0.18, fill=0.07, stroke=0.35)` — 
+- `chip(text, color=ART['gold'], font_size=20)` — 
+- `gradient_line(a, b, c1=ART['teal'], c2=ART['iris'], width=4)` — 
+- `begin(scene, code, number, title_zh, title_en, pages, hold=1.4)` — 背景＋開場標題卡（約 3.6 秒），結束時標題縮成左上角的標準標題（代號＋§小節＋中文＋頁碼）。
+- `heat(val, vmax=1.0)` — 雙色熱度：負＝玫瑰、0＝深石板、正＝青；|val| ≥ vmax 飽和。張量係數格子、矩陣色塊用。
+- `clear_stage(scene, run_time=0.7)` — 
+- **class `ArtScene`** — 第 4 章場景基底：say_pad 同 DGScene；clear_stage 保留背景與標題。不要再加別的方法（連續播放借不到）。
+  - `.clear_stage(run_time=0.7)` — 
+- `garrow(a, b, color=ART['gold'], width=4.0, halo=True, tip=0.25)` — 發光箭頭：VGroup(光暈, Arrow)；[-1] 是箭頭本身。長度 0 時回傳不可見的點。
+- `frame_around(mob, color=ART['gold'], buff=0.12, radius=0.12, width=2.0, halo=True)` — 圍住 mob 的圓角框（加光暈）：分組、框起來用。
+- `tile_card(tex, color=ART['rose'], w=0.62, h=0.86, font_size=30)` — 小牌（洗牌、插槽積木）：圓角牌面＋Tex；VGroup(牌, 字)。
+- **class `TensorGrid`** — m×n 色塊格：TensorGrid(M, center, cell=0.62, gap=0.08, vmax=None, places=0, numbers=True, v=None, w=None)。
+  - `.cell(i, j)` — 
+  - `.num(i, j)` — 
+  - `.pos(i, j)` — 
+  - `.set_values(M, vmax=None)` — 
+  - `.weave(lag=0.12)` — 格紋布織出來：兩條色條滑入 → 經緯線依序穿過 → 色塊一格格長出（先 self.add(grid)）。
+- **class `WedgePara`** — 有向平行四邊形 u∧v（2D 座標，畫面點 = origin + scale·(x, y)）：WedgePara(u, v, origin, scale=1.0)。
+  - `.set_vectors(u, v)` — 
+- **class `WedgePara3D`** — ℝ³ 的平行四邊形 u∧v 投影：WedgePara3D(view, u, v, origin3=(0,0,0), scale=1.0, color=POS)。
+  - `.set_vectors(u, v)` — 
+- **class `ParaBox3D`** — 平行六面體線框（投影）：ParaBox3D(view, u, v, w, origin3=(0,0,0), scale=1.0, color=POS, fill=0.06)；
+  - `.set_vectors(u, v, w)` — 
+- **class `ArtDiagram`** — 交換圖底層：.add_node(key, tex, pos)、.add_arrow(key, a, b, label, side, unique=False)；.node(key)、.arrow(key)、.label(key)；
+  - `.add_node(key, tex, pos)` — 
+  - `.add_arrow(key, a, b, label=None, side=UP, unique=False, buff=0.16, color=ART['muted'])` — 
+  - `.node(key)` — 
+  - `.arrow(key)` — 
+  - `.label(key)` — 
+  - `.ignite(key, color=POS)` — 
+- **class `CommTriangle`** — 萬有性質三角形：CommTriangle(a, b, c, top, diag, right, center, w=3.6, h=2.2)：a →top→ b（上）、a →diag→ c（斜）、
+- **class `CommSquareArt`** — 交換方塊：CommSquareArt(tl, tr, bl, br, top, bottom, left, right, center, dx=3.4, dy=2.0, unique=None)；
+- `loop_arrow(mob, direction=UP, radius=0.32, color=ART['foam'], label=None, font_size=24)` — 節點上的迴圈箭頭（自映射）：VGroup(弧＋箭頭, 標籤)。
+- **class `Tower`** — 分次塔 Tᵏ(ℝⁿ)：Tower(n, kmax, center, cell=0.3, gap=0.06, layer_gap=0.3, max_cols=16, labels=True)。
+  - `.layer(k)` — 
+  - `.cell(k, idx)` — 
+  - `.tag(k)` — 
+  - `.dim(k)` — 
+  - `.increasing(n, k)` — 
+- `ash(cells, drop=1.6, color='#4A4F5C', lag=0.03, seed=3)` — 灰燼落下：每格先變灰、再邊落邊淡出（建好就馬上 play；起點在建立時記下）。回傳 LaggedStart。
+- **class `CubeLattice`** — 等角投影小方塊／小球格：CubeLattice(view, dims=(3,3,3), size=0.42, gap=0.14, style="cube"|"ball", color=ART["muted"], opacity=0.12)。
+  - `.center3(i, j, k)` — 
+  - `.cell(i, j, k)` — 
+  - `.paint(i, j, k, color, opacity=0.9, stroke=None)` — 
+  - `.box(ir, jr, kr, color=ART['gold'], pad=0.08, width=2.5)` — 
+- **class `ClockDial`** — ℤ/m 鐘面：ClockDial(m, center, radius=1.0, color=ART["teal"], labels=True)；0 在正上方、順時針。
+  - `.point(k)` — 
+  - `.dot(k)` — 
+  - `.set_value(k)` — 
+  - `.collapse()` — 
+- **class `MobiusWire`** — Möbius 帶 2D 投影線框＋雙色面：MobiusWire(view, R=1.6, half=0.5, twist=1.0, n_fib=24, nt=120)。
+  - `.dirn(t)` — 
+  - `.point3(t, s=0.0)` — 
+  - `.point(t, s=0.0)` — 
+  - `.set_twist(tw)` — 
+  - `.fiber(t, color=ART['gold'], width=4.0)` — 
+  - `.section(sfun, color=ART['gold'], width=3.5, n=161)` — s(t) ∈ [−1, 1]（纖維上的位置）的截面曲線；s(0) ≠ s(2π) 時在 t = 2π 斷開（看得出不連續）。
+- **class `MatTile`** — 矩陣磚：MatTile(M, center, cell=0.46, vmax=None, places=0, label=None, color=ART["foam"])；熱度色格＋圓角外框＋數字＋下方 Tex 標籤。
+  - `.cell(i, j)` — 
+  - `.set_values(M, vmax=None)` — 
+- **class `SignTable`** — (k, ℓ) 號表：SignTable(kmax=2, center, cell=0.78)：格 (k, ℓ) 是 (−1)^{kℓ+1}；+ 金色、− 紫色暗。
+  - `.cell(k, l)` — 
+  - `.sign(k, l)` — 
+  - `.value(k, l)` — 
+  - `.light(k, l, color=POS)` — 
+- `covector_stripes(a, center=ORIGIN, scale=1.0, half=2.0, levels=range(-3, 4), color=ART['lime'], band=0.08, width=2.0)` — 餘向量 a 的等值線族 a·x = c（c ∈ levels）剪在正方形 [−half, half]² 裡；相鄰兩線之間交錯淡色帶。VGroup(帶, 線)。
+- `glass_plane(view, p, t1, t2, half=0.7, color=ART['lime'], opacity=0.22, width=1.6)` — 投影的切平面卡片（毛玻璃）：p ± half·t1 ± half·t2 四角，漸層填色＋亮邊。p、t1、t2 是 3D 世界座標。
+- `sphere_art(view, R=2.0, n_lon=6, lats=(-60, -30, 0, 30, 60), color=ART['foam'])` — 球面底圖：發光輪廓＋淡經緯線（TD.sphere_outline、TD.sphere_wire 的美術版）。VGroup(輪廓光暈組, 經緯線)。
+- `half_plane(xr=(-3, 3), yr=(0, 4), center=ORIGIN, width=6.0, step=1.0, labels=True, color=ART['foam'])` — ax+b 群／雙曲半平面的畫布：回傳 VGroup(淡底, TD.HalfPlane)，.H 是 HalfPlane（用 .H.p、.H.arrow、.H.curve）。
+- `ink_on(col)` — 在 col 色塊上寫字用的顏色：亮底用夜藍、暗底用墨白。
+- `kheat(val, vmax=1.0)` — 曲率熱度色：正＝暖（酒紅→桃→金→淡金）、0＝深石板、負＝冷（藍→松→青→泡沫）；|val| ≥ vmax 飽和。（AK.heat 是張量格子用的另一套。）
+- **class `CurvMatrix`** — 母題 A 曲率色塊矩陣：CurvMatrix(M, center, cell=0.7, gap=0.1, vmax=None, places=0, glyph="num"|"para"|"both"|"none", skew=False, texts=None,
+  - `.pos(i, j)` — 格 (i, j) 目前的中心（物件移動、copy 之後也對）。
+  - `.cell(i, j)` — 
+  - `.num(i, j)` — 
+  - `.glyph(i, j)` — 
+  - `.color_of(i, j, v)` — 
+  - `.set_values(M)` — 
+  - `.morph_to(M2, **kw)` — 
+  - `.ripple(color=ART['gold'], lag=0.12)` — 
+  - `.plate(i, j, tex, color=ART['muted'], font_size=None)` — 規範項薄層：格子下緣一條半透明灰帶＋小 Tex（自己 self.add／FadeIn）。
+- **class `CoeffBars`** — 係數條（f₁…f_r、Σ_k、Pf）：CoeffBars(values, labels, center, width=3.0, height=1.6, vmax=None, colors=None, places=0, log=False)。
+  - `.bar(k)` — 
+  - `.num(k)` — 
+  - `.label(k)` — 
+  - `.set_values(vals)` — 
+  - `.lock(ks=None, color=ART['gold'])` — 
+  - `.dim(ks)` — 
+  - `.add_bar(label, value, color=NEG)` — 
+  - `.pulse(k, color=ART['gold'])` — 
+- **class `BianchiTriangle`** — 母題 B 循環三角：BianchiTriangle(vectors, center, radius=1.0, labels=("X","Y","Z"), vec_center=None, scale=0.8, vec_labels=None,
+  - `.vpos(k, shift=0.0)` — 
+  - `.rotate_labels()` — 
+  - `.close_up(lag=0.7)` — 三向量依序接成閉合三角（標籤跟著移到各邊外側），最後閉合光環亮起。
+- **class `BianchiOctahedron`** — 母題 B 八面體（Milnor）：BianchiOctahedron(view, center3=(0,0,0), size=1.3, labels=None, values=None, places=2)。
+  - `.point(k)` — 
+  - `.set_view(view)` — 
+  - `.chip(k)` — 
+  - `.face(name)` — 
+  - `.light_face(name, color=None)` — 
+  - `.break_face(name)` — 
+  - `.cancel(k, color=ART['muted'])` — 
+- **class `HomotopyCylinder`** — 母題 C 同倫柱 M×[0,1]：HomotopyCylinder(center, radius=1.3, height=2.6, tilt=0.3, base=f0, top=f1, vmax=1.0, n_ring=5, n_sec=28, n_flow=7)。
+  - `.y(t)` — 
+  - `.disc(t, f, opacity=0.92, rim=True)` — 
+  - `.slices(n, f, opacity=0.4)` — 
+  - `.flow(lag=0.08)` — 
+- **class `PantsCobordism`** — 配邊褲管（母題 C 的拓撲兄弟）：PantsCobordism(center, width=3.0, height=2.6, legs=2, color=ART["iris"], ring_color=ART["gold"], tilt=0.28)。
+  - `.glow_ring(k, color=None)` — 
+- **class `PullbackTower`** — 母題 D 拉回三層塔：PullbackTower(center, width=4.0, depth=1.2, gap=1.45, labels=("N","M","E"), colors=(泡沫, 桃, 紫), skew=0.6)。
+  - `.p(k, s, t)` — 
+  - `.sheet(k)` — 
+  - `.tag(k)` — 
+  - `.beam(k_from, k_to, s=0.0, t=0.0, color=ART['gold'])` — 
+  - `.drop(mob, k_from, k_to, color=ART['gold'])` — 
+- `glow_paths(sq, path_a=('top', 'right'), path_b=('left', 'bottom'), ca=ART['gold'], cb=ART['teal'], meet='br')` — 交換方塊兩路發光匯合（CommSquareArt）：兩條路徑的箭頭依序亮成發光色，終點節點閃光。回傳 Succession；光暈留在畫面（存 sq.path_glows）。
+- **class `HeatSurface`** — 曲率熱圖曲面（不用 Surface／Sphere；小面片＋畫家演算法＋Lambert 明暗）：
+  - `.project(p3)` — 
+  - `.set_view(view)` — 
+  - `.set_surface(P=None, K=None)` — 
+  - `.sphere(cls, view, R=1.0, nu=24, nv=36, vmax=1.5, **kw)` — 
+  - `.spheroid(cls, view, a=1.0, c=2.0, nu=30, nv=36, vmax=2.0, **kw)` — 
+  - `.torus(cls, view, R=2.0, r=1.0, nu=30, nv=48, vmax=1.0, **kw)` — 
+  - `.genus(cls, view, g=2, R=1.0, r=0.42, nu=22, nv=44, vmax=2.0, **kw)` — 虧格 g 示意：g = 0 球（半徑 R + r）、g = 1 環面、g ≥ 2 為 g 個環面融合（接縫處挖掉在別的環裡面的面片，K 用 DG.genus_K）。
+  - `.graph(cls, view, f, xr=(-1, 1), yr=(-1, 1), val=None, nu=24, nv=24, vmax=1.0, **kw)` — 
+- **class `HeightField`** — 複直線的長度高度場：HeightField(view, h, R=1.6, n_r=14, n_t=40, zscale=0.35, val=None, vmax=None, vmin=None, rings=(0.5, 1.0, 1.5),
+  - `.point(zc)` — 
+  - `.base(zc)` — 
+  - `.set_view(view)` — 
+- **class `Counter`** — 計數器（Gauss–Bonnet）：Counter(center, label=r"\frac{1}{2\pi}\int K\,dA", places=4, color=ART["gold"], width=2.6, font_size=54, value=0)。
+  - `.set_value(x)` — 
+  - `.roll(values, **kw)` — 
+  - `.roll_to(x, **kw)` — 
+  - `.settle(tex=None, color=None)` — 
+- **class `CharGrid`** — 示性數格子（母題 E）：CharGrid(rows, cols, values, center, cell_w=1.0, cell_h=0.56, gap=0.07, row_w=1.6, font_size=28, head_size=26)。
+  - `.pos(i, j)` — 
+  - `.cell(i, j)` — 
+  - `.num(i, j)` — 
+  - `.light(i, j, color=None)` — 
+  - `.light_row(i, lag=0.2)` — 
+  - `.light_col(j, lag=0.2)` — 
+- **class `ChordDiagram`** — 完美配對弦圖（Pfaffian）：ChordDiagram(n, center, radius=1.0, labels=True, font_size=24, color=ART["foam"])。圓上 n 點（1 在左上、順時針）。
+  - `.point(k)` — 
+  - `.chords(pairs, sign=None, width=4.0)` — 
+  - `.grid(cls, n, center=ORIGIN, cols=5, radius=0.36, dx=1.05, dy=1.05, width=2.6)` — 
+- **class `EvenTower`** — 偶數次形式塔（23.2，第 4 章分次塔只留偶數層）：EvenTower(n=4, center, cell=0.4, gap=0.08, layer_gap=0.42, show_odd=True, font_size=20)。
+  - `.layer(k)` — 
+  - `.cell(k, I)` — 
+  - `.tag(k)` — 
+  - `.dim(k)` — 
+  - `.multiply(I, J, color=ART['gold'])` — 
+- `check()` — 
 
 ## `combkit.draw.at_draw`
 
@@ -5884,6 +11239,154 @@ at_draw.py —— Hatcher《Algebraic Topology》系列的 ManimGL 畫圖元件�
 - **class `SurjInj`** — PA.19：simplex（頂點序列，例 ((0,0),(1,0),(1,0),(1,1))）＝ g*(τ)：上列 k+1 個頂點（標籤）、下列 τ 的 j+1 個、g 的箭頭（滿射）。
 - **class `RotationTriangle`** — p. 534：Δ² 的三條邊以 1/3 旋轉黏起來（[v0,v1] → [v1,v2] → [v2,v0]）：每條邊標 a、箭頭沿 v0 → v1 → v2 → v0 同向；三個頂點同色（同一點）。
 
+## `combkit.draw.automa_art`
+
+automa_art.py —— 細胞自動機（automaart）的畫法：純色底、無光暈，格子清楚。
+
+常數：`_NEW`
+
+- `cell_frame(c, shape, h, box=None)` — 
+- **class `AutomaPlate`** — 
+  - `.bitmap(fr, name, A, cols, gap=0.0)` — 
+
+## `combkit.draw.back_art`
+
+back_art.py —— backroomart（後室桌布）的畫法：畫面上除了底色漸層，全部是字。
+
+常數：`_NEW`、`SOURCE`
+
+- `stamp(ch, x, y, size, color, opacity=1.0, **font)` — 
+- `stamp_rot(ch, x, y, size, angle, color, opacity=1.0, **font)` — 同 stamp，但字繞自己的 em 方框中心轉 angle（弧度）。
+- `dim_caption(x, y)` — 左下標題區、右下出處區的字淡化（0.2–1）。
+- **class `BackPlate`** — 
+  - `.construct()` — 
+  - `.caption()` — 
+
+## `combkit.draw.bang_dream_pal`
+
+bang_dream_pal.py —— BanG Dream!（MyGO!!!!!、Ave Mujica）的 40 個調色盤，登記進 art_kit.PAL：
+
+常數：`_NEW`、`BD`、`_MIXP`、`BD_MIX`、`_WHO`、`BD_OUTFITS`、`BD_MIXES`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1600)` — 每個調色盤一列：左邊是底色漸層與角色、衣服，右邊是主色方塊（下面小格是立繪取到的原色，依 hair、eye、cloth 順序）。
+
+## `combkit.draw.billi_art`
+
+billi_art.py —— 撞球軌跡（billiart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `trail_counts(P, box, W, H, step=0.5)` — P：(n, 2) 折線；step：取樣間距（像素）。回傳 (H, W) 的計數。
+- **class `BilliPlate`** — 
+  - `.paths(fr, name, items=(), polys=(), rings=(), dots=(), base=None, top=())` — 同一個畫框的東西一次畫進同一張點陣圖（分開畫的話，後畫的不透明底會蓋掉先畫的）。順序：
+  - `.field(fr, name, make)` — make(W, H) → (H, W, 3) 的 0–255 陣列（W、H 是畫框的 4K 像素大小）。
+
+## `combkit.draw.bm_pal`
+
+bm_pal.py —— 以《Black Mesa》（黑山）19 個主線章節的地圖截圖為靈感的 19 個調色盤，登記進 art_kit.PAL。
+
+常數：`_NEW`、`BM`、`BM_CHAPTERS`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1440)` — 每個調色盤一列色票（names 預設全部 19 個）：左邊是底色漸層與章名，右邊 7 個顏色方塊（下面是截圖統計到的 6 個顏色，小格）。
+
+## `combkit.draw.bounded_variation_draw`
+
+bounded_variation_draw.py（由 apostol_ma 的 codes\utils\ma_bv_draw.py 同步）—— Apostol 第 6 章的畫圖元件（ManimGL 1.7.2；場景記作 BD：from combkit.draw import bounded_variation_draw as BD）
+
+常數：`GRAPH_COLOR`、`PART_COLORS`、`V_COLOR`、`D_COLOR`、`P_COLOR`、`N_COLOR`、`POLY_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`、`CHORD_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `VariationMeter`** — 
+  - `.fit_meter(v_max, top=2.5)` — 
+  - `.partition(P, colors=None)` — 
+  - `.meter(P, x=None, colors=None, width=0.32, font_size=24)` — 
+  - `.meter_line(value, text=None, color=V_COLOR, x=None, half=0.45, font_size=22)` — 
+- `jump_graph(axes, f, jumps, x0, x1, f_left=None, color=GRAPH_COLOR, width=4, n=200, radius=0.06)` — 
+- **class `BVBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- **class `PathPlot`** — 
+  - `.point(t)` — 
+  - `.dot(t, color=WHITE, radius=0.06)` — 
+  - `.polygon(ts, color=POLY_COLOR, width=3, radius=0.055)` — 
+- `time_line(a, b, ts, width=5, labels=None, color=POLY_COLOR, font_size=22)` — 參數區間 [a, b]（a、b 是 float）與分割點 ts；labels = 端點標籤（TeX 字串兩個，預設 a、b 的數值）。
+
+## `combkit.draw.braid_art`
+
+braid_art.py —— 辮與結（braidart）的畫法：辮子與結畫成有缺口的平面緞帶（上股的外圈是底色，切開下股）、
+
+常數：`_I3`
+
+- `tube(ras, P3, R, s, c, rgb, w=5.0, rim=2.5, rim_rgb=(0, 0, 0), shade=0.35, closed=True, rim_drop=0.12)` — hedge_art.tube_splat 的改版：外圈（rim）的深度再降 rim_drop（場景單位），
+- `ribbon(ras, P, rgb, w=5.0, rim=3.0, rim_rgb=(0, 0, 0), shade=0.0, closed=False, rim_drop=0.03)` — 平面緞帶：交叉處上下差 2h（h 約 0.06），所以 rim_drop 取小一點。
+- `dots(ras, x, y, z, rgbs, rad=3.0)` — 
+- `seifert_rgb(X, Y, w, c, r_out, dr, tones, front, back, bg, frac=1.0)` — X、Y：像素中心的場景座標。w：辮子字詞（不壓縮欄，每個交叉一欄）。frac：交叉只占欄的中間這一段
+- **class `BraidPlate`** — 
+  - `.ras_panel(name, box, build, ss=2)` — 
+
+## `combkit.draw.bubble_droste`
+
+bubble_droste.py —— 兩張「想事情」的圖互相塞進對方的對話氣泡，無限嵌套（德羅斯特效應）的靜止圖與無縫循環 GIF。
+
+- **class `Pic`** — 一張圖：mipmap 金字塔（premultiplied RGBA，float32）與氣泡重心。
+  - `.alpha(xy)` — 原圖座標 xy（N×2）的 alpha（最近鄰；圖外 = 1）。
+  - `.sample(x, y, spacing)` — 在原圖座標 (x, y) 取樣；spacing = 每個輸出像素對應幾個原圖像素（選 mipmap 層）。圖外當白色不透明。
+- `bubble_center(alpha, bbox=False)` — 透明區（alpha < 0.5）裡最大的連通塊 = 氣泡內部；回傳它的重心 (x, y)（bbox=True 時再加外框 (x0, x1, y0, y1)）。
+- **class `Droste`** — pics = [A, B]：A 的氣泡放 B、B 的氣泡放 A。scale = S，anchor = P（客圖上對準氣泡中心的點，原圖座標）。
+  - `.auto(cls, pics, scale=0.38, min_loop=0.55, step=10.0)` — 自動選 anchor P（任意兩張「氣泡內透明」的圖都能用）：
+  - `.to_guest(host, xy)` — 
+  - `.to_host(host, xy)` — 
+  - `.fixed_point(start=0)` — A→B→A 兩層合成的相似變換的固定點（在 start 圖的座標）。
+  - `.render(window, size, start=0)` — window = (x0, y0, side)：start 圖座標裡的正方形視窗；輸出 size×size 的 RGB uint8。
+  - `.see_through(start, xy)` — xy（start 圖座標）是否透過兩層氣泡看到第 2 層：start 透明，而且換到客圖後也透明。
+  - `.loop_window(start=0, samples=64)` — 可以無縫循環的最大視窗 W*（固定點在視窗裡的相對位置和整張圖一樣）：
+  - `.frame(t, size, start=0, window=None)` — 循環的第 t 幀（0 ≤ t < 1）：視窗從 W*（loop_window）往固定點縮 S^(2t) 倍；t = 0 與 t = 1 相同。
+- `save_gif(frames, out, fps=25, colors=256)` — 
+- `save_gif_small(frames, out, fps=25, limit_mb=5.0, side=640)` — 同 save_gif，但把幀縮小到檔案小於 limit_mb（MB）：從邊長 side 起，每次縮 12%，直到夠小。幀數不變，循環照樣無縫。
+- `make(a_path, b_path, out, scale=0.38, anchor=None, still=2000, size=800, frames=72, fps=24, gif=True, stills=True, big=True, small=True, limit_mb=5.0)` — 一次做完：out/still_a.png、still_b.png（整張圖）、loop.gif（往裡放大）、loop_out.gif（往外拉遠），
+- `demo_pics(n=400)` — 兩張合成的測試圖：白底、左上透明橢圓氣泡（深色外框）、右下一個彩色圓臉。
+- `check(verbose=True)` — 
+
+## `combkit.draw.bunny`
+
+球形兔子（荷蘭兔花色），給 ManimGL 用的假 3D。做法和 combkit/draw/manta.py 一樣：
+
+常數：`TAU`、`BUNNY_COLORS`、`HEAD_C`、`HEAD_R`、`EYE_DIR`、`NOSE_DIR`、`BAT_BASE`、`BAT_RIBS`、`TRAGUS`、`QUAD_POLY`、`BODY_C`、`BODY_R`
+
+- `body_pattern(d, C)` — 身體：胸前白，從正面看兩側一圈灰、頭後面那一圈也灰。d：(N, 3) 單位方向。
+- `body_field(d)` — 身體花紋的有號場：> 0 灰、< 0 白（白色區：|x| < 0.56、z > 0.07、y < 0.58）。
+- `head_field(d)` — 頭花紋的有號場：> 0 灰（眼罩、後腦）、< 0 白（鼻樑上窄下寬、下巴）。
+- `head_pattern(d, C)` — 頭：白鼻樑（上窄下寬）、兩眼周圍灰色眼罩、下巴白、後腦灰。
+- `bat_width(u, W=BAT_W)` — 耳朵的半寬：耳根寬、圓圓的，往上收成尖的耳尖；耳根最底下收攏（埋在頭裡）。
+- `bat_field(D)` — 蝙蝠耳朵花紋的有號場：> 0 灰（外側、邊緣、耳尖）、< 0 膜（內側，越往上越窄）。
+- `bat_pattern(d, C)` — 
+- `bat_frame(side, lift=0.0, swivel=0.0)` — 耳朵的座標架（頭的局部座標）：耳根點 base、往外的寬度軸 e1、往上的軸 up、內側朝向 e3。
+- `bat_ear_points(D, frame, tragus=False)` — 單位球網格點 D → 耳朵表面（頭的局部座標）。外側的邊比內側寬、耳根外側有一個缺口（對耳屏），
+- `bat_rib_dirs(u0, n=7)` — 一條橫紋（膜上的皺褶）在單位球上的方向：高度 u0、兩端往下垂一點，只在膜的範圍內。
+- `default_parts(ears='bunny')` — 部位清單。parent：'body' 或 'head'（頭的局部座標以頭中心為原點）；cull：要躲在哪些實心部位後面不畫。
+- `split_quad(f)` — 四個角的場值 f（> 0 一邊、<= 0 另一邊）→ (正的多邊形清單, 負的多邊形清單)。
+- `clip_outside(pts, g)` — Sutherland–Hodgman：只留多邊形裡 g <= 0（露在外面）的部分，邊上用線性內插找 g = 0 的點。
+- **class `Room`** — 牆、踢腳板、地板。地平線（牆腳）跟著兔子的相機算，所以要把 Room 傳給 Bunny。
+  - `.place(y_base, y_top)` — 
+- **class `Bunny`** — 
+  - `.add_driver(fn)` — 
+  - `.cam_rot()` — 
+  - `.project(W)` — 
+  - `.body_to_world(P)` — 
+  - `.head_rot()` — 
+  - `.part_faces(p)` — 一個部位目前的面：(身體座標的四角 (F,4,3)、身體座標的法向量 (F,3)、要畫的面 mask、
+  - `.bat_frame(side)` — 目前的耳朵座標架：ears 追蹤器豎起耳朵；auto 時兩耳各自慢慢左右轉（swivel 倍數）。
+  - `.bat_ribs(p, vis)` — 膜上的橫紋：頭的局部座標的短線段清單，只留落在「看得到的面」上的段。
+  - `.mouth_lines()` — 嘴：鼻子下面一條短線，再分成左右兩撇（頭的局部座標，貼在頭表面）。
+  - `.refresh()` — 
+- `check(verbose=True)` — 
+
 ## `combkit.draw.catalan_art`
 
 catalan_art.py —— 卡塔蘭物件的平面藝術（catart）：純色底、無光暈，畫面只有色塊與細線。
@@ -5919,11 +11422,123 @@ cdraw.py —— freed_cs 專用的畫圖小件（ManimGL 1.7.2；通用的座標
 - `surface_sketch(genus=0, tubes=0, **kwargs)` — 
 - `check()` — 
 
+## `combkit.draw.chaos_art`
+
+chaos_art.py —— 混沌與碎形的平面藝術（chaosart）：密度圖、逃逸時間圖畫成平面色階；純色底、無光暈。
+
+- `tone(H, gamma=1.0)` — 
+- `equalize(v, mask=None)` — 直方圖等化：v 在 mask 裡的排名 → [0, 1]（色階分階時每一階的面積差不多）；mask 外是 0。
+- `density_png(H, stops, path, bands=0, gamma=1.0, eq=False)` — eq=True：非空的格子改用直方圖等化（再取 gamma 次方），稀疏與稠密的地方都分得出好幾階。
+- `tinted_png(H, col, bg, path, gamma=1.0, bands=0)` — col：(W, 3) 每欄一色，或 (H, W, 3) 每格一色。
+- `rgb_png(rgb, path)` — 
+- `curve(z, c, s, color, width=1.0, closed=False)` — 
+- **class `ChaosPlate`** — 
+
+## `combkit.draw.chladni_art`
+
+chladni_art.py —— 對稱的節線（chladniart）的畫法：Chladni 板上的沙（節線附近的亮度 ∝ exp(−(F/σ)²)）、三角格上的模態內插；
+
+- `sand_rgb(F, plate, sand, sigma, bg)` — 
+- `lattice_field(xy, v, X, Y, inside)` — 
+- **class `ChladniPlate`** — 
+
+## `combkit.draw.class_art`
+
+class_art.py —— 類數與二次型（classart）的畫法：純色底、無光暈。
+
+常數：`_NEW`、`PX`
+
+- `dots_png(fr, path, layers, bg, ss=2)` — 
+- `splat_png(fr, path, layers, bg, ss=2, base=None)` — base：可以是函數 base(W, H) → (H, W, 3) 的底圖（超取樣的大小），點蓋在它上面。
+- `density_rgb(fr, P, W, H, col, bg, gamma=0.7)` — 點的個數（每個超取樣像素）取 log 後正規化，由底色往 col 混：(H, W, 3)。
+- `disk_lines(X, Y, fill, line, bg, eps=0.022, rmax=0.999)` — 圓盤：模群基本區域複本的邊（雙曲距離 < eps 的像素畫成 line），內部 fill，圓外 bg。
+- **class `ClassPlate`** — 
+  - `.dots(fr, name, layers, ss=2)` — 
+  - `.splat(fr, name, layers, ss=2, base=None)` — 
+
+## `combkit.draw.cover_art`
+
+cover_art.py —— 覆疊空間的花窗（coverart）的畫法：大量的線段用 Pillow 在超取樣的畫布上畫（Cayley 樹、測地線、弦），
+
+常數：`PX`
+
+- `pil_canvas(fr, ss=2, bg=(0, 0, 0))` — 
+- `pil_save(img, path, ss=2)` — 
+- `disk_geodesic(z1, z2, m=32)` — 圓盤裡 z1 到 z2 的測地線。端點在圓上時（|z| = 1）用和單位圓正交的圓弧；兩點和原點共線時是直線。
+- `schreier_mob(plate, perms, cols, c, r, width=3.0, vr=0.07, head=0.09)` — perms：每個字母的排列（tuple）；cols：對應的顏色。
+- **class `CoverPlate`** — 
+  - `.pil(fr, name, draw_fn, ss=2)` — 
+
+## `combkit.draw.cycle_art`
+
+cycle_art.py —— 極限環套娃（cycleart）的畫法：相平面的色帶點陣（2 倍超取樣）＋向量細線；純色底、無光暈。
+
+- **class `Frame`** — 
+  - `.scale()` — 
+  - `.to(P)` — 
+  - `.pix()` — 
+  - `.grid(ss=2)` — 
+  - `.png(rgb, path, ss=2)` — 
+- `fit_frame(P, c, w, h, pad=0.05)` — 
+- `region_rgb(idx, cols, bg)` — 
+- `band_field(F, cols, lo=None, hi=None, bands=0)` — 
+- `smooth_up(F, shape, order=3)` — 
+- `dashed(P, color, width=2.0, dash=0.09, gap=0.07, closed=False, opacity=1.0)` — 
+- `ring_mob(c, r, color, width=1.5, opacity=1.0)` — 
+- **class `CyclePlate`** — 
+
+## `combkit.draw.delay_art`
+
+delay_art.py —— delayart（記憶的方程）的畫法：純色底、細線、無光暈。
+
+常數：`_NEW`
+
+- `dashes(fr, P, col, w=1.0, on=0.08, off=0.06)` — 折線 P（資料座標）→ 虛線段 items；on/off 用畫面單位。
+- `clip_box(P, box)` — 回傳 P 在 box = (x0, x1, y0, y1) 裡的連續段（各段至少 2 點）。
+- `ticks_x(xs, y, h, col, w=1.0)` — 
+- `ticks_y(ys, x, h, col, w=1.0)` — 
+- **class `DelayPlate`** — 
+  - `.label(s, xy, color=None, size=20, opacity=0.9)` — 
+  - `.ridges(fr, name, curves, fill, w=1.4)` — curves = [(點 (n, 2), 線色)]，由先到後畫：每條先把它下方（到畫框底）用 fill 填滿，再描線，所以後畫的蓋住先畫的。
+
+## `combkit.draw.derivatives_draw`
+
+derivatives_draw.py（由 apostol_ma 的 codes\utils\ma_deriv_draw.py 同步）—— Apostol 第 5 章的畫圖元件（ManimGL 1.7.2；場景記作 DD：from combkit.draw import derivatives_draw as DD）
+
+常數：`GRAPH_COLOR`、`SECANT_COLOR`、`TANGENT_COLOR`、`POINT_COLOR`、`OK_COLOR`、`BAD_COLOR`、`INF_COLOR`、`NA_COLOR`、`GRID_COLOR`、`TAYLOR_COLORS`
+
+- `tex(s, size=30, color=WHITE)` — 
+- `line_through(axes, x0, y0, slope, x_lo, x_hi, color=SECANT_COLOR, width=3)` — 
+- **class `SecantLens`** — 
+  - `.secant(x, x_lo=None, x_hi=None, color=SECANT_COLOR)` — 
+  - `.tangent(slope=None, half=None, color=TANGENT_COLOR)` — 
+  - `.zoom_box(half, size=2.2, color=GRAPH_COLOR)` — 
+- `zoom_box(f, c, half, size=2.2, color=GRAPH_COLOR, unit=1.0, n=600)` — 
+- `tangent_at_param(axes, X, Y, dX, dY, t, half=0.6, color=TANGENT_COLOR, width=4)` — 
+- **class `DiffBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+
+## `combkit.draw.design_art`
+
+design_art.py —— 有限幾何與組合設計（designart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `circle_points(n, c, r, start=math.pi / 2)` — 
+- `arc3(p, q, r, m=48)` — 
+- **class `DesignPlate`** — 
+  - `.tri(P, color, opacity=0.3, stroke=None, width=1.2)` — 
+
 ## `combkit.draw.ds_draw`
 
 ds_draw.py —— Lynch《Dynamical Systems with Applications using Python》全書共用的畫圖元件（ManimGL 1.7.2）。
 
-常數：`STABLE_COLOR`、`UNSTABLE_COLOR`、`SADDLE_COLOR`、`CENTER_COLOR`、`FIELD_COLOR`、`NULL_X_COLOR`、`NULL_Y_COLOR`、`ORBIT_COLORS`、`ORBIT3D_COLORS`、`REGION_COLORS`、`PREY_COLOR`、`PRED_COLOR`、`FLUX_IN_COLOR`、`FLUX_OUT_COLOR`、`SURF_COLORS`、`FISH_COLORS`、`RULER_COLOR`、`_ORIGIN_OWNER`、`STRIKE_COLOR`、`STEEL_COLOR`、`MAGNET_COLORS`、`COIN_COLORS`、`PUMP_COLOR`、`DRAIN_COLOR`、`LAKE_COLORS`、`SPECIES_COLORS`、`CURRENT_COLOR`、`SCOPE_COLOR`、`HISTORY_COLOR`、`PAST_COLOR`、`NOW_COLOR`、`BIRTH_COLOR`、`SURVIVE_COLOR`、`HARVEST_COLOR`、`AGE_COLORS`、`FOLD_COLORS`、`FRAC_VERSION`、`FRAC_CACHE`、`INSIDE_COLOR`、`BASIN_COLORS`、`_FRAC_STOPS`
+常數：`STABLE_COLOR`、`UNSTABLE_COLOR`、`SADDLE_COLOR`、`CENTER_COLOR`、`FIELD_COLOR`、`NULL_X_COLOR`、`NULL_Y_COLOR`、`ORBIT_COLORS`、`ORBIT3D_COLORS`、`REGION_COLORS`、`PREY_COLOR`、`PRED_COLOR`、`FLUX_IN_COLOR`、`FLUX_OUT_COLOR`、`SURF_COLORS`、`FISH_COLORS`、`RULER_COLOR`、`_ORIGIN_OWNER`、`STRIKE_COLOR`、`STEEL_COLOR`、`MAGNET_COLORS`、`COIN_COLORS`、`PUMP_COLOR`、`DRAIN_COLOR`、`LAKE_COLORS`、`SPECIES_COLORS`、`CURRENT_COLOR`、`SCOPE_COLOR`、`HISTORY_COLOR`、`PAST_COLOR`、`NOW_COLOR`、`BIRTH_COLOR`、`SURVIVE_COLOR`、`HARVEST_COLOR`、`AGE_COLORS`、`FOLD_COLORS`、`FRAC_VERSION`、`FRAC_CACHE`、`INSIDE_COLOR`、`BASIN_COLORS`、`_FRAC_STOPS`、`UP_COLOR`、`DOWN_COLOR`、`FRACTAL_COLOR`、`WEIGHT_COLOR`、`CELL_COLOR`、`SIGNAL_COLOR`、`SPEC_COLOR`、`MASK_COLOR`、`EDGE_COLOR`、`CONTROL_COLOR`、`KICK_COLOR`、`DRIVE_COLOR`、`RESPONSE_COLOR`、`AUX_COLOR`、`NEURON_COLOR`、`POS_COLOR`、`NEG_COLOR`、`TARGET_COLOR`、`ON_COLOR`、`OFF_COLOR`、`IN_COLOR`、`OUT_COLOR`、`IDLE_COLOR`
 
 - **class `PhasePlane`** — 
   - `.c2p(x, y)` — 
@@ -6217,6 +11832,319 @@ ds_draw.py —— Lynch《Dynamical Systems with Applications using Python》全
   - `.k()` — 
 - `poly_lines(owner, runs, color=GREY_B, width=1.2, opacity=0.8)` — 很多條折線一條 VMobject：runs 是 (n,2) 或 complex (n,) 的串列（心臟線上的環與射線）。先放好 owner。
 - `box_rect(owner, xlim, ylim, color=YELLOW, width=2)` — 資料座標的矩形框（要放大的地方）。
+- **class `PhasorWave`** — 轉的複數箭頭＋往右走的波（波＝箭頭的虛部）。見檔頭 docstring。
+  - `.theta()` — 
+- **class `FiberRing`** — 圖 16.9 的光纖環（示意）。見檔頭 docstring。
+  - `.at(s)` — 環上周長比例 s（0 在耦合器（最下面），逆時針）的畫面點。
+- `branch_curves(owner, pts, stable, color=STABLE_COLOR, unstable_color=UNSTABLE_COLOR, width=3.0)` — 一條曲線：stable 為真的段實線、假的段虛線 -> VGroup(.solid, .dashed)。先放好 owner；超出框的點截掉。
+- `fill_poly(owner, pts, color=FRACTAL_COLOR, opacity=0.5, stroke=1.5, stroke_color=None)` — 一個閉多邊形（資料座標 (n,2) 或 complex，不抽樣，n ≤ 2600）-> VMobject（填色＋邊線）。先放好 owner。
+- `poly_fill(owner, polys, color=FRACTAL_COLOR, opacity=0.7, stroke=0.0, merge=True)` — 很多個閉多邊形（Sierpiński 的三角形、地毯的方塊、數到的格子）。merge=True：一條 VMobject 裝全部（多條子路徑，便宜）；
+- `squares(corners, l)` — 左下角 (m,2) ＋邊長 l -> (m, 4, 2) 方塊（給 poly_fill）。
+- `box_grid(owner, l, origin=(0.0, 0.0), color=GREY_C, width=0.8, opacity=0.7)` — owner 的框裡、間距 l、過 origin 的格線 -> 一條 VMobject（盒計數的格子）。
+- `interval_bars(owner, intervals, heights, color=WEIGHT_COLOR, opacity=0.7, y0=0.0, width=1.0)` — 不相連的區間上的長條（多重碎形 Cantor 的重量，圖 17.14）：intervals [(a,b), …]、heights 同長 -> VGroup（Polygon）。
+- `interval_lines(owner, intervals, y, color=FRACTAL_COLOR, width=4.0)` — Cantor 集一階：高度 y 的一排線段 -> 一條 VMobject。
+- `measure_rgba(M, color=WEIGHT_COLOR, log=True, gamma=2.0, bg=(10, 10, 16))` — 測度矩陣（第 0 列在上，D17.cascade_2d）-> (H,W,4) uint8，給 FracImage(owner, rgba=…)。
+- `image_rgba(A, lo=None, hi=None, color=None, bg=(10, 10, 16), gamma=1.0)` — 影像陣列 -> (H,W,4) uint8，給 FracImage(owner, rgba=…)。(H,W,3) 的 uint8 照原色；2-D：線性拉到 [lo, hi]（預設最小、最大）再 ^gamma，
+- `mask_rgba(M, color=MASK_COLOR, opacity=1.0)` — 0–1 的遮罩（布林或區塊平均後的比例）-> 透明底的 (H,W,4)：值 0 全透明、1 是 color（疊在影像上）。
+- **class `ImageFrame`** — 放影像的框：資料座標是像素（x = 行 0…W、y = 0…H 往上），寬 width、高 width·H/W（和影像同比例，FracImage 不會變形）。
+  - `.rc2p(i, j)` — 
+  - `.image(A, **kw)` — 
+  - `.overlay(M, color=MASK_COLOR, opacity=1.0)` — 
+- **class `NumGrid`** — 數字方格（影像的一小塊、濾波核、DFT 矩陣）：A (m,n)，每格一個方塊（灰階或 colors）＋數字。
+  - `.cell(i, j)` — 
+  - `.num(i, j)` — 
+  - `.highlight(i, j, color=YELLOW)` — 
+- `spec_curve(owner, x, y, color=SPEC_COLOR, width=1.5, nmax=1500)` — 長的頻譜（2.5 萬點）-> 一條 VMobject：只留 owner 的 x 範圍、y 夾在框內（log 功率很負的地方貼在底邊）、minmax_thin 到 ≤ nmax 點（尖峰不會被抽樣吃掉）。
+- **class `Butterfly`** — radix-2 FFT 的蝴蝶圖（N = 2^m，示意）：左邊輸入照位元反轉的順序 x_0, x_4, x_2, …，m 層、每層 N/2 個蝴蝶（每個一次乘法），右邊 X_0…X_{N−1}。
+- `ray_line(owner, p, v, color=GREY_B, width=2.0, opacity=1.0, dashed=False)` — 過資料點 p、方向 v 的直線，截在 owner.box 裡 -> Line（或 DashedLine）。owner：DataBox、PhasePlane（有 .box 與 c2p）。先放好 owner。
+- **class `LogBox`** — 縱軸是 log10 的 DataBox：ylim = (k0, k1) 是 10 的次方；刻度寫成 10^k。.lcurve(x, y) 先取 log10（低於 10^k0 的貼底）。見檔頭 docstring。
+  - `.lcurve(x, y, color=YELLOW, width=2.5, nmax=2000)` — 
+- **class `FlowBlocks`** — 方塊圖（驅動 → 回應、回授迴路）。blocks = [(key, 文字, (x, y)), …]：文字以 "$" 開頭是 Tex，否則 zh；edges = [(k1, k2, 標籤或 None), …] 直箭頭。
+- `kick_arrows(owner, ns, frm, to, color=KICK_COLOR, width=3.0, tip=0.12)` — 時間序列上的脈衝：第 i 支從 (ns[i], frm[i]) 指到 (ns[i], to[i])（資料座標）-> VGroup（≤ 60 支）。先放好 owner。
+- **class `NeuronUnit`** — 圖 20.1 的一個神經元：左邊 n 個輸入圓（inputs 的 Tex 標籤），箭頭進 Σ（wlabels 標在箭頭上方），偏差從下方進 Σ（bias），Σ → φ 方塊 → 輸出箭頭（out）。
+  - `.set_weights(w, wmin=1.0, wmax=5.0)` — 
+- **class `NetDiagram`** — 前饋網路（圖 20.3、20.4、20.6）：layers = (3, 3, 2) 每層的神經元數，每層一欄（由左到右，間距 width/(L−1)），相鄰兩層全連接（直線）。
+  - `.edge(l, i, j)` — 
+  - `.set_weights(l, W, wmin=0.8, wmax=4.0)` — 
+  - `.set_activity(l, a)` — 
+- **class `RecurrentNet`** — 全連接的回饋網路（圖 20.5、20.9；Hopfield）：n 個神經元平均放在半徑 R 的圓上（第 0 個在最上面，順時針），每一對之間一條線（雙向，不畫箭頭）。
+  - `.edge(i, j)` — 
+  - `.set_state(s)` — 
+  - `.set_weights(W, wmin=0.6, wmax=4.0)` — 
+  - `.ring(i, color=YELLOW, width=4)` — 
+- **class `PatternGrid`** — ±1 的圖樣（Hopfield 的狀態、記憶）：s 長度 rows·cols（列優先），+1 ON_COLOR、−1 OFF_COLOR、0 灰；shape=(rows, cols)（預設一列）。
+  - `.cell(k)` — 
+  - `.set_state(s)` — 
+  - `.highlight(k, color=YELLOW, width=3)` — 
+- **class `SpikeStrips`** — 一排疊起來的時間序列（圖 21.6(b)、21.7(b)、21.8(b)、23.3(b)）。見檔頭 docstring「第 21 章加的元件」。
+  - `.c2p(k, t, y)` — 
+  - `.trace(k, t, u, color=None, width=1.4, nmax=1500)` — 
+  - `.seg_lines(edges, color=GREY_B, width=1.0)` — 
+  - `.bands(k, edges, bits, color=None, opacity=0.16)` — 
+  - `.bit_texts(k, edges, bits, font_size=18)` — 
+  - `.cursor(tracker, color=YELLOW, width=2)` — 
+- **class `OscCircuit`** — 振子電路圖（圖 21.6(a)、21.7(a)、21.8(a)、21.15、21.16）。見檔頭 docstring「第 21 章加的元件」。
+  - `.set_on(key, on=True)` — 
+  - `.set_edges_opacity(op)` — 
+
+## `combkit.draw.ell_art`
+
+ell_art.py —— 有限域上的橢圓曲線（ellipart）的畫法：純色底、無光暈。
+
+- `ramp_rgb(t, cols)` — 
+- `ramp_hex(cols, t)` — 
+- `bezier(p, q, bend=0.0, m=24)` — 
+- `spring_layout(A, seed=0, it=800)` — 
+- **class `EllPlate`** — 
+  - `.dots(fr, name, P, cols, r=5.0)` — P：資料座標 (n, 2)；cols：hex 的 list；r：4K 的像素半徑。
+  - `.segs(fr, name, S, cols, width=2.0, P=None, pcols=None, r=4.0)` — S：線段 [(p, q)]（資料座標）；可另外在上面畫點 P。
+
+## `combkit.draw.etu_art`
+
+etu_art.py —— etudiant 五個子計畫的藝術桌布（kacart、delayart、hatcherart、landauart、rpsart）共用的基底：純色底、無光暈。
+
+常數：`TITLE_H`、`CAP_Y`
+
+- `tex(s, xy, color, size=22, opacity=0.9)` — 
+- `fit(P, c, w, h, pad=0.08)` — 
+- `plakat_text(s, xy, color, height=0.5, opacity=0.95)` — 
+- **class `EtuPlate`** — 標題用 BD Plakatbau（左下），sub_tex 公式在右下。title 只能有英數字與空白。
+  - `.caption()` — 
+
+## `combkit.draw.flag_pal`
+
+flag_pal.py —— 6 個亞洲國家國旗配色做成的演示用調色盤，登記進 art_kit.PAL（2026-11-10）。
+
+常數：`_NEW`、`FLAG`、`FLAG_CARDS`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=960)` — 每個調色盤一列：左邊是底色漸層與國名（英文；PIL 字型沒有中文字），右邊是主色方塊（下面小格是官方色）。
+
+## `combkit.draw.font_art`
+
+font_art.py —— fontart（新字型測試桌布）的畫法：源樣明體、源起明體、Fira Math 畫進 ManimGL。
+
+常數：`PANGO_W`、`FIRA_PRE`、`CREDIT`、`CJK_PRE`、`ZEV_CREDIT`、`ZEV_PANGO_W`
+
+- `glyph(ch, size=1.0, series='Yo', var='TW', w='R', font=None, anchor='em', color=WHITE, opacity=1.0, stroke=0.0, gname=None)` — 一個字的輪廓。font 給路徑就用該檔（字面 0），否則用 Gen{series}Min2-{w}.ttc 的 var 字面。
+- `advance(ch, size=1.0, series='Yo', var='TW', w='R', font=None)` — 
+- `fira(ch, size=1.0, anchor='bbox', **kw)` — 
+- `glyph_row(s, size=1.0, track=0.0, **kw)` — 一串字排成一行（基線在 y=0，從 x=0 開始），回傳 VGroup；track 是每字額外間距（em 的倍數）。
+- `hz(s, font_size=24, series='Yo', var='TW', w='R', color=WHITE, opacity=1.0)` — 
+- `ftex(s, font_size=30, color=WHITE, opacity=1.0)` — 
+- `vglyph(ch, size=1.0, series='Yo', var='TW', w='R', **kw)` — 直排用的字形：有 GSUB 'vert' 替換字形就用替換後的（「」（）《》… 轉成直式）。
+- `ftex_cjk(s, font_size=30, color=WHITE, opacity=1.0)` — Fira Math 公式裡可以有中文（     ext{…} 用源樣明體 TW R）。
+- `image_mob(pil_image, height, name)` — PIL 圖存到暫存資料夾再做成 ImageMobject（高度 height 個畫面單位）。
+- `lerp_rgb(a, b, t)` — 
+- **class `FontPlate`** — 左下：中文標題（源起明體 B）＋英文副標（源樣明體 L）；右下：Fira Math 公式（可省）＋字型出處；右上：編號。
+  - `.faint(t)` — 
+  - `.caption()` — 
+- `zglyph(ch, size=1.0, v='N', wght=400, wdth=100, idsp=0, anchor='em', color=WHITE, opacity=1.0, stroke=0.0)` — 宙黑體一個字在 (wght, wdth, IDSP) 的輪廓（fontTools 子集＋instancer）；參數意思同 glyph()。
+- `zrow(s, size=1.0, track=0.0, **kw)` — 宙黑體一行（基線 y=0、從 x=0 起）；半形空白照字型的前進寬，全形空白「　」算 1 em。
+- `zt(s, font_size=24, wght=400, v='N', color=WHITE, opacity=1.0)` — 宙黑體的 Pango Text（說明文字用）。
+- **class `ZevPlate`** — 第三批：標題、說明、編號、出處全部改用宙黑體。
+  - `.caption(ink=None)` — 
+- **class `ZevCanvas`** — 鋪滿畫面的 RGBA 點陣（3840 × 2160），一次蓋上千個宙黑體字（PIL 直接設定可變字型的 wght／wdth／IDSP，任何字都行，
+  - `.px(x, y)` — 
+  - `.text(s, x, y, h, color, alpha=1.0, wght=400, wdth=100, idsp=0, v='N', angle=0.0)` — 字串 s 的中心（anchor "mm"）放在 (x, y)；angle 是逆時針的角度（度）。
+  - `.shapes(fn, alpha=1.0, ss=2)` — fn(draw, P, k)：在 ss 倍大的透明圖層上用不透明的顏色畫（P(x, y) 把場景座標變成圖層像素，k = 每單位幾像素），
+  - `.mob(name)` — 
+
+## `combkit.draw.fourier_series_draw`
+
+fourier_series_draw.py（由 apostol_ma 的 codes\utils\ma_fourier_draw.py 同步）—— Apostol 第 11 章的畫圖元件（ManimGL 1.7.2；場景記作 FOD：from combkit.draw import fourier_series_draw as FOD）
+
+常數：`F_COLOR`、`S_COLOR`、`SIG_COLOR`、`D_COLOR`、`K_COLOR`、`SPEC_COLOR`、`TR_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`、`PI`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `SynthPlot`** — 
+  - `.pt(x, y)` — 
+  - `.graph(f, x0=-PI, x1=PI, color=F_COLOR, width=4, ylim=None)` — 
+  - `.partial(bfun, n, x0=-PI, x1=PI, color=S_COLOR, width=3)` — 
+  - `.fejer(bfun, n, x0=-PI, x1=PI, color=SIG_COLOR, width=3)` — 
+- **class `Spectrum`** — 
+- **class `KernelPlot`** — 
+  - `.dirichlet(n, color=D_COLOR, width=3)` — 
+  - `.fejer(n, color=K_COLOR, width=3)` — 
+  - `.area(f, x0, x1, color=K_COLOR, opacity=0.3, n=400)` — 
+- **class `FOBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- **class `TransformPair`** — 
+  - `.lgraph(f, x0, x1, color=F_COLOR, width=4)` — 
+  - `.rgraph(F, v0, v1, color=TR_COLOR, width=4)` — 
+
+## `combkit.draw.function_sequences_draw`
+
+function_sequences_draw.py（由 apostol_ma 的 codes\utils\ma_funcseq_draw.py 同步）—— Apostol 第 9 章的畫圖元件（ManimGL 1.7.2；場景記作 FD：from combkit.draw import function_sequences_draw as FD）
+
+常數：`FN_COLOR`、`LIM_COLOR`、`TUBE_COLOR`、`GAP_COLOR`、`SUM_COLOR`、`DISK_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`、`STATE_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `Tube`** — 
+  - `.pt(x, y)` — 
+  - `.graph(f, x0=None, x1=None, color=FN_COLOR, width=3, ylim=None)` — 
+  - `.band(f, eps, x0=None, x1=None, color=TUBE_COLOR, opacity=0.2, n=300)` — 
+  - `.sup_gap(fn, f, x0=None, x1=None, text=None, color=GAP_COLOR, font_size=22)` — 
+- **class `SwapBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- **class `DiskView`** — 
+  - `.pt(z)` — 
+  - `.boundary_marks(states, radius=0.07)` — 
+  - `.partial_path(coef, z, N, color=SUM_COLOR, width=2.5)` — 
+- `schoenberg(side=3.0, N=5, samples=4000, color=SUM_COLOR, width=1.5)` — 
+- `typewriter_mark(nl, n, color=YELLOW, width=8)` — 
+- `spike_bar(axes, n, color=FN_COLOR, opacity=0.6)` — 
+
+## `combkit.draw.gasket_art`
+
+gasket_art.py —— Apollonius 墊片與 Ford 圓（gasketart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `pil_circles(fr, path, X, Y, R, fills, bg, outline=None, width=1.0, ss=2)` — 
+- **class `GasketPlate`** — 
+  - `.circles(fr, name, X, Y, R, fills, outline=None, width=1.0)` — 
+
+## `combkit.draw.geo_art`
+
+geo_art.py —— 測地線之花（geoart）的畫法：曲面畫成 z-buffer 點陣（4K、超取樣、依朝向分階變淡），
+
+常數：`PPU`
+
+- `rgbs(hexes)` — 
+- `mix(a, b, t)` — 
+- `shade_rgb(base, nz, toward, k=4, depth=0.5)` — 
+- `view(az, el)` — 先繞 z 軸轉 −az，再繞 x 軸轉 −(π/2 − el)：el = 0 從側面看、el = π/2 從正上方看。列是畫面的 x、y、深度（朝觀者為正）。
+- **class `Raster`** — 
+  - `.index(sx, sy)` — 
+  - `.splat(sx, sy, z, color_of)` — 
+  - `.centers()` — 
+  - `.paint(mask, rgb, z=None)` — 
+  - `.zbuf()` — 
+  - `.visible(sx, sy, z, tol)` — 
+  - `.image()` — 
+  - `.save(path, key='')` — 
+  - `.load(path, key='')` — 快取：path 與 z-buffer 都在、而且 key 相同 → 讀回（不再算點陣），傳回 True。
+  - `.mob(plate, path)` — 
+- `project(P3, R, s, c)` — 
+- `splat_surface(ras, X, ur, vr, R, s, c, color_of, dens=1.05, chunk=1200000, h=1e-05)` — 參數曲面 X(U, V)（吃陣列、傳回 (…, 3)）在 ur × vr 上取樣、投影、寫進 z-buffer。法向量用前向差分。
+- `sphere_hits(ras, R, s, c, r=1.0)` — 
+- `disk_points(ras, c, s)` — 
+- `runs(ras, P3, R, s, c, tol=0.03, jump=0.4, minpts=2, minlen=0.1)` — ℝ³ 曲線（(m, 3)）沒被擋住的段：依 z-buffer 判斷，畫面上跳太遠（> jump）也斷開；
+- `chart_runs(P2, box, jump=1.0)` — 平面折線（場景座標）在 box 裡的段；跳太遠就斷開（座標取模之後）。
+- `mask_outside(plate, x0, y0, x1, y1)` — 
+- **class `GeoPlate`** — 
+
+## `combkit.draw.gif_base`
+
+combkit.draw.gif_base —— 短循環動畫的底座（ManimGL）：一個概念一段，頭尾相接，轉成 GIF 放進網頁（combkit.gifsite）。
+
+- `ramp(u, a, b)` — 
+- `tent(u, rise=(0.08, 0.42), fall=(0.6, 0.94))` — 
+- `win(u, a, b, edge=0.04)` — 
+- **class `GifScene`** — 
+  - `.construct()` — 
+  - `.build()` — 
+  - `.U()` — 
+  - `.draw(f)` — f(u) 回傳這一格的物件（每格重畫）。
+  - `.track(mob, f)` — f(mob, u) 改現有的物件（比重畫省）。
+  - `.label(s, pos, size=26, color=WHITE)` — 
+  - `.tex(s, pos, size=36, color=WHITE)` — 
+  - `.show_in(mob, a, b, edge=0.03)` — mob 只在 u ∈ [a, b] 出現（頭尾用縮放進出，不動原本各部分的不透明度）。
+  - `.visible_when(mob, cond)` — cond(u) 為真時 mob 在原位，否則移到畫面外（不改各部分的不透明度，空心、半透明的填色都保留）。
+  - `.readout(f, pos, name='t', size=32, places=2)` — 畫面上的數字：name = f(u)。
+
+## `combkit.draw.gillis_bias_draw`
+
+gillis_bias_draw.py（由 gillis_walk 的 codes\utils\gillis56_draw.py 同步） -- ManimGL drawing parts for the Gillis (1956) "Centrally biased discrete random walk" videos
+
+常數：`IN_C`、`OUT_C`、`AX1`、`AX2`、`PUSH_C`
+
+- `site_line(M, unit=0.6, font_size=22, labels=True)` — 
+- `site_pt(sl, m)` — 
+- `hop(sl, m, k, label_tex, color, up=True, font_size=22, buff=0.1)` — 
+- `rule_arrows(sl, m, out_tex, in_tex, font_size=22)` — 
+- `zero_arrows(sl, font_size=22)` — 
+- `log_axes(xd, yd, width=6.0, height=4.0, x_label=None, y_label=None, font_size=20)` — 
+- `log_curve(ax, xs, ys, color, width=3)` — 
+- `phase_axes(width=6.0, height=4.0, font_size=20)` — 
+- `eps_c(d)` — 
+- `phase_fill(ax, dmax=8)` — 
+
+## `combkit.draw.gillis_turn_draw`
+
+gillis_turn_draw.py（由 gillis_walk 的 codes\utils\gillis_draw.py 同步） —— Gillis (1960)〈A random walk problem〉動畫（G01–G08）的 ManimGL 畫圖元件（ManimGL 1.7.2）。
+
+常數：`WALKER`、`RIGHT_C`、`LEFT_C`、`HOME`、`H_STEP`、`V_STEP`、`MUTED`、`_UNIT`
+
+- `walker(point, d, size=0.22, color=WALKER)` — 
+- `home_marker(point, r=0.13)` — 
+- `hv_path(points, cell=0.3, origin=ORIGIN, width=4)` — 
+- `turn_path_mob(points, turns, cell=0.3, origin=ORIGIN, width=4, r=0.045)` — 
+- `turn_flash(point, right, r=0.18)` — 
+- `four_starts(cell=0.8, origin=ORIGIN, font_size=26)` — 
+- `arrival_star(cell=1.0, origin=ORIGIN, labels=True, font_size=30)` — 
+- `sign_tiles(signs, size=0.42, font_size=28)` — 
+- `cloud(dist, cell=None, origin=ORIGIN, vmax=None, size=2.4, fill_gaps=True)` — 
+- `route_thumb(points, cell=0.18, origin=ORIGIN, width=3)` — 
+- `meter(value, vmax, label=None, width=3.0, height=0.22, color=WALKER, num_decimals=4, font_size=30)` — 
+- `legendre_curve(axes, n, nu, color=YELLOW, width=3)` — 
+- `hline(axes, y, x0, x1, color=RED, width=2.5)` — 
+- `mirror_line(cell=0.5, origin=ORIGIN, half=3)` — 
+- `erratum_box(where, wrong_tex, right_tex, width=5.6, font_size=30, kind='原文印錯')` — 同 WD.erratum_box 的樣子，但標題是「原文印錯」（這是論文，不是書）；漏寫條件之類用 kind="原文漏寫"。wrong_tex／right_tex 只放數學，不放中文。
+
+## `combkit.draw.graph_art`
+
+graph_art.py —— 有名的圖（graphart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `normalize(P, R=1.0)` — 
+- `arc_points(p, q, bend, m=24)` — 
+- **class `GraphPlate`** — 
+  - `.graph(fr, name, P, E, ecol, ew, vcol=None, vr=0.0, halo=None, halo_w=2.0, curves=None, extra=())` — P：頂點座標（資料座標）；E：邊 [(u, v)]；ecol、ew：每條邊的顏色與寬（4K 像素），或單一值；
+
+## `combkit.draw.group_art`
+
+group_art.py —— 小群的肖像（groupart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `stress_layout(A, it=400, dim=2)` — 應力最小化（SMACOF）：讓距離接近圖上的最短路徑長；由古典 MDS 起始，對稱的圖會畫得對稱。dim = 3 時回傳空間座標。
+- `best_projection(X3, tries=600, seed=0)` — 在隨機旋轉中挑一個投影到平面後，頂點兩兩最近距離最大的。
+- `cycle_layout(T, cycles)` — 循環圖的版面。cycles：極大循環子群的序列（由單位元 0 開始）。
+- `table_colors(T, order, colors)` — 
+- `radial_tree(parent, root)` — 
+- `cyclo_label(z, tol=1e-07)` — 
+- **class `GroupPlate`** — 
+  - `.donut(c, r0, r1, sizes, cols, gap=0.02)` — 
+
+## `combkit.draw.hachimen`
+
+hachimen.py —— 吉祥物「八面君」（Hachimen）：身體是排列多面體 Π₄（截角八面體，permart 的那顆），
+
+常數：`CJK`、`VIEW`、`_R0`
+
+- `ease_out_back(t, s=1.70158)` — 
+- **class `Hachimen`** — 
+  - `.add_driver(fn)` — 
+  - `.remove_driver(fn)` — 
+  - `.body_pts()` — 目前各面的畫面座標（(面編號, (k, 2) 點, nz)），以及縮放後的大小 s 與中心 c。
+  - `.refresh()` — 
+  - `.head_top()` — 
+  - `.visible_faces()` — 
+- `bubble(text, at, pal='RW_CORAL', font_size=30, tail=(-0.6, -0.5), pad=0.28)` — 對話泡泡：文字置中於 at，尾巴往 tail（相對於框左下角）伸。回傳 VGroup(框, 尾巴, 文字)。
+- `check(verbose=True)` — 
 
 ## `combkit.draw.harter_art`
 
@@ -6249,6 +12177,371 @@ combkit.draw.harter_art —— Harter 演示庫的萬花筒畫法（harterart �
 - `points(p, ch)` — 
 - `intro_anim(body, kind)` — 生成動畫：線條用 ShowCreation，色塊與光點用 LaggedStart。
 
+## `combkit.draw.hatcher_art`
+
+hatcher_art.py —— hatcherart（etudiant／hatcher_ch01：Hatcher 第 0–1 章）的畫法：純色底、細線、無光暈。
+
+常數：`_NEW`
+
+- `shade(col, bg, u, lo=0.35)` — 
+- `over_under(curves, bg, halo=3.0, chunk=5, lo=0.0, dmin=None, dmax=None)` — curves = [(Q (n, 3)＝(x, y, 深度), 顏色, 線寬[, 閉合=True])] → paths() 的 items（遠的先畫）。
+- `disk_geo(z1, z2, m=40)` — 
+- `arrow_head(p, d, size)` — 
+- `cycle_tex(perm)` — 
+- **class `HatcherPlate`** — 
+
+## `combkit.draw.hcore_draw`
+
+hcore_draw.py —— Hatcher 第 0–1 章系列（H01–H08）的調色盤與畫圖元件（ManimGL 1.7.2）
+
+常數：`CHALK`、`A_COL`、`B_COL`、`C_COL`、`D_COL`、`MOVE`、`SHEET`、`GOOD`、`TRAP`、`GRID`、`FACE`、`BG`、`LETTER_COLORS`、`PALETTE`
+
+- `project(P, azim=-60.0, elev=25.0, scale=1.0, center=ORIGIN)` — 
+- `curve2d(pts, color=CHALK, width=3.0, closed=False)` — 
+- `curve3d(P, azim=-60.0, elev=25.0, scale=1.0, center=ORIGIN, color=CHALK, width=4.0, closed=True, colors=None, chunk=6, halo=True, back_opacity=0.35)` — depth-sorted 2D 線段：先畫遠的；每段（近的那一半）先畫一條背景色的粗暗邊，交叉處看得出誰在上。
+- `torus_point(u, v, R=2.0, r=0.8)` — 
+- `torus_wire(R=2.0, r=0.8, azim=-60.0, elev=35.0, scale=1.0, center=ORIGIN, n_u=16, n_v=8, color=GRID, width=1.4)` — 
+- `torus_loop(p, q, R=2.0, r=0.8, azim=-60.0, elev=35.0, scale=1.0, center=ORIGIN, color=MOVE, width=4.5, n=600)` — 
+- `arrowhead(point, direction, color=CHALK, size=0.16)` — 
+- `polygon_word(word, radius=1.8, center=ORIGIN, colors=None, fill=FACE, width=5.0, label_scale=0.7)` — 
+- `square_word(side=3.0, center=ORIGIN, **kw)` — 
+- `wedge_circles(k, radius=0.7, center=ORIGIN, colors=None, width=4.0, start=PI / 2)` — 
+- `graph_mob(pos, edges, vertex_color=CHALK, width=3.0, radius=0.07)` — 
+- `cover_graph(perms, radius=1.2, center=ORIGIN, colors=(A_COL, B_COL), width=3.0, vertex_color=CHALK, labels=False)` — perms[g][v] = v 沿第 g 個生成元的邊走到的點。
+- `tree_mob(depth=5, lam=0.47, scale=2.4, center=ORIGIN, width=4.0)` — 
+- `helix_cover(turns=3, radius=1.0, height=3.0, azim=-60.0, elev=15.0, center=ORIGIN, scale=1.0, color=SHEET, width=3.0)` — 
+- `cover_stack(n=3, width=3.0, gap=0.55, center=ORIGIN, color=SHEET, base_color=CHALK)` — 
+- `geodesic(p, q, radius=3.0, center=ORIGIN, n=48)` — 單位圓上兩點 p、q（(x, y)）之間的測地線，放大 radius 倍。
+- `farey_mob(tris, radius=3.0, center=ORIGIN, color=CHALK, width=1.5, min_len=0.02)` — 
+- `cycle_tex(p)` — 
+- `label_box(*parts, font_size=28, color=CHALK, frame=GRID)` — 
+
+## `combkit.draw.hedge_art`
+
+hedge_art.py —— Chern–Simons 刺蝟（hedgeart）的畫法：有正負號的密度色階、刺（箭頭）、會互相遮住的管子；純色底、無光暈。
+
+- `signed_bands(F, scale, L, gamma=0.5)` — 
+- `arrow(tail, vec, color, width=2.0, head=0.07, opacity=1.0)` — 
+- `tube_splat(ras, P3, R, s, c, rgb, w=5.0, rim=2.5, rim_rgb=(0, 0, 0), shade=0.35, closed=True)` — w、rim：4K 像素（Raster 的超取樣會自動換算）。P3：(m, 3)；rgb：核心顏色（3,）。
+- **class `HedgePlate`** — 
+
+## `combkit.draw.hk_pal`
+
+hk_pal.py —— 以《Hollow Knight》（空洞騎士）各區域地圖為靈感的 19 個調色盤，登記進 art_kit.PAL。
+
+常數：`_NEW`、`HK`、`HK_AREAS`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1080)` — 每個調色盤一列色票（names 預設全部 19 個）：左邊是底色漸層與區域名稱，右邊 7 個顏色方塊（下面是地圖上統計到的 6 個顏色，小格）。
+
+## `combkit.draw.hopf_draw`
+
+hopf_draw.py —— hopf_alg 的 ManimGL 畫圖元件（數學在 utils/hopf.py）。
+
+常數：`ALG`、`COALG`、`ANTI`、`UNITC`、`LEFT_C`、`RIGHT_C`、`WIRE_W`
+
+- `P(x, y)` — 
+- `wire(p, q, color=WHITE, width=WIRE_W)` — 
+- `merge(c, w=1.0, h=1.0, color=ALG)` — 
+- `split(c, w=1.0, h=1.0, color=COALG)` — 
+- `unit_node(c, h=0.6, color=UNITC)` — 
+- `counit_node(c, h=0.6, color=UNITC)` — 
+- `sbox(c, label='S', color=ANTI, h=0.9, size=0.5)` — 
+- `straight(c, h=1.0, color=WHITE)` — 
+- `crossing(c, w=1.0, h=1.0, color=WHITE)` — 
+- `eq_sign(c, s='=', font_size=48)` — 
+- `diagram_assoc(w=0.9, h=0.9)` — (ab)c = a(bc)：[左圖, 等號, 右圖]。左圖 = 先合左邊兩條、再合第三條。
+- `diagram_coassoc(w=0.9, h=0.9)` — (Δ⊗id)Δ = (id⊗Δ)Δ：[左圖, 等號, 右圖]（diagram_assoc 上下顛倒、換顏色）。
+- `diagram_unit(w=0.9, h=0.9)` — η 從旁邊併入 = 什麼都沒做：[η 在左, 等號, 直線, 等號, η 在右]。
+- `diagram_bialgebra(w=0.9, h=0.9)` — Δ∘∇ = (∇⊗∇)∘(id⊗τ⊗id)∘(Δ⊗Δ)：[左圖（先乘再拆）, 等號, 右圖（先拆、交叉、再乘）]。
+- `diagram_antipode(w=0.9, h=0.9)` — ∇∘(S⊗id)∘Δ = η∘ε = ∇∘(id⊗S)∘Δ：[左圖, 等號, 中圖（ε 接 η：斷開）, 等號, 右圖]。
+- `diagram_convolution(f='f', g='g', w=0.9, h=0.9, color=WHITE)` — f⋆g = ∇∘(f⊗g)∘Δ：[Δ, f 方框, g 方框, ∇]。
+- `el_tex_str(H, v)` — 
+- `tensor_tex_str(H, T)` — 
+- `el_tex(H, v, font_size=36)` — 
+- `tensor_tex(H, T, font_size=36)` — 
+- `mult_table(H, font_size=28, cell=0.8, names=None)` — 乘法表：第 i 列第 j 行 = e_i e_j。左上角空白；第一列、第一行是基底（藍）。
+- `coeff_grid(T, labels, cell=0.5, font_size=22, color=COALG)` — T[j,k] 的係數格：列 = 左腳 e_j、行 = 右腳 e_k；非零格塗色並寫係數。
+- `pascal(n, font_size=28, dx=0.55, dy=0.5)` — 
+- `poincare_bars(coeffs, w=0.35, unit=0.45, color=ALG)` — 
+- `check()` — 
+
+## `combkit.draw.implicit_extremum_draw`
+
+implicit_extremum_draw.py（由 apostol_ma 的 codes\utils\ma_implicit_draw.py 同步）—— Apostol 第 13 章的畫圖元件（ManimGL 1.7.2；場景記作 IMD：from combkit.draw import implicit_extremum_draw as IMD）
+
+常數：`F_COLOR`、`GRAD_COLOR`、`DIR_COLOR`、`LIN_COLOR`、`IMG_COLOR`、`ERR_COLOR`、`CONS_COLOR`、`BALL_COLOR`、`MIN_COLOR`、`MAX_COLOR`、`SADDLE_COLOR`、`GRID_COLOR`、`KIND`
+
+- `tex(s, size=30, color=WHITE)` — 
+- `rect_lines(x0, x1, y0, y1, nx, ny, m=60)` — 
+- `circle_pts(c, r, n=200)` — 
+- `map_lines(plane, F, lines, color=IMG_COLOR, width=2)` — 
+- `ball_image(wp, F, a, r, m_radius)` — 
+- `kind_mark(kind, size=24)` — 
+- **class `InfoTable`** — 
+  - `.cell(i, j)` — 
+  - `.rows_mob(i)` — 
+  - `.row_box(i, color=YELLOW)` — 
+  - `.col_box(j, color=YELLOW)` — 
+  - `.cell_box(i, j, color=YELLOW)` — 
+- `block_lines(mb, row_split, col_split, color=GREY_B)` — 
+- `lagrange_pic(plane, f, g, f_levels, pts, grad_f, grad_g, scale=0.15)` — 
+- `quad_levels(plane, A, B, C, levels, color=F_COLOR)` — 
+- `graph_panel(x_range, y_range, width, height, f, x0=None, x1=None, color=F_COLOR, font_size=18)` — 
+
+## `combkit.draw.infinite_series_draw`
+
+infinite_series_draw.py（由 apostol_ma 的 codes\utils\ma_series_draw.py 同步）—— Apostol 第 8 章的畫圖元件（ManimGL 1.7.2；場景記作 ED：from combkit.draw import infinite_series_draw as ED）
+
+常數：`TERM_COLOR`、`SUM_COLOR`、`LIMIT_COLOR`、`POS_COLOR`、`NEG_COLOR`、`UP_COLOR`、`LO_COLOR`、`MEAN_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `SumWalk`** — 
+  - `.pt(n, v)` — 
+  - `.dots(vals, start=1, color=SUM_COLOR, radius=0.05)` — 
+  - `.hops(vals, start=1, color=SUM_COLOR, width=2)` — 
+  - `.stems(vals, start=1, colors=(POS_COLOR, NEG_COLOR), width=4)` — 
+  - `.level(v, text=None, color=LIMIT_COLOR, font_size=24)` — 
+  - `.band(center, eps, color=TEAL, opacity=0.18)` — 
+  - `.envelope(vals, start=1, color=UP_COLOR, width=3)` — 
+  - `.n_mark(N, text=None, color=YELLOW, font_size=22)` — 
+- **class `SeriesBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- **class `DoubleGrid`** — 
+  - `.center_of(m, n)` — 
+  - `.fill(f, colors=None, opacity=0.55)` — 
+  - `.values(f, fmt=str, font_size=None, color=WHITE)` — 
+  - `.path(order, color=YELLOW, width=3)` — 
+  - `.highlight(cells, color=YELLOW, width=3)` — 
+  - `.diagonal(d, color=YELLOW)` — 
+  - `.square(p, color=YELLOW)` — 
+  - `.shell(p, color=YELLOW)` — 
+  - `.hyperbola(N, color=YELLOW)` — 
+- `unit_walk(plane, x, n, color=SUM_COLOR, width=2.5)` — 
+- `walk_circle(plane, x, color=TEAL)` — 
+- `staircase(axes, f, k0, k1, side='left', color=SUM_COLOR, opacity=0.35)` — 
+- `pos_neg_line(nl, terms, start_value=0.0, y=0.25, dy=0.0, width=4)` — 數線 nl（MD.real_line 或 NumberLine）上，從 start_value 起依序加 terms：每一項畫一段弧形箭頭（正綠負紅）。
+
+## `combkit.draw.ising_art`
+
+ising_art.py —— 二維 Ising 模型（isingart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `spin_rgb(S, up, down)` — 
+- `cluster_rgb(lab, S, cols, bg, small=4)` — 
+- `dual_walls(S)` — 回傳疇壁的線段（格點座標，格子 (i, j) 佔 [j, j+1] × [L−1−i, L−i]）與每條線段所屬的連通輪廓編號、輪廓長度。
+- **class `IsingPlate`** — 
+
+## `combkit.draw.kac_art`
+
+kac_art.py —— kacart（醉漢與電報）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `dir_items(xy, signs, cR, cL, w)` — xy：(n + 1, 2) 的路徑；signs：(n,) 每一段的方向 ±1。相同方向的連續段合成一條。
+- `dashed(P, on=0.25, off=0.18)` — 
+- `seq_rgb(F, stops, lim=None, gamma=1.0)` — 
+- `signed_rgb(F, lim, neg, pos, mid, gamma=0.6)` — neg、pos：色標串（從 mid 往外），mid：0 的顏色。
+- **class `KacPlate`** — 
+  - `.ink()` — 
+  - `.bg()` — 
+  - `.faint(t)` — 
+  - `.ridges(fr, name, rows, depth=10.0, under=())` — rows（後 → 前）= [(點 (n, 2), 線色, 線寬, 底線 y)]；每條先把它和 底線 − depth 之間填成底色。
+
+## `combkit.draw.kac_draw`
+
+kac_draw.py —— Kac 電報方程系列的調色盤與畫圖元件（ManimGL 1.7.2）
+
+常數：`RIGHT_C`、`LEFT_C`、`TELE`、`HEAT`、`WAVE`、`CONE`、`GRID`、`GOOD`、`PALETTE`
+
+- `line_axes(x_range=(-3, 3, 1), y_range=(0, 1, 0.5), width=9.0, height=4.0)` — 
+- `cone_axes(x_max=3.0, t_max=3.0, width=7.0, height=4.5)` — 
+- `cone_lines(axes, t_max, v=1.0, color=CONE)` — 
+- `curve(axes, xs, ys, color=TELE, width=3.5)` — 
+- `particle(color=RIGHT_C, direction=1, radius=0.11)` — 
+- `walker_track(n=10, length=10.0, color=GRID)` — 
+- `clock_ticks(xs_scene, y=0.0, color=CONE, h=0.18)` — 在畫面座標 x（已換算好）處畫短豎線。
+- `label_box(*parts, font_size=28, color=WHITE, frame=GRID)` — 
+
+## `combkit.draw.kin_draw`
+
+kin_draw.py —— Tong《Kinetic Theory》第 1 章的 ManimGL 畫圖元件（ManimGL 1.7.2，`from manimlib import *`）。
+
+常數：`DISK_COLOR`、`TAG_COLOR`、`FLASH_COLOR`、`MOMENTUM_COLOR`、`ENERGY_COLOR`、`PARTICLE_COLOR`、`THEORY_COLOR`、`SIM_COLOR`、`MUTED`
+
+- **class `Box`** — 
+  - `.p(xy)` — 
+  - `.r(d)` — 
+- `disks_group(box, xy, d, tagged=(), tag_color=TAG_COLOR)` — 
+- `disks_updater(box, sim, t_tracker)` — 
+- `flash_at(point, radius=0.18)` — 
+- `collisions_between(sim, t0, t1, i=None)` — 
+- `wrapped_path(box, pts, color=TAG_COLOR, stroke_width=3)` — 
+- `unwrapped_path(origin, scale, pts, color=TAG_COLOR, stroke_width=2)` — 
+- `sweep_strip(p0, p1, half_width, color=TAG_COLOR, opacity=0.18)` — 
+- `cylinder_sketch(length=4.0, radius=0.5, origin=ORIGIN, color=TAG_COLOR)` — 
+- `plates(width=8.0, gap=3.5, origin=ORIGIN)` — 
+- `velocity_profile(width=8.0, gap=3.5, origin=ORIGIN, u_top=2.0, n=7, color=MOMENTUM_COLOR)` — 
+- `flying_molecule(target, theta, length, color=MOMENTUM_COLOR, radius=0.1)` — 
+- `layer_line(width, z, origin=ORIGIN, color=GREY_B, label_tex=None, font_size=26)` — 
+- `temperature_band(width=8.0, height=3.5, origin=ORIGIN, n=24, cold=BLUE_E, hot=RED_E)` — 
+- `arrow_between(p, q, color=WHITE, buff=0.0, stroke_width=4)` — 
+
+## `combkit.draw.kin_draw2`
+
+kin_draw2.py —— Tong《Kinetic Theory》第 2 章前半（K201–K207）的 ManimGL 畫圖元件（ManimGL 1.7.2）。第 1 章的元件在 kin_draw（不改它）。
+
+常數：`BLOB_COLOR`、`IN_COLOR`、`OUT_COLOR`、`BEFORE_COLOR`、`AFTER_COLOR`、`WHITE_BALL`、`BLACK_BALL`、`MARK_COLOR`、`MUTED`
+
+- `phase_axes(xr=(-4, 4), yr=(-3, 3), width=6.0, height=4.5, origin=ORIGIN, labels=True)` — 
+- `blob(ax, pts, color=BLOB_COLOR, opacity=0.35, max_pts=1500)` — 
+- `separatrix(ax, qmax=4.0, color=GREY_B)` — 
+- `ladder(n=4, origin=ORIGIN, w=1.3, h=0.8, gap=0.7)` — 
+- `scissors(point, size=0.5, color=YELLOW)` — 
+- `velocity_arrow(origin, v, scale=1.5, color=BEFORE_COLOR, label_tex=None, font_size=28)` — 
+- `collision_diagram(v1, v2, w1, w2, origin=ORIGIN, scale=1.5)` — 
+- `in_out(origin=ORIGIN, size=1.2)` — 
+- `broadwell_cross(origin=ORIGIN, a=0.9, b=0.1, scale=1.6)` — 
+- `broadwell_update(group, origin, a, b, scale=1.6)` — 
+- `scatter_geometry(b, R=1.0, origin=ORIGIN, length=3.0, color=YELLOW)` — 
+- `kac_ring_mob(colors, marks, radius=1.8, origin=ORIGIN, ball_r=0.07)` — 
+- `kac_recolor(mob, colors)` — 
+
+## `combkit.draw.kin_draw3`
+
+kin_draw3.py —— Tong《Kinetic Theory》第 2 章後半（K208–K212：守恆律、聲波、鬆弛時間近似、輸運、Navier–Stokes）的 ManimGL 畫圖元件（ManimGL 1.7.2）。
+
+常數：`RHO_COLOR`、`U_COLOR`、`T_COLOR`、`KEPT`、`DROPPED`、`MUTED`
+
+- `sieve(origin=ORIGIN, width=3.2, height=1.6, n_holes=7)` — 
+- `fall_off(mob, side=RIGHT, dist=1.6)` — 
+- `parcel(center, size=0.6, color=U_COLOR, v=None, scale=1.0)` — 
+- `stripes(values, origin=ORIGIN, width=8.0, height=0.7, color=RHO_COLOR, vmax=1.0)` — 
+- `stripes_update(group, values, color=RHO_COLOR, vmax=1.0)` — 
+- `wave_values(n, k_cycles, phase=0.0, amp=1.0)` — 
+- `decay_wave(ax, k, gamma, tt, x_max, vs=1.0, color=U_COLOR, n=240)` — 
+- `skew_curve(ax, eps, x_max=4.0, color=T_COLOR, n=160)` — 
+- `staircase(items, origin=ORIGIN, w=3.1, h=0.75, dx=0.55, dy=0.95, colors=None)` — 
+- `drop_note(box, mob, buff=0.25)` — 
+
+## `combkit.draw.kin_draw4`
+
+kin_draw4.py —— Tong《Kinetic Theory》第 3 章（K301–K310：Langevin、Fokker–Planck）的 ManimGL 畫圖元件（ManimGL 1.7.2）。
+
+常數：`BEAD_COLOR`、`MOL_COLOR`、`KICK_COLOR`、`PATH_COLORS`、`THEORY`、`SIM`、`MUTED`
+
+- `kicked_bead(center=ORIGIN, r=0.9, n_mol=28, seed=0, mol_r=0.07)` — 
+- `kick_arrows(bead, n=6, seed=0, length=0.45)` — 
+- `tracer_disks(box, snap, diam)` — 
+- `tracer_move(group, box, snap)` — 
+- `path_bundle(ax, t, X, idx, max_pts=60, stroke_width=1.5, opacity=0.6)` — 
+- `envelope(ax, t_max, amp, color=THEORY, n=60)` — 
+- `cloud(origin, xy, scale=1.0, color=BEAD_COLOR, radius=0.03)` — 
+- `noise_bars(ax, values, dt, color=KICK_COLOR)` — 
+- `pairing_arcs(k=4, origin=ORIGIN, dx=0.8, color=YELLOW)` — 
+- `interface(ax, h, color=BLUE_C, fill=0.25)` — 
+- `tau_marker(frame, x, y0, y1, label=None, color=GREY_A)` — 
+- `curve_on(ax, xs, ys, color=WHITE, stroke_width=3, max_pts=120)` — 超出 ax 的 y 範圍的點會被剪掉（只剪兩端；中間不要有斷開）。
+- `density_fill(ax, xs, ys, color=SIM, opacity=0.35, max_pts=120)` — 
+- `ck_fan(ax, x0, x1, t1, n_slices, n_paths=12, seed=0, spread=1.0, color=TEAL_C)` — 
+- `sediment_column(origin=ORIGIN, width=1.6, height=3.6, n=160, l_frac=0.25, seed=0)` — 
+- `phase_cloud(ax, X, V, max_pts=400, color=BEAD_COLOR, radius=0.025)` — 
+- `phase_cloud_update(group, ax, X, V)` — 
+- `level_ladder(levels, origin=ORIGIN, width=1.6, dy=0.55, color=YELLOW, labels=None)` — 
+- `tri_matrix(n=5, origin=ORIGIN, cell=0.42, diag_tex='\\theta_0', color=YELLOW)` — 
+- `step_rule(origin, kind, length=2.2, color=KICK_COLOR)` — 
+
+## `combkit.draw.kin_draw5`
+
+kin_draw5.py —— Tong《Kinetic Theory》第 4 章（K401–K409：Linear Response）的 ManimGL 畫圖元件（ManimGL 1.7.2）。
+
+常數：`RE_COLOR`、`IM_COLOR`、`POLE_COLOR`、`UHP_COLOR`、`KICK`、`MUTED`
+
+- `complex_plane(x_range=(-2, 2, 1), y_range=(-1.5, 1.5, 0.5), width=4.0, height=3.0, shade_uhp=True)` — 
+- `pole_mark(ax, z, size=0.13, color=POLE_COLOR)` — 
+- `contour(ax, R, upper=True, color=YELLOW, n=60)` — 
+- `chi_panels(origin, w_range, re_vals, im_vals, ws, width=5.0, height=1.7, gap=0.35, y_re=(-1, 1.5, 0.5), y_im=(-2.5, 2.5, 1))` — 
+- `kick_train(ax, times, heights, color=KICK)` — 
+- `spikes(ax, xs, hs, color=IM_COLOR, stroke_width=4)` — 
+- `chapter_map(items, origin=ORIGIN, w=2.6, h=1.0, gap=0.55, colors=None)` — 
+
+## `combkit.draw.klein_art`
+
+klein_art.py —— Indra 的珍珠（kleinart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- **class `KleinPlate`** — 
+  - `.segments(fr, name, S, cols, width=1.6, maxlen=None)` — maxlen：比這長的線段不畫（端點在 ∞ 附近的線段會橫過整個畫面）；預設是畫框寬度的 5%。
+  - `.rings(fr, name, items, mask=None)` — mask = R：畫完後把 |z| > R 的地方塗回底色（例如只看單位圓盤裡面）。
+  - `.cpoints(fr, name, Z, cols, r=3.0)` — 
+
+## `combkit.draw.landau_art`
+
+landau_art.py —— landauart（磁場裡的量子）的畫法：純色底、細線、無光暈。
+
+常數：`_NEW`
+
+- `arrow(P, Q, col, w, head, ang=26.0)` — 
+- `dashed(P, on, off, col, w)` — 
+- `proj(P3, elev=18.0, azim=0.0)` — 先繞 z 轉 azim（度），再從仰角 elev 看：右 = x'，上 = z cos e + (−y') sin e ⋯；深度 > 0 朝向觀者。
+- `depth_items(XY, depth, col, bg, w, back=0.35, w_back=None)` — 深度 ≥ 0 的段用 col，< 0 的用 col 與 bg 的混色（比例 back）。
+- `cyc_rgb(u, cols)` — 
+- `axis_items(box, col, w=2.0)` — 
+- **class `LanPlate`** — 
+
+## `combkit.draw.landau_draw`
+
+landau_draw.py —— 「磁場裡的量子粒子」系列的調色盤與畫圖元件（ManimGL；場景代理人讀這段）
+
+常數：`BG`、`CLASSIC`、`PSI`、`AFIELD`、`SYMG`、`BFLUX`、`LEVEL`、`FERMI`、`GRID`、`GOOD`、`DIM`、`AURORA`、`GOLDS`、`PHASE_WHEEL`、`PALETTE`、`IMG_DIR`、`_WHEEL`
+
+- `line_axes(x_range=(-3, 3, 1), y_range=(0, 1, 0.5), width=9.0, height=4.0)` — 
+- `plane_axes(half=3.0, side=5.0, step=1.0)` — 
+- `curve(axes, xs, ys, color=LEVEL, width=3.0)` — 
+- `dashed(vmob, n=40)` — 
+- `vec_arrow(axes, base, vec, color=CLASSIC, scale=1.0, thickness=3.0)` — 
+- `arrow_field(axes, f, box, n=11, color=AFIELD, max_len=0.45, r_skip=0.0, opacity=0.85)` — box = (x0, x1, y0, y1)；長度 ∝ √|f|，最長 max_len（畫面單位）；r_skip 內不畫。
+- `b_marks(axes, box, n=5, kind='out', color=BFLUX, r=0.09, opacity=0.6)` — 
+- `level_ladder(axes, energies, x0, x1, colors=None, width=3.0)` — 
+- `bars(axes, xs, hs, width=0.6, color=PSI, opacity=0.85)` — 
+- `heat_image(axes, Z, box, vmax=None, color=PSI, gamma=0.7)` — Z[i, j]：x_i（橫）、y_j（縱）。透明→color→近白。回傳 ImageMobject（不能進 VGroup，用 Group）。
+- `phase_rgb(phase)` — 
+- `phase_color(phase)` — 
+- `phase_rgba(amp, phase, gamma=0.6)` — 
+- `phase_image(axes, psi, box, gamma=0.6)` — 
+- `phase_wheel(radius=0.35, n=42)` — 
+- `density_bands(axes, center, edges, values, color=PSI, max_opacity=0.9)` — edges：半徑的邊界（數學單位，長度 len(values)+1）；values：每一帶的密度（自動歸一到最大）。
+- `flux_tube(radius=0.18, color=BFLUX)` — 
+- `solenoid(height=1.6, width=0.5, turns=7, color=BFLUX)` — 
+- `project(v3, elev=20.0, azim=-60.0, scale=1.0, center=ORIGIN)` — 方位角 azim、仰角 elev（度）；回傳畫面點（numpy 3 維，z = 0）。
+- `depth(v3, elev=20.0, azim=-60.0)` — 
+- `polyline3d(points, elev=20.0, azim=-60.0, scale=1.0, center=ORIGIN, color=PSI, width=3.0)` — 
+- `arrow3d(a, b, elev=20.0, azim=-60.0, scale=1.0, center=ORIGIN, color=FERMI, thickness=3.0)` — 
+- `latitude(theta, radius=1.0, elev=20.0, azim=-60.0, center=ORIGIN, color=GRID, width=2.0, n=120)` — 緯度圈 θ（從 +z 量），前半實線、後半虛線。
+- `sphere_outline(radius=1.5, elev=20.0, azim=-60.0, center=ORIGIN, color=GRID, width=2.0)` — 
+- `bloch_sphere(radius=1.4, elev=20.0, azim=-60.0, center=ORIGIN, color=GRID)` — 
+- `bloch_arrow(n3, radius=1.4, elev=20.0, azim=-60.0, center=ORIGIN, color=PSI)` — 
+- `cone(half_angle, length=2.0, elev=20.0, azim=-60.0, center=ORIGIN, scale=1.0, n=10, color=GRID, opacity=0.5)` — 以 +z 為軸、頂點在原點的圓錐：n 條母線＋口緣（緯度圈）。
+- `dial(center=ORIGIN, radius=0.5, color=GRID)` — 
+- `dial_dot(d, phase, color=AFIELD, radius=0.07)` — 
+- `label_box(*parts, font_size=26, color=WHITE, frame=GRID)` — 
+
+## `combkit.draw.lattice_art`
+
+lattice_art.py —— 格與球堆積（latticeart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- **class `LatticePlate`** — 
+  - `.discs(fr, name, layers)` — 
+
 ## `combkit.draw.lattice_draw`
 
 lattice_draw.py —— 《Elements of the Random Walk》第 2 章（格子上的生成函數）的畫圖元件（ManimGL）。數學在 walk_gf.py（先算、再畫）。
@@ -6271,6 +12564,110 @@ lattice_draw.py —— 《Elements of the Random Walk》第 2 章（格子上的
 - `iso_point(x: float, y: float, z: float, unit: float=1.0, origin=ORIGIN)` — 
 - `lattice3d(kind: str='sc', unit: float=1.0, origin=ORIGIN, color=TEAL, cube_color=GREY_D)` — 
 - `branch_cut(axes: Axes, x0: float, x1: float, color=RED, amp: float=0.06, teeth: int=14, stroke_width: float=3)` — 
+
+## `combkit.draw.lebesgue_integral_draw`
+
+lebesgue_integral_draw.py（由 apostol_ma 的 codes\utils\ma_lebesgue_draw.py 同步）—— Apostol 第 10 章的畫圖元件（ManimGL 1.7.2；場景記作 LBD：from combkit.draw import lebesgue_integral_draw as LBD）
+
+常數：`F_COLOR`、`STEP_COLOR`、`DOM_COLOR`、`SEQ_COLOR`、`POS_COLOR`、`NEG_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `_Plot`** — 
+  - `.pt(x, y)` — 
+- **class `StepLadder`** — 
+  - `.curve(f, x0=None, x1=None, color=F_COLOR, width=4, ylim=None)` — 
+  - `.steps(f, a, b, N, decreasing=False, color=STEP_COLOR, opacity=0.45)` — 
+- **class `IntBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- **class `DomPlot`** — 
+  - `.band(g, x0=None, x1=None, color=DOM_COLOR, opacity=0.2, lower=True, n=300)` — 
+  - `.graph(f, x0=None, x1=None, color=SEQ_COLOR, width=3, ylim=None)` — 
+- `pos_neg(axes, f, x0, x1, n=300)` — 
+- `cantor_line(nl, levels, fat=False, color=YELLOW, width=7)` — 
+- `cover_bars(nl, centers, lengths, color=TEAL, height=0.18, opacity=0.6)` — 
+
+## `combkit.draw.limits_continuity_draw`
+
+limits_continuity_draw.py（由 apostol_ma 的 codes\utils\ma_limits_draw.py 同步）—— Apostol 第 4 章的畫圖元件（ManimGL 1.7.2；場景記作 LD：from combkit.draw import limits_continuity_draw as LD）
+
+常數：`EPS_COLOR`、`DELTA_COLOR`、`OK_COLOR`、`BAD_COLOR`、`GRAPH_COLOR`、`LIMIT_COLOR`、`GRID_COLOR`
+
+- `plot_axes(x_range, y_range, width=6, height=4, labels=True, font_size=20)` — x_range、y_range = (min, max, step)；ManimGL 的刻度從 min 起每 step 一個，所以 min 必須是 step 的整數倍（assert）。
+- `curve(axes, f, x0, x1, n=400, color=GRAPH_COLOR, width=4, ylim=None)` — 
+- `hole(axes, x, y, color=GRAPH_COLOR, radius=0.07)` — 
+- `solid(axes, x, y, color=GRAPH_COLOR, radius=0.07)` — 
+- **class `EpsDeltaStage`** — 
+  - `.band(eps, L=None)` — 
+  - `.window(delta, center=None)` — 
+  - `.verdict(delta, eps, center=None, n=300, L=None)` — 
+- **class `SeqTail`** — 
+  - `.band(eps, L=None)` — 
+  - `.N_mark(N)` — 
+  - `.tail(N, color=OK_COLOR)` — 
+- **class `KeepBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- `pullback(axes, f, ylo, yhi, x0, x1, color=YELLOW, n=800)` — 
+- `cobweb(axes, f, x0, n, color=YELLOW, width=2.5)` — 
+- `sine_curve(axes, x0=0.004, color=GRAPH_COLOR, n=3000)` — 
+- `step_graph(axes, x0=0, x1=1, color=GRAPH_COLOR, jumps=None)` — ML.jump_F 的圖：在每個 ML.JUMP_Q 跳 2⁻ᵏ；跳點下面實心（F(q) = F(q−)，左連續）、上面空心（F(q+)）。.dots[q]、.segs
+
+## `combkit.draw.little_art`
+
+little_art.py —— 多項式的根與特徵值（littleart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `count_png(cnt, stops, path, gamma=1.0, eq=True, bands=0)` — 
+- `ridge(xs, ys, base, fill, line, width=1.6, opacity=1.0)` — xs、ys：場景座標的曲線；base：底線的 y。回傳 (填色的多邊形, 描邊)。
+- **class `LittlePlate`** — 
+  - `.counts(fr, name, make, stops, gamma=1.0, eq=True, bands=0)` — 
+
+## `combkit.draw.lobe_art`
+
+lobe_art.py —— 切削穩定葉（lobeart）的畫法：(Ω, w) 平面的分階點陣（等高線版畫）＋向量細線；純色底、無光暈。
+
+- `smooth_bands(F, shape, levels, order=3)` — 
+- `nearest_up(K, shape)` — 
+- `soft_up(K, shape, classes=None)` — 
+- `stack_rgb(idx, cols, bg)` — 
+- `ridge_poly(x, y, base)` — 
+- **class `LobePlate`** — 
+
+## `combkit.draw.manta`
+
+會拍翅的魟魚（manta ray），給 ManimGL 用的假 3D。
+
+常數：`TAU`、`MANTA_COLORS`、`FIN_POINTS`
+
+- `rot_x(t)` — 
+- `rot_y(t)` — 
+- `rot_z(t)` — 
+- `manta_rings(nu=40, m=12)` — 靜止的身體網格。回傳 (P, u)：P 形狀 (nu+1, m, 3)，u 形狀 (nu+1,)。
+- `tail_points(n=8)` — 尾巴中心線（模型座標），n+1 個點，往 −z 延伸。
+- `flap_dy(u, t, omega=2.6, phase=0.0, amp=0.36, lag=1.2)` — 翼展座標 u 的斷面在時間 t 的上下位移。
+- `flapped(P, u, t, **kw)` — 把拍翅位移加到靜止網格上（整圈一起移動）。
+- **class `Manta`** — 會拍翅的魟魚。每格依 ValueTracker 重算網格、投影、排序、著色。
+  - `.add_driver(fn)` — 
+  - `.model_rot()` — 
+  - `.cam_rot()` — 
+  - `.project(W)` — 世界座標 (…, 3) → 畫面座標 (…, 2) 與到相機的距離 (…)。
+  - `.to_world(X)` — 
+  - `.current_mesh()` — 
+  - `.refresh()` — 
+  - `.screen_bbox()` — 目前魟魚在畫面上的範圍 (xmin, xmax, ymin, ymax)（只算看得到的面）。
+- `water_image(path=None, w=1280, h=720, top='#3FA3B5', mid='#0F5A78', bottom='#04182B', seed=0)` — 畫一張水下漸層圖（上亮下暗，頂端中間有一團光），存成 PNG 並回傳路徑。
+- **class `Seawater`** — 背景：漸層圖、幾道會晃的光束、往上漂的小粒子。用 self.add(*sea) 或 self.add(sea)。
+- `check(verbose=True)` — 
 
 ## `combkit.draw.mdraw`
 
@@ -6298,6 +12695,104 @@ mdraw.py —— milling_dde 的畫圖模組（ManimGL 1.7.2；數學由 utils\dd
 - `workpiece(cutter, aD, mode='down', length=2.2, thickness=0.6, color='#6B5B4A')` — 工件（俯視，報告圖 1(b)(c)）：沿 x 進給，徑向切寬 a = aD·D。
 - `check()` — 
 
+## `combkit.draw.mod_art`
+
+mod_art.py —— 模形式的色相圖（modart）的畫法：Poincaré 圓盤與上半平面上的相位圖（domain coloring）；純色底、無光暈。
+
+- `disk_build(f, cols, nb=12, step=1.0, light=0.35, bg='#000000')` — 
+- `half_build(f, cols, nb=12, step=1.0, light=0.35, bg='#000000', ymin=0.01)` — 
+- **class `ModPlate`** — 
+
+## `combkit.draw.motion_fx`
+
+motion_fx —— Motion Prompt 動態效果的 ManimGL 版（「搬數字」移植：時間、緩動、幅度照原規格，畫法換成 ManimGL 物件）。
+
+常數：`PX`、`GLYPHS`、`STEP`、`GLITCH_TABLE`
+
+- `back_in(t, s=1.70158)` — 
+- **class `Scramble`** — 亂碼 → 由左到右鎖定成 word。原規格：第 i 格在 0.45+0.18i 秒鎖定；亂碼每 4.7/76 秒換一次；
+  - `.begin()` — 
+  - `.interpolate_mobject(alpha)` — 
+- **class `CountUp`** — DecimalNumber 從 0 衝到 target：值 = target(1−(1−p)^4)，p 在 0.05–2.5 秒（原規格 0.45–2.9 去掉淡入）；
+  - `.interpolate_mobject(alpha)` — 
+- **class `ImpactDrop`** — mob 從畫面上方落到它目前的位置：0–0.32 秒三次加速（落下時縱向拉長 1.12 倍），落地後 0.3 秒內
+  - `.interpolate_mobject(alpha)` — 
+  - `.finish()` — 
+- `heart(size=1.0, color='#FF6B6B')` — 心形（參數式 16sin³t、13cos t − 5cos2t − 2cos3t − cos4t），寬約 size。
+- **class `Pulse`** — 心跳：每拍 1.175 秒，「撲通」雙拍：scale = 1 + 0.26·G(0.2 s, 0.065) + 0.15·G(0.44 s, 0.07)，
+  - `.interpolate_mobject(alpha)` — 
+- `glitch_frames(rgba, steps=5, start=0, scale=None)` — 點陣圖（H×W×4 uint8）→ steps 張故障畫面（#023：紅青錯位＋橫切片位移＋三條色條；不改變亮度）。
+- `rgba_gif(frames, path, ms=140)` — RGBA 陣列串列 → 透明底 GIF（第 0 號色是透明），給 ManimGL 的 Sprite 用。
+- **class `Glitch`** — 向量物件（文字、公式）的 #023：每 0.14 秒換一種干擾——紅（左下）／青（右上）錯位的影子、
+  - `.begin()` — 
+  - `.interpolate_mobject(alpha)` — 
+  - `.finish()` — 
+- `ease_in_out_cubic(t)` — 
+- **class `LineDraw`** — #004：筆畫以「修剪路徑」畫出（三次緩入緩出，原規格 1.55 秒），筆尖帶一顆黃點（白心）。
+  - `.interpolate_mobject(alpha)` — 
+  - `.finish()` — 
+- `back_out(t, s=1.70158)` — 
+- **class `Stagger`** — #002：一排長條依序從底線長出來。第 i 條在 0.15 + 0.12i 秒開始，0.5 秒內以 backOut（s = 2.6）長到全高
+  - `.interpolate_mobject(alpha)` — 
+- `ease_in_out_quad(t)` — 
+- **class `Blinds`** — #138 的「搬數字」版：畫面切成 7 條橫帶，每一條同時從上緣往下打開（二次緩入緩出，1.25 秒）。
+  - `.interpolate_mobject(alpha)` — 
+- `boil(vmob, amp_px=3.5, fps=10.0, seed=0)` — #136：線條畫不動，但每 0.1 秒（4.7 秒 47 次）每個點都重新加上固定雜湊的偏移（±3.5 px），
+- `stop_boil(vmob)` — 
+- `check()` — 不開視窗：數值規格與原作一致（鎖定時間、計數曲線、搖晃包絡、心跳峰值）。
+
+## `combkit.draw.multivariable_calculus_draw`
+
+multivariable_calculus_draw.py（由 apostol_ma 的 codes\utils\ma_multivar_draw.py 同步）—— Apostol 第 12 章的畫圖元件（ManimGL 1.7.2；場景記作 MVD：from combkit.draw import multivariable_calculus_draw as MVD）
+
+常數：`F_COLOR`、`GRAD_COLOR`、`DIR_COLOR`、`LIN_COLOR`、`IMG_COLOR`、`ERR_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`、`NEG_COLOR`、`ZERO_COLOR`、`POS_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- `heat_color(v, vmin, vmax)` — 
+- **class `FieldPlane`** — 
+  - `.pt(x, y)` — 
+  - `.heat(f, n=40, vmin=-1.0, vmax=1.0, opacity=0.85)` — 
+  - `.contours(f, levels, color=F_COLOR, n=161, width=2)` — 
+  - `.arrow(p, v, color=GRAD_COLOR, scale=1.0, width=5)` — 
+  - `.ray(c, u, t0, t1, color=DIR_COLOR, width=3)` — 
+  - `.param(fx, fy, t0, t1, color=F_COLOR, n=200, width=3)` — 
+  - `.dot(p, color=YELLOW, radius=0.06)` — 
+- **class `SliceGraph`** — 
+  - `.pt(t, y)` — 
+  - `.graph(F, t0=None, t1=None, color=F_COLOR, width=4, ylim=None)` — 
+  - `.tangent(t0, y0, slope, half=0.8, color=LIN_COLOR, width=3)` — 
+- **class `WarpPair`** — 
+  - `.src_grid(c, r, n=6, color=F_COLOR, width=2)` — 
+  - `.img_grid(F, c, r, n=6, color=IMG_COLOR, width=2)` — 
+  - `.lin_grid(J, c, Fc, r, n=6, color=LIN_COLOR, width=2)` — 
+  - `.vec_pair(c, v, F, J)` — 
+- **class `MatBox`** — 
+  - `.cell(i, j)` — 
+  - `.row(i)` — 
+  - `.col(j)` — 
+  - `.row_box(i, color=YELLOW)` — 
+  - `.col_box(j, color=YELLOW)` — 
+  - `.cell_box(i, j, color=YELLOW)` — 
+- **class `MVBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- `stair_path(plane, c, v, color=DIR_COLOR)` — 
+- `delta_rect(plane, c, h, k, color=YELLOW, font_size=26)` — 
+
+## `combkit.draw.neuro_art`
+
+neuro_art.py —— 神經的節拍（neuroart）的畫法：放電條碼、膜電位色條、相平面的方向色帶、像素數字；純色底、無光暈。
+
+- `direction_bands(f, X, Y, k=8, sx=1.0, sy=1.0)` — 
+- `strip_rgb(F, cols, lo, hi, bands=0)` — 
+- `hist_bands(P, box, shape, levels)` — 
+- `pixel_digit(plate, s, c, size, on, off, gap=0.12)` — 
+- **class `NeuroPlate`** — 
+
 ## `combkit.draw.numeral_art`
 
 numeral_art.py —— 同心環數字的畫法（ringnum）。數學在 combkit.ring_numerals。
@@ -6322,6 +12817,31 @@ numeral_art.py —— 同心環數字的畫法（ringnum）。數學在 combkit.
 - **class `CirclePlate`** — 
   - `.art()` — 
 
+## `combkit.draw.nv_draw`
+
+nv_draw.py —— atom_zen（Saiphet & Braun, PRA 2025）共用的 ManimGL 畫圖元件。
+
+常數：`R_COLORS`、`G_STYLES`、`CARBON`、`NITROGEN`、`VACANCY`、`SPIN_COLOR`
+
+- `level_diagram(levels, labels, width=1.6, scale=1.0, colors=None, label_size=24, x=0.0, y0=0.0)` — levels：能量（任意單位）；scale：單位→畫面高度。標籤放在線的右邊。
+- `nv_center(scale=1.0, show_axis=True)` — 二維投影的 NV 示意：中心是空位，三個碳＋一個氮在四面體頂點；主軸（N–V 連線）畫成箭頭。
+- `nv_chain(N, r_vis=0.9, origin=ORIGIN, radius=0.14, arrow_len=0.45, color=NITROGEN, direction=None)` — N 顆 NV 沿 direction（預設畫面上的 (1, 0.55) 斜線）等距排列；每顆附一個向上的自旋箭頭（主軸同向）。
+- `tn_chain(N, kind='mps', spacing=1.0, radius=0.22, origin=ORIGIN, color=BLUE, leg=0.55, thick=10)` — 張量圖。mps：一條向上的物理腿；mpo：上下各一條；mpdo：一條粗腿（維度 d²）。
+- `plot_frame(x_range, y_range, width=6.0, height=3.6, x_label=None, y_label=None, font_size=20, x_decimals=2, y_decimals=1, label_size=24, with_numbers=True)` — 
+- `curve(axes, xs, ys, color=WHITE, width=3, dash=None)` — 
+- `sv_bars(values, width=5.0, height=2.5, log=True, floor=-8, color=BLUE, gap=0.15)` — 奇異值長條圖：log=True 時高度 ∝ (log10 v − floor)。
+- `dim_bar(value, max_log=12.0, length=6.0, height=0.32, color=BLUE)` — 以 log10(value) 為長度的橫條（左端對齊原點）。
+- `legend(items, font_size=20, line_len=0.5, buff=0.12)` — 
+
+## `combkit.draw.orbit_art`
+
+orbit_art.py —— 多體舞蹈（orbitart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `fade_items(P, col, bg, k=24, w0=0.8, w1=2.6, lo=0.15)` — 
+- **class `OrbitPlate`** — 
+
 ## `combkit.draw.osc_draw`
 
 osc_draw.py —— 對稱群與耦合振盪子的畫圖元件（ManimGL）。數學在 symosc.py（先算、再畫）。
@@ -6338,6 +12858,185 @@ osc_draw.py —— 對稱群與耦合振盪子的畫圖元件（ManimGL）。數
 - `level_diagram(levels, x: float=0.0, y0: float=-2.0, yscale: float=1.0, width: float=1.2, color=WHITE, font_size: float=26, label_side=RIGHT)` — 
 - `q8_positions(r_in: float=0.9, r_out: float=1.9, center=ORIGIN)` — 
 - `q8_graph(pos: dict, mul, font_size: float=26, node_radius: float=0.22)` — mul(a, b) 是 Q8 的乘法（symosc.q8_mul）。
+
+## `combkit.draw.p2_pal`
+
+p2_pal.py —— 以《Portal 2》8 張風格各不相同的代表地圖為靈感的 8 個調色盤，登記進 art_kit.PAL。
+
+常數：`_NEW`、`P2`、`P2_MAPS`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1080)` — 每個調色盤一列色票（names 預設全部 8 個）：左邊是底色漸層與地圖名，右邊 7 個顏色方塊（下面是截圖統計到的 6 個顏色，小格）。
+
+## `combkit.draw.perm2_draw`
+
+perm2_draw.py —— sjt_perm 第二輯（排列多面體、Heap、Fisher–Yates、Hamilton）的 ManimGL 畫圖元件
+
+常數：`LETTER_COLORS`、`PLACE_MANIM`
+
+- `letter_color(ch: str)` — 
+- **class `LetterRow`** — 
+- `letter_swap_anim(row, i: int, j: int, arc: float=PI / 2, **kwargs)` — 
+- `hedron_edges_by_place(n: int, pts: dict, width: float=3.0, view=None)` — 
+- `hexagon_tiles(R: int=2, cell: float=1.0, center=ORIGIN)` — A*_2 的格點 L = a·(1,1,−2) + b·(1,−2,1)，每塊是 SD.hedron_points(3) 平移 L 後的六邊形。
+- **class `GraphView`** — 
+- `cycle_overlay(view: GraphView, cyc, color=YELLOW, width: float=7.0, closed: bool=True)` — 
+- `solid_edges(view, name: str, cycle=None, scale: float=1.0, width: float=2.5, cycle_color=YELLOW)` — 
+- **class `Board`** — 
+  - `.center_of(k: int)` — 
+- `knight_path(board: Board, tour, color=YELLOW, width: float=3.0, closed: bool=False)` — 
+- `bars(values, labels, width: float=5.0, height: float=2.2, color=TEAL, font_size: float=20)` — 
+- `heatmap(M, cell: float=0.42)` — 
+- `check()` — 
+
+## `combkit.draw.perm_art`
+
+perm_art.py —— 排列多面體的平面藝術（permart）：凸多面體、鋪磚、走法畫成平面色塊與細線；純色底、無光暈。
+
+- `flat2(P3, R, c=(0.0, 0.0), s=1.0)` — 
+- `shade(col, nz, bg, k=4, depth=0.55)` — nz = 1 正對觀者（原色），nz → 0 斜到看不見（往 bg 混 depth）；分 k 階。
+- `solid_faces(P3, faces, R, c, s, color_of, line=None, sw=0.0, back=False, opacity=1.0)` — faces：perm_forms.hull_faces 的輸出。back=True 時只畫背面（給線框的後半用）。回傳 [(面編號, Polygon)]，由遠到近。
+- `seg(a, b, color, width=2.0, opacity=1.0)` — 
+- `polyline(P, color, width=2.0, closed=False, opacity=1.0)` — 
+- **class `PermPlate`** — 
+
+## `combkit.draw.pers_art`
+
+pers_art.py —— 持續同調的條碼（persart）的畫法：點雲、條碼（每一維一塊，依長度排序）、持續圖；純色底、無光暈。
+
+- `cloud_mob(P, c, s, color, r=0.03)` — 
+- `barcode_mob(bars, x0, x1, y0, y1, rmax, cols, gap=0.25, minlen=0.0, thick=None, maxbars=None, max_thick=0.12)` — bars：{維數: [(出生, 死亡)]}（依長度由長到短排好）。maxbars：{維數: 最多畫幾條}。回傳 VGroup。
+- **class `PersPlate`** — 
+
+## `combkit.draw.plakat`
+
+plakat.py —— etudiant 共用：BD Plakatbau 標題字型（ManimGL 1.7.2）
+
+常數：`FONT_PATH`、`FAMILY`、`CREDIT`、`CREDIT_EN`、`ALLOWED`
+
+- `register()` — 把字型註冊給 Pango（只對本行程有效，不安裝到系統）。字型檔不在時回傳 False（呼叫端退回正黑體）。
+- `check_text(text: str)` — 
+- `fix_handles(mob, ratio: float=1.5)` — 修正 ManimGL 1.7.2 把這款「粗糙質感」字型的三次曲線轉成二次曲線時算出的離群控制點
+- `plakat(text: str, font_size: float=48, color='#FFFFFF', height: float | None=None, **kw)` — BD Plakatbau 的 Text（已修正離群控制點）；字型檔不在時自動退回微軟正黑體（畫面仍正確，只是字體不同）。
+- `code_badge(code: str, color='#F2A541', height: float=0.36, corner=None, buff: float=0.32)` — 右上角的場景代號（例如 'L01'），固定在畫面上。height＝字高（單位）。
+- `credit_line(font_size: float=18, color='#8A93A3')` — 片尾小字：字型出處（授權要求）。
+
+## `combkit.draw.point_topology_draw`
+
+point_topology_draw.py（由 apostol_ma 的 codes\utils\ma_topo_draw.py 同步）—— Apostol 第 3 章的畫圖元件（ManimGL 1.7.2；場景記作 TD：from combkit.draw import point_topology_draw as TD）
+
+常數：`PROBE_COLOR`、`PT_COLOR`、`SET_COLOR`、`UMB_COLORS`、`METRIC_COLOR`、`GRID_COLOR`
+
+- **class `TopoBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.05)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+- `draw_ivset(line, S, color=SET_COLOR, width=7)` — 
+- `point_set(line, xs, color=SET_COLOR, radius=0.05)` — 
+- `probe1d(line, x, r, color=PROBE_COLOR, height=0.55)` — 
+- `probe2d(plane, center, r, kind='l2', color=PROBE_COLOR, p=None, opacity=0.18)` — 
+- `color_by_ball(dots, pts, x, r, inside=None, outside=None)` — 
+- `bisect_bars(line, track, gap=0.32, color=YELLOW, labels=True, font_size=20)` — 
+- `nested_squares(plane, track2d, color=YELLOW)` — 
+- `umbrella(line, a, b, color, h=0.6, opacity=0.25)` — 
+- `umbrellas(line, intervals, h0=0.45, dh=0.12, colors=None)` — 
+- `cantor_bars(line, k_max=4, gap=0.3, color=TEAL)` — 
+- `nested_intervals(line, ivs, gap=0.28, color=TEAL)` — 
+- `rational_ball_fig(plane, x, r, y, q, font_size=30)` — 
+- `metric_balls(plane, kinds=('l2', 'l1', 'linf'), r=1, center=(0, 0), opacity=0.08)` — 
+- `metric_label(kind, font_size=24)` — 
+
+## `combkit.draw.poly_art`
+
+poly_art.py —— 多面體與四維正多胞體（polyart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `rot3(a, b, c=0.0)` — 
+- `shrink(P, f)` — 
+- `shaded_faces(S, R, colfn, shadow, light=(-0.45, 0.55, 0.7), levels=4, gap=0.04, hi='#FFFFFF', amp=(0.55, 0.22))` — 回傳 [(2D 多邊形, 顏色)]：法向量朝外、朝向看的人（+z）的面；明暗 = 法向量與光的夾角，分 levels 階。
+- **class `PolyPlate`** — 
+  - `.solids(fr, name, items, shadow=None, gap=0.04, levels=4, light=(-0.45, 0.55, 0.7), amp=(0.55, 0.22), under=())` — items：[(S, R, 中心 (x, y)（資料座標）, 縮放, colfn)]，全部畫進同一張點陣圖；under：先畫的 [(多邊形, 顏色)]。
+  - `.wires(fr, name, segs, dots=())` — segs：[(p, q, 顏色, 寬（4K 像素）, 深度)]，由遠（深度小）到近畫；dots：[(p, 顏色, 半徑, 深度)] 一起排序。
+  - `.tubes(fr, name, curves, gapcol, gap=3.0, beads=())` — curves：[(點 (n, 2), 深度 (n,), 顏色們 (n,), 寬們 (n,), 是否封閉)]。每段先畫底色的寬線（做出遮擋的縫）再畫顏色。
+
+## `combkit.draw.poster_kit`
+
+poster_kit.py —— 現代主義海報：直式畫面、純色塊、大字母。座標一律用設計稿的像素（左上角為原點、y 向下）。
+
+常數：`FONT_DIR`
+
+- `outline(fontfile, ch)` — 字形的輪廓：(每條輪廓的二次貝茲點列 (a, h, b, h, b, …), …)，字型座標、y 向上。快取了，別改回傳的陣列。
+- `aspect(fontfile, ch)` — 字形墨跡的寬 ÷ 高（給 combkit.poster_layout 排版用）。
+- **class `PosterPlate`** — 
+  - `.construct()` — 
+  - `.px(x, y)` — 
+  - `.disc(c, r, color)` — 
+  - `.shape(pts, color)` — 
+  - `.font_glyph(fontfile, ch, box, color)` — 
+  - `.item(it, color)` — 一個版面物件：{"circle": [cx, cy, r]}、{"polygon": [[x, y], …]}、{"glyph": "a", "font": "ariblk.ttf", "box": [x, y, w, h]}。
+- `mask_plate(items, W, H)` — 一層的遮罩：黑底、物件全白。給 render_png 用。
+
+## `combkit.draw.prime_art`
+
+prime_art.py —— 素數的星空（primeart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `hexagon(c, r, rot=np.pi / 6)` — 
+- `pil_area(fr, path, x, y, pos, neg, bg, ss=2)` — y 是在 x[i] 跳到 y[i] 的階梯函數（x 遞增）；每個像素欄畫出 0 到該欄最大值（pos 色）與最小值（neg 色）。
+- **class `PrimePlate`** — 
+  - `.area(fr, name, x, y, pos, neg)` — 
+  - `.text(s, xy, color, size=12, opacity=0.9)` — 
+
+## `combkit.draw.pulsating_draw`
+
+pulsating_draw.py（由 pulsating_am 的 codes\utils\pam_draw.py 同步）—— pulsating_am 的畫圖工具：調色盤、相位色、粒子／流體影片片段、色輪、單顆會呼吸的粒子。
+
+常數：`DATA`、`CLIPS`、`TWO_PI`、`BG`、`DRIVE`、`REPEL`、`SYNC`、`NOISE`、`HYDRO`、`GOOD`、`WAVE`、`REGION`、`_CACHE`
+
+- `phase_hex(theta)` — 
+- `why()` — sims\why_diff.py 小測試的結果（codes\data\why\why.json）：和論文不同的原因。
+- `clip_info(name)` — dense 段的範圍（圈）、幀數、N、L 等。
+- `clip(name, p0, p1, period_sec=1.4286, fps=30, size=720, crop=None, defects=False, ss=2, lam=0.05)` — 粒子 mp4（快取）。p0、p1：圈數（必須在 dense 段）；crop=(x0, y0, w) 拉近；回傳路徑（str）。
+- `still(name, frame=-1, size=720, crop=None, defects=False, lam=0.05)` — 單一幀 PNG（快取）。
+- `hydro_clip(name, t0, t1, sec_per_unit=0.25, fps=30, size=720, kind='phase', defects=True)` — 流體場 A 的 mp4（快取）：kind="phase" 用相位色環、"amp" 用 |A|。t0、t1：模擬時間；sec_per_unit：畫面秒／模擬時間。
+- `video(path, height=6.0)` — 
+- `phase_wheel(radius=1.0, width=0.18, n=72)` — 
+- `wheel_pointer(wheel, theta_tracker, color=HYDRO, stroke_width=4)` — 
+- `breathing_disc(theta_tracker, r0=1.0, lam=0.2, center=None)` — 半徑 r0(1+λ sinθ)/(1+λ)（最大是 r0）、顏色 = phase_hex(θ)。
+- `check()` — 
+
+## `combkit.draw.punk_pal`
+
+punk_pal.py —— 6 種「○○龐克」美學的演示用調色盤，登記進 art_kit.PAL（2026-11-10）。
+
+常數：`PUNK_CARDS`、`_NEW`、`PUNK`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=960)` — 每個調色盤一列：左邊是底色漸層與風格名（英文；PIL 字型沒有中文字），右邊是主色方塊（下面小格是每個顏色的出處表 colors，含底與字色）。
+
+## `combkit.draw.quasi_art`
+
+quasi_art.py —— 準晶與非週期鋪磚（quasiart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `band_rgb_cyclic(F, cols, nb, lo, hi)` — 
+- **class `QuasiPlate`** — 
+
+## `combkit.draw.rain_pal`
+
+rain_pal.py —— 以《Rain World》（雨世界）各區域地圖為靈感的 10 個調色盤，登記進 art_kit.PAL。
+
+常數：`_NEW`、`RAIN`、`RAIN_REGIONS`
+
+- `contrast(a, b)` — 
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1080)` — 每個調色盤一列色票（names 預設全部 20 個）：左邊是底色漸層與名稱，右邊 7 個顏色方塊（下面是地圖上統計到的 6 個顏色，小格）。
+- `region_map(seed, n=46, extra=5, W=26, H=12, pad=0.14)` — 程序產生的區域地圖（只用來展示調色盤，不是遊戲裡的地圖）。
 
 ## `combkit.draw.raney_draw`
 
@@ -6364,6 +13063,133 @@ raney_draw.py —— 整數序列的 Raney 引理（動畫 R01–R06）用到的
 - `caption_zh(text: str, font_size: float=26, color=GREY_A)` — 
 - `readings_row(seq, starts, center=ORIGIN, spacing: float=2.5, unit: float=0.22, label_gap: float=0.25, mark: str='good', font_size: float=26)` — 把「從第 i 點開始讀」的路徑排成一列（i 取自 starts），各條路徑的第 0 點在同一高度，基線（高度 0）畫虛線。
 
+## `combkit.draw.real_complex_draw`
+
+real_complex_draw.py（由 apostol_ma 的 codes\utils\ma_draw.py 同步）—— Apostol 第 1 章（與書前）的畫圖元件（ManimGL 1.7.2；場景記作 MD：from combkit.draw import real_complex_draw as MD）
+
+常數：`SQRT2_COLOR`、`ONEI_COLOR`、`YES_COLOR`、`NO_COLOR`、`NA_COLOR`、`BOUND_COLOR`、`GRID_COLOR`、`BG_COLOR`、`STATE_COLOR`、`SQUARE_COLORS`、`_C`
+
+- `tex(s, size=36, color=WHITE)` — 
+- `check_mark(state, size=30)` — 
+- `nonbook_tag(font_size=20)` — 
+- `preview_tag(text, font_size=20)` — 
+- **class `AxiomBoard`** — 
+  - `.mark_now(cells)` — 
+  - `.mark_anim(cells, lag_ratio=0.08)` — 
+  - `.row_box(s, color=YELLOW)` — 
+  - `.col_box(k, color=YELLOW)` — 
+  - `.reason(s, k, font_size=24)` — 
+- **class `RealLine`** — 
+  - `.n2p(x)` — 
+  - `.dot(x, color=WHITE, radius=0.07)` — 
+  - `.hollow(x, color=WHITE, radius=0.08)` — 
+  - `.interval(a, b, left_closed=True, right_closed=True, color=YELLOW, width=7)` — 
+  - `.marker(x, label_tex, color=BOUND_COLOR, up=True, size=30, length=0.55)` — 
+- `real_line(x_min, x_max, width=11.0, ticks=None, labels=None, font_size=24)` — 
+- **class `ZoomLadder`** — 
+- **class `EuclidRect`** — 
+- `cs_parabola(A, B, C, x_range=(-4, 1, 1), y_range=(0, 80, 20), width=5.0, height=3.2, color=YELLOW)` — 
+- `cplane(x_range=(-3, 3, 1), y_range=(-2, 2, 1), unit=1.0, labels=True, font_size=22)` — 
+- `cvec(plane, z, color=ONEI_COLOR, label_tex=None, direction=UR, size=30)` — 
+- `angle_arc(plane, z, radius=0.5, color=YELLOW, start=0.0)` — 
+- `roots_circle(plane, z, n, color=TEAL)` — 
+- `log_ladder(plane, z, ks=(-2, -1, 0, 1, 2), color=YELLOW)` — 
+- **class `ExpStrip`** — 
+- **class `RiemannSphere`** — 
+  - `.p3(z)` — 
+  - `.proj_line(z, color=YELLOW)` — 
+  - `.plane_circle(r, color=ORANGE)` — 
+  - `.cap_circle(r, color=ORANGE)` — 
+- **class `DepGraph`** — 
+  - `.color_nodes(ns, color)` — 
+  - `.chain_anim(chain, color=YELLOW)` — 
+
+## `combkit.draw.retro_slide`
+
+retro_slide.py —— 1980 年代教學錄影帶、字幕機（character generator）畫面的風格，在 ManimGL 裡重現，任何 art_kit.PAL 調色盤都能套。
+
+常數：`FONT`、`_GREYS`、`_CACHE`、`_HUE_OUT`、`FONT_FILES`、`_CMAPS`
+
+- `soften(col, bg, desat=0.2, mix=0.08)` — 錄影帶化：飽和度降 desat，再往底色混 mix。亮的顏色會稍微變暗變灰，像映像管的螢光。
+- `retro_style(pal='CONGRUENT_SLIDE', desat=0.2, mix=0.08)` — 把 art_kit.PAL 的調色盤對應到幻燈片的各個角色。淺色調色盤會自動反轉成深底（這種風格一定是暗底亮字）。
+- `project(x, z, horizon=1.2, cam_h=1.6, f=3.0)` — 地板上一點 (x, 0, z)（z 是到攝影機的深度）投影到畫面：X = f·x/z，Y = horizon − f·cam_h/z。
+- `cg_text(text, st, font=FONT, size=40, track=0.45, leading=2.0, color=None)` — 字幕機字：等寬字，每個字往右多推 track 個字寬，行距 leading 倍。回傳 VGroup（每行一個 VGroup，字在裡面）。
+- `glow(mob, color, width=10.0, layers=4, opacity=0.1)` — 光暈：layers 層越來越粗、越來越淡的描邊，放在 mob 後面。回傳 VGroup(光暈…, mob)。
+- `scanlines(st, n=180, opacity=0.22)` — 掃描線：n 條半透明暗色細條，固定在畫面上，放在最上層。
+- `vignette(st, strength=0.75, res=(320, 180))` — 四角暗：用 numpy 畫一張徑向漸層的 RGBA 圖（顏色是 edge），當 ImageMobject 蓋在最上層。
+- `perspective_grid(st, offset=0.0, xs=range(-6, 7), z_near=1.0, z_far=40.0, dz=1.0, horizon=1.2, cam_h=1.6, f=3.0, width=2.0)` — 片頭的地板格線：縱線 x = 常數收向消失點，橫線 z = 常數（offset 讓橫線往鏡頭移動），越遠越淡。
+- `grid_sun(st, radius=2.2, horizon=1.2, n=7)` — 地平線上的紅日：半圓平塗，裡面有格線（橫線往地平線越密），外面一圈光暈。
+- `depth_numerals(st, labels=('1', '2', '3', '4', '5', '6', '7', '8', '9'), z0=1.3, dz=0.9, offset=0.0, horizon=1.2, cam_h=1.6, f=3.0, size=120, font='Times New Roman')` — 斜體數字沿中線由近到遠排在地板上：大小 ∝ 1/z，顏色由 text 往 bg 漸暗（距離霧）。offset 讓整排往鏡頭移。
+- `hue_nearest(h, st)` — 飽和色 → 調色盤主色裡色相最近的那個，明暗按原色的亮度縮放（3D 曲面的明暗、程式算出來的漸層用得到）。
+- `retro_recolor(mob, st, cmap=None, hue=False, mute=None)` — 把 mob 整個家族的填色與描邊換成幻燈片配色：白／灰 → 底色與字色之間（按原來的亮度），cmap 指定的顏色照 cmap 換；
+- `track(text_mob, s, extra, max_grow=None)` — 把已排好的 Text 每個字往右多推 extra（第 k 欄推 k·extra），做出字幕機的寬字距；中文、比例字都可以。
+- `patch_text(*modules, name='zh', tracking=0.28, font=None, max_grow=None)` — 把各模組裡的中文字函數（預設 styles.zh 這種 zh(text, font_size=…)）換成加寬字距的版本（字距 = tracking 個字高）。
+- `patch_colors(st, *modules, cmap=None, names=None, hue=False, mute=None)` — 把各模組命名空間裡的顏色常數（from manimlib import * 帶進來的 WHITE、GREY_B、YELLOW…，和 names 裡的自訂常數）
+- `bokeh(st, n=18, seed=3, res=(640, 360), strength=0.1)` — 散景背景：幾顆很淡、很模糊的圓光（顏色取調色盤主色），當 ImageMobject 放在底色上、內容下面。
+- **class `RetroSlide`** — 混進 Scene：class S(RetroSlide, Scene)。setup 時設底色、加掃描線與暗角；self.retro_st（簡寫 self.st）是 retro_style 的結果。
+  - `.setup()` — 
+  - `.add(*mobs, **kw)` — 
+  - `.play(*anims, **kw)` — 動畫開始前先換色：FadeIn、Write 這類動畫在開始時複製目標，只在 add 換色會被複製品蓋回原色。
+  - `.cg_text(text, **kw)` — 
+  - `.type_in(rows, cps=14, cursor=True, glow_it=True)` — 打字機：一行一行、一個字一個字出現，後面跟著一個方塊游標；打完游標閃兩下消失。
+- `caption_lines(parts, color, font='DFKai-SB', size=44, tex_scale=1.15, track_em=0.08, max_width=12.4, max_lines=3)` — 字幕：parts 的寫法同 styles.mixed（'$' 開頭是 LaTeX，其餘是中文），中文用 font（預設標楷體），稍微加寬字距；
+- **class `RetroCaptions`** — 混進 ChuScene 系的場景（放在 RetroSlide 前面）：底部字幕改成大字（預設標楷體 44 號）、自動斷行、
+  - `.setup()` — 
+  - `.make_caption(*parts, color=None, t2c=None)` — 
+  - `.say(*parts, wait: float=0.0, run_time: float=0.6, color=None, t2c=None)` — 
+- `font_has(font)` — 回傳 font 有的字（Unicode 碼點集合）；不認得的字型回傳 None（不檢查）。
+- `glyph_fallback(text, font, fallback='Cambria')` — text 裡 font 沒有的字 → {字: fallback}（給 Text 的 t2f）。標楷體沒有 ≤ ⇒ ℝ ∈ ①，芫荽沒有 ≤ ℝ ⟨⟩ 等。
+- `install_glyph_fallback(fallback='Cambria')` — 讓之後所有的 Text 自動把缺字換成 fallback 字型（Cambria 有全部的數學符號）。重複呼叫沒關係。
+- `vhs_filter(strength=1.0, w=1280, h=720, lift=1.0)` — ffmpeg 濾鏡串：縮到 3/8 再放大（模糊）、色度右移（色滲）、高斯模糊、時間雜訊、抬黑位壓飽和、暗角。
+- `bloom_filter(glow=1.0, w=1280, h=720, threshold=(0.14, 0.14, 0.14))` — 發光（bloom）：每個色版先扣掉門檻（底色以下壓成黑，底色不會跟著發光），再放大 1.5–4 倍（不會全部變白、保留顏色），
+- `bg_threshold(src, margin=0.1, ffmpeg='ffmpeg')` — 從影片（或圖）估計發光門檻：抽幾格，每個色版取第 90 百分位（大部分是底色與散景）再加 margin。
+- `vhs_post(src, dst=None, strength=1.0, ffmpeg='ffmpeg', crf=26, glow=0.0)` — 把渲染好的影片（或 png）加上錄影帶質感，寫成 <名字>_vhs.<副檔名>。不覆蓋已存在的檔案。
+- `check(verbose=True)` — 
+
+## `combkit.draw.riemann_stieltjes_draw`
+
+riemann_stieltjes_draw.py（由 apostol_ma 的 codes\utils\ma_rs_draw.py 同步）—— Apostol 第 7 章的畫圖元件（ManimGL 1.7.2；場景記作 RD：from combkit.draw import riemann_stieltjes_draw as RD）
+
+常數：`GRAPH_COLOR`、`ALPHA_COLOR`、`STRIP_COLORS`、`U_COLOR`、`L_COLOR`、`S_COLOR`、`I_COLOR`、`OK_COLOR`、`BAD_COLOR`、`NA_COLOR`、`GRID_COLOR`
+
+- `tex(s, size=30, color=WHITE)` — 
+- **class `StieltjesStrips`** — 
+  - `.u_pt(x, y=0)` — 
+  - `.r_pt(x)` — 
+  - `.strips(P, ts=None, mode='tag', bounds=None, colors=None, opacity=0.5)` — 
+  - `.marks(P, ts=None, links=True, color=WHITE, tag_color=S_COLOR)` — 
+  - `.area_under(x0, x1, color=S_COLOR, opacity=0.35)` — 
+  - `.area_left(x0, x1, color=ALPHA_COLOR, opacity=0.35)` — 
+- **class `SumMeter`** — 
+  - `.y_of(v)` — 
+  - `.mark(v, text=None, color=S_COLOR, side=RIGHT, font_size=22)` — 
+  - `.bar(v, color=S_COLOR, dx=0.3, width=0.28)` — 
+  - `.target_line(v, text=None, color=I_COLOR, half=0.5, font_size=22)` — 
+- **class `RSBoard`** — 
+  - `.fill_now(cells)` — 
+  - `.fill_anim(cells, lag_ratio=0.06)` — 
+  - `.cell_box(row, col, color=YELLOW)` — 
+  - `.row_box(row, color=YELLOW)` — 
+  - `.col_box(col, color=YELLOW)` — 
+  - `.reason(row, col, font_size=24)` — 
+- `step_graph(axes, f, jumps, x0, x1, f_left=None, f_right=None, color=ALPHA_COLOR, width=4, n=200, radius=0.06)` — 跳躍函數的圖。每一段在跳點兩邊都是開的；跳點上：左極限（f_left）、右極限（f_right）
+- `saw_graph(axes, x0, x1, color=ALPHA_COLOR)` — 
+- `rational_dots(axes, x0, x1, max_den, y=1, color=GRAPH_COLOR, radius=0.04)` — 
+- `cover_intervals(axes, centers, lengths, colors=None, height=0.22, opacity=0.55)` — 
+- `cantor_bars(x0, x1, levels, y0=0.0, dy=0.42, height=0.16, color=GRAPH_COLOR)` — 
+
+## `combkit.draw.ring_art`
+
+ring_art.py —— 環形道路塞車的平面藝術（jamcode）：時空圖畫成色帶與條碼；純色底、無光暈。
+
+- `px(w, h)` — 
+- `colorize(F, stops, lo=None, hi=None, bands=0)` — 
+- `field_png(F, stops, path, lo=None, hi=None, bands=0)` — 
+- `polar_png(F, stops, path, size, r_in=0.2, lo=None, hi=None, bands=0, bg='#000000', theta0=0.0)` — 方形 size×size。半徑 r_in..1 對應 F 的第 0..W−1 欄（時間往外）；角度逆時針從 theta0 起，對應位置 0..L
+- **class `RingPlate`** — 
+  - `.image(path, w, h=None, c=(0.0, 0.0))` — 
+  - `.cache(name)` — 
+
 ## `combkit.draw.ring_draw`
 
 ring_draw.py —— sugiyama_ring 的畫圖模組（ManimGL 1.7.2；數學一律由 utils\ring_ovm.py 算）
@@ -6388,6 +13214,109 @@ ring_draw.py —— sugiyama_ring 的畫圖模組（ManimGL 1.7.2；數學一律
   - `.c2p(x, t)` — 路座標 x [m]、真實時間 t [s] → 畫面點。
 - `check()` — 
 
+## `combkit.draw.rnt_draw`
+
+rnt_draw.py —— 延伸篇（跑-轉粒子，arXiv:2012.02900）的畫圖元件（ManimGL）。數學在 rnt.py（先算、再畫）；座標軸、表格、筆誤框用 walk_draw。
+
+常數：`R_COLOR`、`L_COLOR`、`SUM_COLOR`、`POT_COLOR`、`RHO_COLOR`、`NU_COLOR`、`EPR_COLOR`、`NEG_COLOR`
+
+- `erratum_box(where: str, wrong_tex: str, right_tex: str, width: float=5.6, font_size: float=30)` — 「原文筆誤」框（walk_draw.erratum_box 的論文版，標題寫「原文筆誤」不是「書上筆誤」）。
+- `bowl_point(x: float, k: float=1.0, ux: float=2.0, uy: float=1.2, origin=ORIGIN)` — 
+- `bowl(k: float=1.0, xmax: float=1.6, ux: float=2.0, uy: float=1.2, origin=ORIGIN, color=POT_COLOR, stroke_width: float=4)` — 
+- `particle(sigma: int=1, radius: float=0.13)` — 
+- `particle_on_bowl(x: float, sigma: int=1, k: float=1.0, ux: float=2.0, uy: float=1.2, origin=ORIGIN, radius: float=0.13)` — 
+- `strip_axes(T: float, xmax: float, ut: float=0.8, ux: float=1.0, origin=ORIGIN, color=GREY_B)` — 
+- `spacetime_strip(t, x, s, ut: float=0.8, ux: float=1.0, origin=ORIGIN, max_pts: int=120, stroke_width: float=3)` — t、x、s 是等長陣列（rnt.trajectory 的 t、x、s）。每段同號的「跑」一條折線。
+- `wavy_line(start, end, amp: float=0.07, waves: int=5, color=NU_COLOR, stroke_width: float=3)` — 
+- `prop_line(kind: str, start, end, stroke_width: float=3)` — 
+- `hermite_ladder(nmax: int=6, dx: float=1.0, origin=ORIGIN, labels: bool=True, font_size: float=26, radius: float=0.16)` — 
+- `ladder_node(lad: VGroup, n: int)` — 
+- `ladder_arrow(lad: VGroup, n: int)` — 
+- `poly(ax: Axes, xs, ys, color=WHITE, stroke_width: float=3, max_pts: int=60)` — 
+- `hist_bars(ax: Axes, edges, heights, color=BLUE_C, opacity: float=0.45)` — 
+- `hist_vs_curve(ax: Axes, edges, heights, xs, ys, bar_color=BLUE_C, curve_color=ORANGE)` — 
+- `density_epr_panel(x, p_phi, p_psi, sig_phi, sig_psi, width: float=6.0, h_top: float=2.2, h_bot: float=2.2, origin=ORIGIN, p_max: float=1.0, s_min: float=-2.0, s_max: float=10.0, gap: float=0.35)` — x 與四條陣列等長。s_min／s_max：下圖縱軸範圍（σ 很大的地方會被裁掉，畫前先 np.clip）。
+
+## `combkit.draw.root_art`
+
+root_art.py —— 根系與 Weyl 群（rootart）的畫法：純色底、無光暈。
+
+常數：`_NEW`
+
+- `hasse_layout(levels, edges, sweeps=8)` — levels：每個節點的層號；edges：(i, j)。回傳每個節點在層內的位置（0…k−1，置中後的座標）。
+- **class `RootPlate`** — 
+  - `.young(rows, c, box, cols, gap=0.1)` — rows：每列的格數（由上往下）；c：左上角；cols(r, k) 給顏色。
+  - `.glyph(T, c, box, fill, ink, size=10)` — 小 Young 表 T（tuple of rows），中心在 c。
+
+## `combkit.draw.rps_art`
+
+rps_art.py —— 猜拳的裁判（rpsart）的畫法：純色底、細線、無光暈。
+
+常數：`_NEW`
+
+- `ramp_cols(cols, n)` — 
+- `grad_items(P, cols, k=24, w=2.0, w1=None)` — 
+- `dashes(P, col, w=1.4, on=0.05, off=0.04)` — P 的單位是畫框的數學座標；on、off 也是。
+- `tri_frame(c, w, h, pad=0.04)` — 
+- `tri_outline(col, w=1.6)` — 
+- `vertex_labels(fr, V, names, col, size=22, push=0.28)` — 頂點 V（畫框數學座標）往外推 push（畫面單位）放字。
+- `axis_items(xr, yr, col, w=1.2, xt=(), yt=(), tick=0.0)` — 畫框數學座標的軸：xr = (x0, x1, y 位置)、yr = (y0, y1, x 位置)；xt、yt：刻度位置；tick：刻度長（數學座標）。
+- **class `RpsPlate`** — 
+
+## `combkit.draw.rps_draw`
+
+rps_draw.py —— 猜拳＋環境＋延遲系列的調色盤與畫圖元件（ManimGL 1.7.2）
+
+常數：`BG`、`SPECIES`、`ENV`、`HCON`、`DELAY`、`UNSTABLE`、`STABLE`、`GRID`、`MUTED`、`BOX_FILL`、`PALETTE`、`NAMES3`
+
+- `simplex(side=3.0, labels=True, names=None, n=3, stroke=GRID, label_size=22)` — 三角形單體。頂點 1 在上、2 右下、3 左下（物種 i 的頂點 = 只剩物種 i）。回傳 VGroup(poly, dots, labels)；.poly。
+- `bary(tri, x)` — 重心座標 → 畫面點（跟著三角形的平移、縮放走）。
+- `bary_many(tri, X)` — 
+- `simplex_path(tri, X, color=HCON, width=2.5, max_pts=600)` — 單體上的軌道折線。X 形狀 (m, 3)。
+- `nested_triangles(tri, eps_list=(0.02, 0.08, 0.16, 0.24), colors=None, width=2.0)` — x_i ≥ ε 的同心三角形（ε 越小越貼邊）。回傳 VGroup。
+- `nested_triangle_points(eps, m=120)` — x_i ≥ ε 三角形邊上的 3m 個重心座標點（給 Π 的像用）。
+- `line_axes(x_range=(-3, 3, 1), y_range=(0, 1, 0.5), width=9.0, height=4.0)` — 
+- `curve(axes, xs, ys, color=HCON, width=3.0, max_pts=500)` — 
+- `plane_path(axes, P2, color=HCON, width=2.5, max_pts=600)` — 
+- `log_axes(x_range=(0, 1, 0.25), y_range=(-4, 0, 1), width=6.0, height=3.5, logx=False, logy=True, label_size=20, decades=True)` — 對數座標軸。對數那一軸的 range 用 log10（例如 y_range=(-4, 0, 1) 表示 10⁻⁴..1）。
+- `payoff_grid(M, cell=1.0, fmt='{:+.2f}', names=None, font_size=22, vmax=1.2)` — 收益矩陣熱格：正值 POS（列物種佔優勢）、負值 NEG，透明度隨 |值|/vmax；格中數字。
+- `wall_profile(u, n=3)` — x_1 = u 時 D(x) = Σ log(1/x_i) 的最小值（其餘均分）：−log u − (n−1) log((1−u)/(n−1))。
+- `wall_plot(axes, n=3, u_min=0.004, u_max=0.97, color=HCON, width=3.0)` — 
+- `root_axes(re_range=(-0.6, 0.6, 0.2), im_range=(-2.0, 2.0, 1.0), width=5.0, height=4.5)` — 複數平面：虛軸（穩定界線）加粗、玫紅虛線右側是不穩定區。回傳 Axes（.imag_line）。
+- `root_dots(ax, roots, radius=0.07, clip=True)` — 依實部著色的根（UNSTABLE：Re > 0；STABLE：Re < 0）。roots 是複數陣列（畫的座標就是 (Re, Im)）。
+- `history_tape(length=8.0, tau_len=2.5, n_cells=32, height=0.42, color=DELAY)` — 歷史紙帶：橫向一格一格的「記憶」，右端是現在 t，往左 tau_len 是 t − τ；兩個標記用弧線連起來。
+- `species_legend(names=NAMES3, n=3, font_size=22)` — 
+- `label_box(*parts, font_size=28, color=WHITE, frame=GRID)` — 
+
+## `combkit.draw.rt_trap_draw`
+
+rt_trap_draw.py —— 延伸篇三（陷阱環境中的跑-轉運動，Angelani arXiv:2303.03078）的畫圖元件（ManimGL）。
+
+常數：`STUCK_COLOR`、`TRAP_COLOR`、`SAFE_COLOR`、`PB_COLOR`、`P_COLOR`
+
+- `line_pt(origin, ux: float, x: float)` — 
+- `trap_line(kind: str='inf', a: float=0.0, b: float | None=None, xmax: float=4.0, ux: float=1.0, origin=ORIGIN, band: float=0.5, color=GREY_B)` — 
+- `trap_ticks(values, labels, origin=ORIGIN, ux: float=1.0, font_size: float=24, band: float=0.5, color=GREY_B)` — 
+- `stuck_dot(radius: float=0.11)` — 
+- `swarm_group(trajs, t: float, origin=ORIGIN, ux: float=1.0, rows: int=1, dy: float=0.28, radius: float=0.11)` — 
+- `swarm_update(group: VGroup, trajs, t: float, origin=ORIGIN, ux: float=1.0, rows: int=1, dy: float=0.28, radius: float=0.11)` — 
+- **class `LogFrame`** — 雙對數座標框。c2p(x, y) 的 x、y 是真實值（> 0）。
+  - `.c2p(x, y)` — 
+  - `.curve(xs, ys, color=WHITE, stroke_width: float=3, dashed: bool=False, max_pts: int=80)` — 
+  - `.guide(slope: float, x0: float, y0: float, x1: float, color=GREY_A, stroke_width: float=2)` — 過 (x0, y0) 斜率 slope 的參考線（虛線），畫到 x1；超出框的部分自動剪掉。
+- `piece_curve(ax: Axes, xs, ys, color=WHITE, stroke_width: float=3, max_pts: int=80)` — 遇到 NaN 斷開成幾段（每段 ≤ max_pts 點）。
+- `delta_spike(ax: Axes, x: float, h: float, color=P_COLOR, stroke_width: float=4)` — 
+
+## `combkit.draw.sand_art`
+
+sand_art.py —— 沙堆的恆等元（sandart）的畫法：格子上的高度點陣（方格、三角格、蜂巢格）；純色底、無光暈。
+
+- `height_rgb(Z, cols)` — 
+- `nearest_site(X, Y, e1, e2, offsets, shape)` — 
+- `lattice_png(fr, path, kind, vals, cols, bg, ss=2)` — 
+- **class `SandPlate`** — 
+  - `.grid(fr, name, Z, cols, gap=0.0)` — 方格的高度點陣：fr 的 box 要是 (0, 欄數, 0, 列數)，Z[0] 畫在最上面。
+
 ## `combkit.draw.schubert_draw`
 
 schubert_draw.py —— Fulton 第 9–10 章（場景 F46–F55）的圖形（ManimGL）
@@ -6403,6 +13332,183 @@ schubert_draw.py —— Fulton 第 9–10 章（場景 F46–F55）的圖形（M
 - **class `PipeDreamMob`** — 格子 (i, j)（1 起算，i 列 j 行，i+j ≤ m）。十字畫兩條線，其餘畫一對彎管（左上、右下的四分之一圓）。
 - `poly_tex(f, **kwargs)` — 
 - `word_tex(w)` — 
+
+## `combkit.draw.set_notions_draw`
+
+set_notions_draw.py（由 apostol_ma 的 codes\utils\ma_sets_draw.py 同步）—— Apostol 第 2 章的畫圖元件（ManimGL 1.7.2；場景記作 SD：from combkit.draw import set_notions_draw as SD）
+
+常數：`SQ_COLOR`、`POW2_COLOR`、`YES_COLOR`、`NO_COLOR`、`STATE_COLOR`、`STATE_ZH`、`REGION_COLOR`、`BOX_COLOR`、`GRID_COLOR`
+
+- `set_box(spec, font_size=32, color=BOX_COLOR, depth=0)` — 
+- **class `DefLadder`** — 
+  - `.full_size()` — 
+  - `.place(corner=UL, scale=0.6, buff=0.4)` — 
+  - `.show_now(keys)` — 
+  - `.add_anim(keys, lag_ratio=0.35)` — 
+  - `.box(key, color=YELLOW)` — 
+- **class `CountBoard`** — 
+  - `.mark_now(keys)` — 
+  - `.mark_anim(keys, lag_ratio=0.15)` — 
+  - `.row_box(key, color=YELLOW)` — 
+- **class `ArrowMap`** — 
+  - `.add_arrow(x, y, color=NO_COLOR)` — 
+  - `.color_bad()` — 
+- **class `RelationPlot`** — 
+- `vline(plot, x, color=YELLOW)` — 
+- `vline_hits(plot, x, color=YELLOW)` — 
+- **class `MirrorPlot`** — 
+  - `.mirror_mob(num_dashes=60)` — 鏡射（虛線），依目前的位置現算；移動或縮放 MirrorPlot 之後再呼叫。
+  - `.flip(mob, run_time=2.0)` — 
+- `sector(plane, a0, a1, r, color=SQ_COLOR, opacity=0.45, n=60)` — 
+- `sector_pair(alpha, radius=1.2, color=SQ_COLOR)` — 
+- **class `_Venn`** — 
+  - `.region(bits, color=REGION_COLOR, opacity=0.6)` — 
+  - `.fill(bits_list, color=REGION_COLOR, opacity=0.6)` — 
+- **class `Venn2`** — 
+- **class `Venn3`** — 
+- **class `CheckTable`** — 
+  - `.mark_now(cols)` — 
+  - `.mark_col_anim(j, lag_ratio=0.15)` — 
+  - `.row_box(i, color=YELLOW)` — 
+- **class `PairGrid`** — 
+  - `.snake_order(k, skip_unreduced=False)` — 
+  - `.snake_path(k, skip_unreduced=False, color=POW2_COLOR, width=3)` — 
+  - `.grey_unreduced(color=GREY_D)` — 
+- **class `DigitTable`** — 
+  - `.diag_box(i, color=YELLOW)` — 
+  - `.y_row(digits, label='y', color=YELLOW, gap=0.35)` — 
+
+## `combkit.draw.shuffle_art`
+
+shuffle_art.py —— 洗牌的偏差（shuffleart）的畫法：機率表的拼布、格子點陣、弦圖與編織線；純色底、無光暈。
+
+- `log_bands(R, step=0.25, lim=8)` — 
+- `diverging(lo, mid, hi, L)` — 
+- `cell_rgb(X, Y, C, gap=0.08, bg='#000000')` — 
+- `smooth_step(p, q, m=24)` — 
+- `circle_pts(m, c, r, start=np.pi / 2)` — 
+- **class `ShufflePlate`** — 
+  - `.raster(fr, name, build, ss=2)` — 
+  - `.cells(fr, name, C, gap=0.08)` — 
+  - `.curve(fr, P, color, width=2.0, closed=False, dash=False, opacity=1.0, d=0.08, g=0.06)` — 
+
+## `combkit.draw.sjt_draw`
+
+sjt_draw.py —— sjt_perm 的 ManimGL 畫圖元件（數學在 utils/sjt.py）
+
+常數：`DIGIT_FONT`、`VALUE_COLORS`
+
+- `value_color(v: int)` — 
+- **class `PermRow`** — 
+  - `.slot(k: int)` — 第 k 格的中心（以目前方塊位置推算；交換後各格的中心不變）。
+- `swap_anim(row: PermRow, k: int, arc: float=PI / 2, **kwargs)` — 
+- `tile_of(row: PermRow, v: int)` — 
+- `dir_arrow(tile, d: int, color=WHITE)` — 
+- `arrows_for(row: PermRow, dirs, color=WHITE)` — 
+- `perm_mob(p, font_size: float=30, buff: float=0.06, mark=None)` — 
+- `perm_column(seq, font_size: float=26, row_buff: float=0.12, mark=None)` — 
+- `perm_grid(seq, ncols: int, font_size: float=24, col_buff: float=0.6, row_buff: float=0.12, mark=None)` — 
+- `ringing_lines(seq, value: int, dx: float=0.42, dy: float=0.32, color=None, width: float=4)` — 
+- `perm_wheel(seq, r_in: float=0.9, r_out: float=3.0, gap: float=0.0)` — 
+- `hedron_points(n: int, scale: float=1.0)` — 
+- `hedron_edges(n: int, points: dict, color=GREY_B, width: float=2.0)` — 
+- `hedron_path(seq, points: dict, color=YELLOW, width: float=6.0, closed: bool=True)` — 
+- `hedron_labels(points: dict, font_size: float=22, label: str='inverse', push: float=0.38)` — 
+- `digit_boxes(digits, radices=None, size: float=0.6, color=TEAL)` — 
+- `check()` — 
+
+## `combkit.draw.smash_draw`
+
+smash_draw.py —— smash_prod 的 ManimGL 畫圖元件（數學在 utils/smash.py，記作 SM；3D 沿用 combkit.draw.at_draw，記作 AD）
+
+- **class `PointGrid`** — 
+  - `.base_pos()` — 
+- `collapse_dots_anim(grid: PointGrid, run_time: float=1.2)` — 
+- `collapse_square(t: float, base=(0.0, 0.0), side: float=3.0, center=ORIGIN, n: int=8, samples: int=41, width: float=1.5, wedge_width: float=5.0)` — 
+- `torus_stage(view, show_wedge: bool=True, R: float=1.4, r: float=0.55)` — 
+- `unroll_stage(view, s: float)` — 
+- `square_disk_stage(center, t: float, L: float=3.2, n: int=8, samples: int=49)` — 
+- `wrap_stage(view, s: float, L: float=1.6)` — 
+- `space_label(tex: str, color=WHITE, at=ORIGIN, font_size: float=40)` — 
+- `wedge_badge(text: str, font_size: float=24)` — 
+- `check()` — 
+
+## `combkit.draw.spin_art`
+
+spin_art.py —— 自旋玻璃的超度量樹（spinart）的畫法：能量地景的分階點陣、點雲的密度底圖、能障樹；純色底、無光暈。
+
+- `band_rgb(F, cols, lo, hi, bands, bg)` — 
+- **class `SpinPlate`** — 
+  - `.data(name, fn)` — 
+
+## `combkit.draw.sprite_kit`
+
+combkit.draw.sprite_kit —— 現成圖片當角色：圖片加工、每格重擺的 Sprite、一個 pose(t) 管全片的 TimelineScene、交件檢查
+
+- `rgba(path)` — 讀圖並轉成 RGBA（調色盤 PNG、LA、webp 都先過這一關）。
+- `cached(name, make, *deps, folder=None, prefix='')` — make() 回傳 PIL 圖；存成 <folder>\<prefix><name>_<雜湊>.png，回傳路徑字串。deps 變了就重做。folder 預設是執行資料夾的 _artcache。
+- `duotone(img, dark, light, gamma=1.2)` — 線稿 → 雙色：暗的像素變 dark、亮的變 light（十六進位色碼），透明度不變。
+- `face_tile(img, size, bg)` — 把一張透明底的圖縮到 size×size 的色塊上，貼齊底部（拼貼用的一格）。bg 是 PIL 認得的顏色。
+- `dye(layer, color, margin=50, gain=1.15)` — 把洋紅色的記號像素（紅、藍都比綠高 margin 以上）換成 color，明暗照原來的。
+- `stack_layers(layers, scale=1)` — 同尺寸的 RGBA 圖由下往上疊；scale > 1 時用最近鄰放大（像素畫）。大小不合的圖層略過。
+- `pic(path, height, folder=None, prefix='')` — 圖檔 → ImageMobject（先轉 RGBA 存到快取，再讀快取的檔）。
+- `sprite_points(pts0, center, angle=0.0, sx=1.0, sy=1.0)` — pts0（中心在原點的點）先各軸縮放、再轉 angle、再移到 center。
+- **class `Sprite`** — 一張圖，每一格從原始的四個角重新擺：位置、角度、壓扁、透明度。src 是圖檔路徑或現成的 ImageMobject。
+  - `.put(center, angle=0.0, sx=1.0, sy=1.0, op=1.0)` — 
+  - `.squash(x, floor, s)` — 站在 floor 上、高度變成 s 倍、寬度變成 1/√s 倍（落地的壓扁回彈）。
+- `bounce(tau, depth=0.45, decay=6.0, freq=18.0)` — 落地後 tau 秒的高度倍率：1 − depth·e^(−decay·tau)·cos(freq·tau)。tau = 0 時最扁。
+- `lagged(f, t, window=0.12, n=5)` — f 在過去 window 秒的平均（鏡頭跟拍用，不存狀態）。f 要能吃陣列。
+- **class `TimelineScene`** — 整支片由一個時間變數決定。子類別寫：
+  - `.build()` — 
+  - `.pose(t)` — 
+  - `.construct()` — 
+- `write_wav(path, x, sr=44100, peak=0.7)` — x 是 (n,) 或 (n, 2) 的浮點陣列；正規化到峰值 peak（0.70 ≈ −3 dBFS），存成 16 位元 wav。
+- `deliver(silent, wav, out, dur, abr='192k')` — 無聲影片＋wav → 成品 mp4（畫面直接複製、聲音轉 AAC、長度切到 dur 秒）。
+- `verify(path)` — 量成品檔：尺寸、格數、影音長度、解碼有沒有錯、響度（LUFS）與峰值（dBFS）。沒有聲音軌時後面三項是 None。
+- `frame_sheet(path, out, frames=None, fps=3, cols=6, rows=5, width=426)` — 抽格拼成一張圖。frames 給格號的串列就只抽那幾格（3 欄）；不給就每秒抽 fps 格、排成 cols×rows。
+- `check()` — 
+
+## `combkit.draw.sprite_stack_draw`
+
+sprite_stack_draw —— 把 combkit.sprite_stack 雕好的假 3D 像素物件放進 ManimGL，可以轉、可以 animate。
+
+常數：`CACHE`
+
+- `turntable_gif(vol: np.ndarray, frames: int=72, squash: float=0.75, spacing: float=1.0, shadow: bool=True, outline: bool=True, fps: int=24)` — 體積 → 透明底、1 倍像素的轉盤 GIF 路徑（有快取）。第 k 格是 360·k/frames 度。
+- **class `StackSprite`** — 假 3D 像素物件（sprite stacking）的 ManimGL 物件。set_angle(度) 換角度；可以 .animate.set_angle(…)。
+  - `.set_angle(degrees: float)` — 
+  - `.get_angle()` — 
+  - `.spin(degrees_per_second: float=90.0)` — 一直轉（加一個 updater）；停止用 clear_updaters()。
+- `check()` — 不開視窗的檢查：GIF 有透明、格數對、解回來的第 k 格就是 render_stack_image 的第 k 個角度。
+
+## `combkit.draw.storm_fx`
+
+combkit.draw.storm_fx —— 「閃電＋發光眼睛」的哏圖合成（1.232.0；numpy＋Pillow，不需要 ManimGL）。
+
+常數：`IMPACT`、`LOOKS`、`DEMO_EYES`
+
+- `blur(a, r)` — a 是 0..1 的二維陣列；回傳高斯模糊後的陣列。
+- `screen(img, add)` — screen 混色：把 add 的光疊到 img 上。
+- `bloom(layer, col, gains=((4, 1.2), (14, 1.5), (45, 1.6)), core=1.0)` — 灰階亮線 → 有顏色的光：gains 是 (模糊半徑, 增益)，染上 col；core 是中心留白的強度。
+- `clouds(rng, w, h, cells=((270, 0.5), (135, 0.25), (60, 0.15), (25, 0.1)))` — 多層雜訊的雲，0..1。cells 是 (格子大小, 權重)。
+- `polyline(rng, a, b, rough=0.2, n=7)` — 從 a 到 b 的折線：每次把每一段的中點往垂直方向推（中點位移法），做 n 次，共 2**n + 1 個點。
+- `bolt(rng, a, b, level=0, out=None, max_level=3)` — 一道閃電：主幹加分岔。回傳 [(點列, 層級), ...]，層級越大越細越暗。座標單位不限（像素或 ManimGL 單位都可以）。
+- `bolt_layer(bolts, w, h, width=7.0)` — 把 bolt() 的結果畫成 0..1 的灰階圖（之後交給 bloom）。
+- `text_masks(text, size, y, w, h, font=None, shear=0.18)` — 一行置中的字，中心在畫面高度的 y（0..1）。回傳 (字, 外框) 兩張 0..1 的遮罩；shear > 0 往右斜。
+- `measure_grid(img, out=None, height=760, bg=(90, 120, 90))` — 在圖上每 5% 畫一條座標線並標數字，用來讀出眼睛的位置（比例）。回傳 PIL 圖；給 out 就存檔。
+- `demo_face(size=600)` — 示範用的一顆頭（白底黑線、透明背景）；眼睛在 DEMO_EYES。
+- `storm_portrait(img, eyes, size=(1080, 1350), height=None, cx=0.5, seed=0, look='violet', sky=None, bolt_col=None, rim=None, tint=None, eye_col=None, eye_r=(0.04, 0.025), lasers=None, ember=None, text=None, text_y=0.845, text_size=310, font=None, n_back=6, n_front=2, shade=0.8)` — 一張透明底的人像 → 閃電背景、發光眼睛的哏圖（PIL 圖，RGB）。
+- `finish(img, rng, chroma=3, vignette=0.3, grain=0.018)` — 收尾：紅藍錯開 chroma 像素、暗角、顆粒。img 是 0..1 的 (h, w, 3)；回傳 PIL 圖。
+- `check()` — 
+
+## `combkit.draw.swatch_pal`
+
+swatch_pal.py —— 使用者 2026-11-10 給的 12 張配色卡與 5 張圖、2026-11-22 與 11-23 各 5 張圖、11-23 的 3 張教學片截圖做成的 30 個調色盤，登記進 art_kit.PAL。
+
+常數：`_NEW`、`SW`、`_AW`、`SW_CARDS`
+
+- `check(verbose=True)` — 
+- `swatch_sheet(out, names=None, w=1920, h=1700)` — 每個調色盤一列：左邊是底色漸層與卡名，右邊是主色方塊（下面小格是配色卡上的原色，自己補的顏色不列）。
 
 ## `combkit.draw.sym_draw`
 
@@ -6648,6 +13754,107 @@ tdraw.py —— tu_dg 的畫圖元件（ManimGL 1.7.2；數學由 utils\dg_core.
   - `.set_rotation(R)` — 
 - `shell(rin, rout, center=ORIGIN, color=COLORS['chart'], opacity=0.3, wobble=0.0, n=120, width=1.5)` — 環帶 rin < r < rout（rin = 0 是圓盤）；wobble > 0 時半徑乘 1 + wobble·cos 3θ，看起來不是正圓（Fig. C.1）。兩條邊都畫。
 - `check()` — 
+- **class `DGScene`** — 第 3 章場景的基底：類別屬性 say_pad（秒）＝每句 wait ≥ 1 的字幕多停多久；場景不要再覆寫 say。
+  - `.say(*parts, wait=0.0, **kw)` — 
+- **class `HalfPlane`** — 半平面座標框：視窗 x ∈ xr、y ∈ yr（yr[0] 通常 0），整個框的中心放在畫面點 center、框寬 width（等比例）。
+  - `.p(xx, yy=None)` — 
+  - `.contains(q, pad=1e-09)` — 
+  - `.curve(pts, color=COLORS['chart'], width=3.0, step=0.04)` — 
+  - `.geodesic(p, q, color=COLORS['chart'], width=3.0, n=81)` — 
+  - `.full_geodesic(d, R, color=COLORS['chart'], width=3.0, n=181)` — 
+  - `.arrow(p, v, color=COLORS['vector'], k=1.0, width=4.0)` — 
+  - `.dot(p, color=COLORS['point'], radius=0.07)` — 
+- `sphere_outline(view, radius=1.6, color=GREY_B, width=2.0)` — 正交投影下球的輪廓圓（畫面半徑 radius·view.scale）。
+- `sph_curve(view, P, radius=1.6, color=COLORS['chart'], width=3.0, back=0.25)` — 單位球上的點列 P (n,3) 放大 radius 倍再投影（前亮後淡）。
+- `lat_circle(view, phi0, radius=1.6, color=COLORS['chart2'], width=3.0, back=0.25, n=121)` — 餘緯度 φ0（弧度，從北極量）的緯線。
+- `sph_arrow(view, p, v, radius=1.6, length=0.6, color=COLORS['vector'], width=4.0, back=0.35)` — 球面點 p（單位向量）上的切向箭頭：3D 從 radius·p 到 radius·p + length·v；在背面時變淡。
+- `sph_dot(view, p, radius=1.6, color=COLORS['point'], size=0.07, back=0.35)` — 
+- **class `AngleDial`** — 角度轉盤（§17.2、17.A、14.5–14.6 共用）：圓、參考方向刻度（a = 0 的方向＝畫面 +x）、指針、累加弧、讀數。
+  - `.set_angle(a)` — 
+- **class `MatGrid`** — 矩陣的即時數字顯示（§15.5–15.7）：方括號＋每格一個 DecimalNumber。
+  - `.set_values(M)` — 
+  - `.entry(i, j)` — 
+- **class `CommSquare`** — 交換方塊（§15.6、15.9）：tl → tr（上，top）、bl → br（下，bottom）、tl ↓ bl（左，left）、tr ↓ br（右，right）。
+- `check_ch3()` — 
+
+## `combkit.draw.tiling_art`
+
+tiling_art.py —— 北極圈（tilingart）的畫法：骨牌鋪磚的方格點陣、菱形鋪磚（等角投影的立方體堆疊）；純色底、無光暈。
+
+- `pil_polys(fr, path, polys, cols, bg, outline=None, ss=2, width=1)` — 
+- **class `TilingPlate`** — 
+  - `.polys(fr, name, polys, cols, outline=None, width=1)` — 
+
+## `combkit.draw.topo_font`
+
+topo_font.py —— 拓撲字體的畫法（topofont）。數學在 combkit.topo_letters。
+
+- `fibres_of(ch)` — 
+- **class `Placed`** — 
+  - `.xy(p)` — 
+- `segments(A, C, color, width, opacity=1.0)` — 一個 VMobject 裝很多條互不相連的線段；比一條線一個物件快得多。
+- `fibre_bundle(pl, stops, width=1.0, opacity=1.0, every=1, bins=36)` — 沿邊界分成 bins 段，每段一個顏色；stops 是沿邊界走一圈的色標（頭尾最好相同）。
+- `solid(pl, t, color, bg)` — 外框先塗滿，洞再用底色蓋回去；外框和洞的走向相反，用帶號面積分辨。
+- `skeleton(pl, color, width=2.0)` — 
+- `line_of(word, cx, cy, height, gap=0.34)` — cy 是大寫中線，height 是大寫的高度（y = −1…1 對應 height）。
+- `line_fit(word, cx, cy, width, gap=0.34)` — 
+- **class `FontPlate`** — 
+  - `.caption()` — 
+
+## `combkit.draw.topo_gif`
+
+topo_gif.py —— 拓撲字體的收縮動畫（GIF）：粗字母沿纖維收縮回細骨架，停一下，再長回來。數學在 combkit.topo_letters。
+
+常數：`SWEEP`
+
+- `ring_colors(stops, n)` — 
+- **class `RetractFrames`** — 
+  - `.frame(t)` — 
+- `loop_times(fps=25, hold0=0.6, move=1.6, hold1=0.6)` — 
+- `save_gif(frames, path, fps=25)` — 相同的連續格 PIL 會自動合併成較長的一格，總長不變。
+
+## `combkit.draw.tree_art`
+
+tree_art.py —— Butcher 樹林（treeart）的畫法：有根樹（根在下）、巢狀圓、方法 × 樹的拼布、穩定區域與階星的點陣；純色底、無光暈。
+
+- `tree_size(t, unit)` — 
+- `tree_mob(t, c, unit, color, width=2.0, dot=0.03, root_dot=None)` — 
+- `circles_mob(t, c, r, cols, width=2.0, depth=0)` — 
+- **class `TreePlate`** — 
+
+## `combkit.draw.vhs_fx`
+
+vhs_fx —— VHS 錄影帶／analog horror 的外觀（ManimGL 1.7.2）。從 walk017 LecNew「離格通知」影片（analog_rw）整理出來。
+
+常數：`VHSBLUE`、`OSDBOX`、`VHSRED`、`VHSWHITE`、`VHSCYAN`、`OSD_FONT`、`CJK_FONT`、`BARS`、`SR`、`CACHE`、`_VARIANT`、`MORSE`
+
+- `noise_gif(n_dash: int=70, frames: int=12, band: tuple | None=None, seed: int=5)` — 白色雜訊短線（透明底，480×270，frames 張循環）。band=(y0, y1)（0–1，從上算）時另加追蹤帶與紅線。
+- `tone_wav(seconds: float=3.0, freq: float=1000.0)` — 測試音（彩條用），頭尾 20 ms 淡入淡出。
+- `static_wav(seconds: float=0.5, seed: int=3)` — 靜電聲：白雜訊＋隨機斷續，頭尾淡入淡出。
+- `radio_voice(src: str, out: str | None=None)` — 任何旁白 wav → 舊電視／收音機聲（300–3400 Hz 帶通、壓縮、軟削波）。out 預設是 src 旁邊的 <名>_radio.wav。
+- `vtxt(s: str, size: float=30, color=VHSWHITE, font: str | None=None, bold: bool=False)` — 
+- `ghost(s: str, size: float=34, color=VHSWHITE, font: str | None=None)` — 疊影字：三層暗藍殘影往右下、一層紅色錯位、主字在最上（最後一個子物件是主字）。
+- `osd(s: str, size: float=30)` — OSD 方框字：每個字一個深藍方框；| 分段（段與段之間空一格）。
+- `osd_number(n: int, digits: int, size: float=40, prefix: str='第', suffix: str='步')` — OSD 方框數字，例如 osd_number(1000, 6) → 「第 001000 步」。prefix／suffix 給空字串就不加。
+- `count_osd(scene: Scene, mob: VGroup, n0: int, n1: int, digits: int, run_time: float=2.0, size: float=40, prefix: str='第', suffix: str='步')` — OSD 計數器：mob（osd_number 做的）從 n0 跳到 n1，速度照 Motion Prompt #007 的 1 − (1 − t)^4。
+- `next_variant()` — 下一個花紋變體。VHSScene 每一幕從自己的編號起算，所以不同幕不重複、同一幕重新渲染結果相同。
+- `angel_sprite(height: float=6.0, variant: int | None=None, angle: float=0.0, frames: int=72)` — 莫比烏斯天使（combkit.mobius_angel）的 StackSprite。variant=None：每次換一個花紋變體（細節微妙不同）；
+- `vhs_photo(path, height: float=8.0, fade: float=0.78, blue: float=0.14, shift_px: int=4, keep_alpha: bool=False)` — 照片 → VHS 版本：彩度乘 fade、和 VHS 藍混 blue、紅色通道往右錯 shift_px 像素。快取在 cache/vhs/ph_*.png。
+- `img_point(px: float, py: float, W: int, H: int, height: float=8.0, center=ORIGIN)` — 原圖（W×H 像素）的像素座標 → 畫面座標；圖放在 center、高 height（和 vhs_photo 相同的放法）。
+- `morse_seconds(word: str, unit: float=0.09, lead: float=0.35)` — morse_wav 打完 word 需要的秒數（點 1 單位、劃 3 單位、符號間 1、字母間 3、字間 7）。
+- `morse_wav(word: str, seconds: float | None=None, unit: float=0.09, freq: float=1000.0)` — 測試音（freq Hz）打出 word 的摩斯電碼；seconds 不足時自動加長，多的補靜音。
+- `decode_morse(wav: str, unit: float=0.09)` — 把 morse_wav 的聲音解回字（給檢查用）。
+- `write_clock_json(path, scenes, video_dir, start: int=150, upto: str | None=None)` — scenes 依序播放；每一幕的起始時間碼 = start + 前面各幕影片（video_dir/<幕>.mp4，用 ffprobe 量）的長度。
+- **class `VHSScene`** — VHS 錄影帶外觀的場景。子類別照常寫 construct()。
+  - `.setup()` — 
+  - `.clock_text(sec: int)` — 
+  - `.set_noise(n_dash: int)` — 換雜訊密度（故障段落加大，例如 320、1400）。
+  - `.tracking(on: bool=True, y=(0.72, 0.8), dashes: int=260)` — 追蹤帶（雜訊帶＋紅線，y 是從上算的比例）；on=False 拿掉。
+  - `.roll(n: int=6, amp: float=0.35)` — 訊號不穩：整個畫面上下跳 n 格（OSD 疊層固定不動）。
+  - `.intrude(mob=None, frames: int=2, height: float=11.0, at=ORIGIN)` — 訊號入侵：mob（預設是莫比烏斯天使，每次花紋微妙不同）閃現 frames 格（30 fps），配靜電。
+  - `.flash(mob, frames: int=2, gain: float=-8)` — mob 閃現 frames 格（30 fps）就消失，配一點靜電。潛意識畫面：逐格播放才看得清楚。
+  - `.color_bars(hold: float=3.0, tone: bool=True, title: str='請稍候', source: str | None=None, morse: str | None=None)` — SMPTE 彩條（上 70% 七色、下 30% PLUGE），中間黑底白字；tone=True 加 1 kHz 測試音；
+- `check()` — 不開視窗的檢查：雜訊 GIF 的格數與透明、追蹤帶的紅線、OSD 的字數、疊影字的層數、聲音檔長度、收音機濾波。
 
 ## `combkit.draw.walk_draw`
 
@@ -6678,6 +13885,33 @@ walk_draw.py —— 《Elements of the Random Walk》第 1 章的畫圖元件（
 - `erratum_box(where: str, wrong_tex: str, right_tex: str, width: float=5.6, font_size: float=30)` — 
 - `contour_circle(axes: Axes, r: float, color=TEAL, stroke_width: float=3)` — 
 - `pole_marker(axes: Axes, z: complex, label_tex: str='', color=RED, font_size: float=26)` — 
+
+## `combkit.draw.wedge_sum_draw`
+
+wedge_sum_draw.py（由 wedge_sum 的 codes\utils\wedge_draw.py 同步）—— wedge_sum 的畫圖元件（ManimGL）。數學在 utils/wedge.py（W），這裡只畫。
+
+- `pointed_circle(center=ORIGIN, radius=1.0, base_dir=RIGHT, color=A_C, width=4.0, dot_radius=0.08)` — 
+- `petal_pts(center, ang, size, n=40, spread=0.55)` — 
+- `rose(n, center=ORIGIN, size=0.9, colors=None, arrows=True, width=4.0, dot_radius=0.08)` — 
+- `tree_point(w, center=ORIGIN, L=2.2, lam=0.44)` — 
+- `cayley_tree(depth=4, center=ORIGIN, L=2.2, lam=0.44, width=3.0, dot_radius=0.0)` — 
+- `lift_mob(word, center=ORIGIN, L=2.2, lam=0.44, color=HI_C, width=6.0)` — 
+- **class `grid_mob`** — 
+  - `.pos(v)` — 
+- `color_tree(gm, tree, nontree, width=5.0)` — 
+- `pinch_pts(t, center=ORIGIN, R=1.4, n=161)` — 
+- `sphere2d(center=ORIGIN, R=1.4, t=0.0, color=A_C, eq_color=HI_C, width=4.0)` — 
+- `earring(n_max=12, center=ORIGIN, scale=2.5, colors=None, width=3.0)` — 
+- `matrix_tex(t4)` — 
+- `torus_square(center=ORIGIN, side=2.4, width=5.0, labels=True)` — 
+
+## `combkit.draw.wigner_art`
+
+wigner_art.py —— 角動量的織錦（wignerart）的畫法：有號的係數地圖（分階的雙色）、山脊線（後面的被前面的蓋住）；純色底、無光暈。
+
+- `signed_rgb(M, scale, L, gamma, neg, pos, mid, bg)` — 
+- **class `WignerPlate`** — 
+  - `.signed(fr, name, M, scale, neg, pos, L=8, gamma=0.5, gap=0.0, mid=None)` — 
 
 ## `combkit.draw.young_art`
 

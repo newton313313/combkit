@@ -88,7 +88,8 @@ walk_crit.py —— 《Elements of the Random Walk》第 9 章 Scaling of walks 
     heat_kernel(x, eps)、heat_kernel_fourier(x, eps)（數值逆 Fourier）、heat_kernel_book(x, eps, d)；kernel_mass_book(eps, d) = (ε/d)^{d/2}
                                    （ε = 0.1：d = 1 → 0.3162、d = 3 → 0.00609；正確的核積分是 1、變異數 ε）
     GAUSS_T = ((2,−1),(−1,2))、GAUSS_H = (1, 0)   (9:S-11)：gauss_I() = 2π/√3·e^{1/3} = 5.0627；gauss_I_quad()（dblquad）
-    gauss_moment(T, a, b)          ⟨x₁^a x₂^b⟩（Gauss–Hermite，精確）：⟨x₁x₂⟩ = 1/3、⟨x₁²⟩ = 2/3、⟨x₁²x₂²⟩ = 2/3、⟨x₁⁴⟩ = 4/3
+    gauss_moment(T, a, b, h=(0,0)) ⟨x₁^a x₂^b⟩（Gauss–Hermite，精確）：h = 0 時 ⟨x₁x₂⟩ = 1/3、⟨x₁²⟩ = 2/3、⟨x₁²x₂²⟩ = 2/3、⟨x₁⁴⟩ = 4/3；
+                                   h = GAUSS_H 時平均 μ = (2/3, 1/3)，⟨x₁x₂⟩ = 5/9、⟨x₁²⟩ = 10/9、⟨x₁²x₂²⟩ = 112/81、⟨x₁⁴⟩ = 268/81
     wick4(C, r, s, t, u)、wick4_book(...)（照 (9:S-19) 第三行）：T = ((2,−1),(−1,3)) 的 ⟨x₁²x₂²⟩ = 0.32（書上的寫法得 0.44）
     wick_count(m) = (2m)!/(2^m m!) = 1、3、15、105（m = 1..4）；wick_count_enum（walk_saw.matchings 的個數）
     trotter_err(eps, order=1|2)    ‖e^{(X+Y)ε} − e^{Xε}e^{Yε}(e^{−ε²[X,Y]/2})‖，X = −iφ（對角，種子 906）、Y = ½∇²（6 點環）：TROTTER_EPS = 0.1、0.05、0.025：
@@ -794,16 +795,18 @@ def gauss_I_quad(T=GAUSS_T, h=GAUSS_H):
     return integrate.dblquad(f, -12, 12, -12, 12, epsabs=1e-12, epsrel=1e-12)[0]
 
 
-def gauss_moment(T, a, b, n=20):
-    """ρ ∝ exp(−½xᵀTx) 下的 ⟨x₁^a x₂^b⟩（2×2；Gauss–Hermite 張量求積，對多項式精確）。"""
+def gauss_moment(T, a, b, n=20, h=(0.0, 0.0)):
+    """ρ ∝ exp(−½xᵀTx + h·x) 下的 ⟨x₁^a x₂^b⟩（2×2；Gauss–Hermite 張量求積，對多項式精確）。
+    h ≠ 0 時平均是 μ = T^{−1}h，原始動差要加上平均：⟨x_r x_s⟩_h = (T^{−1})_rs + μ_r μ_s。"""
     C = np.linalg.inv(np.array(T, float))
+    mu = C @ np.array(h, float)
     Lc = np.linalg.cholesky(C)
     z, w = np.polynomial.hermite_e.hermegauss(n)
     w = w / math.sqrt(2 * math.pi)
     Z1, Z2 = np.meshgrid(z, z, indexing="ij")
     W = np.outer(w, w)
-    x1 = Lc[0, 0] * Z1
-    x2 = Lc[1, 0] * Z1 + Lc[1, 1] * Z2
+    x1 = mu[0] + Lc[0, 0] * Z1
+    x2 = mu[1] + Lc[1, 0] * Z1 + Lc[1, 1] * Z2
     return float((W * x1 ** a * x2 ** b).sum())
 
 
@@ -1250,6 +1253,18 @@ def check():
     assert max(abs(m - v) for m, v in zip(mom, (1 / 3, 2 / 3, 2 / 3, 4 / 3))) < 1e-12
     assert abs(mom[2] - wick4(C, 0, 0, 1, 1)) < 1e-12 and abs(mom[3] - wick4(C, 0, 0, 0, 0)) < 1e-12
     assert abs(gauss_moment(GAUSS_T, 3, 1) - wick4(C, 0, 0, 0, 1)) < 1e-12
+    # 有源 h = GAUSS_H：平均 μ = T^{−1}h ≠ 0，原始動差不是上面的零平均值（求積 vs 二重數值積分 vs 精確分數）
+    momh = [gauss_moment(GAUSS_T, a, b, h=GAUSS_H) for a, b in ((1, 0), (0, 1), (1, 1), (2, 0), (2, 2), (4, 0))]
+    exact_h = (Fraction(2, 3), Fraction(1, 3), Fraction(5, 9), Fraction(10, 9), Fraction(112, 81), Fraction(268, 81))
+    assert max(abs(m - float(v)) for m, v in zip(momh, exact_h)) < 1e-12
+    assert Fraction(1, 3) + Fraction(2, 3) * Fraction(1, 3) == Fraction(5, 9) and Fraction(2, 3) + Fraction(4, 9) == Fraction(10, 9)
+    f11 = lambda y, x: x * y * math.exp(-0.5 * (2 * x * x - 2 * x * y + 2 * y * y) + x)
+    assert abs(integrate.dblquad(f11, -12, 12, -12, 12, epsabs=1e-12, epsrel=1e-12)[0] / gI - 5 / 9) < 1e-8
+    import json, pathlib                                           # SageMath 符號積分（codes/sage_check/walk_crit_sage.py）
+    sj = pathlib.Path(__file__).resolve().parent.parent / "sage_check" / "walk_crit_sage.json"
+    if sj.exists():
+        sage_m = json.loads(sj.read_text(encoding="utf-8"))["moments"]
+        assert [Fraction(sage_m[k]) for k in ("1,0", "0,1", "1,1", "2,0", "2,2", "4,0")] == list(exact_h)
     T2 = ((2.0, -1.0), (-1.0, 3.0))
     C2 = np.linalg.inv(np.array(T2))
     m22 = gauss_moment(T2, 2, 2)

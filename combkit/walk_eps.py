@@ -71,7 +71,7 @@ z_c、Flory 差距）與 walk_rg（ln4/ln3、複本公式）——在 walk017 �
 全書回顧（W1206 最後一步）
     BOOK_RECAP = [(章, 主角, 關鍵結果的 Tex)] 12 列；recap_numbers() ＝ RECAP_EXPECT：
       1：252/1024 = 0.2461 vs 2/√(20π) = 0.2523；2：C(N/2)² = 1、4、36、400、4900、63504（＝ walk_saw.count2）；3：sc 回家 0.3405（Watson：Gamma 閉式＝積分）；
-      4：x0 = 2、L = 5 → 3/5（線性方程）；5：Q = ½、N = 1000：2996（閉式＝雙重和）；6：10/19 = 0.5263；7：c₁₄ = 2374444；8：μ = 1/z_c = 2.638；
+      4：x0 = 2、L = 5 → 3/5（線性方程）；5：Q = ¾（同方向機率；相關 r = ½）、N = 1000：2996（閉式＝雙重和；Q = ½ 是普通漫步 1000）；6：10/19 = 0.5263；7：c₁₄ = 2374444；8：μ = 1/z_c = 2.638；
       9：Flory 差 0.0204（2%）；10：ν' = 1/2；11：1.2619（＝ walk_rg.replica_dim(4, 3)）；12：0.5833、0.5625
     BOOK_SCENES = {章: 幕數}（12、12、8、8、7、7、6、4、6、5、6、6，共 87）；scene_range(ch) → 'W101–W112'、…、'W1201–W1206'
 summary()                         場景卡與講義用的全部數字（dict）
@@ -669,11 +669,13 @@ def _gambler(L=5, x0=2):
     return float(np.linalg.solve(M, b)[x0])
 
 
-def _persist_var(N=1000, Q=0.5):
-    """持續漫步 ⟨x²⟩：閉式 N(1+Q)/(1−Q) − 2Q(1−Q^N)/(1−Q)² 與 Σ_{ij} Q^{|i−j|}（兩種算法）。"""
-    closed = N * (1 + Q) / (1 - Q) - 2 * Q * (1 - Q ** N) / (1 - Q) ** 2
+def _persist_var(N=1000, Q=0.75):
+    """持續漫步 ⟨x²⟩（第 5 章的 Q＝與上一步同方向的機率；相鄰兩步的相關 r = 2Q − 1）：
+    閉式 N(1+r)/(1−r) − 2r(1−r^N)/(1−r)² 與 Σ_{ij} r^{|i−j|}（兩種算法）。Q = ½ 是普通漫步（⟨x²⟩ = N）。"""
+    r = 2 * Q - 1
+    closed = N * (1 + r) / (1 - r) - 2 * r * (1 - r ** N) / (1 - r) ** 2
     k = np.arange(1, N)
-    direct = N + 2 * float(np.sum((N - k) * Q ** k))
+    direct = N + 2 * float(np.sum((N - k) * r ** k))
     return closed, direct
 
 
@@ -702,7 +704,7 @@ BOOK_RECAP = [   # (章, 主角, 關鍵結果)；數字見 recap_numbers()
     (2, "生成函數與格子", r"C(N;\vec 0)=\binom{N}{N/2}^2:\ 1,4,36,400,4900,63504"),
     (3, "回家問題", r"\text{P\'olya: } d=1,2\ \text{return};\ \text{sc } 0.3405"),
     (4, "牆與邊界", r"\text{images};\ x_0=2,\ L=5:\ 3/5"),
-    (5, "偏向與持續", r"l_p=\tfrac{Q}{1-Q}l;\ Q=\tfrac12,\ N=1000:\ 2996"),
+    (5, "偏向與持續", r"l_p=\tfrac{Q}{1-Q}l;\ Q=\tfrac34,\ N=1000:\ 2996"),
     (6, "漫步的形狀", r"A_d=\tfrac{4+2d}{4+5d};\ A_3=\tfrac{10}{19}=0.5263"),
     (7, "自迴避", r"c_{14}=2374444;\ \nu_F=\tfrac{3}{d+2}"),
     (8, "長尾與標度", r"d_c=4;\ \mu=2.638"),
@@ -952,6 +954,8 @@ def check():
     assert _close(_gambler(), 0.6, 1e-12)
     pcl, pdi = _persist_var()
     assert _close(pcl, pdi, 1e-10) and _close(pcl, 2996, 1e-12)
+    assert _close(_persist_var(Q=0.5)[0], 1000, 1e-12)             # Q = ½ 是普通漫步，不是 2996
+    assert _close(3000 - pcl, 4, 1e-9)                               # 第 5 章：3000 − 2996 = 4（Q = ¾）
     assert all(SW.count2(N, 0, 0) == math.comb(N, N // 2) ** 2 for N in (0, 2, 4, 6, 8, 10))
     assert _close(RG.replica_dim(4, 3), RG.LN4_LN3, 1e-12)
     assert len(BOOK_RECAP) == 12 and [row[0] for row in BOOK_RECAP] == list(range(1, 13))

@@ -1,0 +1,26 @@
+{
+ "sage_functions": "diff、integrate、desolve、simplify_full、factorial、RealField(200)",
+ "div_hamilton": "0",
+ "div_damped": "-gamma",
+ "jac_harmonic": "1",
+ "jac_damped_ok": true,
+ "dsigma_point": "1/16*d^2",
+ "sigma_point": "1/4*pi*d^2",
+ "logf_invariant": true,
+ "v4_ratio": "e^(1/2)",
+ "broadwell_ok": true,
+ "H_vals": [
+  -0.6501659467828965,
+  -1.140613597615132,
+  -1.2983839876975187,
+  -1.374549343258556
+ ],
+ "H_eq": -1.3862943611198906,
+ "fn_norm": [
+  3,
+  6,
+  6
+ ],
+ "nd3_Ar": 0.0009614989762061175,
+ "tau_Ar": 1.838968938049186e-10
+}

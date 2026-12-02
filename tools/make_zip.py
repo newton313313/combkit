@@ -14,9 +14,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache"}
+SKIP_DIRS = {".git", "runs", "__pycache__", "build", "latex_cache", "renders", "media", "cache", "voice_cache"}
 SKIP_SUFFIX = {".pyc", ".zip"}
-GENERATED = {".tex", ".pdf", ".aux", ".log", ".mp4", ".png"}      # 只在 examples/ 裡略過（範例產生的檔案）
+GENERATED = {".tex", ".pdf", ".aux", ".log", ".mp4", ".png", ".gif", ".npz"}      # 只在 examples/ 裡略過（範例產生的檔案）
 
 version = re.search(r'__version__ = "([^"]+)"', (ROOT / "combkit" / "__init__.py").read_text(encoding="utf-8")).group(1)
 out = ROOT.parent / f"combkit_v{version}.zip"

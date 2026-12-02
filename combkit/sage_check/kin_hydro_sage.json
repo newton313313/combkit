@@ -1,0 +1,24 @@
+{
+ "sage_functions": "integrate、charpoly、det、trace、diff、simplify_full、RealField(200)",
+ "moments": [
+  3,
+  15,
+  105
+ ],
+ "mixed": 1,
+ "heat_moment": 15,
+ "kappa_rta_coeff": 2.5,
+ "euler_charpoly": "x^3 - 5/3*x",
+ "euler_kernel": "(1, 0, -1)",
+ "ns_det_ok": true,
+ "ns_trace_ok": true,
+ "gamma_ok": true,
+ "heat_ok": true,
+ "shear_ok": true,
+ "adiabatic_ok": true,
+ "streaming_ok": true,
+ "Pr_rta": "1",
+ "Pr_ce": "2/3",
+ "vs_Ar": 322.5927287650474,
+ "gamma_1MHz": 6188.505555395796
+}
