@@ -59,6 +59,9 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
     combkit.draw.vhs_fx  VHS 錄影帶／analog horror 外觀（ManimGL）：VHSScene（藍底、掃描線、雜訊、PLAY、頻道、OSD 時間碼）、疊影字 ghost、OSD 方框字 osd／count_osd、追蹤帶、畫面跳動、訊號入侵（莫比烏斯天使，每次花紋微妙不同）、彩條＋測試音（可打摩斯電碼）、收音機聲 radio_voice、照片 VHS 化 vhs_photo／img_point、潛意識閃現 flash、多幕時間碼 write_clock_json
     combkit.draw.storm_fx  閃電＋發光眼睛的哏圖合成（numpy＋Pillow，不需要 ManimGL）：blur／screen／bloom、多層雜訊的雲、中點位移法的閃電 bolt、斜體大字遮罩、讀眼睛位置的 measure_grid、一張透明底人像 → 整張哏圖 storm_portrait（四組配色 LOOKS）
     combkit.draw.sprite_kit  現成圖片當角色（Pillow＋ManimGL＋ffmpeg）：rgba／cached／duotone／face_tile／dye／stack_layers、pic、每格重擺的 Sprite、一個 pose(t) 管全片的 TimelineScene、bounce、lagged、write_wav、deliver、verify（量成品檔）、frame_sheet
+    combkit.draw.plate_mix  把現成圖片塞進數學物件（Pillow＋numpy＋ManimGL）：disc_face、mosaic、packed_discs、cells_image、glow_rgba、lineart_points、tone_grid、word_fill／word_outline／weight_portrait、pil_mob、braid_mob、ring_tracks、perm_layout、simplex（範例 ex211）
+    combkit.draw.kitsch_fx  「糟糕設計」模板（numpy＋scipy＋Pillow；Kitsch.mobs() 進 ManimGL）：word／style（立體字、描邊、浮雕、發光）、halftone_bg／moire_bg／panel_bg、star／sphere／molecule／bubble／sparkle、star_border／lace_border／chain、Kitsch 與 tpl_star／tpl_lace／tpl_molecule／tpl_balls／tpl_rollcall（範例 ex212）
+    combkit.draw.weird_fx   怪核（weirdcore）模板，全部程式畫（numpy＋scipy＋Pillow；用 kitsch_fx 的 Kitsch）：floor_uv／checker_floor／tunnel／corridor／render_boxes、eye／house／door／mushroom／figure_star／tv_figure／flower_eye、ghost_text／grain_layer／degrade、tpl_watchers／tpl_corridor／tpl_mushroom／tpl_dream／tpl_stairs／tpl_pool；美術風格 lowres／rough_cutout／paint_text／scribble／WEIRD_TEXTS／apply_look／roughen；混搭 SCENES × PROPS：compose、mix（範例 ex213）
     combkit.draw.motion_fx  Motion Prompt 動態效果的 ManimGL 版（MIT）：Scramble（#129 解碼字）、CountUp（#007）、ImpactDrop（#024 落下＋鏡頭震動）、Pulse（#125 心跳）、Glitch／glitch_frames（#023）、LineDraw（#004）、Stagger（#002）、Blinds（#138）、boil（#136）；規格照原作
     combkit.mobius_angel  莫比烏斯天使：公式做的莫比烏斯帶（扭轉平均或集中在一處）、眼睛與金葉花紋、通用的曲面 → 體素 voxelize、正投影四視圖 ortho_views／view_sheet（numpy＋Pillow）；轉盤用 combkit.sprite_stack 或 StackSprite；variant=n 是花紋微妙不同的變體（形狀不變）
     combkit.catalan_forms  卡塔蘭物件的形狀資料（catart 平面藝術）：三角形形狀、Segner 分群、Narayana、不交叉分割、Tamari 格、Mondrian 矩形分割、平行四邊形多連方、分欄版面
@@ -185,4 +188,4 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
 匯入 combkit 本身不會載入 manim；只有 import combkit.draw 底下的模組才需要。
 （1.27.0：這段說明之前存檔時被轉碼弄壞，已重寫。）
 """
-__version__ = "1.232.0"
+__version__ = "1.235.0"

@@ -12471,6 +12471,47 @@ kin_draw5.py —— Tong《Kinetic Theory》第 4 章（K401–K409：Linear Res
 - `spikes(ax, xs, hs, color=IM_COLOR, stroke_width=4)` — 
 - `chapter_map(items, origin=ORIGIN, w=2.6, h=1.0, gap=0.55, colors=None)` — 
 
+## `combkit.draw.kitsch_fx`
+
+combkit.draw.kitsch_fx —— 「糟糕設計」模板：文字藝術師立體字、過多的描邊與發光、星星邊框、泡泡、閃光（1.234.0）。
+
+常數：`_SYS`、`_USER`、`FONTS`、`TEMPLATES`
+
+- `font(name, size)` — FONTS 裡的名稱（或字型檔路徑）→ PIL 字型；都找不到就用 Pillow 內建字型（沒有中文）。
+- `rgb(h)` — 
+- `word(text, size=220, font_name='hei', sx=1.0, sy=1.0, shear=0.0, vertical=False, gap=0.0)` — 字 → 緊貼邊界的遮罩（PIL "L"）。sx、sy：寬高各拉幾倍；shear > 0 往右斜；vertical：直排；gap：字距（字高的倍數）。
+- `extrude_index(sil, n, dx, dy)` — 剪影 sil（0..1）沿 (dx, dy) 一格一格平移 n 次。回傳 (側面的透明度, 每個像素最靠前的是第幾層 1..n，沒有就是 0)。
+- `style(mask, fill='#FFFFFF', grad=None, bevel=0.0, outline=(), extrude=None, glow=None, shadow=None)` — 遮罩 → 彩色 RGBA 圖（四周自動留邊）。由下往上疊：發光、陰影、立體側面、描邊（外到內）、字。
+- `rotate(img, deg)` — 
+- `arch(img, bend=0.25)` — 拱形字：每一直行往下移 bend·高·(x 到中心的距離)²；bend < 0 往上拱。
+- `glitch(img, rng, bands=4, shift=0.18)` — 把圖切成幾條橫帶，各自左右錯開（最多 shift·寬）。
+- `strike(img, color='#E01010', note='-100', note_size=None)` — 在圖上劃一條斜線，右上角寫一行手寫的改正（note）。回傳加大後的圖。
+- `halftone_bg(size, c1='#F7C62F', c2='#F2A81D', pitch=22, r=0.3, glow='#FFF3A0')` — 網點背景：底色 c1、交錯排列的點 c2（半徑 r·pitch），中間用 glow 打亮。
+- `moire_bg(size, c1='#F58A1F', c2='#FFD24A', ring=11.0, grid=7.0, centers=((0.5, 0.5),))` — 同心圓網紋：幾組同心圓和一張斜格子相乘再取正負，看起來像指紋又像舊印刷的網紋。
+- `panel_bg(size, bars=((0.0, 0.5, 1.0, 0.5), (0.52, 0.0, 0.52, 0.5)), width=0.03, bg='#FFFFFF', ink='#000000')` — 白底、黑色粗線分格。bars 是 (x0, y0, x1, y1)（0..1）的線段；width 是線寬（畫面寬的倍數）。
+- `star(d=80, fill='#FFFFFF', edge='#F59A1B', points=5, inner=0.42)` — d×d 的星星，白色加外框。
+- `sphere(d=200, color='#E8101C', spec=0.9)` — 打了光的球（1990 年代 3D 軟體的那種）。
+- `molecule(d=260, big='#E8101C', small='#F2F2F2', angle=104.5, turn=0.0)` — 水分子：一顆大球加兩顆小球，夾角 angle 度；turn 是整個轉幾度。
+- `bubble(d=200, tint='#FFFFFF')` — 半透明的肥皂泡：邊緣亮、中間幾乎透明、左上一個亮點。
+- `sparkle(d=160, color='#FFFFFF')` — 四角的閃光。
+- `cylinder(w=200, h=260, color='#F07818', ink='#7A3C08')` — 橘色圓柱（向量畫法：橢圓頂、矩形身、粗外框）。
+- `scatter(size, rng, make, n, smin, smax, margin=0.0, alpha=1.0)` — 透明底的一層：n 個 make(邊長) 的小圖隨機撒在 size 的畫面上，邊長在 smin..smax（像素）。
+- `star_border(size, d=70, fill='#FFFFFF', edge='#F59A1B', inset=0.035, wobble=0.012, seed=0)` — 沿四邊排一圈星星（位置和角度各抖一點）。
+- `lace_border(size, band=0.05, color='#DDE6F2', ink='#9FB0C8')` — 蕾絲花邊：四邊一條淺色帶，內緣是一排半圓，帶子上打一排小洞。
+- `chain(size, a, b, link=46, color='#C9CDD4', ink='#5B6068')` — 從 a 到 b（像素座標）的一條鐵鍊：橢圓環一正一側交替。
+- **class `Kitsch`** — 一張圖＝背景＋一層一層的圖。put 的 (cx, cy) 是中心位置，用畫面寬高的倍數（0..1，可以超出一點）。
+  - `.put(name, img, cx=0.5, cy=0.5, deg=0.0)` — 
+  - `.full(name, layer)` — 整張畫面大小的一層（裝飾）。
+  - `.names()` — 
+  - `.flatten()` — 
+  - `.mobs(height=8.0, folder=None, prefix='kitsch_', center=(0.0, 0.0, 0.0))` — → (背景的 ImageMobject, {名稱: ImageMobject})；整張圖高 height，中心在 center。每一層存成 folder 裡的一張 PNG。
+- `tpl_star(lines=('今天也要', '好好微分'), size=1440, seed=1)` — 黃色網點、星星邊框、泡泡；上面一行藍色立體黑體，下面一行銅色浮雕明體。
+- `tpl_lace(lines=('我是', '交換環的', '理想', '（真子集）', 'Q.E.D.'), size=1440, seed=2)` — 藍底網紋、蕾絲花邊、四角鐵鍊；綠色深立體字、紅色斜體加黃邊加發光、藍色大字、括號小字、拱形英文。
+- `tpl_molecule(lines=('你不要', '再', '除以零了', '在'), size=1440, seed=3, note='-100')` — 橘色網紋、水分子、閃光；白字黑邊、紅色浮雕大字、冰藍浮雕字，旁邊一個被劃掉的錯字（lines[3]）和手寫的扣分。
+- `tpl_balls(lines=('就因為你們這些人都不寫單位', '答案才會', '差一千倍', '期末了才發現'), size=1440, seed=4)` — 紫色網點、彩色大球、泡泡；硬壓扁的紅邊黑字、螢光綠斜體立體字、桃紅深立體字、白色發光直排字。
+- `tpl_rollcall(face, lines=('集合 S', '屬於', '不屬於', '我也算嗎'), size=(1440, 1280), seed=5, n_crowd=9)` — 白底黑粗線分三格：左上一張臉加一個詞，右上四張臉，下面一群臉各喊一聲（字大小不一、有的橫條錯位），角落一個不是臉的東西。
+- `check()` — 
+
 ## `combkit.draw.klein_art`
 
 klein_art.py —— Indra 的珍珠（kleinart）的畫法：純色底、無光暈。
@@ -12920,6 +12961,31 @@ plakat.py —— etudiant 共用：BD Plakatbau 標題字型（ManimGL 1.7.2）
 - `plakat(text: str, font_size: float=48, color='#FFFFFF', height: float | None=None, **kw)` — BD Plakatbau 的 Text（已修正離群控制點）；字型檔不在時自動退回微軟正黑體（畫面仍正確，只是字體不同）。
 - `code_badge(code: str, color='#F2A541', height: float=0.36, corner=None, buff: float=0.32)` — 右上角的場景代號（例如 'L01'），固定在畫面上。height＝字高（單位）。
 - `credit_line(font_size: float=18, color='#8A93A3')` — 片尾小字：字型出處（授權要求）。
+
+## `combkit.draw.plate_mix`
+
+combkit.draw.plate_mix —— 把現成圖片（頭像、線稿）塞進數學物件裡的零件（1.233.0；Pillow＋numpy，畫向量的部分用 ManimGL）。
+
+常數：`PERM4_BASIS`
+
+- `disc_face(img, d, bg, fit=1.12, top=0.07)` — 直徑 d 像素的圓形頭像：底色 bg，圖放大到 fit·d（比圓略大）、頂端在 top·d，胸口的平底讓圓切掉。回傳 d×d 的 RGBA。
+- `mosaic(tile_at, rows, cols, cell, gap=0, bg='#121214')` — rows×cols 的拼貼：tile_at(i, j) 回傳 cell×cell 的 PIL 圖（例如 sprite_kit.face_tile）。格子之間與外圈留 gap 像素。
+- `packed_discs(C, kind, faces, cols, size=2160, min_r=13, outer='#17171B', margin=0.985)` — C：(N, 3) 的圓 (k, kx, ky)（曲率與曲率乘圓心，gasket_forms.gasket 的格式；k < 0 的是外圓）。kind[i] 決定第 i 個圓
+- `cells_image(rgb, cell=24, line=None, width=2)` — (H, W, 3) 的格子顏色 → 每格 cell 像素的圖（最近鄰放大）；line 給顏色就畫格線。
+- `glow_rgba(img, a_gain=1.6, v_gain=1.8)` — 黑底的發光圖（浮點 (H, W, 3)，0–1，例如 attractor3d.render 的第一個回傳值）→ 透明底的 RGBA：亮的地方不透明。
+- `lineart_points(img, n=240, dark=90, pool=6000, seed=0)` — 線稿上的 n 個點：不透明而且亮度 < dark 的像素隨機取 pool 個，再做最遠點取樣（pers_forms.maxmin）。
+- `tone_grid(img, cols, rows, frac=0.92, shift=0, min_filter=5)` — 線稿 → rows×cols 的 (深淺 D ∈ [0, 1]，覆蓋率 M ∈ [0, 1])。人物高度佔 frac·rows 格、貼底、水平置中再右移 shift 格。
+- `word_fill(canvas, img, words, box, cell=22, dark='#111111', light='#BBBBBB', thresh=150, min_filter=11)` — 在 canvas（PIL RGB）的 box=(x0, y0, x1, y1) 裡，用 words 的字填滿 img 的剪影：線稿深的地方用粗體 dark，其他用 light。
+- `word_outline(canvas, img, words, box, step=25, size=24, color='#AA1122')` — 在 canvas 的 box 裡，把 words 的字沿 img 的外輪廓一個接一個排（字跟著切線轉）。回傳蓋了幾個字。
+- `weight_portrait(D, M, line, ink, out_alpha=0.13, gamma=0.5)` — 字重畫像：每格一個宙黑體字（line 循環），字重 100–900 與不透明度跟著深淺 D；人物外面（M ≤ 0.5）用最細、很淡的字。
+- `pil_mob(name, make, height, *deps, folder=None, prefix='')` — make() 回傳 PIL 圖 → 用 sprite_kit.cached 存檔 → ImageMobject（高度 height）。deps 變了才重做。
+- `braid_pieces(word, cut=3, m=48)` — 辮子 word（±i 表示 σᵢ^±1）每一股每一欄的折線片段：回傳 ([(第幾股, (k, 2) 的版面座標 (x, y))…], 欄數 T, 排列)。
+- `braid_mob(word, X, Y, colors, width=15.0, cut=3, m=48)` — 辮子的 VGroup：X(x)、Y(y) 把版面座標（x ∈ [0, T]、y = 1…n）換成畫面座標；第 k 股用 colors[k]。回傳 (VGroup, 欄數 T, 排列)。
+- `ring_segments(x, L)` — 週期座標的一條軌跡 x（已取模到 [0, L)）：在繞回起點的地方（相鄰兩點差超過 L/2）斷開，回傳每一段的索引陣列。
+- `ring_tracks(t, x, L, TX, PX, colors, width=1.5, opacity=0.85)` — 環上的時空圖：t (T,)、x (T, n)（會自己取模）；TX(t)、PX(s) 換成畫面座標。回傳 VGroup（每段一條折線）。
+- `perm_layout(yaw=34.0, pitch=-25.0, c=(0.0, 0.0), s=1.0)` — 4 階排列多面體（24 個頂點在 ℝ⁴ 的超平面 Σx = 10 上）投影到平面。回傳 dict：V（24 個排列）、xy（(24, 2) 畫面座標）、
+- `simplex(c=(0.0, 0.0), s=1.0)` — 正三角形單體的三個頂點（上、右下、左下），(3, 2)。重心座標 x（Σ = 1）的畫面位置是 x @ V。
+- `check()` — 
 
 ## `combkit.draw.point_topology_draw`
 
@@ -13904,6 +13970,63 @@ wedge_sum_draw.py（由 wedge_sum 的 codes\utils\wedge_draw.py 同步）—— 
 - `earring(n_max=12, center=ORIGIN, scale=2.5, colors=None, width=3.0)` — 
 - `matrix_tex(t4)` — 
 - `torus_square(center=ORIGIN, side=2.4, width=5.0, labels=True)` — 
+
+## `combkit.draw.weird_fx`
+
+combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中的眼睛、棋盤地板、紅門、長眼睛的蘑菇、通往天空的樓梯、
+
+常數：`IRISES`、`TEMPLATES`、`PAINT_COLORS`、`PAINT_FONTS`、`WEIRD_TEXTS`、`WEIRD_MUSIC_PROMPTS`、`LOOKS`、`SCENES`、`PROPS`
+
+- `fbm(shape, rng, octaves=5, base=(4, 4))` — 分形雜訊（0..1）：幾層隨機格點各放大到 shape 再相加，每層頻率加倍、振幅減半。base＝第一層的格數（列, 行）。
+- `sky(size, top='#2F6FD0', bottom='#A8CCF0', cover=0.42, cloud='#FFFFFF', seed=0, base=3, soft=0.1)` — 天空：上下漸層＋雜訊做的雲。cover＝雲佔的比例（0 沒有雲）。
+- `floor_uv(size, horizon=0.5, cam_h=1.0, f=1.0, vanish=0.5)` — 地平面的透視座標。相機高 cam_h、焦距 f（畫面高的倍數）、地平線在畫面高的 horizon 處、消失點的 x 在畫面寬的 vanish 處。
+- `grass_tex(n=512, seed=0, dark='#2A7A1C', light='#86CF3C')` — 草地花紋（n×n×3）。
+- `concrete_tex(n=512, seed=0, grey=150.0)` — 
+- `plane_tex(size, tex, horizon=0.5, scale=0.5, cam_h=1.0, f=1.0, vanish=0.5, fade=None, fade_z=20.0)` — 把花紋鋪在地平面上（地平線以上透明）。fade＝遠處慢慢變成的顏色（None 就不變）。
+- `checker_floor(size, horizon=0.5, tile=0.6, c1='#F4F4F4', c2='#0A0A0A', cam_h=1.0, f=1.0, vanish=0.5, fade=None, fade_z=20.0)` — 棋盤地板（地平線以上透明）。tile＝一格的邊長（相機高是 cam_h）。遠處一個像素超過半格時往兩色的平均混，不會閃。
+- `path_layer(size, horizon=0.52, x_far=0.36, x_near=0.25, width=0.42, wiggle=0.1, seed=0, c1='#7E5C3C', c2='#B8956A')` — 彎彎的泥土路：從地平線上的 x_far 走到畫面底的 x_near（畫面寬的倍數），越近越寬，邊緣不整齊。
+- `render_boxes(size, boxes, f=1.0, centre=(0.5, 0.5), light=(-0.4, 0.8, -0.45), ambient=0.5, ss=2)` — 一堆長方體的透視圖（透明底）。相機在原點、看 +z、y 向上；畫面座標 X = cx + f·H·x/z、Y = cy − f·H·y/z。
+- `stairs_boxes(n=30, start=(0.9, -1.25, 3.0), width=2.0, run=0.62, rise=0.2, yaw0=0.0, turn=-0.05, color='#D8D8D8')` — 往上走、慢慢轉彎的樓梯：n 階，每階是一塊板子。turn＝每階轉幾弧度（負的往左彎）。
+- `chair_boxes(origin=(0.0, 0.0, 6.0), yaw=0.5, scale=1.0, wood='#A8672E')` — 一張木椅（椅腳底部的中心在 origin）。
+- `tunnel_hit(dx, dy, oy=0.0, a=1.0, c=0.6)` — 拱形水道（兩面牆 x = ±a，牆高到 y = c，上面是半徑 a 的半圓拱）被視線 (dx, dy, 1) 打到的地方；視線從 (0, oy, 0) 出發。
+- `tunnel(size, f=0.85, vanish=(0.5, 0.56), a=1.0, c=0.55, water=0.75, tile=0.16, rib=2.6, z_end=17.0, seed=0, palette=('#F4B6D6', '#F7C3DC', '#F3E3A8', '#B9D7E8', '#3F5F8F', '#05070C'), water_tint='#63C9B0', ripple=0.006)` — 貼磁磚的拱形水道，往遠處一段一段變色，底下是水（水面在相機下方 water 處，會倒映）。回傳 RGB 陣列的圖（RGBA）。
+- `corridor(size, f=0.85, vanish=(0.62, 0.46), left=1.5, right=0.75, floor=1.0, ceil=1.05, z_end=16.0, bay=3.2, seed=0, sky_top='#6F9FD6', sky_bottom='#F7C9A2', fog='#E9E2D6')` — 水泥走廊：左牆整排開窗（每隔 bay 一根柱子），看得到傍晚的天空和雲海；地上長草。回傳 RGBA 圖。
+- `eye(d=400, iris='#5B8FB0', look=(0.0, 0.0), lid=1.0, seed=0, pupil=0.42)` — 一隻眼睛（透明底，寬 d、高 0.62·d）：杏仁形的眼白、有放射紋的虹膜、瞳孔、亮點。
+- `house(w=600, color='#EC6FA6', trim='#F3F1EA', dark='#0A0A0A')` — 粉紅色的小木屋（透明底，寬 w、高約 1.02·w）：三角屋頂、扇貝邊、一扇門、兩扇黑窗、閣樓小窗。
+- `door(h=400, color='#C8141E', swing=0.0, inside=None, frame='#7A0C12')` — 一扇門（透明底）。swing = 0：關著，寬 0.46·h；swing > 0（到 1）：開著，門板往左甩開，門框裡是 inside（PIL 圖；None 是全黑）。
+- `mushroom(d=500, cap='#D8402E', n_eyes=6, seed=0, iris='#1A1410')` — 長眼睛的紅蘑菇（透明底，寬 d、高 1.3·d）：白色的柄、打了光的圓傘、白色碎點、傘上 n_eyes 隻眼睛。
+- `figure_star(h=600, cloak='#0B0B0D', head='#F4F4F4', seed=0)` — 披黑斗篷的人，頭是一顆白色的尖星，中間一隻小眼睛（透明底，寬 0.62·h）。
+- `tv_figure(h=800, seed=0, tv='#F3A6C4', iris='#6F7F3A')` — 電視頭的小孩（透明底，寬 0.5·h）：粉紅色映像管電視（雜訊畫面裡一隻眼睛）、蝴蝶結、開襟毛衣、裙子、襪套。
+- `flower_eye(d=300, petal='#E0607A', n=13, seed=0, iris='#4A5A2C', stem=1.1)` — 花心是眼睛的花（透明底，寬 d、高 (1+stem)·d）。
+- `rainbow(size, centre=(0.18, 1.15), radius=0.95, width=0.13, alpha=0.5)` — 一道彩虹（透明底的整層）。centre、radius、width 都以畫面高為單位（centre 的 x 以畫面寬為單位）。
+- `mist(size, seed=0, band=(0.72, 1.0), color='#D9D2C2', strength=0.85)` — 一團一團的霧（透明底的整層），集中在畫面高的 band 範圍裡。
+- `ghost_text(text, size=90, font_name='hei', color='#D0242B', n=3, dx=-0.05, dy=0.1, fade=0.55, sx=1.0, sy=1.0)` — 重影字：本尊加 n 個往 (dx, dy)·size 方向錯開的殘影，一個比一個淡。
+- `grain_layer(size, amount=0.16, seed=0, cell=1)` — 雜訊層（透明底的整層）：每個點隨機偏白或偏黑，透明度平均約 0.8·amount。cell＝雜訊顆粒的邊長（像素）。
+- `pillarbox(size, bar=0.05, color='#000000')` — 左右兩條黑邊（各佔畫面寬的 bar）。
+- `degrade(img, scale=0.5, quality=28, blur=0.0)` — 弄髒：縮小到 scale 倍、用低品質 JPEG 壓一次、再放大回原來的大小。
+- `tpl_watchers(size=(1440, 1440), seed=1, n_eyes=7, text=None, horizon=0.53)` — 藍天、草地、一條彎路、粉紅色小屋；天上飄著 n_eyes 隻大眼睛。text：畫面下方的一行紅色重影字（None 不放）。
+- `tpl_corridor(size=(960, 1440), seed=2, text=None)` — 水泥走廊，左邊整排開窗看得到傍晚的雲海，地上長草；中間站一個披黑斗篷、星星頭的人，腳邊有霧。
+- `tpl_mushroom(lines=('沒有東西收斂', '醒醒', '全部都是反例', '你不是良定義的'), size=(1440, 1440), seed=3, rows=4, horizon=0.56)` — 黑底、棋盤地板通到遠處一扇紅門，兩邊各一排長眼睛的紅蘑菇；四行紅色重影字。
+- `tpl_dream(size=(1620, 1080), seed=4, text=None, horizon=0.6)` — 粉紫色的天空、彩虹、雲裡淡淡的眼睛；草地上一條小路，站著電視頭的小孩；旁邊飄著一扇開著的紅門（門裡是棋盤地），前景幾朵眼睛花。
+- `tpl_stairs(text='要不要吃塊餅乾？ :)', size=(1440, 1080), seed=5, horizon=0.67)` — 藍天白雲、一片平平的草地；天上飄著一張木椅，一道樓梯彎彎地通到天上；一行紅色襯線字；雜訊很重，左右有黑邊。
+- `tpl_pool(lines=('我們會再見面的', '在某個可積的日子……'), size=(1200, 1440), seed=6)` — 粉紅色磁磚的拱形水道，一段一段往深處變黃、變藍、變黑，底下的水倒映著牆；下方兩行打字機似的字。
+- `lowres(img, factor=0.3, mode='blur', colors=0)` — 低解析度：縮到 factor 倍再放大回原來的大小。
+- `rough_pad(fringe)` — rough_cutout 在四周多留的邊（像素）。
+- `rough_cutout(img, seed=0, fringe=4, fringe_color='#FFFFFF', jag=0.6, pixel=1.0, chop=0)` — 粗糙的去背：像用套索隨手圈出來的。回傳的圖四周比原圖多 rough_pad(fringe) 像素，透明度只有 0 和 255（沒有柔邊）。
+- `paint_font(text, rng=None)` — 替這段字挑一個「系統預設字型」：有中文就從 PAINT_FONTS["cjk"] 挑，否則從 "latin" 挑；只挑這台電腦有的。
+- `paint_text(text, size=60, font_name=None, color='#FF0000', box=None, sx=1.0, sy=1.0, aa=False, seed=None)` — 小畫家的字：系統預設字型、純色、沒有反鋸齒（aa=False），拉長壓扁用最近點（字的邊緣變成階梯）。
+- `scribble(d=300, kind='circle', color='#FF0000', width=None, seed=0)` — 用滑鼠隨手畫的記號（d×d，沒有反鋸齒）。kind："circle" 沒對準的圈、"arrow" 箭頭、"cross" 叉、"line" 抖抖的底線。
+- `pick_text(rng, kind=None)` — 從 WEIRD_TEXTS 抽一句。kind＝分類名稱（None：隨機分類）。
+- `apply_look(img, look='jpeg', seed=0)` — 整張圖最後的「髒法」（回傳 RGB 圖）：
+- `roughen(k, seed=0, bg_res=0.35, rough=0.6, skip=('grain', 'bars', 'floor', 'path', 'rainbow', 'mist', 'stairs'))` — 把一張現成的 Kitsch（例如六個模板）套上怪核的美術風格：背景變低解析度、每個物件變成粗糙的去背。回傳新的 Kitsch。
+- `place_ground(meta, size, lat=0.5, depth=0.0)` — 物件站在地上的位置。lat：左右（0..1）；depth：遠近（0 最近，1 到地平線）。回傳 (中心 x, 腳底 y, 大小倍數)，x、y 是畫面寬高的倍數。
+- `chair(h=300, yaw=0.55, wood='#A8672E')` — 一張木椅（透明底，高 h）。
+- `window(h=300, seed=0, frame='#F3F1EA', top='#0A1030', bottom='#30407A')` — 飄在空中的一扇窗（透明底，寬 0.8·h）：白窗框、十字窗格，窗裡是另一個時間的天空。
+- `exit_sign(h=120, text='出口')` — 綠底白字的出口燈（透明底，高 h）。
+- `tv(h=240, seed=0)` — 只有電視（tv_figure 的頭；透明底，高約 h）。
+- `compose(scene='meadow', props=(('eye', 5), ('house', 1)), text=None, size=(1440, 1080), seed=0, bg_res=0.35, rough=0.6, stairs=False, marks=0, grain=0.12)` — 混搭：一個場景＋任意幾種物件＋幾行字，照怪核的美術風格拼起來。回傳 Kitsch（.meta 裡有場景資料與每個物件放在哪）。
+- `mix(seed=0, size=(1440, 1080))` — 隨機混搭一張：場景、兩三種物件、一到三句話都由 seed 決定。回傳 Kitsch；配方在 .meta["recipe"]（可以直接丟回 compose）。
+- `check()` — 
 
 ## `combkit.draw.wigner_art`
 

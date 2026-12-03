@@ -1766,6 +1766,84 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
 - **經驗**寫在模組開頭的說明裡：素材格式、SVG 的白框、不要用一串 `self.play`、先做 640×360 有聲粗剪再看抽格圖、聲音聽不到時報告要寫「只量過」。
 - `check()`：`duotone`、`dye`、`face_tile`、`stack_layers`、`sprite_points`、`bounce`、`lagged` 的數值（`python -m combkit.draw.sprite_kit`）。範例 `ex210`。
 
+### 把現成圖片塞進數學物件 `combkit.draw.plate_mix`（1.233.0；Pillow＋numpy，畫向量的部分用 ManimGL）
+
+整理自 wojak 計畫的 `plates2.py`（第 11–30 張範例圖：每張用一個以前沒用過的 combkit 模組）。圖片加工的基本工具（`rgba`、`cached`、`duotone`、`face_tile`）在 `sprite_kit`，這裡 `from combkit.draw.plate_mix import *` 會一起帶進來。
+
+- **圖片 → 圖片（PIL）**：
+  - `disc_face(img, d, bg, fit=1.12, top=0.07)`：圓形裁切的頭像。圖放大到比圓略大、頂端對齊，讓圓把胸口的平底切掉。
+  - `mosaic(tile_at, rows, cols, cell, gap)`：一格一張圖的拼貼，`tile_at(i, j)` 回傳那一格的圖（拉丁方陣、元胞自動機的格子都用它）。
+  - `packed_discs(C, kind, faces, cols, size)`：每個圓放一張頭像。`C`、`kind` 直接用 `gasket_forms.gasket` 的輸出（曲率、圓心、第幾代）。
+  - `cells_image(rgb, cell, line)`：把 (rows, cols, 3) 的顏色陣列放大成點陣圖並畫格線。
+  - `glow_rgba(img)`：黑底的發光圖（`attractor3d.render`、`chaos_art` 的輸出）→ 透明底，才能疊在漸層背景上。
+- **圖片 → 數字**：
+  - `lineart_points(img, n, dark)`：線稿上的 n 個點（最遠點取樣，分佈均勻），拿去算持續同調或當點雲畫。
+  - `tone_grid(img, cols, rows)`：回傳 `(D, M)`，每格的深淺（0–1）與是否在剪影裡。先做最小值濾波把線加粗再縮小。
+- **圖片 → 字**（要有源樣明體、宙黑體）：`word_fill`、`word_outline`（`sil_text` 的字填滿剪影、字沿外輪廓）、`weight_portrait(D, M, line, ink)`（`font_art.ZevCanvas`：字重 100–900 跟著深淺）。
+- **ManimGL**：
+  - `pil_mob(name, make, height, *deps)`：`cached` 存檔後的圖直接變成 `ImageMobject`。
+  - `braid_mob(word, X, Y, colors)`：辮子，回傳 `(VGroup, T, perm)`；下股在交叉點切開。`braid_pieces` 是只算折線、不畫的版本。
+  - `ring_tracks(t, x, L, TX, PX, colors)`：環形道路的時空軌跡，位置繞回起點的地方斷開（`ring_segments`）。
+  - `perm_layout(yaw, pitch)`：4 階排列多面體 24 個頂點的平面座標、深度與 36 條邊；`simplex(c, s)`：三角形單體的三個頂點。
+- **經驗**寫在模組開頭的說明裡：圓形頭像的平底、很粗的底色線位置會偏（所以辮子用切的）、`pers_forms.persistence` 的 maxdim 要給 2 才有 H₁、`attractor3d.render` 回傳兩個值且單組點雲稀疏、線稿縮小前先加粗、圖和字互相疊到是最常見的錯（每張都要縮成小圖實際看）。
+- `check()`：十一個函數的數值（`python -m combkit.draw.plate_mix`，不產生檔案）。範例 `ex211`。
+
+### 「糟糕設計」模板 `combkit.draw.kitsch_fx`（1.234.0；numpy＋scipy＋Pillow，進 ManimGL 用 `Kitsch.mobs()`）
+
+仿網路哏圖的那種設計：文字藝術師立體字、過多的描邊與發光、星星邊框、泡泡、閃光。樣式參考使用者 2026-12-03 給的五張圖；只取做法，字與圖案都是自己的。
+
+- **字**：
+  - `word(text, size, font_name, sx, sy, shear, vertical, gap)`：字 → 遮罩。`sx`、`sy` 硬拉長壓扁，`shear` 斜體，`vertical` 直排。`font_name` 是 `FONTS` 裡的名稱（`hei`、`ming`、`kai`、`impact`、`cooper`、`black`、`script`）或字型檔名。
+  - `style(mask, fill, grad, bevel, outline, extrude, glow, shadow)`：遮罩 → 彩色 RGBA 圖。`grad` 上下漸層、`bevel` 浮雕、`outline=[(寬, 色), ...]` 多層描邊、`extrude=dict(n, dx, dy, color, color2, stripe)` 立體擠出（側面條紋）、`glow=(半徑, 色, 強度)`、`shadow=(dx, dy, 模糊, 色, 透明度)`。
+  - `rotate`、`arch`（拱形）、`glitch`（橫條錯位）、`strike`（劃掉＋手寫改正）。
+- **背景**：`halftone_bg`（網點）、`moire_bg`（同心圓網紋）、`panel_bg`（白底黑粗線分格）。
+- **裝飾**（都回傳透明底的圖）：`star`、`sphere`、`molecule`、`bubble`、`sparkle`、`cylinder`；`scatter` 把小圖隨機撒滿一層；`star_border`、`lace_border`、`chain`。
+- **模板**：`Kitsch(bg)` 是背景加一層一層的圖，`put(name, img, cx, cy, deg)` 放一層，`flatten()` 出圖。現成五個（`TEMPLATES`），`lines` 換字、`size` 換大小、`seed` 換裝飾的位置：
+  - `tpl_star`：黃色網點、星星邊框；藍色立體黑體＋銅色浮雕明體。
+  - `tpl_lace`：藍底網紋、蕾絲花邊、鐵鍊；綠色深立體字、紅色斜體加黃邊加發光、拱形英文。
+  - `tpl_molecule`：橘色網紋、水分子；白字黑邊、紅色浮雕大字、被劃掉的錯字。
+  - `tpl_balls`：紫色網點、彩色大球；硬壓扁的紅邊黑字、螢光綠斜體、桃紅深立體字、直排發光字。
+  - `tpl_rollcall(face)`：白底黑粗線分三格，一張臉 → 四張臉 → 一群臉各喊一聲。
+- **ManimGL**：`Kitsch.mobs(height, folder, prefix)` 回傳 `(背景, {名稱: ImageMobject})`，位置和 `flatten()` 的圖一致，每個字可以各自做動畫。`from manimlib import *` 會帶進一個叫 `OUT` 的向量，輸出資料夾的變數不要取這個名字。方形的圖放進 16:9 的場景（解析度給 1920×1080）；直接給方形解析度畫面會被壓扁。
+- **「糟糕」的五條規則**與做法上的經驗（描邊和發光共用一張距離圖、立體字記「最靠前的是第幾層」、浮雕用模糊後的梯度）寫在模組開頭的說明裡。
+- `check()`：描邊後的大小、立體擠出的範圍與層數、發光遞減、漸層、浮雕的明暗方向、各裝飾的大小與透明度、`Kitsch` 的位置（`python -m combkit.draw.kitsch_fx`，不產生檔案）。範例 `ex212`。
+
+### 怪核（weirdcore）模板 `combkit.draw.weird_fx`（1.235.0；numpy＋scipy＋Pillow，進 ManimGL 用 `Kitsch.mobs()`）
+
+「沒有人的熟悉地方，加一兩樣不該在那裡的東西，最後弄髒」。樣式參考使用者 2026-12-03 給的六張怪核圖；全部是程式畫的，沒有用照片，圖案與字都是自己的。
+
+- **場景**（每個像素當一條視線，算它打到哪一面）：
+  - `floor_uv(size, horizon, cam_h, f, vanish)`：地平面的透視座標；`plane_tex` 把花紋鋪上去，`checker_floor` 是棋盤地板（遠處自動混成平均色，不會閃），`grass_tex`、`concrete_tex` 是花紋，`path_layer` 是彎彎的泥土路。
+  - `sky`（漸層＋雜訊雲）、`fbm`（分形雜訊）。
+  - `tunnel`：貼磁磚的拱形水道，一段一段變色，底下的水會倒映（`tunnel_hit` 是視線和拱形斷面的交點）。
+  - `corridor`：左邊整排開窗的水泥走廊，地上長草。
+  - `render_boxes(size, boxes, f, centre)`：一堆長方體的透視圖；`stairs_boxes`（往上、慢慢轉彎的樓梯）和 `chair_boxes`（木椅）給它用。
+- **物件**（都回傳透明底的圖）：`eye(d, iris, look, lid, seed)`、`house`、`door(h, swing, inside)`（關著或開著，門裡可以放另一張圖）、`mushroom`（長眼睛的蘑菇）、`figure_star`（黑斗篷星星頭）、`tv_figure`（電視頭的小孩）、`flower_eye`、`rainbow`、`mist`。
+- **字與後製**：`ghost_text`（重影字）、`grain_layer`（雜訊做成一層，放最上面）、`pillarbox`（左右黑邊）、`degrade(img, scale, quality)`（縮小、JPEG 壓一次、再放大）。
+- **模板**（`TEMPLATES`，都回傳 `Kitsch`；`size=(寬, 高)` 換大小、`seed` 換細節）：
+  - `tpl_watchers`：藍天草地、彎路、粉紅小屋，天上飄著大眼睛。
+  - `tpl_corridor`：開窗的走廊、草地、黑斗篷星星頭、霧。
+  - `tpl_mushroom(lines)`：黑底、棋盤地板通到紅門、兩排眼睛蘑菇、四行紅色重影字。
+  - `tpl_dream`：粉紫色天空、彩虹、電視頭的小孩、飄著的開著的紅門、眼睛花。
+  - `tpl_stairs(text)`：天上的木椅、通到天上的樓梯、一行紅字、很重的雜訊、左右黑邊。
+  - `tpl_pool(lines)`：粉紅磁磚水道、兩行打字機似的字。
+- **抽出來的美術風格**（每一條一個函數，可以單獨用在別的圖上）：
+  - 低解析度背景：`lowres(img, factor, mode, colors)`。像一張小圖被硬放大；物件和背景解析度不一樣，這個落差是重點。
+  - 粗糙的去背：`rough_cutout(img, seed, fringe, fringe_color, jag, pixel, chop)`。沒有柔邊、邊緣留一圈原來的白底或天空色、有的地方咬進去、有的角被一刀切掉、有的物件比背景還粗。
+  - 小畫家的字：`paint_text(text, size, font_name, color, box, sx, sy)`。系統預設字型（新細明體、標楷體、Times、Arial、Comic Sans；`paint_font` 挑這台電腦有的）、純色（`PAINT_COLORS`）、沒有反鋸齒、隨手拉長壓扁、可以帶一塊不透明的底。`scribble(d, kind)` 是滑鼠畫的圈、箭頭、叉、底線。
+  - 詭異的文本：`WEIRD_TEXTS` 七類（`system` 壞掉的系統訊息、`kind` 太親切的招呼、`ask` 問你記不記得、`order` 沒有理由的指示、`deny` 否定眼前的東西、`math` 數學版、`en` 英文短句），`pick_text(rng, kind)` 抽一句。都是自己寫的。
+  - 配樂：`WEIRD_MUSIC_PROMPTS` 是五組給音樂生成工具的提示詞（`music_box` 空屋的音樂盒、`pool_hall` 泳池大廳、`radio_3pm` 午後三點的廣播、`checker_void` 棋盤虛空、`dream_lullaby` 夢核的搖籃曲），都是純音樂、無人聲。
+  - 整張圖最後的髒法：`apply_look(img, look)`，`LOOKS` ＝ `clean`、`lowres`、`jpeg`、`gif`、`crt`、`photo`。
+  - `roughen(k)`：把現成的 `Kitsch`（例如六個模板）套上前兩條。
+- **混搭**：場景、物件、字各自獨立，任意組合。
+  - `SCENES`（七個場景：`meadow`、`pastel`、`dusk`、`void`、`clouds`、`corridor`、`pool`）：名稱 → `f(size, seed)` → (背景圖, `{horizon, vanish, lane}`)。自己加場景就往這個字典加一項。
+  - `PROPS`（十二種物件：`eye`、`house`、`door`、`door_open`、`mushroom`、`figure`、`child`、`flower`、`chair`、`window`、`exit_sign`、`tv`）：名稱 → (`f(高度, rng)` → 圖, 預設 `"float"` 飄著或 `"stand"` 站在地上, 高度佔畫面的比例)。自己加物件也是往字典加一項。
+  - `compose(scene, props, text, size, seed, bg_res, rough, stairs, marks, grain)` → `Kitsch`。`props` 每項是 `"名稱"`、`("名稱", 個數)` 或 `dict(name=, n=, where=, x=, y=, depth=, scale=)`；站在地上的物件用 `place_ground` 算位置（遠的小、近的大，由遠到近疊）。`text` 給整數就從文本庫抽那麼多句。同一個 `seed` 結果相同。
+  - `mix(seed, size)`：整張隨機配；配方存在 `.meta["recipe"]`，可以改一改再丟回 `compose(**recipe)`。
+- **ManimGL**：和 `kitsch_fx` 一樣用 `k.mobs(height, folder, prefix)`，每個物件（每隻眼睛、每朵蘑菇、每行字）是一個 `ImageMobject`。眨眼用 `stretch(0.06, 1)` 再拉回來。`add_updater` 的函數只能有一個參數（多一個會被當成 `dt`），要帶別的值就用閉包。
+- **怪核的五條規則**與做法上的經驗寫在模組開頭的說明裡。
+- `check()`：地平面的深度公式、棋盤兩色與遠處的平均、長方體投影的寬度、拱形斷面的交點、眼睛（瞳孔、透明角落、瞇眼）、各物件的大小、重影字的大小、雜訊的平均透明度、六個模板、粗糙去背（透明度只有 0／255、白邊、切角）、小畫家的字、`place_ground`、`compose` 與 `mix` 的重現性（`python -m combkit.draw.weird_fx`，不產生檔案）。範例 `ex213`。只有透視投影，沒有 Sage 有對應函數的計算，所以沒有 Sage 對照。
+
 ### 4.2z92 `combkit.nv_core`＋`combkit.draw.nv_draw`（numpy／scipy；畫圖要 ManimGL）
 
 Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting NV centers with tensor networks*, PRA 111, 022604 (2025)（atom_zen 專案的動畫 Z01–Z08；正本在 `manim\projects\atom_zen\codes\utils\`，用 `tools/sync_from_atom_zen.py` 同步）。單位：rad/μs、μs、nm，ħ = 1，基底 |+1⟩, |0⟩, |−1⟩。
@@ -1928,6 +2006,10 @@ Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting
 | `ex208_zev_new_modules.py` | 宙黑體＋三個新模組，一張圖三格：自避 Lévy flight 的弧圖（`sa_levy`，格點標千字文的字）、Hopf 纖維投影成 Villarceau 圓（`clifford_torus`）、六圓定理（`six_circles`，「壹…陸」排成圓，第 7 個「柒」= 第 1 個） | `python ex208_zev_new_modules.py`（在 examples\ 裡；要先裝宙黑體） |
 | `ex209_storm_portrait.py` | `draw.storm_fx`：同一顆示範用的頭套四組配色的閃電哏圖（紫色雷雨、藍光束、黃色閃電、紅眼加火光），另存一張讀眼睛位置用的座標圖；不需要 ManimGL（`python ex209_storm_portrait.py`） |
 | `ex210_timeline_sprite.py` | `draw.sprite_kit`：四秒短片，一顆頭坐在折線尖端往上爬、到頂、翻一圈掉下來、落地壓扁；`TimelineScene` 的 `pose(t)` 和 numpy 合成的聲音共用時間軸，最後 `verify` 量成品、`frame_sheet` 抽格（`python ex210_timeline_sprite.py`） |
+| `ex211_plate_mix.py` | `draw.plate_mix`：同一顆示範用的頭放進四種數學物件：Apollonius 墊片的每個圓（`packed_discs`）、三股辮兩端（`braid_mob`，下股在交叉點切開）、4 階希臘拉丁方陣（`mosaic`）、線稿取 160 點算持續同調的條碼（`lineart_points`）；有源樣明體與宙黑體時另存一張字的三種畫法（`word_fill`、`word_outline`、`weight_portrait`） | `python ex211_plate_mix.py` → `renders/ex211_plate_mix.png`、`ex211_type.png` |
+| `ex214_weird_film.py` | 怪核短片「歡迎回家」（20 秒、1280×720、有聲音）：小屋與眼睛 → 草地上的紅門打開 → 穿過棋盤虛空與眼睛蘑菇 → 回到同一片草地，窗戶裡有眼睛。每個鏡頭寫成「時間的函數」、硬切、預先算好的循環地板、釘在畫面上的雜訊；聲音用 numpy 合成（沒聽過，只量過峰值） | `python ex214_weird_film.py` → `renders/ex214_weird_film.mp4`、`.wav` |
+| `ex213_weird.py` | `draw.weird_fx`：六個怪核模板各出一張圖（眼睛小屋、走廊星星頭、眼睛蘑菇、電視頭、天上的樓梯、磁磚水道），美術風格對照表（`ex213_style.png`）、`mix` 隨機混搭九張（`ex213_mix.png`）、自訂配方與 `roughen`；再用 `Kitsch.mobs()` 做九秒短片：眼睛一隻一隻睜開、飄、眨眼 | `python ex213_weird.py` → `renders/ex213_*.png`、`ex213_watch.mp4`（`--still` 只出圖） |
+| `ex212_kitsch.py` | `draw.kitsch_fx`：五個「糟糕設計」模板各出一張圖（星星框、蕾絲鐵鍊、水分子、彩球、分格的臉），再用 `Kitsch.mobs()` 做四秒短片：每個字是獨立的圖層，一個一個彈出來 | `python ex212_kitsch.py` → `renders/ex212_*.png`、`ex212_pop.mp4`（`--still` 只出圖） |
 | `ex164_font_art.py` | 新字型測試：源樣明體七種字重的「龍」輪廓疊在一起、Fira Math 的卡塔蘭生成函數、π 的前 30 位、七種字重的「永」；先 assert usWeightClass、π、卡塔蘭數（沒裝字型時只跑 assert） | `python ex164_font_art.py` |
 | `ex117_mod_art.py` | modart：j 不變量在 Poincaré 圓盤上的相位圖，與 E₄ 在上半平面的相位圖（`evaluate`、`disk_build`、`half_build`） | `python ex117_mod_art.py` |
 | `ex118_ell_art.py` | ellipart：y² = x³ + x + 1 在 𝔽₁₀₀₉ 上的點（顏色 = kG 的 k），與 p = 83 的超奇異 2-同源圖（`cyclic_walk`、`supersingular_graph`、`EllPlate.dots`、`spring_layout`） | `python ex118_ell_art.py` |
@@ -2073,6 +2155,9 @@ catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `co
 ## 9. 版本、來源與授權
 
 - 版本號只寫在 `combkit/__init__.py` 的 `__version__`（`pyproject.toml` 會讀它）。
+- 1.235.0（2026-12-03）：新增 `draw/weird_fx`（怪核模板，全部程式畫：`floor_uv`／`checker_floor`／`plane_tex`／`path_layer`、`sky`、`tunnel`、`corridor`、`render_boxes`＋`stairs_boxes`／`chair_boxes`；物件 `eye`、`house`、`door`、`mushroom`、`figure_star`、`tv_figure`、`flower_eye`、`rainbow`、`mist`；`ghost_text`、`grain_layer`、`pillarbox`、`degrade`；六個模板 `tpl_watchers`／`tpl_corridor`／`tpl_mushroom`／`tpl_dream`／`tpl_stairs`／`tpl_pool`；美術風格 `lowres`、`rough_cutout`、`paint_text`、`scribble`、`WEIRD_TEXTS`／`pick_text`、`apply_look`、`roughen`；混搭 `SCENES` × `PROPS` × 字：`compose`、`mix`、`place_ground`；`WEIRD_MUSIC_PROMPTS`），範例 `ex213`、短片 `ex214`。沒有 Sage 對照（只有透視投影）。
+- 1.234.0（2026-12-03）：新增 `draw/kitsch_fx`（「糟糕設計」模板：`word`／`style` 做立體字、多層描邊、浮雕、發光；背景 `halftone_bg`／`moire_bg`／`panel_bg`；裝飾 `star`、`sphere`、`molecule`、`bubble`、`sparkle`、`star_border`、`lace_border`、`chain`；`Kitsch` 圖層與五個模板 `tpl_star`／`tpl_lace`／`tpl_molecule`／`tpl_balls`／`tpl_rollcall`；`Kitsch.mobs()` 進 ManimGL），範例 `ex212`。沒有數學計算，所以沒有 Sage 對照。全套自我測試與 zip 和 1.233.0 一起做（1.233.0 沒有單獨的 zip）。
+- 1.233.0（2026-12-03）：新增 `draw/plate_mix`（把現成圖片塞進數學物件：`disc_face`、`mosaic`、`packed_discs`、`cells_image`、`glow_rgba`、`lineart_points`、`tone_grid`、`word_fill`／`word_outline`／`weight_portrait`、`pil_mob`、`braid_mob`、`ring_tracks`、`perm_layout`、`simplex`），整理自 wojak 計畫第 11–30 張範例圖，做的時候學到的事寫在模組開頭；範例 `ex211`。沒有新的數學計算，所以沒有 Sage 對照。
 - 1.232.0（2026-12-02）：新增 `draw/storm_fx`（閃電＋發光眼睛的哏圖合成：bloom、雲、中點位移法閃電、`storm_portrait`、`measure_grid`）與 `draw/sprite_kit`（圖片加工 `rgba`／`duotone`／`dye`／`stack_layers`、`Sprite`、`TimelineScene`、`deliver`／`verify`／`frame_sheet`）；整理自 wojak 計畫（十張範例圖、四張「6 7」哏圖、十秒短片），經驗寫在兩個模組開頭；範例 `ex209`、`ex210`（用自己畫的示範頭，不帶 Wojak 素材）。
 - 1.231.0（2026-12-01）：`examples/ex208_zev_new_modules.py`：宙黑體＋`sa_levy`／`clifford_torus`／`six_circles`（fontart 第五批 40–51 的縮小版；4K 成品與理論說明在 manim\projects\art\fontart\，`notes\fontart5_理論.md`）。模組本身沒有改。
 - 1.230.0（2026-11-30）：修正 `font_forms.zev_bitmap`：畫布原本只有 px＋64 高，字從 1.16 em 的上升線往下畫，底部被裁掉，墨量偏低約 10%（改成 1.6 em＋64 見方，並 assert 沒碰到邊）。新增 `zev_location`、`zev_coords`（不經 instancer 的 gvar 插值：正規化、avar、tent 函數、IUP）、`zev_shape`、`zev_nf_xor`、`zev_nf_same`（N／F 輪廓聯集後的對稱差面積；點陣比較會被 FreeType 自動 hinting 干擾）；`zev_nf_rgba` 裁成 em 方框。fontart 第 18、21 張已重出（同步自 fontart）。

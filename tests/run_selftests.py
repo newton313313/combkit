@@ -321,7 +321,7 @@ print(f"[{'OK' if ok else 'FAIL'}] python -m combkit.draw.vhs_fx")
 bad += not ok
 
 # 閃電哏圖合成、現成圖片當角色（draw 模組；check() 驗數值）
-for mod, mark in (("storm_fx", "storm_fx check:"), ("sprite_kit", "sprite_kit check:")):
+for mod, mark in (("storm_fx", "storm_fx check:"), ("sprite_kit", "sprite_kit check:"), ("plate_mix", "plate_mix check:"), ("kitsch_fx", "kitsch_fx check:"), ("weird_fx", "weird_fx check:")):
     r = subprocess.run([sys.executable, "-m", f"combkit.draw.{mod}"], cwd=ROOT, env=env, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     ok = r.returncode == 0 and mark in r.stdout
