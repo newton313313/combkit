@@ -1,0 +1,302 @@
+% beamerthemeweirdcore.sty —— 怪核（weirdcore）beamer 主題（combkit 1.241.0，2026-12-04）
+%
+% 用法：把這個檔放在 .tex 旁邊，在導言區的最後（\begin{document} 前）加一行
+%     \usetheme{weirdcore}
+% 用 xelatex 編兩次（頁數要第二次才對）。pdflatex 也能編，只是沒有 Comic Sans 和背景上的中文句子。
+% 自動轉檔：python -m combkit.weird_beamer 某份.tex（說明見 combkit README 的 weird_beamer 一節）。
+%
+% 每一頁自動換一組調色盤、換一組眼睛和雲的位置、換兩句沒有上下文的話。全部是向量圖，沒有點陣圖。
+%
+% 選項（\usetheme[選項,…]{weirdcore}）
+%     compact          緊湊版：沒有大視窗，內容自己放進白紙方塊（B 環境）；邊界 4 mm。適合「頁數越少越好」
+%     pal=cycle        調色盤照順序輪流（預設）；pal=random 隨機（相鄰兩頁不重複）；pal=night 之類則全部同一組
+%     seed=數字        換一組隨機結果（調色盤的起點、句子的起點）
+%     eyes=8 clouds=3  每頁幾隻眼睛、幾朵雲
+%     opacity=.94      大視窗白底的不透明度（1＝完全不透明；小一點背景會透出來）
+%     cjkfont=字型名   中文字型（預設 DFKai-SB 標楷體，嵌進 PDF 最小）。文件自己已經載入 xeCJK 時不會動它的字型，除非給這個選項
+%     keepfonts        不動字型（預設會改成襯線字，數學維持 Computer Modern）
+%     nodeco           不要背景上的兩句話；nozh 只留英文那一句
+%
+% 每頁想自己指定（寫在 \begin{frame} 前面）
+%     \wcpal{night}                         下一頁的調色盤
+%     \wcdeco{中文句子}{ENGLISH LINE}        下一頁的兩句話（留空就不印）
+%     \look{night}{中文句子}{ENGLISH LINE}   兩個一起
+% 自己加調色盤：\newcommand\palmine{\setpal{天空}{地平線}{地板甲}{地板乙}{重點色}{瞳孔}{標題列左}{標題列右}{便條}}（九個 HTML 色碼），然後 \wcpal{mine}
+%
+% 會變樣子的 beamer 元件：背景、frametitle（Windows 95 標題列，右邊是 framesubtitle 和頁碼）、title page、
+% block／alertblock／exampleblock（白紙＋硬陰影）、itemize／enumerate 的記號、alert 的顏色。
+%
+% 另外提供的指令（緊湊版主要用這些）
+%     \begin{B}{編號}{小標} … \end{B}            一張白紙；\begin{B}[sidebyside,righthand width=30mm]{…}{…} 字 \tcblower 圖 \end{B} 是左字右圖
+%     \begin{col} … \end{col}\hfill\begin{col}…  兩欄（預設每欄 74.9 mm，可寫 \begin{col}[60mm]）
+%     \wctitlebar{左邊的字}{右邊的字}             自己畫一條標題列
+%     \kb{式子} 紅框的結論；\R{紅字}；\Bl{藍字}；\fb{粗體，不斷行}；\wcbold{粗體，會斷行}
+%     文件自己已經定義 \R、\Bl、\kb、B、col 的話不會被蓋掉（1.241.1）；這時用 \wcR、\wcBl、\wckb
+% 粗體都不另外嵌字型：\fb 是同一段字錯開印兩次，\wcbold 是把字描邊。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeweirdcore}[2026/12/04 v1.0 weirdcore beamer theme (combkit)]
+\RequirePackage{iftex}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}\tcbuselibrary{skins}
+
+% ---------- 選項 ----------
+\newif\ifwc@window\wc@windowtrue
+\newif\ifwc@fonts\wc@fontstrue
+\newif\ifwc@deco\wc@decotrue
+\newif\ifwc@zh\wc@zhtrue
+\def\wc@pal{cycle}\def\wc@seed{0}\def\wc@eyes{8}\def\wc@clouds{3}\def\wc@opacity{.94}\def\wc@cjkopt{}
+\DeclareOptionBeamer{compact}{\wc@windowfalse}
+\DeclareOptionBeamer{keepfonts}{\wc@fontsfalse}
+\DeclareOptionBeamer{nodeco}{\wc@decofalse}
+\DeclareOptionBeamer{nozh}{\wc@zhfalse}
+\DeclareOptionBeamer{pal}{\def\wc@pal{#1}}
+\DeclareOptionBeamer{seed}{\def\wc@seed{#1}}
+\DeclareOptionBeamer{eyes}{\def\wc@eyes{#1}}
+\DeclareOptionBeamer{clouds}{\def\wc@clouds{#1}}
+\DeclareOptionBeamer{opacity}{\def\wc@opacity{#1}}
+\DeclareOptionBeamer{cjkfont}{\def\wc@cjkopt{#1}}
+\ProcessOptionsBeamer
+
+% ---------- 字型：怪核用的是「系統預設字型」。中文一套、英數與數學用 TeX 內建的 Latin Modern／Computer Modern ----------
+\newif\ifwc@uni
+\ifXeTeX\wc@unitrue\fi
+\ifLuaTeX\wc@unitrue\fi
+\newcommand\wc@loadfontspec{\@ifpackageloaded{fontspec}{}{\PassOptionsToPackage{no-math}{fontspec}\RequirePackage{fontspec}}}
+\newcommand\wc@setcjk[1]{\IfFontExistsTF{#1}{\setCJKmainfont{#1}\setCJKsansfont{#1}}%
+  {\PackageWarningNoLine{beamerthemeweirdcore}{CJK font #1 not found; background Chinese lines are switched off}\wc@zhfalse}}
+\ifwc@fonts
+  \ifwc@uni\wc@loadfontspec\fi
+  \usefonttheme{professionalfonts}\usefonttheme{serif}
+\fi
+\ifXeTeX
+  \@ifpackageloaded{xeCJK}%
+    {\ifx\wc@cjkopt\@empty\else\wc@loadfontspec\wc@setcjk{\wc@cjkopt}\fi}%
+    {\ifwc@fonts
+       \RequirePackage{xeCJK}%
+       \ifx\wc@cjkopt\@empty\providecommand\cjkfont{DFKai-SB}\else\edef\cjkfont{\wc@cjkopt}\fi
+       \wc@setcjk{\cjkfont}%
+     \else\wc@zhfalse\fi}
+\else
+  \ifLuaTeX\@ifpackageloaded{luatexja}{}{\wc@zhfalse}\else\wc@zhfalse\fi
+\fi
+\@ifpackageloaded{fontspec}%
+  {\IfFontExistsTF{Comic Sans MS}{\newfontfamily\wc@comic{Comic Sans MS}}{\let\wc@comic\sffamily}}%
+  {\let\wc@comic\sffamily}
+% 粗體一：同一套字錯開一點印兩次（不斷行）。真的粗體或 xeCJK 的 AutoFakeBold 都會讓 PDF 多嵌一套中文字。
+\providecommand\fb[1]{{\setbox0\hbox{#1}\leavevmode\rlap{\copy0}\kern.035em\box0}}
+% 粗體二：把字描邊（PDF 的文字繪製模式 2），會斷行，也不多嵌字型。
+\ifXeTeX
+  \newcommand\wcbold[1]{\special{pdf:literal direct 2 Tr \strip@pt\dimexpr.028em\relax\space w}#1\special{pdf:literal direct 0 Tr}}
+\else\ifPDFTeX
+  \newcommand\wcbold[1]{\pdfliteral direct{2 Tr \strip@pt\dimexpr.028em\relax\space w}#1\pdfliteral direct{0 Tr}}
+\else
+  \newcommand\wcbold[1]{\textbf{#1}}
+\fi\fi
+
+% ---------- 版面 ----------
+\setbeamertemplate{navigation symbols}{}
+\ifwc@window
+  \setbeamersize{text margin left=8mm,text margin right=8mm}
+  \setbeamertemplate{headline}{\vskip 2.9mm}                         % 視窗上緣的灰邊
+  \setbeamertemplate{footline}{\vskip 9.2mm}                         % 最下面留給背景上的兩句話
+\else
+  \setbeamersize{text margin left=4mm,text margin right=4mm}
+  \setlength\parindent{0pt}
+\fi
+\AtBeginDocument{%
+  \pgfmathsetmacro\wc@W{\paperwidth/1mm}\pgfmathsetmacro\wc@H{\paperheight/1mm}%
+  \pgfmathsetmacro\wc@TW{\textwidth/1mm}\pgfmathsetmacro\wc@LM{\Gm@lmargin/1mm}\pgfmathsetmacro\wc@RM{\Gm@rmargin/1mm}%
+  \wc@next}
+
+% ---------- 調色盤（combkit weird_fx 的 WEIRD_PALS；每頁換一組） ----------
+% \setpal{天空}{地平線}{地板甲}{地板乙}{重點色}{瞳孔}{標題列左}{標題列右}{便條}
+\newcommand\setpal[9]{\definecolor{sky}{HTML}{#1}\definecolor{haze}{HTML}{#2}\definecolor{floorA}{HTML}{#3}\definecolor{floorB}{HTML}{#4}%
+  \definecolor{acc}{HTML}{#5}\definecolor{iris}{HTML}{#6}\definecolor{barA}{HTML}{#7}\definecolor{barB}{HTML}{#8}\definecolor{note}{HTML}{#9}}
+\newcommand\palvapor{\setpal{6A3ADE}{FF9AE0}{22D8C8}{1A0B3A}{C81E78}{3AF0E0}{1A0B3A}{8A4AC0}{FFF07A}}
+\newcommand\paloriginal{\setpal{3D8BE8}{CFE6FF}{6CC24A}{2F8F3A}{D00000}{2A6FDB}{000080}{1084D0}{FFE600}}
+\newcommand\palnight{\setpal{0A1034}{27377A}{113A33}{04050A}{E22E48}{28A2A2}{04050A}{4A3A9E}{F2E272}}
+\newcommand\palgameboy{\setpal{8BAC0F}{B8D048}{306230}{0F380F}{306230}{527F39}{0F380F}{306230}{D0E6A0}}
+\newcommand\palmint{\setpal{7ED8C8}{DAF8EE}{F4B6D6}{9CC2BA}{D8405F}{4AB8B0}{1E3A3A}{4AB8B0}{FFD86A}}
+\newcommand\palbloodmoon{\setpal{3E0808}{C2452A}{1E1612}{5A3A34}{E01A0C}{F06A2A}{0C0404}{7A1E3A}{F8D8A0}}
+\newcommand\palnewsprint{\setpal{B8B2A6}{DDD6C8}{EEE8DA}{141210}{D21E1E}{8E8A82}{141210}{4E4A44}{E4DCC6}}
+\newcommand\palsepia{\setpal{B0905E}{E4D2A6}{7C6C3C}{2A1E14}{8E3520}{8C9C76}{2A1E14}{6A4A2C}{DDBB62}}
+\newcommand\palacid{\setpal{FF3EA5}{FFC2E2}{B8F000}{6A00A8}{2A2AFF}{00B0FF}{12001E}{6A00A8}{FFE600}}
+\newcommand\wc@palbyindex[1]{\ifcase#1\relax\palvapor\or\paloriginal\or\palnight\or\palgameboy\or\palmint\or\palbloodmoon\or\palnewsprint\or\palsepia\or\palacid\fi}
+\definecolor{w95}{HTML}{C0C0C0}
+\definecolor{kred}{HTML}{E00000}
+\definecolor{kblue}{HTML}{0000D0}
+\palvapor
+
+% ---------- 背景上那兩句沒有上下文的話（各 12 句，照頁碼輪） ----------
+\newcommand\wc@zhbyindex[1]{\ifcase#1\relax 你現在在第幾頁？\or 歡迎回家\or 你記得這裡嗎？\or 請留在原地\or 沒有東西收斂\or 你的工作階段已過期\or
+  我們一直在等你\or 現在幾點了？\or 不要回頭\or 極限不存在，但我們存在\or 此頁面已不存在\or 門沒有鎖喔\fi}
+\newcommand\wc@enbyindex[1]{\ifcase#1\relax YOU HAVE BEEN HERE BEFORE\or IT IS ALWAYS 3 PM HERE\or DO YOU REMEMBER?\or NOBODY LIVES HERE\or
+  THE EXIT IS BEHIND YOU\or PLEASE DO NOT CLOSE YOUR EYES\or THIS PAGE NO LONGER EXISTS\or WELCOME HOME\or NOTHING CONVERGES\or
+  ARE YOU STILL THERE?\or KEEP WALKING\or THE PROOF IS LEFT TO YOU\fi}
+\newcommand\decozh{}\newcommand\decoen{}
+
+% ---------- 每一頁開始前：決定調色盤和句子 ----------
+\newif\ifwc@palmanual\newif\ifwc@decomanual
+\newcount\wc@n\newcount\wc@k
+\newcommand\wcpal[1]{\csname pal#1\endcsname\global\wc@palmanualtrue}
+\newcommand\wcdeco[2]{\gdef\decozh{#1}\gdef\decoen{#2}\global\wc@decomanualtrue}
+\providecommand\look[3]{\wcpal{#1}\wcdeco{#2}{#3}}
+\newcommand\wc@mod[2]{\wc@k=\numexpr#1\relax\divide\wc@k by #2\relax\multiply\wc@k by -#2\relax\advance\wc@k by \numexpr#1\relax}
+\def\wc@strcycle{cycle}\def\wc@strrandom{random}\def\wc@last{0}
+\newcommand\wc@autopal{%
+  \ifx\wc@pal\wc@strcycle
+    \wc@mod{\wc@n-1+\wc@seed}{9}\wc@palbyindex{\wc@k}%
+  \else\ifx\wc@pal\wc@strrandom
+    \pgfmathsetseed{\number\numexpr 977*\wc@seed+131*\wc@n+7\relax}\pgfmathrandominteger\wc@r{1}{8}%
+    \wc@mod{\wc@last+\wc@r}{9}\xdef\wc@last{\the\wc@k}\wc@palbyindex{\wc@k}%
+  \else
+    \csname pal\wc@pal\endcsname
+  \fi\fi}
+\newcommand\wc@autodeco{%
+  \wc@mod{\wc@n-1+\wc@seed}{12}\xdef\wc@zi{\the\wc@k}\wc@mod{5*\wc@n+3+\wc@seed}{12}\xdef\wc@ei{\the\wc@k}%
+  \gdef\decozh{\wc@zhbyindex{\wc@zi}}\gdef\decoen{\wc@enbyindex{\wc@ei}}}
+\newcommand\wc@next{\wc@n=\value{framenumber}\advance\wc@n by 1\relax
+  \ifwc@palmanual\global\wc@palmanualfalse\else\wc@autopal\fi
+  \ifwc@decomanual\global\wc@decomanualfalse\else\wc@autodeco\fi}
+\BeforeBeginEnvironment{frame}{\wc@next}
+
+% ---------- 背景：天空、透視的棋盤地板、雲、眼睛、（大視窗）、兩句話。全部是向量 ----------
+\newcommand\wc@eye[3]{\begin{scope}[shift={(#1,#2)},scale=#3]
+  \filldraw[fill=white,draw=black,line width=.25mm] (-4.2,0) .. controls (-2,3) and (2,3) .. (4.2,0) .. controls (2,-3) and (-2,-3) .. cycle;
+  \fill[iris] (0,0) circle (1.75);\fill[black] (0,0) circle (.9);\fill[white] (.55,.6) circle (.32);
+\end{scope}}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \useasboundingbox (0,0) rectangle (\wc@W,\wc@H);
+    \clip (0,0) rectangle (\wc@W,\wc@H);
+    \pgfmathsetmacro\hz{\wc@H*33/90}\pgfmathsetmacro\cx{\wc@W/2}%            地平線的高度、消失點的 x
+    \shade[top color=sky,bottom color=haze] (0,\hz) rectangle (\wc@W,\wc@H);
+    \fill[floorA] (0,0) rectangle (\wc@W,{\hz+.2});
+    \foreach \i in {0,...,6} {%
+      \pgfmathsetmacro\da{1+0.6*\i}\pgfmathsetmacro\db{1.6+0.6*\i}%
+      \pgfmathsetmacro\ya{\hz*(1-1/\da)}\pgfmathsetmacro\yb{\hz*(1-1/\db)}%
+      \pgfmathtruncatemacro\n{\cx*\db/26+2}%
+      \foreach \j in {-\n,...,\n} {%
+        \pgfmathtruncatemacro\odd{mod(\i+\j+100,2)}%
+        \ifnum\odd=1
+          \fill[floorB] ({\cx+26*\j/\da},\ya) -- ({\cx+26*(\j+1)/\da},\ya) -- ({\cx+26*(\j+1)/\db},\yb) -- ({\cx+26*\j/\db},\yb) -- cycle;
+        \fi}}
+    \fill[floorB!50!floorA] (0,{\hz*(1-1/5.2)}) rectangle (\wc@W,\hz);
+    \pgfmathsetseed{\number\numexpr 11+17*\value{framenumber}+101*\wc@seed\relax}
+    \ifnum\wc@clouds>0
+    \foreach \c in {1,...,\wc@clouds} {%
+      \pgfmathsetmacro\qx{rnd*\wc@W}\pgfmathsetmacro\qy{\wc@H*(50+rnd*36)/90}\pgfmathsetmacro\qs{0.7+rnd*0.9}%
+      \fill[white] (\qx,\qy) ellipse ({9*\qs} and {2.6*\qs}) ({\qx+5*\qs},{\qy+1.8*\qs}) ellipse ({5*\qs} and {2.4*\qs})
+                   ({\qx-4*\qs},{\qy+1.2*\qs}) ellipse ({4*\qs} and {2*\qs});}
+    \fi
+    \ifnum\wc@eyes>0
+    \foreach \e in {1,...,\wc@eyes} {%
+      \pgfmathsetmacro\ex{rnd*\wc@W}\pgfmathsetmacro\ey{rnd*\wc@H}\pgfmathsetmacro\es{0.5+rnd*1.0}\wc@eye{\ex}{\ey}{\es}}
+    \fi
+    \ifwc@window
+      \pgfmathsetmacro\xa{\wc@LM-2.2}\pgfmathsetmacro\xb{\wc@W-\wc@RM+2.2}\pgfmathsetmacro\wya{7.6}\pgfmathsetmacro\wyb{\wc@H-2}%
+      \fill[black] (\xb,{\wya-.9}) rectangle ({\xb+.9},{\wyb-.9}) ({\xa+.9},{\wya-.9}) rectangle ({\xb+.9},\wya);
+      \fill[white,fill opacity=\wc@opacity] ({\xa+.7},{\wya+.7}) rectangle ({\xb-.7},{\wyb-.7});
+      \fill[w95,even odd rule] (\xa,\wya) rectangle (\xb,\wyb) ({\xa+.7},{\wya+.7}) rectangle ({\xb-.7},{\wyb-.7});
+      \draw[white,line width=.2mm] ({\xa+.1},{\wya+.1}) -- ({\xa+.1},{\wyb-.1}) -- ({\xb-.1},{\wyb-.1});
+      \draw[black!65,line width=.2mm] ({\xa+.1},{\wya+.1}) -- ({\xb-.1},{\wya+.1}) -- ({\xb-.1},{\wyb-.1});
+    \fi
+    \ifwc@deco
+      \ifwc@zh
+        \ifx\decozh\@empty\else
+          \node[anchor=south west,rotate=1.2,fill=note,text=kred,inner xsep=1mm,inner ysep=.5mm,font=\fontsize{8.5}{9}\selectfont] at (4.5,.9) {\fb{\decozh}};
+        \fi
+      \fi
+      \node[anchor=south east,rotate=-1,text=black,inner sep=0,font=\wc@comic\bfseries\fontsize{8}{8}\selectfont] at ({\wc@W-4.8},1.75) {\decoen};
+      \node[anchor=south east,rotate=-1,text=white,inner sep=0,font=\wc@comic\bfseries\fontsize{8}{8}\selectfont] at ({\wc@W-4.5},2.0) {\decoen};
+    \fi
+  \end{tikzpicture}}
+
+% ---------- Windows 95 的標題列 ----------
+% \wcpagetext：標題列最右邊的頁碼（想寫成「第 3/12 頁」就 \renewcommand 它）
+\newcommand\wcpagetext{\insertframenumber/\inserttotalframenumber}
+\newcommand\wc@btn[2]{\fill[w95] (#1,1.2) rectangle ++(3.6,3.8);\draw[white,line width=.15mm] (#1,1.2) -- ++(0,3.8) -- ++(3.6,0);
+  \draw[black,line width=.15mm] (#1,1.2) -- ++(3.6,0) -- ++(0,3.8);\node[inner sep=0,text=black,font=\fontsize{6}{6}\selectfont] at ({#1+1.8},3.1) {#2};}
+% \wc@bar{左}{右}{漸層左端}{漸層右端}：漸層條、三個按鈕、兩邊的字（座標單位 mm，原點在文字區左緣）
+\newcommand\wc@bar[4]{%
+  \shade[left color=barA,right color=barB] (#3,.7) rectangle (#4,5.5);
+  \node[anchor=west,inner sep=0,text=white,font=\fontsize{9.5}{10}\selectfont] at ({#3+1.3},3.05) {\fb{#1}\vphantom{$($}};
+  \wc@btn{#4-4.2}{$\times$}\wc@btn{#4-8.2}{$\square$}\wc@btn{#4-12.2}{\rule[-.9mm]{1.5mm}{.3mm}}
+  \node[anchor=east,inner sep=0,text=white,font=\fontsize{7.5}{8}\selectfont] at ({#4-14},3.05) {#2};}
+% \wctitlebar{左邊的字}{右邊的字}：獨立的一條（有灰框和陰影），寬＝文字區
+\newcommand\wctitlebar[2]{\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (\wc@TW,6.2);
+  \fill[black] (.8,-.8) rectangle ({\wc@TW+.8},5.4);
+  \fill[w95] (0,0) rectangle (\wc@TW,6.2);
+  \draw[white,line width=.2mm] (.1,.1) -- (.1,6.1) -- ({\wc@TW-.1},6.1);
+  \draw[black!65,line width=.2mm] (.1,.1) -- ({\wc@TW-.1},.1) -- ({\wc@TW-.1},6.1);
+  \wc@bar{#1}{#2}{.7}{\wc@TW-.7}
+\end{tikzpicture}}
+% 大視窗裡的標題列：灰底接到視窗的邊框
+\newcommand\wc@wintitle[2]{\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (\wc@TW,6.2);
+  \fill[w95] (-1.5,.1) rectangle ({\wc@TW+1.5},6.6);
+  \wc@bar{#1}{#2}{-1.1}{\wc@TW+1.1}
+\end{tikzpicture}}
+\newcommand\wc@ftright{\ifx\insertframesubtitle\@empty\else\insertframesubtitle\hspace{2.5mm}\fi\wcpagetext}
+\ifwc@window
+  \setbeamertemplate{frametitle}{\nointerlineskip\wc@wintitle{\insertframetitle}{\wc@ftright}\par\nointerlineskip\vskip 1.4mm}
+\else
+  \setbeamertemplate{frametitle}{\nointerlineskip\vskip 2.4mm\wctitlebar{\insertframetitle}{\wc@ftright}\par\nointerlineskip\vskip .6mm}
+\fi
+
+% ---------- 顏色與記號 ----------
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{structure}{fg=kblue}
+\setbeamercolor{alerted text}{fg=kred}
+\setbeamercolor{example text}{fg=black}
+\setbeamertemplate{itemize item}{\textcolor{acc}{\rule[.12ex]{.85ex}{.85ex}}}
+\setbeamertemplate{itemize subitem}{\textcolor{black}{\rule[.2ex]{.6ex}{.6ex}}}
+\setbeamertemplate{itemize subsubitem}{\textcolor{acc}{\rule[.25ex]{.45ex}{.45ex}}}
+\setbeamertemplate{enumerate item}{{\setlength\fboxsep{.5mm}\colorbox{acc}{\textcolor{white}{\insertenumlabel}}}}
+\setbeamertemplate{enumerate subitem}{\textcolor{acc}{\insertenumlabel.\insertsubenumlabel}}
+
+% ---------- beamer 的 block：白紙＋硬陰影 ----------
+\newtcolorbox{wc@paper}[1][]{enhanced,sharp corners,boxrule=.25mm,colframe=black,colback=white,boxsep=0pt,
+  left=1.3mm,right=1.3mm,top=1mm,bottom=1mm,before skip=1.6mm,after skip=2.4mm,shadow={.7mm}{-.7mm}{0mm}{black},#1}
+\newcommand\wc@blocktitle[1]{\ifx\insertblocktitle\@empty\else{\textcolor{#1}{\rule[.12ex]{.85ex}{.85ex}\hspace{.5em}\wcbold{\insertblocktitle}}}\par\vspace{.5mm}\fi}
+\setbeamertemplate{block begin}{\begin{wc@paper}\wc@blocktitle{acc}}
+\setbeamertemplate{block end}{\end{wc@paper}}
+\setbeamertemplate{block alerted begin}{\begin{wc@paper}[colframe=kred,boxrule=.4mm]\wc@blocktitle{kred}}
+\setbeamertemplate{block alerted end}{\end{wc@paper}}
+\setbeamertemplate{block example begin}{\begin{wc@paper}[colback=note!45!white]\wc@blocktitle{black}}
+\setbeamertemplate{block example end}{\end{wc@paper}}
+
+% ---------- 標題頁：三層錯開的大字 ----------
+\newcommand\wc@layer[3]{\node[anchor=north west,inner sep=0,align=left,text width=\dimexpr\textwidth-6mm\relax,text=#1,font=\LARGE] at (#2) {\wcbold{#3}};}
+\newcommand\wc@titlebody{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \wc@layer{note}{.7,-.7}{\inserttitle}\wc@layer{kred}{.35,-.35}{\inserttitle}\wc@layer{black}{0,0}{\inserttitle}
+  \end{tikzpicture}\par
+  \ifx\insertsubtitle\@empty\else\vspace{2mm}{\large\textcolor{kred}{\insertsubtitle}}\par\fi
+  \vspace{4mm}%
+  {\insertauthor}\par
+  \ifx\insertinstitute\@empty\else\vspace{1mm}{\small\insertinstitute}\par\fi
+  \vspace{1mm}{\small\insertdate}\par}
+\ifwc@window
+  \setbeamertemplate{title page}{\vbox{}\vfill\hspace*{3mm}\begin{minipage}{\dimexpr\textwidth-6mm\relax}\raggedright\wc@titlebody\end{minipage}\vfill}
+\else
+  \setbeamertemplate{title page}{\vbox{}\vfill\begin{wc@paper}[left=3mm,right=3mm,top=3mm,bottom=3mm]\raggedright\wc@titlebody\end{wc@paper}\vfill}
+\fi
+
+% ---------- 緊湊版的零件：白紙方塊（一段一張）、兩欄、紅框 ----------
+\newcommand\wc@tg[2]{{\setlength\fboxsep{.55mm}\colorbox{acc}{\textcolor{white}{\fb{#1}}}}\hspace{.9mm}\fb{#2}\hspace{1.6mm}}
+\newcommand\wc@blkset{\setlength\parskip{.3mm}\setlength\abovedisplayskip{1.3pt}\setlength\belowdisplayskip{1.3pt}%
+  \setlength\abovedisplayshortskip{0pt}\setlength\belowdisplayshortskip{1.3pt}\setlength\jot{.6pt}\raggedright\fontsize{7}{8.7}\selectfont}
+% 下面這些短名字，文件自己已經定義的話就不蓋掉（例如很多人把 \R 定成實數）；這時用 \wcR、\wcBl、\wckb
+\@ifundefined{B}{\newtcolorbox{B}[3][]{enhanced,sharp corners,boxrule=.25mm,colframe=black,colback=white,boxsep=0pt,
+  left=1mm,right=1mm,top=.75mm,bottom=.75mm,before skip=0mm,after skip=1.9mm,shadow={.7mm}{-.7mm}{0mm}{black},
+  sidebyside gap=1.5mm,lower separated=false,sidebyside align=center,halign lower=center,#1,
+  before upper={\wc@blkset\wc@tg{#2}{#3}},before lower={\wc@blkset}}}{}
+\@ifundefined{col}{\newenvironment{col}[1][74.9mm]{\begin{minipage}[t]{#1}\vspace{0pt}}{\end{minipage}}}{}
+\newcommand\wckb[1]{{\setlength\fboxsep{.7mm}\setlength\fboxrule{.3mm}\fcolorbox{kred}{white}{$\displaystyle #1$}}}   % 框起來的結論
+\newcommand\wcR[1]{\textcolor{kred}{#1}}
+\newcommand\wcBl[1]{\textcolor{kblue}{#1}}
+\providecommand\kb{\wckb}\providecommand\R{\wcR}\providecommand\Bl{\wcBl}
+\providecommand\tg{\wc@tg}\providecommand\blkset{\wc@blkset}

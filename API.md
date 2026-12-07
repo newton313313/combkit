@@ -4652,6 +4652,47 @@ fy_shuffle.py —— Fisher–Yates 洗牌、Sattolo、常見的偏差（純 Pyt
 - `coin_flip_possible(n: int)` — 
 - `check()` — 
 
+## `combkit.galton_watson`
+
+galton_watson.py —— Galton–Watson 分支過程（純 Python＋numpy，不 import manim）
+
+常數：`SAGE_JSON`、`TOY`
+
+- `mean(p)` — 
+- `var(p)` — 
+- `pgf(p, s)` — 
+- `dpgf(p, s, order=1)` — f 的第 order 階導數在 s 的值。
+- `poly_mul(a, b)` — 
+- `poly_compose(a, b)` — a(b(s)) 的係數。
+- `pgf_iter(p, n)` — f_n 的係數：第 k 項是 P(Z_n = k)。
+- `fn0(p, n)` — 
+- `ext_prob(p, it=100000, tol=1e-15)` — 
+- `ext_prob_quadratic(p)` — 
+- `mean_zn(m, n)` — 
+- `var_zn(m, s2, n)` — 
+- `moments_of(coeffs)` — 
+- `var_wn(m, s2, n)` — 
+- `var_w(m, s2)` — 
+- `pois_f(m, s)` — 
+- `pois_q(m, it=4000)` — 
+- `pois_fn0(m, n)` — 
+- `near_critical(m, f2)` — 
+- `geo_f(s)` — 
+- `geo_fn(n, s)` — 
+- `sub_f(s)` — 
+- `sub_fn(n, s)` — 
+- `phi(f, s)` — 
+- `conv_power(p, k)` — 
+- `dwass_pmf(p, k)` — 
+- `progeny_series(p, K)` — h(s) = s f(h(s))：回傳 [P(T=0)=0, P(T=1), …, P(T=K)]。
+- `borel_pmf(m, k)` — 
+- `lukasiewicz(xi)` — 
+- `cycle_shifts(x)` — 每個循環移位（從第 r+1 個開始，r = 1..k；r = k 是不動）是不是「好的」：所有真部分和 ≥ 0。
+- `good_shift(x)` — 循環引理的證明給的那一個 r：部分和第一次達到最小值的位置。
+- `tree_from_counts(xi)` — 廣度優先的兒子數 → 每一代的父親編號（同 make_gifs 的 par）。xi 要剛好描述一棵完整的樹。
+- `gif_data(cache=None)` — 
+- `check(sim=False)` — 
+
 ## `combkit.gasket_forms`
 
 gasket_forms.py —— Apollonius 墊片與 Ford 圓（gasketart）的數學：曲率－中心座標 (k, kx, ky) 的 Apollonius 群生成、
@@ -8695,6 +8736,46 @@ symosc.py —— 對稱群與耦合振盪子：D3、破缺到 C3／C2、四元�
 - `check()` — 
 - `main()` — `python utils/symosc.py`、`python -m symosc` 與安裝後的 `symosc-check` 都跑這裡。
 
+## `combkit.threshold_sde`
+
+threshold_sde.py —— 門檻擴散（分段線性 drift、冪次擴散）與近似最大概似估計 AMLE
+
+常數：`TRUE_R`、`TRUE_B`、`TRUE_S`、`GAMMA`、`DT`、`X0`、`N_OBS`、`SAGE_JSON`
+
+- `regime(x, r)` — 第幾段（從 0 算）；門檻本身屬於下面那一段。
+- `centres(B=TRUE_B)` — 
+- `drift(x, r=TRUE_R, B=TRUE_B)` — 
+- `diffusion(x, r=TRUE_R, S=TRUE_S, gamma=GAMMA)` — 
+- `simulate(n=N_OBS, r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA, dt=DT, x0=X0, seed=0, substeps=1, floor=1e-10)` — Euler–Maruyama。substeps > 1：每個觀測間隔裡走 substeps 小步（資料比較接近真正的 SDE）。回傳長度 n+1 的陣列。
+- `simulate_ensemble(npath, nstep, r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA, dt=DT, x0=X0, seed=0, floor=1e-10)` — 
+- `riemann_sums(W)` — 同一條路徑的兩種黎曼和：(Itô＝左端點, Stratonovich＝中點)。極限是 ½(W_T²−T) 與 ½W_T²。
+- `phi(k, x, B=TRUE_B, S=TRUE_S, gamma=GAMMA)` — Φ_k(x)＝∫2(β_k0+β_k1 x)/(σ_k² x^{2γ}) dx＝(2/σ_k²)[β_k0 L_{1−2γ}(x)+β_k1 L_{2−2γ}(x)]，L_p＝x^p/p（p＝0 時是 log x）。
+- `log_kappa(r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA)` — log κ_k（κ_1＝1）：在每個門檻要求 σ²π 連續。
+- `log_stationary(x, r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA)` — 
+- `stationary(x, r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA)` — 歸一化前的 π(x)（κ_1＝1）。指數可能很大，要歸一化的請用 stationary_density。
+- `stationary_density(r=TRUE_R, B=TRUE_B, S=TRUE_S, gamma=GAMMA, lo=0.05, hi=4.5, n=89001)` — → (x, π, 各段質量)。格點包含每個門檻的兩側（門檻本身算下面那一段，上面那一段從 r+1e-12 開始）。
+- `jump_ratios(S=TRUE_S)` — π(r_k⁺)/π(r_k⁻)＝σ_k²/σ_{k+1}²（因為 σ²π 連續，而 x^{2γ} 在門檻兩側相同）。
+- `gamma_params(b0, b1, s)` — γ＝1/2：π ∝ x^{a−1} e^{−λx}，a＝2β0/σ²，λ＝−2β1/σ²。回傳 (a, λ)。
+- `masses_gamma(r=TRUE_R, B=TRUE_B, S=TRUE_S)` — γ＝1/2 的各段質量（和為 1），用正則化不完全 Gamma 函數 P(a, x)；不做數值積分。
+- `two_sigma_ou(s1=1.0, s2=2.0)` — μ＝−x、σ＝s1（x≤0）｜s2（x>0）：π＝A e^{−x²/s1²}（左）、A (s1²/s2²) e^{−x²/s2²}（右）。回傳 (A, 左質量, 右質量)。
+- `increments(X, gamma=GAMMA)` — 
+- `fit_fixed(X, r, dt=DT, gamma=GAMMA, min_count=50, _pre=None)` — 固定門檻的最大概似。每一段是加權最小平方（權重 w＝X^{−2γ}）：
+- `neg2loglik(X, r, B, S, dt=DT, gamma=GAMMA)` — 任意參數的 −2ℓ（Euler 核）。fit_fixed 的解應該讓它最小。
+- `candidates(X, grid=30, trim=(0.05, 0.95))` — 門檻候選：把 X_0…X_{q−1} 排序，在第 5% 到第 95% 之間等間隔（照名次）取 grid 個。和 Fortran 的 GridIndex 相同。
+- `search(X, K=3, dt=DT, gamma=GAMMA, grid=30, min_count=50, trim=(0.05, 0.95), surface=False)` — 窮舉門檻（照 Fortran 的迴圈順序，嚴格變小才換）。回傳 dict(r, b0, b1, sig, m2ll, n_eval[, surface＝[(r, m2ll 或 nan)]])。
+- `search_fast(X, K=3, dt=DT, gamma=GAMMA, grid=30, min_count=50, trim=(0.05, 0.95))` — 和 search 同樣的窮舉，但每組門檻只花 O(K)：把增量照 X_{j−1} 排序後做前綴和，
+- `n_params(K)` — K 個門檻：K+1 段各 (β0, β1, σ)，加上 K 個門檻 ＝ 4K+3。
+- `aic(m2ll, K)` — 
+- `bic(m2ll, K, n)` — 
+- `hqic(m2ll, K, n)` — 
+- `euler_kernel(x, dt, b0, b1, s, gamma=GAMMA)` — 一步的 Euler 核 N(平均, 變異數)。
+- `cross_prob(a)` — 反射原理：布朗運動在一步之內到過 a 個標準差以外的機率＝2(1−Φ(a))＝erfc(a/√2)。
+- `mfpt(x, lo, hi, mu, sig2, n=40001)` — 從 x 出發、第一次離開 (lo, hi) 的平均時間（兩端吸收）。mu、sig2 是可以分段的向量化函數。
+- `mehler(x, tau)` — 簡諧振子（ħ＝m＝ω＝1）從 ψ0≡1 出發的虛時間演化：(cosh τ)^{−1/2} exp(−x² tanh τ/2)。
+- `check(verbose=True)` — 
+- `search_count(grid=30, K=3)` — 窮舉要試幾組門檻：C(grid, K)。
+- `two_threshold_ou()` — 習題：μ＝−x，|x|>1 時 σ＝1、|x|≤1 時 σ＝2。外段 A e^{−x²}、中段 B e^{−x²/4}，σ²π 連續。回傳 (A, 外段質量, 中段質量)。
+
 ## `combkit.tikz_trees`
 
 tikz_trees.py —— 平面樹（有根、子樹有順序）的 TikZ 畫法（純 Python，不需要 manim）
@@ -10436,6 +10517,22 @@ wedge_sum.py（由 wedge_sum 的 codes\utils\wedge.py 同步）—— 楔和（w
 - `torus_sum_torus()` — 
 - `G(rank, *tors)` — 
 - `check(verbose: bool=False)` — 
+
+## `combkit.weird_beamer`
+
+weird_beamer.py —— 把任何一份 beamer 投影片變成怪核（weirdcore）風格（1.241.0；純 Python＋LaTeX，不需要 ManimGL）
+
+常數：`THEME_NAME`、`THEME`、`PALS`、`MARK`、`JUNK`、`_USE`、`_OWN`、`_WEIRD`、`DEMO`
+
+- `install(folder)` — 把主題檔複製到 folder（已經有而且內容一樣就不動）。傳回它的路徑。
+- `theme_options(pal='cycle', seed=0, compact=False, eyes=None, clouds=None, opacity=None, cjkfont=None, keepfonts=False, nodeco=False, nozh=False)` — → \usetheme[…]{weirdcore} 方括號裡的字串（預設值不寫出來）。
+- `convert_text(src, options='', keepfonts=None)` — beamer 原始碼 → (套上怪核主題的原始碼, 要人看的提醒)。只動 \begin{document} 之前的部分。
+- `guess_engine(src)` — 看導言區用了什麼套件，猜該用哪個編譯器。
+- `compile_tex(tex, engine='xelatex', runs=2, clean=True)` — 在 tex 所在的資料夾編譯 runs 次。→ dict(pdf, pages, kb, overfull, missing)；失敗就丟 RuntimeError（.log 留著）。
+- `convert(tex, out=None, compile=True, engine=None, runs=2, **opts)` — 把 tex（beamer 主檔）轉成怪核版：寫 <檔名>_weird.tex、把主題檔放到旁邊、編譯。原檔不動。
+- `demo(folder, compile=True)` — 在 folder 寫一份最小的範例 weird_demo.tex（四頁，各種元件各一次）並編譯。
+- `check(with_tex=False)` — 
+- `main(argv=None)` — 
 
 ## `combkit.wigner_forms`
 
@@ -13971,12 +14068,67 @@ wedge_sum_draw.py（由 wedge_sum 的 codes\utils\wedge_draw.py 同步）—— 
 - `matrix_tex(t4)` — 
 - `torus_square(center=ORIGIN, side=2.4, width=5.0, labels=True)` — 
 
+## `combkit.draw.weird_film`
+
+weird_film.py —— 有旁白、音效與隨機背景的怪核教學影片基底（ManimGL）
+
+常數：`VOICE_ON`、`EN_ON`、`SEC_PER_CHAR`、`MIX_PROPS`
+
+- `tag(height, fps)` — 輸出檔名的尾巴：720p 30 fps 不加；其餘例如 _1080p、_720p6。
+- `plain(key)` — 把 $...$ 拿掉。
+- `speak_text(key)` — 字幕 → 要念的話：$...$ 轉成中文念法；轉不了就把數學式略過。回傳 (話, "auto" 或 "plain")。
+- `load_subs(folder, pattern='*.json')` — 讀英文字幕 → {中文字幕（say 的各段接起來）: 英文}。folder 裡每個 json 是一串 {"zh": …, "en": …}（多的欄位不管），
+- `look_rng(film_seed, cls_name, seg)` — rand_backdrop 的亂數：由影片的種子、類別名稱、第幾段決定，所以每次輸出抽到的都一樣。
+- `pick_look(rng, pal='random', kind='random', last_pal=None, recent=(), pal_pool=('original',) + tuple(Wf.WEIRD_PALS), tpl_share=0.5)` — 抽這一段的樣子 → (調色盤, "template" 或 "mix", 模板或場景的名稱, 構圖的種子)。
+- **class `FilmScene`** — 
+  - `.setup()` — 
+  - `.cue(kind, name, **kw)` — 
+  - `.sfx(name, **kw)` — 
+  - `.tear_down()` — 
+  - `.make_caption(*parts, color=PAPER)` — 字幕；self.subs 裡查得到英文時，在下面加一行小字（黑底一起包住）。
+  - `.say(*parts, wait=None, color=PAPER, speak=None)` — 
+  - `.clear_say()` — 
+  - `.set_backdrop(bg, cut=True)` — 把一張現成的圖（self.img 做的 ImageMobject）換成背景。
+  - `.backdrop(*args, **kw)` — 
+  - `.rand_backdrop(text=None, lines=None, seed=None, pal='random', kind='random', dark=0.0, cut=True)` — 隨機背景：調色盤與構圖都抽籤。
+  - `.title(*args, **kw)` — 
+  - `.pop(*mobs, **kw)` — 
+  - `.play(*anims, **kw)` — 
+  - `.cutaway(*mobs)` — 
+  - `.clear_stage(keep=(), glitch=0)` — 
+  - `.glitch(frames=4)` — 
+  - `.flash_text(text, frames=5, **kw)` — 
+  - `.card(*rows, title=None, buff=0.22, align=LEFT, pad=0.3, fill=PAPER)` — 幾列（Mobject，或字串＝一行中文）由上往下排在一張白紙上；title 給了就改用 Windows 95 視窗。.rows 是各列。
+  - `.reveal(card, says=(), gap=0.5, **kw)` — 先出紙，再一列一列出內容。says[i] 是第 i 列出現時的字幕（字串、tuple＝幾段、dict＝say 的參數，None＝不說）。
+  - `.table(rows, col_buff=0.45, row_buff=0.2, align=None)` — rows：二維的 Mobject。每一欄照自己最寬的那格對齊（align[j]＝LEFT／RIGHT／ORIGIN）。回傳 VGroup（.cells[i][j]）。
+  - `.plot(xr, yr, size=(6.0, 4.0), pos=ORIGIN, xs=(), ys=(), title=None, tick=22, fmt='{:g}', margin=(0.7, 0.4, 0.3, 0.55))` — 一張放在 Windows 95 視窗（給 title）或白紙（title=None）上的圖：左軸與下軸交在 (xr[0], yr[0])。
+  - `.area(ax, x, y, color=PBLUE, opacity=0.3, base=None)` — 曲線底下的面積（填色，沒有邊線）；base＝底線的高度（預設是 y 軸的下端）。
+  - `.curve(ax, x, y, color=INK, width=3.0)` — 資料點連成的折線（一個 VMobject）。
+  - `.hist(ax, mids, h, color=PBLUE, opacity=0.45, width=1.5)` — 直方圖：一個填色的階梯形（mids 是每格的中點、等寬）。
+  - `.dots(ax, x, y, r=0.05, color=PRED)` — 
+  - `.vline(ax, x, color=PRED, width=3.0, dash=0.1)` — 
+- `check()` — 
+
 ## `combkit.draw.weird_fx`
 
 combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中的眼睛、棋盤地板、紅門、長眼睛的蘑菇、通往天空的樓梯、
 
-常數：`IRISES`、`TEMPLATES`、`PAINT_COLORS`、`PAINT_FONTS`、`WEIRD_TEXTS`、`WEIRD_MUSIC_PROMPTS`、`LOOKS`、`SCENES`、`PROPS`
+常數：`ROLE_ANCHORS`、`GREY_ROLES`、`HUE_ROLES`、`ART_PAL_MODULES`、`_M1`、`_M2`、`_ANCHOR_LAB`、`WEIRD_PALS`、`_PAL`、`IRISES`、`LAYOUTS`、`TEMPLATES`、`PAINT_COLORS`、`PAINT_FONTS`、`WEIRD_TEXTS`、`WEIRD_MUSIC_PROMPTS`、`LOOKS`、`SCENES`、`PROPS`
 
+- `lab(h)` — 色碼 → OKLab (L, a, b)。L 是明度（0 黑、1 白），(a, b) 的長度是彩度、角度是色相。
+- `unlab(v)` — OKLab → 色碼。超出 sRGB 的顏色：明度與色相不動，彩度縮到剛好裝得下。
+- `mix_hex(h1, h2, t)` — 兩個色碼在 OKLab 裡混（t = 0 是 h1，1 是 h2）。
+- `role_of(h)` — 這個色碼在原來的怪核配色裡算哪個角色：HUE_ROLES 之一，或 "grey"（彩度很低的：黑、灰、白、米白）。
+- **class `WeirdPal`** — 解析好的調色盤：角色 → 色碼（只放有換的角色；沒放的角色照原色）。.name 是名稱（也當快取的鍵）。
+  - `.col(h, role=None)` — 原配色的色碼 h → 這個調色盤裡的色碼。role 明講角色（None：用 role_of 判斷）。
+- `pal_from_colors(colors, bg=None, ink=None, name=None)` — 隨便一組顏色 → 完整的怪核調色盤（每個角色都有顏色）。colors：色碼的串列（至少一個）。
+- `as_pal(p)` — 各種寫法 → WeirdPal（None → None，表示「不換」）：
+- `set_palette(p)` — 把目前的調色盤設成 p（寫法見 as_pal；None 或 "original"＝原色）。回傳之前的那一個。
+- `use_palette(p)` — with use_palette("night"): ... —— 這段程式裡畫的東西都用這個調色盤。p＝None：不換（外面是什麼就是什麼）。
+- `current_palette()` — 
+- `pcol(h, role=None, pal=None)` — 原配色的色碼 → 目前調色盤（或指定的 pal）裡的色碼。沒有調色盤時原樣回傳。
+- `rgb(h, role=None)` — 色碼 →（經過目前的調色盤）→ RGB 陣列（0..255）。這個模組裡所有顏色都走這裡。
+- `palette_card(pal, w=1200, h=150)` — 一張色票：這個調色盤每個角色的顏色（由左到右照 ROLE_ANCHORS 的順序；沒換的角色顯示原色）。
 - `fbm(shape, rng, octaves=5, base=(4, 4))` — 分形雜訊（0..1）：幾層隨機格點各放大到 shape 再相加，每層頻率加倍、振幅減半。base＝第一層的格數（列, 行）。
 - `sky(size, top='#2F6FD0', bottom='#A8CCF0', cover=0.42, cloud='#FFFFFF', seed=0, base=3, soft=0.1)` — 天空：上下漸層＋雜訊做的雲。cover＝雲佔的比例（0 沒有雲）。
 - `floor_uv(size, horizon=0.5, cam_h=1.0, f=1.0, vanish=0.5)` — 地平面的透視座標。相機高 cam_h、焦距 f（畫面高的倍數）、地平線在畫面高的 horizon 處、消失點的 x 在畫面寬的 vanish 處。
@@ -14004,12 +14156,14 @@ combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中
 - `grain_layer(size, amount=0.16, seed=0, cell=1)` — 雜訊層（透明底的整層）：每個點隨機偏白或偏黑，透明度平均約 0.8·amount。cell＝雜訊顆粒的邊長（像素）。
 - `pillarbox(size, bar=0.05, color='#000000')` — 左右兩條黑邊（各佔畫面寬的 bar）。
 - `degrade(img, scale=0.5, quality=28, blur=0.0)` — 弄髒：縮小到 scale 倍、用低品質 JPEG 壓一次、再放大回原來的大小。
-- `tpl_watchers(size=(1440, 1440), seed=1, n_eyes=7, text=None, horizon=0.53)` — 藍天、草地、一條彎路、粉紅色小屋；天上飄著 n_eyes 隻大眼睛。text：畫面下方的一行紅色重影字（None 不放）。
-- `tpl_corridor(size=(960, 1440), seed=2, text=None)` — 水泥走廊，左邊整排開窗看得到傍晚的雲海，地上長草；中間站一個披黑斗篷、星星頭的人，腳邊有霧。
-- `tpl_mushroom(lines=('沒有東西收斂', '醒醒', '全部都是反例', '你不是良定義的'), size=(1440, 1440), seed=3, rows=4, horizon=0.56)` — 黑底、棋盤地板通到遠處一扇紅門，兩邊各一排長眼睛的紅蘑菇；四行紅色重影字。
-- `tpl_dream(size=(1620, 1080), seed=4, text=None, horizon=0.6)` — 粉紫色的天空、彩虹、雲裡淡淡的眼睛；草地上一條小路，站著電視頭的小孩；旁邊飄著一扇開著的紅門（門裡是棋盤地），前景幾朵眼睛花。
-- `tpl_stairs(text='要不要吃塊餅乾？ :)', size=(1440, 1080), seed=5, horizon=0.67)` — 藍天白雲、一片平平的草地；天上飄著一張木椅，一道樓梯彎彎地通到天上；一行紅色襯線字；雜訊很重，左右有黑邊。
-- `tpl_pool(lines=('我們會再見面的', '在某個可積的日子……'), size=(1200, 1440), seed=6)` — 粉紅色磁磚的拱形水道，一段一段往深處變黃、變藍、變黑，底下的水倒映著牆；下方兩行打字機似的字。
+- `fresh_seed()` — 一個新的 seed（模板的 seed=None 時用；記在 k.meta["seed"]，傳回去就能重現那一張）。
+- `scatter(rng, n, box=(0.05, 0.05, 0.95, 0.5), r=(0.05, 0.12), aspect=1.0, gap=1.0, avoid=(), tries=60, power=1.0)` — 在 box＝(x0, y0, x1, y1)（畫面比例座標）裡隨機擺 n 個圓，盡量不重疊。回傳 [(cx, cy, r), ...]（照擺的順序）。
+- `tpl_watchers(size=(1440, 1440), seed=1, n_eyes=None, text=None, horizon=0.53, pal=None, layout='random')` — 藍天、草地、一條彎路、粉紅色小屋；天上飄著大大小小的眼睛。text：畫面下方的一行紅色重影字（None 不放）。
+- `tpl_corridor(size=(960, 1440), seed=2, text=None, pal=None, layout='random', n_figures=None)` — 水泥走廊，左邊整排開窗看得到傍晚的雲海，地上長草；走廊裡站著披黑斗篷、星星頭的人，腳邊有霧。
+- `tpl_mushroom(lines=('沒有東西收斂', '醒醒', '全部都是反例', '你不是良定義的'), size=(1440, 1440), seed=3, rows=None, horizon=0.56, pal=None, layout='random')` — 黑底、棋盤地板通到遠處一扇紅門，兩邊各一排長眼睛的紅蘑菇；幾行紅色重影字。
+- `tpl_dream(size=(1620, 1080), seed=4, text=None, horizon=0.6, pal=None, layout='random', n_eyes=None, n_flowers=None)` — 粉紫色的天空、彩虹、雲裡淡淡的眼睛；草地上一條小路，站著電視頭的小孩；旁邊飄著一扇開著的紅門（門裡是棋盤地），前景幾朵眼睛花。
+- `tpl_stairs(text='要不要吃塊餅乾？ :)', size=(1440, 1080), seed=5, horizon=0.67, pal=None, layout='random', n_chairs=None)` — 藍天白雲、一片平平的草地；天上飄著木椅，一道樓梯彎彎地通到天上；一行紅色襯線字；雜訊很重，左右有黑邊。
+- `tpl_pool(lines=('我們會再見面的', '在某個可積的日子……'), size=(1200, 1440), seed=6, pal=None, layout='random')` — 粉紅色磁磚的拱形水道，一段一段往深處變黃、變藍、變黑，底下的水倒映著牆；下方幾行打字機似的字。
 - `lowres(img, factor=0.3, mode='blur', colors=0)` — 低解析度：縮到 factor 倍再放大回原來的大小。
 - `rough_pad(fringe)` — rough_cutout 在四周多留的邊（像素）。
 - `rough_cutout(img, seed=0, fringe=4, fringe_color='#FFFFFF', jag=0.6, pixel=1.0, chop=0)` — 粗糙的去背：像用套索隨手圈出來的。回傳的圖四周比原圖多 rough_pad(fringe) 像素，透明度只有 0 和 255（沒有柔邊）。
@@ -14018,14 +14172,83 @@ combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中
 - `scribble(d=300, kind='circle', color='#FF0000', width=None, seed=0)` — 用滑鼠隨手畫的記號（d×d，沒有反鋸齒）。kind："circle" 沒對準的圈、"arrow" 箭頭、"cross" 叉、"line" 抖抖的底線。
 - `pick_text(rng, kind=None)` — 從 WEIRD_TEXTS 抽一句。kind＝分類名稱（None：隨機分類）。
 - `apply_look(img, look='jpeg', seed=0)` — 整張圖最後的「髒法」（回傳 RGB 圖）：
-- `roughen(k, seed=0, bg_res=0.35, rough=0.6, skip=('grain', 'bars', 'floor', 'path', 'rainbow', 'mist', 'stairs'))` — 把一張現成的 Kitsch（例如六個模板）套上怪核的美術風格：背景變低解析度、每個物件變成粗糙的去背。回傳新的 Kitsch。
+- `roughen(k, seed=0, bg_res=0.35, rough=0.6, skip=('grain', 'bars', 'floor', 'path', 'rainbow', 'mist', 'stairs'), pal=None)` — 把一張現成的 Kitsch（例如六個模板）套上怪核的美術風格：背景變低解析度、每個物件變成粗糙的去背。回傳新的 Kitsch。
 - `place_ground(meta, size, lat=0.5, depth=0.0)` — 物件站在地上的位置。lat：左右（0..1）；depth：遠近（0 最近，1 到地平線）。回傳 (中心 x, 腳底 y, 大小倍數)，x、y 是畫面寬高的倍數。
 - `chair(h=300, yaw=0.55, wood='#A8672E')` — 一張木椅（透明底，高 h）。
 - `window(h=300, seed=0, frame='#F3F1EA', top='#0A1030', bottom='#30407A')` — 飄在空中的一扇窗（透明底，寬 0.8·h）：白窗框、十字窗格，窗裡是另一個時間的天空。
 - `exit_sign(h=120, text='出口')` — 綠底白字的出口燈（透明底，高 h）。
 - `tv(h=240, seed=0)` — 只有電視（tv_figure 的頭；透明底，高約 h）。
-- `compose(scene='meadow', props=(('eye', 5), ('house', 1)), text=None, size=(1440, 1080), seed=0, bg_res=0.35, rough=0.6, stairs=False, marks=0, grain=0.12)` — 混搭：一個場景＋任意幾種物件＋幾行字，照怪核的美術風格拼起來。回傳 Kitsch（.meta 裡有場景資料與每個物件放在哪）。
-- `mix(seed=0, size=(1440, 1080))` — 隨機混搭一張：場景、兩三種物件、一到三句話都由 seed 決定。回傳 Kitsch；配方在 .meta["recipe"]（可以直接丟回 compose）。
+- `compose(scene='meadow', props=(('eye', 5), ('house', 1)), text=None, size=(1440, 1080), seed=0, bg_res=0.35, rough=0.6, stairs=False, marks=0, grain=0.12, pal=None)` — 混搭：一個場景＋任意幾種物件＋幾行字，照怪核的美術風格拼起來。回傳 Kitsch（.meta 裡有場景資料與每個物件放在哪）。
+- `mix(seed=0, size=(1440, 1080), pal=None)` — 隨機混搭一張：場景、兩三種物件、一到三句話都由 seed 決定。回傳 Kitsch；配方在 .meta["recipe"]（可以直接丟回 compose）。
+- `check()` — 
+
+## `combkit.draw.weird_lesson`
+
+weird_lesson.py —— 怪核（weirdcore）風格的教學影片基底（ManimGL）
+
+常數：`U`、`LESSON_FONT`
+
+- `px(x, y)` — 
+- `family_tree(par, width=6.0, height=3.5, r=0.13, radial=False, fill=PAPER, stroke=INK, stroke_width=3)` — par[g][i] ＝ 第 g 代第 i 個人的父親在第 g−1 代的編號（par[0] = [-1]）。照「子孫多的佔比較寬」排版。
+- **class `GifPlayer`** — 視窗裡的 GIF：.frames（ImageMobject）、.durations（秒）、.window。用 WeirdLesson.play_gif 播。
+  - `.show(i)` — 
+- **class `WeirdLesson`** — 
+  - `.setup()` — 
+  - `.img(make, *key, height=None)` — make() → PIL 圖；照 key 存檔（已有就不重做）。回傳 ImageMobject，預設一個像素 ＝ U。
+  - `.set_palette(pal)` — 換調色盤（寫法見 weird_fx.as_pal；None 或 "original" ＝ 原色）。之後做的背景、裝飾字、眼睛才用新的，已經在畫面上的不變。
+  - `.c(color, role=None)` — 原配色的色碼 → 目前調色盤裡的色碼（給自己畫的向量圖用；沒有調色盤時原樣回傳）。
+  - `.backdrop(scene='meadow', props=(), seed=0, text=None, dark=0.0, stairs=False, marks=0, cut=True, bg_res=0.3, rough=0.6)` — 
+  - `.title(text, color=INK, box=PYELLOW, size=40, deg=-2.0)` — 
+  - `.deco(text, x, y, size=44, color=PRED, blur=1.6, ghost=False, deg=0.0, box=None, opacity=0.9, sx=1.0, sy=1.0, add=True)` — 裝飾字：小畫家的字或重影字，預設糊一點。x、y 是畫面比例座標。
+  - `.eye(x, y, h=0.9, iris=None, seed=0, look=(0.0, 0.0), add=True)` — 會眨眼的眼睛。h 是場景單位的高度。
+  - `.eyes(n=None, seed=0, box=(0.05, 0.08, 0.95, 0.55), h=(0.35, 1.1), avoid=(), add=True)` — 隨機擺幾隻會眨眼的眼睛：數量、大小、位置、虹膜、看的方向都由 seed 決定（同一個 seed 每次相同）。
+  - `.person(h=0.9, seed=0)` — 
+  - `.tex(s, size=44, color=INK, t2c=None)` — 
+  - `.text(s, size=30, color=INK, font=None, **kw)` — 
+  - `.line(*parts, size=30, color=INK, buff=0.12, t2c=None)` — 中文與公式排成一行：'$' 開頭的是 LaTeX。
+  - `.paper(mob, pad=0.28, fill=PAPER, stroke=INK, stroke_width=3, shadow=0.09)` — 把 mob 放在一張白紙上（紙跟著 mob 的位置與大小）。回傳 VGroup(影子, 紙, mob)，.body ＝ mob。
+  - `.formula(s, size=46, color=INK, t2c=None, pad=0.28, fill=PAPER)` — 
+  - `.win95(mob=None, title='untitled', size=None, pad=0.18, bar=0.34)` — Windows 95 視窗。給 mob 就包住它；給 size=(寬, 高) 就是空的視窗（.inner 是白色區域）。
+  - `.axes(x_range, y_range, width=5.0, height=4.0, stroke_width=2.5, tip=False)` — 
+  - `.ticks(ax, xs=(), ys=(), size=22, fmt='{:g}')` — 
+  - `.make_caption(*parts, color=PAPER)` — 
+  - `.say(*parts, wait=None, color=PAPER)` — 底部字幕（黑底白字，硬切換）。wait=None：照字數自動停（0.9 + 0.16 秒 × 字數，最多 6 秒）；wait=0 不停。
+  - `.clear_say()` — 
+  - `.pop(*mobs, run_time=0.3, lag=0.0)` — 快速出現（稍微縮一下）。lag > 0 時一個接一個。
+  - `.cutaway(*mobs)` — 
+  - `.clear_stage(keep=(), glitch=0)` — 硬切：背景、雜訊、標題和 keep 以外的東西全部拿掉（字幕也拿掉）。
+  - `.glitch(frames=4)` — 
+  - `.flash_text(text, frames=5, color=PRED, size=110)` — 幾格黑底大字（一閃而過的訊息）。
+  - `.gif(path, height=3.6, title=None, step=1)` — 把一支 GIF 放進 Windows 95 視窗。step > 1 時每 step 格取一格（省記憶體）。回傳 GifPlayer（還沒 add）。
+  - `.play_gif(player, speed=1.0, hold=1.0, loops=1, start=0, end=None, min_dt=1 / 30)` — 一格一格播（每格照 GIF 自己的時間 ÷ speed）。播完停在最後一格 hold 秒。
+- `check()` — 
+
+## `combkit.draw.weird_sound`
+
+weird_sound.py —— 怪核教學影片的聲音：旁白軌、音效、白雜訊、配樂、混音（不需要 ManimGL；要 ffmpeg／ffprobe）
+
+常數：`SR`、`HISS`、`GAIN`、`MIN_GAP`、`XF`、`MUSIC_LUFS`、`DUCK`、`MORSE`、`MORSE_GAP`、`MORSE_LEVEL`、`_TEX`、`_SUP`
+
+- `sfx(name, dur, rng)` — 回傳峰值 1 的單聲道音效（之後乘 GAIN）。
+- `weird_voice(x, amount=0.6, seed=0)` — 把旁白弄得機械、怪一點；長度與峰值不變，字還聽得懂（amount＝0 原樣，1 最重）。
+- `read_wav(path)` — wav → 44.1 kHz 單聲道 float32。
+- `morse_units(text)` — 
+- `morse(text, unit=0.07, freq=700.0)` — 把 text 打成摩斯密碼的聲音（峰值 1）。unit：一個點的秒數（1.2 ÷ 每分鐘字數）；freq：音高。按鍵的邊緣磨掉 5 毫秒，不會喀喀響。
+- `morse_decode(x, unit=0.07)` — 把 morse() 的聲音解回字（檢查用；雜訊小的時候才解得出來）。
+- `morse_plan(total, words, seed=0, gap=MORSE_GAP, level=MORSE_LEVEL, wpm=(13.0, 20.0), freq=(480.0, 960.0))` — 在 total 秒裡隨機排背景摩斯密碼 → [dict(t, word, unit, freq, level, dur)]（照時間排）。
+- `wav_seconds(path)` — 
+- `scene_tracks(cues, seconds, voice_dir, seed=0, weird=0.6, hiss=HISS)` — 
+- **class `WavOut`** — 一段一段寫的單聲道 16 位元 wav。close() 回傳 (峰值 dBFS, 平均 dB)。
+  - `.write(x)` — 
+  - `.close()` — 
+- `stamp(t)` — 
+- `srt(lines)` — 
+- `duration(p)` — 
+- `make_music(path, music_dir, playlist, finale, total, loud=MUSIC_LUFS)` — 把 playlist 輪流接到夠長、交叉淡化 XF 秒，最後接 finale 並讓它在 total 秒結束。回傳 [(開始秒, 曲名)]。
+- `frame_rate(p)` — 
+- `scale_cues(cues, speed)` — 時刻表的每個時刻除以 speed（給加速播放用；音效自己的長度 dur 不變，旁白的 dur 跟著縮）。
+- `make_film(files, out, music_dir, playlist, finale, voice_dir, names=None, weird=0.6, hiss=HISS, pitch=1.0, caption=None, log=print, morse_words=(), morse_seed=0, morse_gap=MORSE_GAP, morse_level=MORSE_LEVEL, speed=1.0, height=None, crf=20)` — files：每一幕的 mp4（旁邊要有同名的 .cues.json）。out：成品 mp4 的路徑。
+- `plain_tex(s)` — 字幕裡的 TeX → 給 .srt 用的純文字：\ell → ℓ、\sqrt{\tau} → √τ、\frac{a}{b} → a/b、x^2 → x²；不認得的指令只拿掉反斜線。
 - `check()` — 
 
 ## `combkit.draw.wigner_art`

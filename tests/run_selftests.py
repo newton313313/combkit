@@ -21,6 +21,9 @@ EXPECT = {
     "combkit.voice": ["voice check: OK"],
     "combkit.sprite_stack": ["sprite_stack 全部驗證通過"],
     "combkit.mobius_angel": ["mobius_angel 全部驗證通過"],
+    "combkit.galton_watson": ["galton_watson check:", "Sage 對照 14 項"],
+    "combkit.threshold_sde": ["threshold_sde check:", "Sage 對照 20 項"],
+    "combkit.weird_beamer": ["weird_beamer：9 項檢查通過"],
     "combkit.lattice_levy": ["lattice_levy：跳躍分布、特徵函數、u_t、更新方程、回家機率、Monte Carlo、Sage 對照 全部驗證通過"],
     "combkit.sa_levy": ["sa_levy：精確值、篩選法、pivot、兩鏈接合、平均場平台 全部驗證通過"],
     "combkit.cartpole": ["cartpole 全部驗證通過"],
@@ -321,7 +324,7 @@ print(f"[{'OK' if ok else 'FAIL'}] python -m combkit.draw.vhs_fx")
 bad += not ok
 
 # 閃電哏圖合成、現成圖片當角色（draw 模組；check() 驗數值）
-for mod, mark in (("storm_fx", "storm_fx check:"), ("sprite_kit", "sprite_kit check:"), ("plate_mix", "plate_mix check:"), ("kitsch_fx", "kitsch_fx check:"), ("weird_fx", "weird_fx check:")):
+for mod, mark in (("storm_fx", "storm_fx check:"), ("sprite_kit", "sprite_kit check:"), ("plate_mix", "plate_mix check:"), ("kitsch_fx", "kitsch_fx check:"), ("weird_fx", "weird_fx check:"), ("weird_lesson", "weird_lesson check:"), ("weird_sound", "weird_sound check:"), ("weird_film", "weird_film check:")):
     r = subprocess.run([sys.executable, "-m", f"combkit.draw.{mod}"], cwd=ROOT, env=env, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     ok = r.returncode == 0 and mark in r.stdout

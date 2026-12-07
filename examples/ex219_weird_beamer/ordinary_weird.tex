@@ -1,0 +1,36 @@
+\documentclass[aspectratio=169]{beamer}
+% [weird_beamer] \usetheme{Madrid}
+% [weird_beamer] \usecolortheme{beaver}
+\title{Random walks and the heat equation}
+\subtitle{一份普通的投影片}
+\author{A. Lecturer}
+\date{2026-12-04}
+% 由 combkit.weird_beamer 產生；要改請改原檔再重轉
+\usetheme[pal=random,seed=4]{weirdcore}
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Simple random walk}{Section 1}
+A walker on $\mathbb Z$ takes steps $\pm1$ with probability $\tfrac12$ each.
+\begin{itemize}
+  \item Position after $n$ steps: $S_n=X_1+\dots+X_n$; mean $0$, variance $n$.
+  \item 走 $n$ 步之後，典型的距離是 $\sqrt n$，\alert{不是} $n$。
+\end{itemize}
+\[ P(S_n=k)=\binom{n}{\frac{n+k}{2}}2^{-n}\;\approx\;\frac{2}{\sqrt{2\pi n}}\,e^{-k^2/2n}. \]
+\end{frame}
+
+\begin{frame}{Diffusion limit}
+\begin{block}{擴散極限}
+With step $\Delta x$ and time step $\Delta t$ such that $\Delta x^2/\Delta t=2D$,
+\[ \partial_t p = D\,\partial_x^2 p . \]
+\end{block}
+\begin{alertblock}{Warning}
+The limit only exists if $\Delta x^2/\Delta t$ stays finite.
+\end{alertblock}
+\begin{theorem}[P\'olya]
+The walk on $\mathbb Z^d$ is recurrent iff $d\le 2$.
+\end{theorem}
+\end{frame}
+\end{document}

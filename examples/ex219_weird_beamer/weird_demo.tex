@@ -1,0 +1,62 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{weirdcore}
+\title{怪核 beamer 主題 weirdcore}
+\subtitle{一份普通的投影片，加一行就變這樣}
+\author{combkit}
+\date{\today}
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{普通的一頁}{右邊是 framesubtitle}
+頁面內容放在一個白色的視窗裡，背景每頁換一組調色盤。
+\begin{itemize}
+  \item 清單的記號是重點色的小方塊；\alert{alert 是紅色}，\structure{structure 是藍色}。
+  \item 數學維持 Computer Modern：$\displaystyle \int_{-\infty}^{\infty} e^{-x^2/2}\,dx=\sqrt{2\pi}$。
+\end{itemize}
+\begin{block}{block 是一張白紙}
+\[ dX=\mu(X)\,dt+\sigma(X)\,dW \]
+\end{block}
+\begin{alertblock}{alertblock 是紅框}
+\kb{\text{結論可以用 }\backslash\text{kb 框起來}}
+\end{alertblock}
+\end{frame}
+
+\wcpal{night}\wcdeco{這一頁是指定的}{THIS ONE WAS CHOSEN}
+\begin{frame}{指定調色盤和句子}
+在 \texttt{\textbackslash begin\{frame\}} 前面寫 \texttt{\textbackslash wcpal\{night\}}、\texttt{\textbackslash wcdeco\{中文\}\{ENGLISH\}}。
+\begin{columns}
+\begin{column}{.47\textwidth}
+\begin{exampleblock}{exampleblock}
+便條色的底。
+\end{exampleblock}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{enumerate}
+  \item 第一項
+  \item 第二項
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{緊湊的寫法也能混用}
+% col 是往下長的小頁，所以這一頁要用 [t]（靠上）
+\begin{col}[68mm]
+\begin{B}{1}{B 環境}
+一段一張白紙，7pt 的字，前面有編號。\[ \kb{\partial_t p=-\partial_x(\mu p)+\tfrac12\partial_x^2(\sigma^2p)} \]
+\end{B}
+\begin{B}{2}{第二張}
+\R{紅字}、\Bl{藍字}、\fb{不斷行的粗體}。
+\end{B}
+\end{col}\hfill
+\begin{col}[68mm]
+\begin{B}[sidebyside,righthand width=22mm]{3}{左字右圖}
+右邊可以放 TikZ 小圖。
+\tcblower
+\begin{tikzpicture}[x=1mm,y=1mm]\draw[line width=.3mm] (0,0) -- (20,0);\draw[kred,line width=.3mm] plot[domain=0:20,samples=40] (\x,{4+3*sin(\x*36)});\end{tikzpicture}
+\end{B}
+\end{col}
+\end{frame}
+\end{document}

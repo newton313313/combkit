@@ -4,6 +4,7 @@ render_check.py —— 低畫質試渲染一個場景，並做一張總覽圖（
     python tools/render_check.py examples/ex01_dyck_paths.py DyckPathsExample   （--tile 480 縮小總覽圖）
     選項：--sheet 4x3（總覽圖的格數）  --frames 3.5,8（另外抽這幾秒的原尺寸畫面）
           --config 路徑（custom_config.yml；預設用場景檔同一資料夾的那一份）  --hd（改輸出 1080p）
+          --fps 6（每秒幾格；預設 30。長的場景用低影格率試跑快很多）
 
 每次在 runs/<類別名稱>/ 這個獨立資料夾裡執行 manimgl（有自己的 latex_cache、公式快取 cache/ 與 renders/），
 所以可以同時跑好幾個——ManimGL 預設的公式快取是全機共用的 SQLite，多個程式同時寫入曾經把它弄壞；
@@ -27,6 +28,7 @@ ap.add_argument("--sheet", default="4x3")
 ap.add_argument("--frames", default="")
 ap.add_argument("--config")
 ap.add_argument("--hd", action="store_true")
+ap.add_argument("--fps", type=int, default=0)
 ap.add_argument("--tile", type=int, default=640, help="總覽圖每一格的寬度（像素）；480 可讓總覽圖小約三分之一")
 a = ap.parse_args()
 
@@ -52,7 +54,7 @@ tmp.mkdir(exist_ok=True)                           # 兩個 render_check 同時�
 env = dict(os.environ, PYTHONIOENCODING="utf-8", TEMP=str(tmp), TMP=str(tmp))
 with open(log, "w", encoding="utf-8") as fh:
     r = subprocess.run([sys.executable, str(TOOLS / "strict_render.py"), str(scene_file), a.cls,
-                        "--hd" if a.hd else "-l"], cwd=run, stdout=fh, stderr=subprocess.STDOUT, env=env)
+                        "--hd" if a.hd else "-l", *(["--fps", str(a.fps)] if a.fps else [])], cwd=run, stdout=fh, stderr=subprocess.STDOUT, env=env)
 text = log.read_text(encoding="utf-8", errors="replace").replace("\r", "\n")
 videos = sorted((run / "renders").rglob(f"{a.cls}.mp4")) if (run / "renders").exists() else []
 if r.returncode != 0 or "Traceback" in text or not videos:

@@ -14,6 +14,13 @@ combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中
     美術風格  lowres（低解析度背景）、rough_cutout（粗糙的去背）、paint_text（小畫家的字）、scribble（隨手畫的圈和箭頭）、
               WEIRD_TEXTS／pick_text（詭異的文本）、WEIRD_MUSIC_PROMPTS（五組配樂提示詞）、apply_look／LOOKS（整張圖的髒法）、roughen（把現成的 Kitsch 套上這套風格）
     混搭      SCENES（場景）× PROPS（物件）× 字：compose(scene, props, text, ...)、mix(seed)（隨機配一張）、place_ground
+    調色盤    每個模板、compose、mix、roughen 都有 pal=（1.237.0）：tpl_watchers(pal="night")。寫法見 as_pal：內建名稱（WEIRD_PALS）、
+              combkit 調色盤庫的名稱（"DONT_PANIC"…）、dict(sky=…, grass=…) 只換幾個角色、一串色碼（pal_from_colors 自動分配）。
+              with use_palette(p): … 讓一段程式都用同一組；pcol(色碼) 是「原配色 → 目前調色盤」；palette_card(p) 出色票。不給 pal 就是原色。
+    隨機擺放  六個模板的物件——眼睛、蘑菇、花、人、椅子——數量、大小、位置、角度都由 seed 決定（1.238.0，layout="random"，預設）：
+              換一個 seed 就是另一張；seed=None 每次呼叫都不一樣（用到的 seed 記在 k.meta["seed"]，傳回去就能重現）。
+              數量想自己定就給 n_eyes=、n_figures=、rows=、n_flowers=、n_chairs=（數字，或 (最少, 最多)）。layout="fixed" 是原來手排的構圖。
+              scatter(rng, n, box, r, …) 是共用的「隨機擺、盡量不重疊」；compose 的個數也可以寫範圍：("eye", (3, 8))。
 
 抽出來的美術風格（compose 預設就照這些做）：
   A. 背景是低解析度的：像一張小圖被硬放大，糊糊的（lowres，bg_res 約 0.3）。物件的解析度和背景不一樣，這個落差就是重點。
@@ -42,14 +49,306 @@ combkit.draw.weird_fx —— 怪核（weirdcore）／夢核風的模板：空中
 
 用法：python -m combkit.draw.weird_fx   只跑自我測試（不產生檔案）
 """
+import contextlib
+import functools
+import hashlib
+import importlib
+import inspect
 import io
 import math
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-from .kitsch_fx import _SYS, Kitsch, _put_clip, rgb, rotate, style, word
+from .kitsch_fx import _SYS, Kitsch, _put_clip, rotate, style, word
+from .kitsch_fx import rgb as _rgb0
+
+
+# ---------------------------------------------------------------- 調色盤（1.237.0）
+# 這個模組裡每一個顏色都寫成原來那套怪核配色的色碼，畫的時候經過 pcol() 換成目前調色盤的顏色：
+# 先看這個色碼在原配色裡是哪個「角色」（藍＝天空、綠＝草、紅、粉紅、黃、橘、土色、紫、青；灰階另外算），
+# 再把「它和那個角色的基準色差多少」（深一點、淡一點）搬到新調色盤的那個角色上。所以物件的明暗層次會留著，只有色系換掉。
+ROLE_ANCHORS = {"dark": "#0A0A0A", "stone": "#969696", "light": "#FFFFFF",                       # 灰階：黑、水泥灰、白
+                "sky": "#2F6FD0", "haze": "#A8CCF0", "grass": "#4CA82C", "red": "#D0242B", "pink": "#EC6FA6",
+                "yellow": "#F0D850", "orange": "#F08A5A", "earth": "#9A7450", "violet": "#9A8FE0", "teal": "#63C9B0",
+                "cloud": "#FFFFFF"}                                                                # cloud 只有 sky() 的雲用（要明講才會用到）
+GREY_ROLES = ("dark", "stone", "light")
+HUE_ROLES = ("sky", "haze", "grass", "red", "pink", "yellow", "orange", "earth", "violet", "teal")
+ART_PAL_MODULES = ("swatch_pal", "hk_pal", "bm_pal", "p2_pal", "rain_pal", "bang_dream_pal", "flag_pal", "punk_pal")
+
+_M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]])
+_M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099], [0.0259040371, 0.7827717662, -0.8086757660]])
+_M1I, _M2I = np.linalg.inv(_M1), np.linalg.inv(_M2)
+
+
+def lab(h):
+    """色碼 → OKLab (L, a, b)。L 是明度（0 黑、1 白），(a, b) 的長度是彩度、角度是色相。"""
+    c = _rgb0(h) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return _M2 @ np.cbrt(_M1 @ c)
+
+
+def unlab(v):
+    """OKLab → 色碼。超出 sRGB 的顏色：明度與色相不動，彩度縮到剛好裝得下。"""
+    L, a, b = float(min(max(v[0], 0.0), 1.0)), float(v[1]), float(v[2])
+
+    def lin(k):
+        return _M1I @ (_M2I @ np.array([L, a * k, b * k])) ** 3
+
+    def ok(c):
+        return c.min() >= -1e-4 and c.max() <= 1 + 1e-4
+
+    c = lin(1.0)
+    if not ok(c):
+        lo, hi = 0.0, 1.0
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if ok(lin(mid)) else (lo, mid)
+        c = lin(lo)
+    c = np.clip(c, 0, 1)
+    c = np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055)
+    return "#%02X%02X%02X" % tuple(int(round(float(x) * 255)) for x in c)
+
+
+def mix_hex(h1, h2, t):
+    """兩個色碼在 OKLab 裡混（t = 0 是 h1，1 是 h2）。"""
+    return unlab(lab(h1) * (1 - t) + lab(h2) * t)
+
+
+def _hue_gap(p, q):
+    return abs((math.atan2(p[2], p[1]) - math.atan2(q[2], q[1]) + math.pi) % (2 * math.pi) - math.pi)
+
+
+_ANCHOR_LAB = {r: lab(h) for r, h in ROLE_ANCHORS.items()}
+
+
+def role_of(h):
+    """這個色碼在原來的怪核配色裡算哪個角色：HUE_ROLES 之一，或 "grey"（彩度很低的：黑、灰、白、米白）。"""
+    v = lab(h)
+    if math.hypot(v[1], v[2]) < 0.03:
+        return "grey"
+    c = math.hypot(v[1], v[2])
+    r = min(HUE_ROLES, key=lambda r: _hue_gap(v, _ANCHOR_LAB[r]) / 0.7 + abs(v[0] - _ANCHOR_LAB[r][0]) / 0.6)
+    if r in ("earth", "orange"):                                             # 土色和橘色色相一樣，用明度與彩度分：亮的、鮮的是橘，暗而濁的是土
+        r = "orange" if v[0] >= 0.76 or (c >= 0.125 and v[0] >= 0.70) else "earth"
+    return r
+
+
+def _pw(x, a, t):
+    """過 (0,0)、(a,t)、(1,1) 的折線：基準色的明度 a 對到新顏色的明度 t，黑還是黑、白還是白。"""
+    return t * x / a if x <= a else t + (1 - t) * (x - a) / max(1 - a, 1e-9)
+
+
+class WeirdPal(dict):
+    """解析好的調色盤：角色 → 色碼（只放有換的角色；沒放的角色照原色）。.name 是名稱（也當快取的鍵）。"""
+
+    def __init__(self, roles=(), name=None):
+        super().__init__(roles)
+        bad = set(self) - set(ROLE_ANCHORS)
+        assert not bad, f"不認得的角色 {sorted(bad)}；可以用的是 {sorted(ROLE_ANCHORS)}"
+        self.name = name or "pal_" + hashlib.md5(repr(sorted(self.items())).encode()).hexdigest()[:8]
+        self._memo = {}
+
+    def col(self, h, role=None):
+        """原配色的色碼 h → 這個調色盤裡的色碼。role 明講角色（None：用 role_of 判斷）。"""
+        key = (h, role)
+        if key not in self._memo:
+            self._memo[key] = self._col(h, role or role_of(h))
+        return self._memo[key]
+
+    def _col(self, h, role):
+        v = lab(h)
+        if role == "grey":
+            if not any(r in self for r in GREY_ROLES):
+                return h
+            xs = [0.0] + [float(_ANCHOR_LAB[r][0]) for r in GREY_ROLES]
+            ys = [np.zeros(3)] + [lab(self.get(r, ROLE_ANCHORS[r])) for r in GREY_ROLES]
+            return unlab(np.array([np.interp(v[0], xs, [y[i] for y in ys]) for i in range(3)]))
+        if role not in self:
+            return h
+        A, T = _ANCHOR_LAB[role], lab(self[role])
+        ca, c = math.hypot(A[1], A[2]), math.hypot(v[1], v[2])
+        k = min(c / ca, 1.5) if ca > 0.03 else 1.0                          # 比基準色淡多少、濃多少
+        dh = float(np.clip((math.atan2(v[2], v[1]) - math.atan2(A[2], A[1]) + math.pi) % (2 * math.pi) - math.pi, -0.17, 0.17)) if ca > 0.03 and c > 0.03 else 0.0
+        ct, ht = math.hypot(T[1], T[2]) * k, math.atan2(T[2], T[1]) + dh    # 色相跟新顏色走，最多偏 10 度
+        return unlab((_pw(float(v[0]), float(A[0]), float(T[0])), ct * math.cos(ht), ct * math.sin(ht)))
+
+
+def _derive(roles):
+    """補上沒給、但應該跟著別的角色走的顏色：haze（天空下緣）跟 sky，cloud（雲）跟 haze 與 light，stone（水泥）跟 dark 與 light。"""
+    r = dict(roles)
+    if "sky" in r and "haze" not in r:
+        r["haze"] = mix_hex(r["sky"], r.get("light", ROLE_ANCHORS["light"]), 0.45)
+    if ("haze" in r or "light" in r) and "cloud" not in r:
+        r["cloud"] = mix_hex(r.get("haze", ROLE_ANCHORS["haze"]), r.get("light", ROLE_ANCHORS["light"]), 0.6)
+    if ("dark" in r or "light" in r) and "stone" not in r:
+        r["stone"] = mix_hex(r.get("dark", ROLE_ANCHORS["dark"]), r.get("light", ROLE_ANCHORS["light"]), 0.56)
+    return r
+
+
+def pal_from_colors(colors, bg=None, ink=None, name=None):
+    """
+    隨便一組顏色 → 完整的怪核調色盤（每個角色都有顏色）。colors：色碼的串列（至少一個）。
+    bg＝(中間, 邊緣) 兩個底色：天空就用它（上緣是邊緣色、下緣是中間色）；沒給就從 colors 裡挑。ink＝字色（也參加「最亮／最暗」的比較）。
+    做法：全部顏色裡最暗的當 dark、最亮的當 light；其餘的角色照「色相最接近」分，同一個顏色被用第二次、第三次時各調亮、調暗一點，免得兩種東西同色。
+    """
+    cols = [c.upper() for c in colors]
+    every = cols + [c.upper() for c in (bg or ())] + ([ink.upper()] if ink else [])
+    by_l = sorted(every, key=lambda c: lab(c)[0])
+    dark, light = by_l[0], by_l[-1]
+    if lab(dark)[0] > 0.32:                                                  # 整組都很淡：自己補一個夠深的
+        v = lab(dark)
+        dark = unlab((0.20, v[1] * 0.6, v[2] * 0.6))
+    if lab(light)[0] < 0.86:                                                 # 整組都很深：補一個夠亮的
+        v = lab(light)
+        light = unlab((0.94, v[1] * 0.35, v[2] * 0.35))
+    roles = {"dark": dark, "light": light}
+    pool = [c for c in dict.fromkeys(cols + ([ink.upper()] if ink else [])) if c not in (dark, light)] or cols
+    used = {c: 0 for c in pool}
+    order = list(HUE_ROLES)
+    if bg:
+        roles["sky"], roles["haze"] = bg[-1].upper(), bg[0].upper()
+        order = [r for r in order if r not in ("sky", "haze")]
+    else:
+        order.remove("haze")
+    for role in order:
+        A = _ANCHOR_LAB[role]
+
+        def cost(c):
+            v = lab(c)
+            return _hue_gap(v, A) / 1.05 + 1.2 * used[c] + (0.8 if math.hypot(v[1], v[2]) < 0.04 else 0.0)
+
+        c = min(pool, key=cost)
+        v, n = lab(c), used[c]
+        used[c] += 1
+        if n:                                                                # 第二次用：調亮；第三次：調暗；再來更亮、更暗
+            step = 0.13 * ((n + 1) // 2) * (1 if n % 2 else -1)
+            c = unlab((float(np.clip(v[0] + step, 0.12, 0.95)), v[1] * 0.85, v[2] * 0.85))
+        roles[role] = c
+    return WeirdPal(_derive(roles), name)
+
+
+WEIRD_PALS = {                                                             # 專門替怪核配的幾組（每個角色都指定；名稱可以直接當 pal= 用）
+    "sepia": dict(dark="#2A1E14", stone="#9C8A6E", light="#F2E6CA", sky="#B0905E", haze="#E4D2A6", cloud="#F2E8D0", grass="#7C6C3C", red="#8E3520",
+                  pink="#C28E6E", yellow="#DDBB62", orange="#CC8A4E", earth="#6A4A2C", violet="#8C725E", teal="#8C9C76"),      # 泛黃的舊照片
+    "night": dict(dark="#04050A", stone="#454C66", light="#D6DEF2", sky="#0A1034", haze="#27377A", cloud="#5A6AA8", grass="#113A33", red="#E22E48",
+                  pink="#B25EC4", yellow="#F2E272", orange="#E27E4E", earth="#3C2C40", violet="#4A3A9E", teal="#28A2A2"),      # 半夜三點
+    "bloodmoon": dict(dark="#0C0404", stone="#5A3A34", light="#F6E2C8", sky="#3E0808", haze="#C2452A", cloud="#E88A5A", grass="#1E1612", red="#FF2A1A",
+                      pink="#E8866A", yellow="#F8D8A0", orange="#F06A2A", earth="#4A2A1E", violet="#7A1E3A", teal="#8A6A5A"),  # 紅色的天
+    "acid": dict(dark="#12001E", stone="#7A5AA0", light="#F6FFE0", sky="#FF3EA5", haze="#FFC2E2", cloud="#FFF0A0", grass="#B8F000", red="#2A2AFF",
+                 pink="#00E0D0", yellow="#FFFFFF", orange="#FF8A00", earth="#6A00A8", violet="#FFE600", teal="#00B0FF"),       # 顏色全部放錯位置
+    "mint": dict(dark="#1E3A3A", stone="#9CC2BA", light="#FBFFF6", sky="#7ED8C8", haze="#DAF8EE", cloud="#FFFFFF", grass="#F4B6D6", red="#E85A7A",
+                 pink="#FFD86A", yellow="#FFF2B0", orange="#F8A88A", earth="#B88AA0", violet="#A8B8F0", teal="#4AB8B0"),       # 薄荷色的泳池
+    "gameboy": dict(dark="#0F380F", stone="#527F39", light="#D0E6A0", sky="#8BAC0F", haze="#B8D048", cloud="#D0E6A0", grass="#306230", red="#0F380F",
+                    pink="#527F39", yellow="#D0E6A0", orange="#8BAC0F", earth="#306230", violet="#527F39", teal="#8BAC0F"),    # 四階綠
+    "newsprint": dict(dark="#141210", stone="#8E8A82", light="#EEE8DA", sky="#B8B2A6", haze="#DDD6C8", cloud="#F2ECE0", grass="#6A665E", red="#D21E1E",
+                      pink="#A8A29A", yellow="#E4DCC6", orange="#C6BEB0", earth="#4E4A44", violet="#7C7870", teal="#9A968C"),  # 報紙：灰階加一個紅
+    "vapor": dict(dark="#1A0B3A", stone="#8A7AC0", light="#FFF6FF", sky="#6A3ADE", haze="#FF9AE0", cloud="#FFD0F4", grass="#22D8C8", red="#FF4E9A",
+                  pink="#FF8AD8", yellow="#FFF07A", orange="#FFA06A", earth="#8A4AC0", violet="#B07AFF", teal="#3AF0E0"),      # 蒸氣波
+}
+
+_PAL = {"now": None}                                                       # 目前的調色盤（None＝原色）
+
+
+def _art_pal(name):
+    """combkit 的調色盤庫（art_kit.PAL：swatch_pal、hk_pal、rain_pal、… 登記的）裡的一組。會 import manimlib。"""
+    old = sys.argv
+    if "manimlib" not in sys.modules:
+        sys.argv = ["manimgl", "-w"]                                         # manimlib 一 import 就讀命令列
+    try:
+        ak = importlib.import_module("combkit.draw.art_kit")
+        for m in ART_PAL_MODULES:
+            if name in ak.PAL:
+                break
+            importlib.import_module("combkit.draw." + m)
+    finally:
+        sys.argv = old
+    if name not in ak.PAL:
+        raise KeyError(f"沒有叫 {name} 的調色盤（WEIRD_PALS 有 {sorted(WEIRD_PALS)}；其餘到 combkit 的調色盤庫找）")
+    return ak.PAL[name]
+
+
+def as_pal(p):
+    """
+    各種寫法 → WeirdPal（None → None，表示「不換」）：
+      "sepia" 之類           WEIRD_PALS 裡的名稱；"original"＝原來的配色
+      "DONT_PANIC" 之類      combkit 調色盤庫的名稱（swatch_pal、hk_pal、bm_pal、p2_pal、rain_pal、bang_dream_pal、flag_pal、punk_pal）
+      dict(bg=, c=, ink=)    調色盤庫那種格式的 dict
+      dict(sky=, grass=, …)  只換幾個角色（鍵是 ROLE_ANCHORS 的角色名；沒寫的照原色）
+      ["#112233", …]         一串色碼：自動分配角色（pal_from_colors）
+    """
+    if p is None or isinstance(p, WeirdPal):
+        return p
+    if isinstance(p, str):
+        if p == "original":
+            return WeirdPal({}, "original")
+        if p in WEIRD_PALS:
+            return WeirdPal(WEIRD_PALS[p], p)
+        d = _art_pal(p)
+        return pal_from_colors(d["c"], d["bg"], d["ink"], p)
+    if isinstance(p, dict):
+        if "bg" in p or "c" in p:
+            return pal_from_colors(p["c"], p.get("bg"), p.get("ink"), p.get("name"))
+        return WeirdPal(_derive(p))
+    return pal_from_colors(list(p))
+
+
+def set_palette(p):
+    """把目前的調色盤設成 p（寫法見 as_pal；None 或 "original"＝原色）。回傳之前的那一個。"""
+    old = _PAL["now"]
+    p = as_pal(p)
+    _PAL["now"] = None if p is not None and not p else p
+    return old
+
+
+@contextlib.contextmanager
+def use_palette(p):
+    """with use_palette("night"): ... —— 這段程式裡畫的東西都用這個調色盤。p＝None：不換（外面是什麼就是什麼）。"""
+    if p is None:
+        yield _PAL["now"]
+        return
+    old = set_palette(p)
+    try:
+        yield _PAL["now"]
+    finally:
+        _PAL["now"] = old
+
+
+def current_palette():
+    return _PAL["now"]
+
+
+def pcol(h, role=None, pal=None):
+    """原配色的色碼 → 目前調色盤（或指定的 pal）裡的色碼。沒有調色盤時原樣回傳。"""
+    p = as_pal(pal) if pal is not None else _PAL["now"]
+    return h if not p else p.col(h if h.startswith("#") else "#" + h, role)
+
+
+def rgb(h, role=None):
+    """色碼 →（經過目前的調色盤）→ RGB 陣列（0..255）。這個模組裡所有顏色都走這裡。"""
+    return _rgb0(pcol(h, role))
+
+
+def _paletted(f):
+    """讓函數多一個 pal= 參數：有給就在那個調色盤底下執行。"""
+    @functools.wraps(f)
+    def g(*args, **kw):
+        with use_palette(kw.get("pal")):
+            return f(*args, **kw)
+    return g
+
+
+def palette_card(pal, w=1200, h=150):
+    """一張色票：這個調色盤每個角色的顏色（由左到右照 ROLE_ANCHORS 的順序；沒換的角色顯示原色）。"""
+    p = as_pal(pal) or WeirdPal({}, "original")
+    roles = list(ROLE_ANCHORS)
+    img = Image.new("RGB", (w, h), "#000000")
+    d = ImageDraw.Draw(img)
+    for i, r in enumerate(roles):
+        d.rectangle([i * w // len(roles), 0, (i + 1) * w // len(roles) - 1, h], fill=p.get(r, ROLE_ANCHORS[r]))
+    return img
 
 
 def _c(h, a=255):
@@ -85,7 +384,7 @@ def sky(size, top="#2F6FD0", bottom="#A8CCF0", cover=0.42, cloud="#FFFFFF", seed
         a = np.clip((n - thr) / soft, 0, 1)
         a = (a * a * (3 - 2 * a))[..., None]
         shade = (0.86 + 0.14 * np.clip((n - thr) / (3 * soft), 0, 1))[..., None]
-        img = img * (1 - a) + rgb(cloud) * shade * a
+        img = img * (1 - a) + rgb(cloud, "cloud" if cloud == "#FFFFFF" else None) * shade * a
     return _img(img)
 
 
@@ -121,7 +420,9 @@ def grass_tex(n=512, seed=0, dark="#2A7A1C", light="#86CF3C"):
 def concrete_tex(n=512, seed=0, grey=150.0):
     rng = np.random.default_rng(seed)
     v = grey + 46 * (fbm((n, n), rng, 6, (5, 5)) - 0.5) + 14 * (rng.random((n, n)) - 0.5)
-    return v[..., None] * np.array([1.0, 0.99, 0.96])
+    g = int(round(grey))
+    tone = rgb("#%02X%02X%02X" % (g, g, g)) / max(g, 1)                     # 原色時是 (1, 1, 1)
+    return v[..., None] * tone * np.array([1.0, 0.99, 0.96])
 
 
 def plane_tex(size, tex, horizon=0.5, scale=0.5, cam_h=1.0, f=1.0, vanish=0.5, fade=None, fade_z=20.0):
@@ -607,114 +908,317 @@ def degrade(img, scale=0.5, quality=28, blur=0.0):
 
 # ---------------------------------------------------------------- 模板
 IRISES = ("#5B8FB0", "#8A4A22", "#B07A2A", "#4A6A3A", "#2A1A14", "#3F86C8", "#7A8A80")
+LAYOUTS = ("random", "fixed")                                 # random：數量、大小、位置由 seed 決定；fixed：原來手排的構圖
 
 
-def tpl_watchers(size=(1440, 1440), seed=1, n_eyes=7, text=None, horizon=0.53):
-    """藍天、草地、一條彎路、粉紅色小屋；天上飄著 n_eyes 隻大眼睛。text：畫面下方的一行紅色重影字（None 不放）。"""
+def fresh_seed():
+    """一個新的 seed（模板的 seed=None 時用；記在 k.meta["seed"]，傳回去就能重現那一張）。"""
+    return int(np.random.SeedSequence().generate_state(1)[0] >> 1)
+
+
+def _lrng(seed):
+    return np.random.default_rng((int(seed), 1238))            # 擺放專用的亂數：和畫紋理用的 seed 分開
+
+
+def _count(n, rng, lo, hi):
+    """個數：None → lo..hi 裡隨機一個（lo = hi 時不抽亂數）；(a, b) → a..b 裡隨機一個；數字 → 就是它。"""
+    if n is None:
+        return int(lo) if lo == hi else int(rng.integers(lo, hi + 1))
+    return int(rng.integers(n[0], n[1] + 1)) if isinstance(n, (tuple, list)) else int(n)
+
+
+def scatter(rng, n, box=(0.05, 0.05, 0.95, 0.50), r=(0.05, 0.12), aspect=1.0, gap=1.0, avoid=(), tries=60, power=1.0):
+    """
+    在 box＝(x0, y0, x1, y1)（畫面比例座標）裡隨機擺 n 個圓，盡量不重疊。回傳 [(cx, cy, r), ...]（照擺的順序）。
+      r       半徑（畫面高的倍數）：一個數，或 (最小, 最大)；power > 1 時小的比較多（r = 最小 + (最大 − 最小)·u^power）
+      aspect  畫面寬／高（算距離用）
+      gap     兩個圓心至少隔 gap·(r1 + r2)
+      avoid   [(cx, cy, r), ...]：已經有東西、要避開的地方
+    擠不下時不會少擺：試 tries 次都會碰到別人，就用離別人最遠的那一次。
+    """
+    x0, y0, x1, y1 = box
+    out = []
+    for _ in range(int(n)):
+        ri = float(r) if np.isscalar(r) else float(r[0] + (r[1] - r[0]) * rng.random() ** power)
+        best = None
+        for _try in range(int(tries)):
+            cx, cy = float(rng.uniform(x0, x1)), float(rng.uniform(y0, y1))
+            slack = min([math.hypot((cx - qx) * aspect, cy - qy) - gap * (ri + qr) for qx, qy, qr in list(avoid) + out], default=1.0)
+            if best is None or slack > best[0]:
+                best = (slack, cx, cy)
+            if slack > 0:
+                break
+        out.append((best[1], best[2], ri))
+    return out
+
+
+def _template(f):
+    """模板共用：seed=None → 換一個新的 seed；檢查 layout；把模板名稱、seed、layout 記在 k.meta。"""
+    sig = inspect.signature(f)
+
+    @functools.wraps(f)
+    def g(*args, **kw):
+        b = sig.bind(*args, **kw)
+        b.apply_defaults()
+        if b.arguments["seed"] is None:
+            b.arguments["seed"] = fresh_seed()
+        if b.arguments["layout"] not in LAYOUTS:
+            raise ValueError(f"layout 要是 {LAYOUTS} 其中之一，不是 {b.arguments['layout']!r}")
+        k = f(*b.args, **b.kwargs)
+        k.meta = dict(getattr(k, "meta", None) or {}, template=f.__name__[4:], seed=b.arguments["seed"], layout=b.arguments["layout"])
+        return k
+    return g
+
+
+@_paletted
+@_template
+def tpl_watchers(size=(1440, 1440), seed=1, n_eyes=None, text=None, horizon=0.53, pal=None, layout="random"):
+    """
+    藍天、草地、一條彎路、粉紅色小屋；天上飄著大大小小的眼睛。text：畫面下方的一行紅色重影字（None 不放）。
+    layout="random"（預設）：眼睛的數量（n_eyes=None 時 3–11 隻）、大小、位置、角度、張開多少，小屋的位置與大小、路怎麼彎，都由 seed 決定。
+    layout="fixed"：原來手排的構圖（n_eyes=None 時 7 隻）。seed=None：每次都換一張。
+    """
     W, H = size
-    rng = np.random.default_rng(seed)
+    fixed = layout == "fixed"
+    rng = np.random.default_rng(seed) if fixed else _lrng(seed)
+    S = min(W, H * 1.2)
     bg = sky(size, "#3478D8", "#A9CDF2", 0.40, seed=seed)
     bg.alpha_composite(plane_tex(size, grass_tex(512, seed), horizon, 0.9, fade="#6DB83A", fade_z=30))
     k = Kitsch(bg)
-    k.full("path", path_layer(size, horizon, seed=seed))
-    hw = int(0.36 * min(W, H * 1.2))
+    if fixed:
+        hx, hw = 0.36, int(0.36 * S)
+        k.full("path", path_layer(size, horizon, seed=seed))
+    else:
+        hx, hw = float(rng.uniform(0.20, 0.80)), int(rng.uniform(0.22, 0.42) * S)
+        k.full("path", path_layer(size, horizon, x_far=hx, x_near=float(np.clip(hx + rng.uniform(-0.35, 0.35), 0.15, 0.85)),
+                                  width=float(rng.uniform(0.30, 0.50)), wiggle=float(rng.uniform(0.03, 0.14)), seed=seed))
     hs = house(hw)
-    k.put("house", hs, 0.36, horizon + 0.012 - hs.height / 2 / H)
-    spots = [(0.25, 0.11), (0.62, 0.10), (0.92, 0.21), (0.02, 0.24), (0.67, 0.33), (0.05, 0.42), (0.87, 0.44)]
-    for i in range(n_eyes):
-        cx, cy = spots[i] if i < len(spots) else (rng.uniform(0.05, 0.95), rng.uniform(0.05, 0.45))
-        e = eye(int(rng.uniform(0.19, 0.27) * min(W, H * 1.2)), IRISES[i % len(IRISES)], look=(0.36 - cx, 0.5), seed=seed * 10 + i)
-        if rng.random() < 0.5:
-            e = e.transpose(Image.FLIP_LEFT_RIGHT)
-        k.put(f"eye{i}", e, cx, cy, deg=float(rng.uniform(-12, 12)))
+    k.put("house", hs, hx, horizon + 0.012 - hs.height / 2 / H)
+    if fixed:
+        spots = [(0.25, 0.11), (0.62, 0.10), (0.92, 0.21), (0.02, 0.24), (0.67, 0.33), (0.05, 0.42), (0.87, 0.44)]
+        for i in range(_count(n_eyes, rng, 7, 7)):
+            cx, cy = spots[i] if i < len(spots) else (rng.uniform(0.05, 0.95), rng.uniform(0.05, 0.45))
+            e = eye(int(rng.uniform(0.19, 0.27) * S), IRISES[i % len(IRISES)], look=(0.36 - cx, 0.5), seed=seed * 10 + i)
+            if rng.random() < 0.5:
+                e = e.transpose(Image.FLIP_LEFT_RIGHT)
+            k.put(f"eye{i}", e, cx, cy, deg=float(rng.uniform(-12, 12)))
+    else:
+        hh = hs.height / H
+        pts = scatter(rng, _count(n_eyes, rng, 3, 11), (0.04, 0.05, 0.96, max(0.20, horizon - 0.05)), (0.42 * 0.08 * S / H, 0.42 * 0.30 * S / H),
+                      W / H, avoid=[(hx, horizon - hh / 2, 0.42 * hh)], power=1.5)
+        for i, (cx, cy, r) in enumerate(pts):
+            e = eye(max(8, int(r * H / 0.42)), IRISES[int(rng.integers(len(IRISES)))], look=(float(np.clip(2 * (hx - cx), -1, 1)), 0.5),
+                    lid=float(rng.uniform(0.55, 1.0)), seed=_s(rng))
+            if rng.random() < 0.5:
+                e = e.transpose(Image.FLIP_LEFT_RIGHT)
+            k.put(f"eye{i}", e, cx, cy, deg=float(rng.uniform(-18, 18)))
     if text:
         k.put("text", ghost_text(text, 0.055 * H, "ming"), 0.62, 0.90)
     k.full("grain", grain_layer(size, 0.10, seed))
     return k
 
 
-def tpl_corridor(size=(960, 1440), seed=2, text=None):
-    """水泥走廊，左邊整排開窗看得到傍晚的雲海，地上長草；中間站一個披黑斗篷、星星頭的人，腳邊有霧。"""
+@_paletted
+@_template
+def tpl_corridor(size=(960, 1440), seed=2, text=None, pal=None, layout="random", n_figures=None):
+    """
+    水泥走廊，左邊整排開窗看得到傍晚的雲海，地上長草；走廊裡站著披黑斗篷、星星頭的人，腳邊有霧。
+    layout="random"（預設）：人的數量（n_figures=None 時 1–4 個）、站得多遠、靠左靠右、多高，都由 seed 決定；圖層叫 "figure0"、"figure1"…（遠的在前）。
+    layout="fixed"：原來的構圖，中間一個人（圖層 "figure"）。
+    """
     W, H = size
     k = Kitsch(corridor(size, seed=seed))
-    fg = figure_star(int(0.40 * H), seed=seed)
-    k.put("figure", fg, 0.56, 0.60)
+    if layout == "fixed":
+        k.put("figure", figure_star(int(0.40 * H), seed=seed), 0.56, 0.60)
+    else:
+        rng = _lrng(seed)
+        meta = dict(horizon=0.46, vanish=0.62, lane=(-0.55, 0.28))
+        figs = []
+        for _ in range(_count(n_figures, rng, 1, 4)):
+            cx, yb, s = place_ground(meta, size, float(rng.uniform(0.05, 0.95)), float(rng.uniform(0.0, 0.80)))
+            fg = figure_star(max(8, int(rng.uniform(0.50, 0.68) * H * s)), seed=_s(rng))
+            figs.append((yb, float(np.clip(cx, 0.12, 0.88)), fg))
+        for i, (yb, cx, fg) in enumerate(sorted(figs, key=lambda t: t[0])):
+            k.put(f"figure{i}", fg, cx, yb - fg.height / 2 / H)
     k.full("mist", mist(size, seed, band=(0.74, 1.0)))
     if text:
-        k.put("text", style(word(text, 0.034 * H, "ming"), fill="#F4F0E6"), 0.5, 0.93)
+        k.put("text", style(word(text, 0.034 * H, "ming"), fill=pcol("#F4F0E6")), 0.5, 0.93)
     k.full("grain", grain_layer(size, 0.08, seed))
     return k
 
 
-def tpl_mushroom(lines=("沒有東西收斂", "醒醒", "全部都是反例", "你不是良定義的"), size=(1440, 1440), seed=3, rows=4, horizon=0.56):
-    """黑底、棋盤地板通到遠處一扇紅門，兩邊各一排長眼睛的紅蘑菇；四行紅色重影字。"""
+@_paletted
+@_template
+def tpl_mushroom(lines=("沒有東西收斂", "醒醒", "全部都是反例", "你不是良定義的"), size=(1440, 1440), seed=3, rows=None, horizon=0.56, pal=None, layout="random"):
+    """
+    黑底、棋盤地板通到遠處一扇紅門，兩邊各一排長眼睛的紅蘑菇；幾行紅色重影字。
+    layout="random"（預設）：排數（rows=None 時 2–5 排）、每朵的大小、離中線多遠、傘上幾隻眼睛（1–7）、遠處偶爾缺一朵、門的大小、字的位置與大小，都由 seed 決定。
+    layout="fixed"：原來的構圖（rows=None 時 4 排，左右對稱）。圖層叫 "mush_L0"（左邊最近）、"mush_R2"…
+    """
     W, H = size
-    rng = np.random.default_rng(seed)
-    k = Kitsch(Image.new("RGBA", size, "#0B0B0C"))
+    fixed = layout == "fixed"
+    rng = np.random.default_rng(seed) if fixed else _lrng(seed)
+    k = Kitsch(Image.new("RGBA", size, pcol("#0B0B0C")))
     k.full("floor", checker_floor(size, horizon, tile=0.42, fade="#0B0B0C", fade_z=16.0))
-    dr = door(int(0.11 * H))
-    k.put("door", dr, 0.5, horizon - 0.035)
-    for j in range(rows - 1, -1, -1):                                    # 遠的先放
-        sc = 0.50 ** j
-        d = int(0.50 * min(W, H) * sc)
-        for sg, nm in ((-1, "L"), (1, "R")):
-            m = mushroom(d, n_eyes=6 if j < 2 else 3, seed=seed * 100 + j * 2 + (sg > 0))
-            k.put(f"mush_{nm}{j}", m, 0.5 + sg * 0.415 * sc ** 0.8, horizon + 0.38 * sc - m.height / 2 / H)
-    for i, (txt, cx, cy) in enumerate(zip(lines, (0.38, 0.66, 0.36, 0.70), (0.10, 0.29, 0.69, 0.84))):
-        k.put(f"text{i}", ghost_text(txt, 0.046 * H, "hei", sx=0.95), cx + rng.uniform(-0.02, 0.02), cy)
+    if fixed:
+        k.put("door", door(int(0.11 * H)), 0.5, horizon - 0.035)
+        for j in range(_count(rows, rng, 4, 4) - 1, -1, -1):                 # 遠的先放
+            sc = 0.50 ** j
+            d = int(0.50 * min(W, H) * sc)
+            for sg, nm in ((-1, "L"), (1, "R")):
+                m = mushroom(d, n_eyes=6 if j < 2 else 3, seed=seed * 100 + j * 2 + (sg > 0))
+                k.put(f"mush_{nm}{j}", m, 0.5 + sg * 0.415 * sc ** 0.8, horizon + 0.38 * sc - m.height / 2 / H)
+        for i, (txt, cx, cy) in enumerate(zip(lines, (0.38, 0.66, 0.36, 0.70), (0.10, 0.29, 0.69, 0.84))):
+            k.put(f"text{i}", ghost_text(txt, 0.046 * H, "hei", sx=0.95), cx + rng.uniform(-0.02, 0.02), cy)
+    else:
+        dr = door(int(rng.uniform(0.08, 0.15) * H))
+        k.put("door", dr, 0.5, horizon + 0.02 - dr.height / 2 / H)
+        for j in range(_count(rows, rng, 2, 5) - 1, -1, -1):
+            for sg, nm in ((-1, "L"), (1, "R")):
+                sc = 0.50 ** (j + rng.uniform(-0.25, 0.25))
+                d = max(8, int(rng.uniform(0.38, 0.58) * min(W, H) * sc))
+                ne, sd, off = int(rng.integers(1, 8)), _s(rng), rng.uniform(0.36, 0.47)
+                if j > 0 and rng.random() < 0.15:                            # 遠處偶爾缺一朵（最近的一排一定有）
+                    continue
+                m = mushroom(d, n_eyes=ne, seed=sd)
+                k.put(f"mush_{nm}{j}", m, 0.5 + sg * off * sc ** 0.8, horizon + 0.38 * sc - m.height / 2 / H)
+        for i, txt in enumerate(lines):
+            im = ghost_text(txt, rng.uniform(0.036, 0.056) * H, "hei", sx=float(rng.uniform(0.85, 1.15)))
+            half = min(0.48, im.width / 2 / W + 0.02)
+            k.put(f"text{i}", im, float(rng.uniform(half, 1 - half)), 0.07 + 0.84 * (i + rng.uniform(0.15, 0.85)) / len(lines))
     k.full("grain", grain_layer(size, 0.14, seed))
     return k
 
 
-def tpl_dream(size=(1620, 1080), seed=4, text=None, horizon=0.60):
-    """粉紫色的天空、彩虹、雲裡淡淡的眼睛；草地上一條小路，站著電視頭的小孩；旁邊飄著一扇開著的紅門（門裡是棋盤地），前景幾朵眼睛花。"""
+@_paletted
+@_template
+def tpl_dream(size=(1620, 1080), seed=4, text=None, horizon=0.60, pal=None, layout="random", n_eyes=None, n_flowers=None):
+    """
+    粉紫色的天空、彩虹、雲裡淡淡的眼睛；草地上一條小路，站著電視頭的小孩；旁邊飄著一扇開著的紅門（門裡是棋盤地），前景幾朵眼睛花。
+    layout="random"（預設）：雲裡眼睛的數量（n_eyes=None 時 4–10 隻）、大小、位置，花的數量（n_flowers=None 時 2–6 朵）、大小、遠近，
+    小孩站在哪裡、多高，門飄在哪裡、多大，彩虹與小路的走向，都由 seed 決定。layout="fixed"：原來的構圖（7 隻眼睛、3 朵花）。
+    """
     W, H = size
-    rng = np.random.default_rng(seed)
+    fixed = layout == "fixed"
+    rng = np.random.default_rng(seed) if fixed else _lrng(seed)
     bg = sky(size, "#9A8FE0", "#F6B8D8", 0.55, "#FFD9EC", seed, base=3, soft=0.16)
     bg.alpha_composite(plane_tex(size, grass_tex(512, seed, "#3A8A2A", "#93D44A"), horizon, 0.9, fade="#7CC24A", fade_z=30))
     k = Kitsch(bg)
-    k.full("rainbow", rainbow(size, (0.14, 1.20), 1.00, 0.12, 0.50))
+    if fixed:
+        bow = ((0.14, 1.20), 1.00)
+        spots = ((0.06, 0.09, 0.13), (0.60, 0.13, 0.09), (0.90, 0.10, 0.15), (0.05, 0.42, 0.11), (0.25, 0.47, 0.09), (0.91, 0.45, 0.12), (0.33, 0.27, 0.04))
+        spots = [(cx, cy, d, seed + i) for i, (cx, cy, d) in enumerate(spots[:_count(n_eyes, rng, 7, 7)])]
+        path = dict(x_far=0.70, x_near=0.42, width=0.34, wiggle=0.06)
+        dh, dx, dy, ch, chx, chy = 0.36, 0.71, 0.30, 0.74, 0.49, 0.52
+    else:
+        bow = ((float(rng.uniform(0.05, 0.95)), 1.20), float(rng.uniform(0.85, 1.08)))
+        pts = scatter(rng, _count(n_eyes, rng, 4, 10), (0.03, 0.05, 0.97, max(0.20, horizon - 0.10)), (0.42 * 0.035 * W / H, 0.42 * 0.17 * W / H),
+                      W / H, power=1.6)
+        spots = [(cx, cy, r * H / 0.42 / W, _s(rng)) for cx, cy, r in pts]
+        ch, chx = float(rng.uniform(0.56, 0.78)), float(rng.uniform(0.26, 0.74))
+        chy = float(rng.uniform(0.87, 0.95)) - ch / 2
+        path = dict(x_far=float(rng.uniform(0.25, 0.80)), x_near=float(np.clip(chx - 0.07, 0.10, 0.80)), width=float(rng.uniform(0.28, 0.40)),
+                    wiggle=float(rng.uniform(0.03, 0.10)))
+        dh, dy = float(rng.uniform(0.24, 0.42)), float(rng.uniform(0.20, 0.36))
+        dx = float(np.clip(chx + rng.choice([-1, 1]) * rng.uniform(0.20, 0.45), 0.10, 0.90))
+        if abs(dx - chx) < 0.18:                                             # 夾到邊上太靠近小孩：放到另一邊
+            dx = float(np.clip(2 * chx - dx, 0.10, 0.90))
+    k.full("rainbow", rainbow(size, bow[0], bow[1], 0.12, 0.50))
     eyes = Image.new("RGBA", size, (0, 0, 0, 0))
-    for i, (cx, cy, d) in enumerate(((0.06, 0.09, 0.13), (0.60, 0.13, 0.09), (0.90, 0.10, 0.15), (0.05, 0.42, 0.11), (0.25, 0.47, 0.09), (0.91, 0.45, 0.12), (0.33, 0.27, 0.04))):
-        e = eye(int(d * W), "#6A4A4A", seed=seed + i, lid=float(rng.uniform(0.6, 1.0))).filter(ImageFilter.GaussianBlur(0.0012 * W))
+    for cx, cy, d, sd in spots:
+        e = eye(max(8, int(d * W)), "#6A4A4A", seed=sd, lid=float(rng.uniform(0.6, 1.0))).filter(ImageFilter.GaussianBlur(0.0012 * W))
         e.putalpha(e.getchannel("A").point(lambda v: int(v * 0.55)))
         _put_clip(eyes, e, cx * W - e.width / 2, cy * H - e.height / 2)
     k.full("sky_eyes", eyes)
-    k.full("path", path_layer(size, horizon, x_far=0.70, x_near=0.42, width=0.34, wiggle=0.06, seed=seed, c1="#9A7450", c2="#C9A77C"))
+    k.full("path", path_layer(size, horizon, seed=seed, c1="#9A7450", c2="#C9A77C", **path))
     inside = sky((300, 600), "#7A4A9A", "#F09AB0", 0.4, "#F8C0D0", seed)
     inside.alpha_composite(checker_floor((300, 600), 0.62, tile=0.5, c1="#F2E8EE", c2="#3A2A4A"))
-    k.put("door", door(int(0.36 * H), swing=0.9, inside=inside), 0.71, 0.30)
-    k.put("child", tv_figure(int(0.74 * H), seed), 0.49, 0.52)
-    for i, (cx, cy, d) in enumerate(((0.10, 0.74, 0.16), (0.23, 0.52, 0.06), (0.86, 0.80, 0.17))):
-        fl = flower_eye(int(d * W), seed=seed + i)
-        k.put(f"flower{i}", fl, cx, cy - 0.25 * d * W / H + fl.height / 2 / H)
+    k.put("door", door(int(dh * H), swing=0.9, inside=inside), dx, dy)
+    k.put("child", tv_figure(int(ch * H), seed), chx, chy)
+    if fixed:
+        for i, (cx, cy, d) in enumerate(((0.10, 0.74, 0.16), (0.23, 0.52, 0.06), (0.86, 0.80, 0.17))[:_count(n_flowers, rng, 3, 3)]):
+            fl = flower_eye(int(d * W), seed=seed + i)
+            k.put(f"flower{i}", fl, cx, cy - 0.25 * d * W / H + fl.height / 2 / H)
+    else:
+        fls = []
+        for _ in range(_count(n_flowers, rng, 2, 6)):
+            t = float(rng.random())                                          # 0 遠（小、靠近地平線）… 1 近（大、根部在畫面外）
+            d = (0.045 + 0.13 * t) * float(rng.uniform(0.85, 1.15))
+            for _try in range(20):
+                cx = float(rng.uniform(0.04, 0.96))
+                if abs(cx - chx) > 0.12 + 0.5 * d:                           # 不要擋在小孩前面
+                    break
+            fls.append((horizon + 0.07 + (1.20 - horizon - 0.07) * t ** 1.2, cx, d, _s(rng)))
+        for i, (yb, cx, d, sd) in enumerate(sorted(fls)):                    # 遠的先放
+            fl = flower_eye(max(8, int(d * W)), seed=sd)
+            k.put(f"flower{i}", fl, cx, yb - fl.height / 2 / H)
     if text:
         k.put("text", ghost_text(text, 0.05 * H, "kai", "#C81E5A"), 0.5, 0.92)
     k.full("grain", grain_layer(size, 0.12, seed))
     return k
 
 
-def tpl_stairs(text="要不要吃塊餅乾？ :)", size=(1440, 1080), seed=5, horizon=0.67):
-    """藍天白雲、一片平平的草地；天上飄著一張木椅，一道樓梯彎彎地通到天上；一行紅色襯線字；雜訊很重，左右有黑邊。"""
+@_paletted
+@_template
+def tpl_stairs(text="要不要吃塊餅乾？ :)", size=(1440, 1080), seed=5, horizon=0.67, pal=None, layout="random", n_chairs=None):
+    """
+    藍天白雲、一片平平的草地；天上飄著木椅，一道樓梯彎彎地通到天上；一行紅色襯線字；雜訊很重，左右有黑邊。
+    layout="random"（預設）：椅子的數量（n_chairs=None 時 1–3 張）、位置、遠近、大小、轉向，樓梯從哪裡起、往哪邊彎、幾階、多寬，字放在哪裡，都由 seed 決定；
+    椅子的圖層叫 "chair0"、"chair1"…（遠的在前）。layout="fixed"：原來的構圖，一張椅子（圖層 "chair"）。
+    """
     W, H = size
     bg = sky(size, "#2C62C8", "#7FA8E8", 0.50, seed=seed, base=2, soft=0.22)
     bg.alpha_composite(plane_tex(size, grass_tex(512, seed, "#1E6A1A", "#58B03A"), horizon, 0.7, fade="#3F9A2E", fade_z=14))
     k = Kitsch(bg)
-    k.full("stairs", render_boxes(size, stairs_boxes(), f=1.0, centre=(0.5, 0.5)))
-    k.full("chair", render_boxes(size, chair_boxes(origin=(-2.35, -0.75, 5.6), yaw=0.55, scale=1.25), f=1.0, centre=(0.5, 0.5)))
-    k.put("text", style(word(text, 0.045 * H, "ming"), fill="#E0101A"), 0.66, 0.225)
+    im = style(word(text, 0.045 * H, "ming"), fill=pcol("#E0101A"))
+    if layout == "fixed":
+        k.full("stairs", render_boxes(size, stairs_boxes(), f=1.0, centre=(0.5, 0.5)))
+        k.full("chair", render_boxes(size, chair_boxes(origin=(-2.35, -0.75, 5.6), yaw=0.55, scale=1.25), f=1.0, centre=(0.5, 0.5)))
+        k.put("text", im, 0.66, 0.225)
+    else:
+        rng = _lrng(seed)
+        sx = float(rng.uniform(-1.5, 1.5))                                   # 樓梯從左邊或右邊起，往中間彎
+        turn = (-1.0 if sx > 0 else 1.0) * float(rng.uniform(0.02, 0.07))
+        k.full("stairs", render_boxes(size, stairs_boxes(n=int(rng.integers(22, 37)), start=(sx, -1.25, float(rng.uniform(2.6, 3.6))),
+                                                         width=float(rng.uniform(1.5, 2.3)), run=float(rng.uniform(0.55, 0.70)),
+                                                         rise=float(rng.uniform(0.17, 0.23)), yaw0=float(rng.uniform(-0.2, 0.2)), turn=turn)))
+        chairs = []
+        spots = scatter(rng, _count(n_chairs, rng, 1, 3), (0.14, 0.14, 0.86, max(0.25, horizon - 0.12)), 0.14, W / H) or [(0.5, 2.0, 0.0)]
+        for cx, cy, _ in spots if spots[0][1] < 1.5 else []:
+            z, sc = float(rng.uniform(4.5, 8.5)), float(rng.uniform(0.9, 1.6))
+            chairs.append((z, chair_boxes(origin=((cx - 0.5) * W / H * z, (0.5 - cy) * z - 0.58 * sc, z), yaw=float(rng.uniform(-1.2, 1.2)), scale=sc)))
+        for i, (z, boxes) in enumerate(sorted(chairs, key=lambda t: -t[0])):  # 遠的先放
+            k.full(f"chair{i}", render_boxes(size, boxes))
+        half = min(0.44, im.width / 2 / W + 0.06)                            # 左右各有 5% 的黑邊
+        cands = [(float(rng.uniform(half, 1 - half)), float(rng.uniform(0.10, 0.45))) for _ in range(24)]
+        tx, ty = max(cands, key=lambda c: min(math.hypot((c[0] - q[0]) * W / H, c[1] - q[1]) for q in spots))   # 字離椅子越遠越好
+        k.put("text", im, tx, ty)
     k.full("grain", grain_layer(size, 0.30, seed))
     k.full("bars", pillarbox(size, 0.05))
     return k
 
 
-def tpl_pool(lines=("我們會再見面的", "在某個可積的日子……"), size=(1200, 1440), seed=6):
-    """粉紅色磁磚的拱形水道，一段一段往深處變黃、變藍、變黑，底下的水倒映著牆；下方兩行打字機似的字。"""
+@_paletted
+@_template
+def tpl_pool(lines=("我們會再見面的", "在某個可積的日子……"), size=(1200, 1440), seed=6, pal=None, layout="random"):
+    """
+    粉紅色磁磚的拱形水道，一段一段往深處變黃、變藍、變黑，底下的水倒映著牆；下方幾行打字機似的字。
+    這張沒有物件。layout="random"（預設）：從哪裡看進去（消失點）、拱多高、水多深、磁磚多大、暗拱隔多遠、字放在哪裡，都由 seed 決定。
+    layout="fixed"：原來的構圖。
+    """
     W, H = size
-    k = Kitsch(tunnel(size, seed=seed))
+    if layout == "fixed":
+        k = Kitsch(tunnel(size, seed=seed))
+        tx, ty = [0.60] * len(lines), 0.885
+    else:
+        rng = _lrng(seed)
+        k = Kitsch(tunnel(size, vanish=(0.5 + float(rng.uniform(-0.09, 0.09)), 0.56 + float(rng.uniform(-0.06, 0.04))), c=float(rng.uniform(0.40, 0.72)),
+                          water=float(rng.uniform(0.55, 0.95)), tile=float(rng.uniform(0.13, 0.21)), rib=float(rng.uniform(2.0, 3.4)), seed=seed))
+        x0 = float(rng.uniform(0.40, 0.62))
+        tx, ty = [x0 + float(rng.uniform(-0.04, 0.04)) for _ in lines], float(rng.uniform(0.78, 0.885))
     for i, txt in enumerate(lines):
-        im = style(word(txt, 0.036 * H, "kai", gap=0.18), fill="#16202A")
-        k.put(f"line{i}", im, 0.60, 0.885 + 0.055 * i)
+        im = style(word(txt, 0.036 * H, "kai", gap=0.18), fill=pcol("#16202A"))
+        k.put(f"line{i}", im, float(np.clip(tx[i], im.width / 2 / W + 0.02, 1 - im.width / 2 / W - 0.02)) if layout != "fixed" else tx[i], ty + 0.055 * i)
     k.full("grain", grain_layer(size, 0.07, seed))
     return k
 
@@ -914,7 +1418,8 @@ def apply_look(img, look="jpeg", seed=0):
     raise KeyError(look)
 
 
-def roughen(k, seed=0, bg_res=0.35, rough=0.6, skip=("grain", "bars", "floor", "path", "rainbow", "mist", "stairs")):
+@_paletted
+def roughen(k, seed=0, bg_res=0.35, rough=0.6, skip=("grain", "bars", "floor", "path", "rainbow", "mist", "stairs"), pal=None):
     """
     把一張現成的 Kitsch（例如六個模板）套上怪核的美術風格：背景變低解析度、每個物件變成粗糙的去背。回傳新的 Kitsch。
     skip：不處理的圖層名稱（開頭符合就算）；整張畫面大小的圖層也不處理。
@@ -952,7 +1457,7 @@ def _scene_dusk(size, seed):
 
 
 def _scene_void(size, seed):
-    bg = Image.new("RGBA", size, "#0B0B0C")
+    bg = Image.new("RGBA", size, pcol("#0B0B0C"))
     bg.alpha_composite(checker_floor(size, 0.56, tile=0.42, fade="#0B0B0C", fade_z=16.0))
     return bg, dict(horizon=0.56, vanish=0.5, lane=None)
 
@@ -1050,18 +1555,21 @@ PROPS = {                                                    # 名稱 → (f(高
 }
 
 
+@_paletted
 def compose(scene="meadow", props=(("eye", 5), ("house", 1)), text=None, size=(1440, 1080), seed=0, bg_res=0.35, rough=0.6,
-            stairs=False, marks=0, grain=0.12):
+            stairs=False, marks=0, grain=0.12, pal=None):
     """
     混搭：一個場景＋任意幾種物件＋幾行字，照怪核的美術風格拼起來。回傳 Kitsch（.meta 裡有場景資料與每個物件放在哪）。
       scene   SCENES 的名稱
       props   每一項是 "名稱"、("名稱", 個數)，或 dict(name=, n=, where="float"／"stand", x=, y=, depth=, scale=)。
+              個數可以寫範圍 ("eye", (3, 8))：3 到 8 個裡由 seed 隨機決定（1.238.0）。沒給 x、y、depth 的物件，位置與大小本來就由 seed 隨機決定。
               "stand" 的物件站在地上（depth 遠近、x 左右，都是 0..1），遠的小、近的大，由遠到近疊；"float" 的飄在天上。
               沒有地面的場景（clouds）全部都用飄的。
       text    None 不放；整數 n：從 WEIRD_TEXTS 抽 n 句；字串或一串字串：就用那些。每行用 paint_text 隨機挑字型、顏色、拉伸，偶爾用重影字。
       bg_res  背景的解析度倍數（0.35：先縮到 35% 再放大；1 不處理）
       rough   去背粗糙的程度（0 不處理，1 很粗）
       stairs  加一道通到天上的樓梯；marks：加幾個隨手畫的紅圈／箭頭；grain：雜訊量（0 不加）
+      pal     調色盤（寫法見 as_pal；None＝目前的，沒有就是原色）
     同一個 seed 每次結果相同。圖層名稱是 "eye0"、"house0"、"text0"、"mark0"、"stairs"、"grain"。
     """
     W, H = size
@@ -1076,7 +1584,8 @@ def compose(scene="meadow", props=(("eye", 5), ("house", 1)), text=None, size=(1
         d = {"name": p} if isinstance(p, str) else ({"name": p[0], "n": p[1]} if isinstance(p, (tuple, list)) else dict(p))
         maker, where, rel = PROPS[d["name"]]
         where = "float" if meta["horizon"] is None else d.get("where", where)
-        for _ in range(int(d.get("n", 1))):
+        cnt = d.get("n", 1)
+        for _ in range(int(rng.integers(cnt[0], cnt[1] + 1)) if isinstance(cnt, (tuple, list)) else int(cnt)):
             i = count.get(d["name"], 0)
             count[d["name"]] = i + 1
             name = f"{d['name']}{i}"
@@ -1118,7 +1627,7 @@ def compose(scene="meadow", props=(("eye", 5), ("house", 1)), text=None, size=(1
     return k
 
 
-def mix(seed=0, size=(1440, 1080)):
+def mix(seed=0, size=(1440, 1080), pal=None):
     """隨機混搭一張：場景、兩三種物件、一到三句話都由 seed 決定。回傳 Kitsch；配方在 .meta["recipe"]（可以直接丟回 compose）。"""
     rng = np.random.default_rng(seed)
     scene = sorted(SCENES)[int(rng.integers(len(SCENES)))]
@@ -1127,6 +1636,8 @@ def mix(seed=0, size=(1440, 1080)):
     props = [(n, int(rng.integers(*many[n])) if n in many else 1) for n in names]
     recipe = dict(scene=scene, props=props, text=int(rng.integers(1, 4)), size=size, seed=seed,
                   stairs=bool(scene in ("meadow", "pastel", "clouds", "dusk") and rng.random() < 0.25), marks=int(rng.integers(0, 2)))
+    if pal is not None:
+        recipe["pal"] = pal
     k = compose(**recipe)
     k.meta["recipe"] = recipe
     return k
@@ -1233,9 +1744,81 @@ def check():
     for name, tpl in TEMPLATES.items():
         k = tpl(size=small[name])
         assert k.size == small[name] and k.flatten().size == small[name] and "grain" in k.names(), name
-    assert {"house", "path", "eye0", "eye6"} <= set(tpl_watchers(size=(180, 180)).names())
-    assert {"door", "floor", "mush_L0", "mush_R3", "text3"} <= set(tpl_mushroom(size=(180, 180)).names())
-    print("weird_fx check: fbm、floor_uv、checker_floor、path_layer、render_boxes、tunnel_hit、tunnel、corridor、eye、物件六種、ghost_text、grain_layer、六個模板、lowres、rough_cutout、paint_text、scribble、apply_look、compose、mix、roughen  OK")
+    # 調色盤：OKLab 來回、角色判斷、沒有調色盤時原樣、只換幾個角色、基準色對到指定色、明暗順序留著、with 巢狀、各種寫法、六個模板與混搭都吃 pal
+    for h in ("#2F6FD0", "#FFFFFF", "#000000", "#EC6FA6", "#86CF3C", "#0A0A0A"):
+        assert unlab(lab(h)) == h, h
+    for h, ref in (("#FF0000", (0.6280, 0.2249, 0.1258)), ("#00FF00", (0.8664, -0.2339, 0.1795)), ("#0000FF", (0.4520, -0.0324, -0.3115)), ("#FFFFFF", (1, 0, 0))):
+        assert np.abs(lab(h) - ref).max() < 6e-4, (h, lab(h))                                                # Ottosson 公布的 OKLab 參考值
+    assert unlab((0.7, 0.4, 0.0))[1:3] == "FF" and abs(lab(unlab((0.7, 0.4, 0.0)))[0] - 0.7) < 0.01          # 裝不下的顏色：明度不動、彩度縮小
+    assert [role_of(h) for h in ("#3478D8", "#2A7A1C", "#C8141E", "#EC6FA6", "#F4F4F4", "#A8672E", "#F7C9A2", "#9A8FE0", "#63C9B0", "#F5E050")] == \
+        ["sky", "grass", "red", "pink", "grey", "earth", "orange", "violet", "teal", "yellow"]
+    assert current_palette() is None and pcol("#3478D8") == "#3478D8" and as_pal(None) is None
+    p = as_pal(dict(sky="#200030"))
+    assert set(p) == {"sky", "haze", "cloud"} and p.col("#2F6FD0") == "#200030" and p.col("#2A7A1C") == "#2A7A1C" and p.col("#FFFFFF") == "#FFFFFF"
+    assert lab(p.col("#A9CDF2"))[0] > lab(p.col("#2F6FD0"))[0] + 0.2
+    nt = as_pal("night")
+    assert set(nt) == set(ROLE_ANCHORS) and all(nt.col(ROLE_ANCHORS[r]) == WEIRD_PALS["night"][r] for r in HUE_ROLES + GREY_ROLES)
+    assert nt.col("#FFFFFF", "cloud") == WEIRD_PALS["night"]["cloud"] and nt.col("#000000") == "#000000"
+    assert lab(nt.col("#2A7A1C"))[0] < lab(nt.col("#4CA82C"))[0] < lab(nt.col("#86CF3C"))[0]                  # 深草、草、淺草的順序不變
+    with use_palette("night"):
+        assert current_palette().name == "night" and pcol("#4CA82C") == WEIRD_PALS["night"]["grass"]
+        with use_palette(None):
+            assert current_palette().name == "night"
+        with use_palette("original"):
+            assert current_palette() is None and pcol("#4CA82C") == "#4CA82C"
+        assert current_palette().name == "night"
+    assert current_palette() is None
+    ap = as_pal(dict(bg=("#111313", "#060707"), c=["#3D8E74", "#D78055", "#A882E0", "#5489BA"], ink="#ECE7DC", name="T"))
+    assert set(ap) == set(ROLE_ANCHORS) and ap.name == "T" and (ap["sky"], ap["haze"], ap["dark"], ap["light"]) == ("#060707", "#111313", "#060707", "#ECE7DC")
+    assert ap["grass"] == "#3D8E74" and ap["red"] == "#D78055" and len({ap[r] for r in HUE_ROLES}) == len(HUE_ROLES)     # 重複用的顏色有調亮調暗
+    lp = as_pal(["#FF0000", "#00FF00", "#0000FF", "#FFFFFF", "#000000"])
+    assert (lp["red"], lp["grass"], lp["sky"], lp["light"], lp["dark"]) == ("#FF0000", "#00FF00", "#0000FF", "#FFFFFF", "#000000")
+    assert len(WEIRD_PALS) == 8 and all(set(v) == set(ROLE_ANCHORS) for v in WEIRD_PALS.values()) and palette_card("mint", 280, 20).size == (280, 20)
+    small = {"watchers": (180, 180), "corridor": (120, 180), "mushroom": (180, 180), "dream": (240, 160), "stairs": (200, 150), "pool": (150, 180)}
+    for name, tpl in TEMPLATES.items():
+        a0 = np.asarray(tpl(size=small[name]).flatten()).astype(int)
+        a1, a2 = (np.asarray(tpl(size=small[name], pal="sepia").flatten()).astype(int) for _ in range(2))
+        assert np.array_equal(a1, a2) and np.abs(a1 - a0).mean() > 8 and np.array_equal(a0, np.asarray(tpl(size=small[name]).flatten())), name
+        assert a1[..., 2].mean() < a1[..., 0].mean() - 10, name                                               # sepia：偏黃褐（藍比紅少）
+    mv = mix(1, (200, 150), pal="vapor")
+    assert mv.meta["recipe"]["pal"] == "vapor" and np.array_equal(np.asarray(compose(**mv.meta["recipe"]).flatten()), np.asarray(mv.flatten()))
+    assert not np.array_equal(np.asarray(mv.flatten()), np.asarray(mix(1, (200, 150)).flatten())) and "pal" not in mix(1, (200, 150)).meta["recipe"]
+    fw = tpl_watchers(size=(180, 180), layout="fixed")
+    assert {"house", "path", "eye0", "eye6"} <= set(fw.names()) and "eye7" not in fw.names() and fw.meta == dict(template="watchers", seed=1, layout="fixed")
+    assert {"door", "floor", "mush_L0", "mush_R3", "text3"} <= set(tpl_mushroom(size=(180, 180), layout="fixed").names())
+    assert "figure" in tpl_corridor(size=(120, 180), layout="fixed").names() and "chair" in tpl_stairs(size=(200, 150), layout="fixed").names()
+    # 隨機擺放：scatter（個數、在範圍裡、擠得下時不重疊、避開指定的地方、同一個亂數結果相同）；模板的數量、位置由 seed 決定
+    pts = scatter(np.random.default_rng(5), 6, (0.1, 0.1, 0.9, 0.5), (0.03, 0.06), 1.5, avoid=[(0.5, 0.3, 0.1)])
+    assert len(pts) == 6 and all(0.1 <= x <= 0.9 and 0.1 <= y <= 0.5 and 0.03 <= r <= 0.06 for x, y, r in pts)
+    assert all(math.hypot((a[0] - b[0]) * 1.5, a[1] - b[1]) > a[2] + b[2] for i, a in enumerate(pts) for b in pts[:i] + [(0.5, 0.3, 0.1)])
+    assert pts == scatter(np.random.default_rng(5), 6, (0.1, 0.1, 0.9, 0.5), (0.03, 0.06), 1.5, avoid=[(0.5, 0.3, 0.1)])
+    assert len(scatter(np.random.default_rng(1), 40, (0.4, 0.4, 0.6, 0.6), 0.1)) == 40                        # 擠不下也不會少
+    assert _count(None, rng, 4, 4) == 4 and _count(3, rng, 0, 9) == 3 and all(2 <= _count((2, 5), rng, 0, 9) <= 5 for _ in range(20))
+    eyes_of = lambda kk: sum(nm.startswith("eye") for nm in kk.names())                                       # noqa: E731
+    cnt = [eyes_of(tpl_watchers(size=(120, 120), seed=sd)) for sd in range(10)]
+    assert all(3 <= c <= 11 for c in cnt) and len(set(cnt)) >= 4, cnt                                          # 數量隨 seed 變
+    assert eyes_of(tpl_watchers(size=(120, 120), seed=3, n_eyes=5)) == 5 and 2 <= eyes_of(tpl_watchers(size=(120, 120), seed=3, n_eyes=(2, 4))) <= 4
+    w1, w2, w3 = (tpl_watchers(size=(120, 120), seed=sd) for sd in (7, 7, 8))
+    assert w1.layers[1][2:] == w2.layers[1][2:] and [l[2:] for l in w1.layers] != [l[2:] for l in w3.layers]   # 同 seed 位置相同，換 seed 不同
+    for name, tpl in TEMPLATES.items():
+        a, b, c = (np.asarray(tpl(size=small[name], seed=sd).flatten()) for sd in (11, 11, 12))
+        assert np.array_equal(a, b) and not np.array_equal(a, c), name
+        f1 = tpl(size=small[name], seed=None)                                                                  # seed=None：每次不同，記下來的 seed 可以重現
+        assert f1.meta["layout"] == "random" and f1.meta["template"] == name and f1.meta["seed"] != tpl(size=small[name], seed=None).meta["seed"]
+        assert np.array_equal(np.asarray(f1.flatten()), np.asarray(tpl(size=small[name], seed=f1.meta["seed"]).flatten())), name
+    assert {len([nm for nm in tpl_corridor(size=(120, 180), seed=sd).names() if nm.startswith("figure")]) for sd in range(16)} == {1, 2, 3, 4}
+    assert not [nm for nm in tpl_stairs(size=(200, 150), seed=1, n_chairs=0).names() if nm.startswith("chair")]
+    assert len([nm for nm in tpl_stairs(size=(200, 150), seed=1, n_chairs=3).names() if nm.startswith("chair")]) == 3
+    assert len([nm for nm in tpl_dream(size=(240, 160), seed=1, n_flowers=5).names() if nm.startswith("flower")]) == 5
+    assert len({len(tpl_mushroom(size=(120, 120), seed=sd).names()) for sd in range(8)}) >= 3
+    try:
+        tpl_pool(size=(150, 180), layout="grid")
+        raise AssertionError("layout 沒有檢查")
+    except ValueError:
+        pass
+    cr = [sum(nm.startswith("eye") for nm in compose("void", [("eye", (2, 6))], size=(160, 120), seed=sd, grain=0).names()) for sd in range(8)]
+    assert all(2 <= c <= 6 for c in cr) and len(set(cr)) >= 3, cr
+    print("weird_fx check: fbm、floor_uv、checker_floor、path_layer、render_boxes、tunnel_hit、tunnel、corridor、eye、物件六種、ghost_text、grain_layer、六個模板、lowres、rough_cutout、paint_text、scribble、apply_look、compose、mix、roughen、調色盤（lab／role_of／as_pal／use_palette／pal=）、隨機擺放（scatter／layout／seed=None／個數範圍）  OK")
 
 
 if __name__ == "__main__":

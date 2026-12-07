@@ -1840,9 +1840,171 @@ sprite stacking：物件是一疊俯視的切片，每層轉同一個角度、�
   - `PROPS`（十二種物件：`eye`、`house`、`door`、`door_open`、`mushroom`、`figure`、`child`、`flower`、`chair`、`window`、`exit_sign`、`tv`）：名稱 → (`f(高度, rng)` → 圖, 預設 `"float"` 飄著或 `"stand"` 站在地上, 高度佔畫面的比例)。自己加物件也是往字典加一項。
   - `compose(scene, props, text, size, seed, bg_res, rough, stairs, marks, grain)` → `Kitsch`。`props` 每項是 `"名稱"`、`("名稱", 個數)` 或 `dict(name=, n=, where=, x=, y=, depth=, scale=)`；站在地上的物件用 `place_ground` 算位置（遠的小、近的大，由遠到近疊）。`text` 給整數就從文本庫抽那麼多句。同一個 `seed` 結果相同。
   - `mix(seed, size)`：整張隨機配；配方存在 `.meta["recipe"]`，可以改一改再丟回 `compose(**recipe)`。
+- **隨機擺放**（1.238.0）：六個模板的物件——眼睛、蘑菇、花、人、椅子——數量、大小、位置、角度都由 `seed` 決定，換一個 `seed` 就是另一張。
+  - `layout="random"` 是預設；`layout="fixed"` 是原來手排的構圖（和 1.237.0 逐像素相同）。
+  - `seed=None`：每次呼叫都不一樣；這次用的 seed 記在 `k.meta["seed"]`（`k.meta` 另有 `template`、`layout`），傳回去就能重現。
+  - 數量想自己定：`n_eyes=`（`watchers`、`dream`）、`n_figures=`（`corridor`）、`rows=`（`mushroom`）、`n_flowers=`（`dream`）、`n_chairs=`（`stairs`）；給數字，或 `(最少, 最多)`。
+  - 各模板會變的東西：
+
+    | 模板 | 隨機的部分 |
+    |---|---|
+    | `watchers` | 眼睛 3–11 隻（大小、位置、角度、張開多少、虹膜）、小屋的位置與大小、路怎麼彎 |
+    | `corridor` | 星星頭的人 1–4 個（遠近、左右、高矮）；圖層 `figure0`、`figure1`… |
+    | `mushroom` | 蘑菇 2–5 排（大小、離中線多遠、傘上 1–7 隻眼睛、遠處偶爾缺一朵）、門的大小、字的位置與大小 |
+    | `dream` | 雲裡的眼睛 4–10 隻、花 2–6 朵（大小、遠近）、小孩與門的位置和大小、彩虹、小路 |
+    | `stairs` | 椅子 1–3 張（位置、遠近、大小、轉向）、樓梯從哪邊起與往哪邊彎、字的位置（離椅子最遠的地方）；圖層 `chair0`、`chair1`… |
+    | `pool` | 沒有物件：從哪裡看進去、拱多高、水多深、磁磚多大、字的位置 |
+
+  - `scatter(rng, n, box, r, aspect, gap, avoid, power)`：共用的「在一塊範圍裡隨機擺 n 個圓、盡量不重疊、避開指定的地方」；擠不下時不會少擺。
+  - `compose` 的個數可以寫範圍：`("eye", (3, 8))`。`compose`／`mix` 的位置、大小、角度本來就由 `seed` 隨機決定（`mix` 連場景、物件種類、個數都是）。
+  - 物件自己裡面的隨機（蘑菇傘上眼睛的位置、虹膜的紋路、花瓣）一直都由各自的 `seed` 決定。
+- **調色盤**（1.237.0）：六個模板、`compose`、`mix`、`roughen` 都有 `pal=`，一個參數就把整張圖換成另一組顏色；不給就是原色（和以前逐像素相同）。
+  - 寫法（`as_pal` 都認得）：
+    - 內建的名稱 `WEIRD_PALS`（八組，每個角色都指定）：`sepia` 泛黃舊照片、`night` 半夜、`bloodmoon` 紅色的天、`acid` 顏色全部放錯、`mint` 薄荷泳池、`gameboy` 四階綠、`newsprint` 灰階加一個紅、`vapor` 蒸氣波。
+    - combkit 調色盤庫的名稱（`swatch_pal`、`hk_pal`、`bm_pal`、`p2_pal`、`rain_pal`、`bang_dream_pal`、`flag_pal`、`punk_pal` 登記在 `art_kit.PAL` 的，例如 `"DONT_PANIC"`、`"HK_GREENPATH"`）。這一種會 import ManimGL。
+    - `dict(sky="#200030", grass="#FF00AA")`：只換幾個角色，其餘照原色。`["#0B132B", "#3A506B", …]`：隨便一串色碼，`pal_from_colors` 自動分配。
+    - `with use_palette("sepia"): …`：這一段裡畫的東西（`eye`、`house`、`compose`…）全部用這組；`set_palette` 是不會自動還原的版本；`"original"` 強制原色。
+  - 角色（`ROLE_ANCHORS`，14 個）：灰階 `dark`／`stone`／`light`；有色的 `sky`／`haze`（天空下緣）／`grass`／`red`／`pink`／`yellow`／`orange`／`earth`／`violet`／`teal`；`cloud` 只給雲用。
+  - 做法：模組裡每個顏色還是寫原配色的色碼，畫的時候經過 `pcol`：`role_of` 先判斷這個色碼在原配色裡是哪個角色（照 OKLab 的色相與明度；彩度很低的算灰階），
+    再把「它比那個角色的基準色深多少、淡多少」搬到新顏色上（明度照折線對過去，黑還是黑、白還是白；色相跟新顏色走）。所以深草、淺草、屋子的木紋這些層次都留著。
+    灰階的顏色沿著 `dark → stone → light` 內插。`lab`／`unlab` 是 sRGB ↔ OKLab，裝不下的顏色縮彩度。
+  - `pal_from_colors(colors, bg, ink)`：最暗的當 `dark`、最亮的當 `light`（整組太淡或太深時自己補），`bg` 當天空，其餘角色照色相最接近的分；同一個顏色用第二次以後各調亮、調暗，免得兩種東西同色。
+  - `palette_card(pal)`：一張色票。自己加一組內建的就往 `WEIRD_PALS` 加一項。
+  - 限制：只換顏色，不換亮暗的安排——原圖是「亮的天、暗的門」，換完也是。調色盤庫的暗底調色盤會變成黑夜的天空。`apply_look` 的 `photo` 偏色和雜訊層不經過調色盤。
 - **ManimGL**：和 `kitsch_fx` 一樣用 `k.mobs(height, folder, prefix)`，每個物件（每隻眼睛、每朵蘑菇、每行字）是一個 `ImageMobject`。眨眼用 `stretch(0.06, 1)` 再拉回來。`add_updater` 的函數只能有一個參數（多一個會被當成 `dt`），要帶別的值就用閉包。
 - **怪核的五條規則**與做法上的經驗寫在模組開頭的說明裡。
-- `check()`：地平面的深度公式、棋盤兩色與遠處的平均、長方體投影的寬度、拱形斷面的交點、眼睛（瞳孔、透明角落、瞇眼）、各物件的大小、重影字的大小、雜訊的平均透明度、六個模板、粗糙去背（透明度只有 0／255、白邊、切角）、小畫家的字、`place_ground`、`compose` 與 `mix` 的重現性（`python -m combkit.draw.weird_fx`，不產生檔案）。範例 `ex213`。只有透視投影，沒有 Sage 有對應函數的計算，所以沒有 Sage 對照。
+- `check()`：地平面的深度公式、棋盤兩色與遠處的平均、長方體投影的寬度、拱形斷面的交點、眼睛（瞳孔、透明角落、瞇眼）、各物件的大小、重影字的大小、雜訊的平均透明度、六個模板、粗糙去背（透明度只有 0／255、白邊、切角）、小畫家的字、`place_ground`、`compose` 與 `mix` 的重現性、調色盤（OKLab 來回、角色判斷、基準色對到指定色、明暗順序不變、`with` 巢狀、各種寫法、六個模板換色後不同而且可重現、原色不受影響）、隨機擺放（`scatter` 不重疊且可重現、數量隨 seed 變、同 seed 同一張、`seed=None` 可重現、`layout="fixed"` 的圖層、個數範圍）（`python -m combkit.draw.weird_fx`，不產生檔案）。範例 `ex213`、`ex216`（調色盤）、`ex217`（隨機擺放）。只有透視投影，沒有 Sage 有對應函數的計算，所以沒有 Sage 對照。
+
+### 4.2i″ `combkit.galton_watson`（1.236.0；numpy）＋怪核教學基底 `combkit.draw.weird_lesson`（ManimGL）
+
+Galton–Watson 分支過程。整理自使用者的講義與動畫程式（外部素材 `D:\manim_assets\branching`，環境變數 `BRANCHING_ASSETS`）；12 幕的教學影片在 `manim\projects\gw_weird`。
+
+- 有限後代分布（係數用 `Fraction` 就是精確的）：`TOY`＝$(\frac14,\frac14,\frac12)$（$m=\frac54$、$\sigma^2=\frac{11}{16}$、$q=\frac12$）、`mean`、`var`、`pgf`、`dpgf`、`pgf_iter(p, n)`（$f_n=f\circ\cdots\circ f$ 的係數，也就是 $Z_n$ 的整個分布）、`fn0`（$q_k=P(Z_k=0)$）、`ext_prob`（最小不動點）、`ext_prob_quadratic`、`mean_zn`／`var_zn`（公式）對 `moments_of`（直接從分布算）、`var_wn`／`var_w`（$W_n=Z_n/m^n$）。
+- Poisson 後代：`pois_f`、`pois_q`、`pois_fn0`、`near_critical`（$1-q\approx2(m-1)/f''(1)$）。
+- 兩個有封閉形式的例子：臨界幾何 `geo_f`／`geo_fn`（$\frac1{1-f_n(s)}=\frac1{1-s}+n$）、次臨界幾何 `sub_f`／`sub_fn`（準穩態分布 $2^{-k}$）；`phi(f, s)` 是 Kolmogorov 證明裡的「倒數的增量」。
+- 總後代數：`dwass_pmf`（Otter–Dwass 公式）對 `progeny_series`（$h=s\,f(h)$ 疊代）、`borel_pmf`、`lukasiewicz`（探索過程）、`cycle_shifts`／`good_shift`（循環引理）、`tree_from_counts`。
+- `gif_data(cache)`：照原來的 `make_gifs.py` 用同一個種子、同樣的順序抽樣，資料和那七支 GIF 完全相同（樹的 $Z_n$ = 1, 2, 4, 9, 13, 23, 39, 63）。
+- `check()`：每個數字兩條路；`sage_check/galton_watson_sage.json` 和 SageMath 10.9 對照 14 項（`python -m combkit.galton_watson`，加 `--sim` 連模擬一起驗）。
+
+| 函數 | Sage 用的是 |
+|---|---|
+| `pgf_iter`（$f_2$、$f_3$ 的係數）、`fn0` | `QQ[s]` 多項式的合成 |
+| `var_zn` | $f_n$ 的導數：$f_n''(1)+f_n'(1)-f_n'(1)^2$ |
+| `ext_prob_quadratic` | 多項式的 `roots()` |
+| `pois_q` | `lambert_w`：$q=-W(-me^{-m})/m$ |
+| `pois_fn0` | `RealField(200)` 疊代 |
+| `geo_fn`、`sub_fn` | 符號合成後 `simplify_full` |
+| `dwass_pmf` | 冪級數反演 `(h/f(h)).reverse()`（Lagrange 反演） |
+| `borel_pmf` | `(h e^{-mh}).reverse()` 的係數 $(mk)^{k-1}/k!$ |
+
+Sage 沒有對應函數的：`cycle_shifts`／`good_shift`（循環引理；用暴力列舉 300 組核對）、`lukasiewicz`、`tree_from_counts`、`gif_data`（模擬；和原 GIF 上的數字核對）。
+
+**`combkit.draw.weird_lesson`**：怪核風格的教學影片基底。背景、裝飾字、眼睛照怪核畫（`weird_fx.compose`，低解析度、粗糙去背、可以糊）；
+要讀的東西放在白紙或 Windows 95 視窗上，黑字、不糊、不加雜訊。
+
+- `WeirdLesson(Scene)`：`backdrop(scene, props, seed, …)`（換背景，硬切＋幾格雜訊；圖存在 `cache_dir`）、`title`、`deco`（裝飾字，可以糊）、`eye`（會眨眼）、`person`（電視頭小孩）。
+- 看得清楚的元件：`tex`、`text`、`line`（中文與公式混排）、`paper`／`formula`（白紙）、`win95`（Windows 95 視窗；`.inner` 放圖）、`axes`／`ticks`（黑色座標軸）。
+- `say`（黑底白字的字幕，照字數自動停）、`pop`、`clear_stage(glitch=)`、`glitch`、`flash_text`。
+- `gif(path, height)`／`play_gif`：把現成的 GIF 放進視窗裡一格一格播。
+- `family_tree(par, width, height, radial)`：家族樹（`.nodes`、`.edges`、`.pos`）。
+- 顏色：`INK`、`PAPER`、`PRED`、`PBLUE`、`PGREEN`、`PPINK`、`PORANGE`、`PYELLOW`，`SUB`／`CRI`／`SUP`。
+- 注意：方法不能叫 `window`（ManimGL 的 `Scene.window` 是視窗物件）。
+- `eyes(n, seed, box, h, avoid)`（1.238.0）：隨機擺幾隻會眨眼的眼睛——數量（預設 2–6 隻）、大小、位置、虹膜、看的方向都由 `seed` 決定；`avoid=[(x, y, r)]` 避開公式的位置。回傳的 Group 有 `.spots`。`backdrop` 的物件個數也可以寫範圍：`("mushroom", (1, 3))`。
+- 調色盤（1.237.0）：類別屬性 `palette = "night"`（寫法同 `weird_fx.as_pal`）把怪核那一層——背景、標題、裝飾字、眼睛、電視頭小孩、閃字——換成那組顏色；白紙、黑字、Windows 95 視窗、字幕**不換**（公式要看得清楚）。`self.set_palette(p)` 在場景中途換，`self.c(色碼)` 給自己畫的向量圖用。原色時快取的檔名和以前一樣，所以 `gw_weird` 現有的快取不受影響。
+- `check()`（`python -m combkit.draw.weird_lesson`）：座標換算、家族樹的排版、調色盤。範例 `ex215`、`ex216`。
+
+### 4.2i‴ `combkit.threshold_sde`（1.239.0；numpy＋scipy）＋有聲的怪核教學影片 `combkit.draw.weird_film`／`combkit.draw.weird_sound`
+
+門檻擴散 $dX=(\beta_{k0}+\beta_{k1}X)\,dt+\sigma_kX^\gamma\,dW$（$r_{k-1}<X\le r_k$）與近似最大概似估計 AMLE。
+整理自使用者的講義「門檻擴散與 AMLE：從擲硬幣到傳播子」（`C:\MyFortran\workspall\r1r2_v2\feynman_amle`）與其中 Fortran 估計程式的 Python 對照；12 幕的教學影片在 `manim\projects\amle_weird`。
+
+- 真值（Fortran 程式的模擬設定）：`TRUE_R`＝(1.00, 1.23, 1.45)、`TRUE_B`、`TRUE_S`、`GAMMA`＝½、`DT`＝0.01、`X0`、`N_OBS`；`regime`、`centres`（每段 drift 的中心 0.885、1.115、1.34、1.56）、`drift`、`diffusion`。
+- 模擬：`simulate`（Euler–Maruyama 的一條路徑）、`simulate_ensemble`（很多條同時走）、`riemann_sums(W)`（$\sum W_i\Delta W_i$ 的左端點與中點兩種和）。
+- 平穩密度（$J=0$；Itô 規則下在門檻連續的是 $\sigma^2\pi$）：`phi`、`log_kappa`（$\kappa$ 遞迴）、`stationary`／`log_stationary`、`stationary_density`（格點、$\pi$、各段質量）、`jump_ratios`（$\pi(r_k^+)/\pi(r_k^-)=\sigma_k^2/\sigma_{k+1}^2$）、
+  `gamma_params`／`masses_gamma`（$\gamma=\frac12$ 時每段是 Gamma 分布的一截；質量 0.318、0.321、0.157、0.203）、`two_sigma_ou`（$A=4/(3\sqrt\pi)$、質量 $\frac23,\frac13$）、`two_threshold_ou`。
+- AMLE：`increments`、`fit_fixed(X, r)`（固定門檻時 $\beta$、$\sigma$ 的閉式解）、`neg2loglik`、`candidates`（分位數網格）、`search`（窮舉 $\binom{30}{3}=4060$ 組，照 Fortran 的順序）、`search_fast`（排序＋前綴和，每組 $O(1)$）、`n_params`＝$4K+3$、`aic`／`bic`／`hqic`。
+- 其他：`euler_kernel`、`cross_prob(a)`（反射原理）、`mfpt(x, lo, hi, mu, sig2)`（平均首達時間，係數可以分段）、`mehler(x, tau)`。
+- `check()`（`python -m combkit.threshold_sde`）：讀 `sage_check/threshold_sde_sage.json` 和 SageMath 10.9 對照 20 項。
+
+| 函數 | Sage 用的是 |
+|---|---|
+| `masses_gamma`、`stationary_density` | 有理數參數＋`RealField(200)` 的 `gamma_inc`，再用 `numerical_integral` 驗一次 |
+| `log_kappa`、`gamma_params` | `QQ` 參數照定義算，`RealField(200)` |
+| `two_sigma_ou`、`two_threshold_ou` | 符號積分 `integrate` |
+| `search_count` | `binomial(30, 3)` |
+| `cross_prob` | `erfc` |
+| `mfpt`（常數係數的習題） | `QQ` 上的線性方程組 `solve_right`，$5/32$ |
+| `mehler` | 代回 $\partial_\tau\psi=\frac12\psi''-\frac12x^2\psi$，餘式化簡為 0 |
+| 恆等式 $E\,e^{W_t}=e^{t/2}$、$E(\Delta W)^4=3\Delta^2$ | `desolve`、`integrate` |
+
+Sage 沒有對應函數的（沒有和 Sage 的函數對照，用第二種算法驗算）：`fit_fixed`（擾動 40 次都變差）、`search` 對 `search_fast`、`simulate_ensemble`（四段的比例對平穩質量）、
+OU 的 `mfpt`（模組用 scale／speed 的積分公式，Sage 腳本裡另寫 RK4 打靶，都是 0.7731）。門檻搜尋另外在 Fortran 的資料檔上和 Fortran 的輸出比過（見 `manim\projects\amle_weird\codes\README.md`）。
+
+**`combkit.draw.weird_film`**（ManimGL）：`FilmScene` 是 `WeirdLesson` 的子類別，白紙、Win95 視窗、字幕、裝飾字都照舊，多了：
+
+- `rand_backdrop(text, lines, seed, pal, kind, dark, cut)`：背景的調色盤和構圖都抽籤。調色盤從 `pal_pool`（原色＋`WEIRD_PALS` 八組）抽、不和上一段相同；
+  `tpl_share`（預設 0.5）的機率用六個怪核模板之一（`layout="random"`），其餘是七個場景的隨機混搭加道具。亂數由 `film_seed`、類別名稱、第幾段決定，所以每次輸出都一樣；
+  抽到什麼記在 `self.looks`。背景上的句子從類別屬性 `weird_lines` 抽。不開視窗也能算：`pick_look(look_rng(film_seed, 類別名稱, 段))`。
+- `say(..., speak=None)`：字幕同時合成旁白（`combkit.voice.synth`，edge-tts，要連網；wav 快取在 `voice_dir`），**下一句之前會等這一句念完**，所以不用自己給 `wait`，影片長度由旁白決定。
+  字幕裡有 `$...$` 時給 `speak="整句的念法"`。環境變數 `WEIRD_VOICE=0`：不合成、長度用字數估（排版試跑用）。
+- 英文字幕（1.240.0）：類別屬性 `subs = load_subs(資料夾)`。資料夾裡每個 json 是一串 `{"zh": 字幕各段接起來的字, "en": 英文}`（或直接 `{中文: 英文}`）；
+  查得到的句子，中文字幕下面多一行小字英文（`en_size=17`、`en_font="Arial"`、`en_color`），黑底一起包住。英文也記進 `cues.json`，`make_film` 另寫 `.en.srt`。
+  環境變數 `WEIRD_EN=0` 不畫。英文只影響畫面，旁白不變。
+- 音效提示：換背景、清舞台、雜訊、閃字、標題、`pop`、`play`、`cutaway` 自動記；另外可以 `self.sfx("coin")`。輸出時寫 `<影片檔名>.cues.json`（旁白與音效的時刻、每一段的樣子）。
+- 低影格率（`--fps 6`）：雜訊畫面至少兩格。`tag(height, fps)` 是輸出檔名的尾巴（`_720p6`）。
+- 小工具：`card(*rows, title=)`（幾列排在白紙或視窗上）、`reveal(card, says)`（一列一列出現，各配一句旁白）、`table(rows)`；`plot(xr, yr, size, pos, xs, ys, title=)`（一張圖：左軸與下軸交在範圍的左下角。ManimGL 的 `Axes` 兩條軸一定交在 (0, 0)，範圍不含 0 時軸會跑到圖外面，所以這裡只拿它換座標、軸自己畫）、`curve`／`hist`／`dots`／`vline`／`area`（把資料畫上去）。
+- `check()`（`python -m combkit.draw.weird_film`）：檔名尾巴、字幕→念法、抽籤（可重現、調色盤不連續重複、模板約佔一半）。
+
+**`combkit.draw.weird_sound`**（numpy＋scipy；接片要 ffmpeg）：把 `cues.json` 變成聲音。
+
+- `sfx(name, dur, rng)`：14 種合成音效（`start`、`cut`、`clear`、`glitch`、`flash`、`pop`、`title`、`move`、`reel`、`tick`、`coin`、`step`、`ding`、`buzz`），沒有外部音效檔；音量表 `GAIN`。
+- `weird_voice(x, amount)`：把旁白弄得機械、怪一點（磁帶飄移、52 Hz 環形調變、梳狀濾波、降取樣、窄頻）；`amount=0` 是原聲，長度與峰值不變。
+- `scene_tracks(cues, seconds, voice_dir)` → 一幕的（旁白軌, 音效＋白雜訊軌）；白雜訊的大小是 `HISS`（RMS 0.011，約 −39 dBFS）。
+- `make_music(path, music_dir, playlist, finale, total)`：曲目輪流接到夠長、交叉淡化 3 秒、最後一首剛好在片尾結束、響度 −23 LUFS。
+- `make_film(files, out, music_dir, playlist, finale, voice_dir, weird=0.6, hiss=, pitch=1.0, caption=)`：無損接片 → 旁白軌＋音效軌＋配樂（旁白出聲時音樂讓一點）→ 混音、限幅；
+  另寫 `<out>.srt` 與 `<out>_chapters.txt`。`music_dir=None` 就不加配樂。`pitch=0.94` 把旁白降一點音高（長度不變）。只改聲音不用重出畫面。
+- `plain_tex(s)`：字幕裡的 TeX → `.srt` 用的純文字（`\ell` → ℓ、`\sqrt{\tau}` → √τ、`x^2` → x²）；`make_film` 的 `caption` 預設用它。
+- 背景的隨機摩斯密碼（1.240.0）：`make_film(..., morse_words=["saran", "sos 73"], morse_seed=0, morse_gap=(45, 110), morse_level=0.045)`。
+  給的字（英文字母、數字、空白）輪流出現，每一輪重新洗牌；每一則的間隔、速度（13–20 wpm）、音高（480–960 Hz）、音量（×0.7–1.3）都隨機，同一個 `morse_seed` 排出來的一樣。
+  聲音加在音效軌（約 −27 dBFS，比旁白小很多），每一則的時刻寫在 `<out>_morse.txt`。
+  單獨用：`morse(text, unit, freq)`（聲音，峰值 1）、`morse_units(text)`、`morse_decode(x, unit)`（解回字，檢查用）、`morse_plan(total, words, seed)`（排程）。
+- 加速與縮放（1.242.0）：`make_film(..., speed=1.5, height=720)`。旁白整條用 atempo 加快（音高不變），音效照縮短後的時刻重排，配樂不加快；`speed=1` 時行為不變。
+- `check()`（`python -m combkit.draw.weird_sound`，不需要 ffmpeg）。範例 `ex218`。
+
+### 4.2i⁗ `combkit.weird_beamer`（1.241.0；純 Python＋LaTeX，不需要 ManimGL）：把任何 beamer 變成怪核
+
+來源：amle_weird 計畫把 53 分鐘的影片做成 12 頁 304 KB 的 beamer（`manim\projects\amle_weird\beamer\`）。樣式抽出來變成一個 beamer 主題檔，
+之後任何一份 beamer 加一行就能套用。
+
+**主題檔** `combkit/data/weird_beamer/beamerthemeweirdcore.sty`（選項與指令的完整說明在檔案開頭的註解）：
+
+- 背景全部用 TikZ 畫：天空漸層、透視的棋盤地板、雲、眼睛、最下面兩句沒有上下文的話（中文在便條色的底上、英文用 Comic Sans）。
+  每頁自動換一組調色盤（`weird_fx` 的九組：`vapor`、`original`、`night`、`gameboy`、`mint`、`bloodmoon`、`newsprint`、`sepia`、`acid`），
+  眼睛和雲的位置用頁碼當亂數種子。
+- `frametitle` 變成 Windows 95 的標題列（右邊是 `framesubtitle` 和頁碼）；內容在一個白色的大視窗裡（白底預設 94% 不透明，背景會淡淡透出來）；
+  `block`／`alertblock`／`exampleblock`／定理是有硬陰影的白紙；`itemize`／`enumerate` 的記號是重點色的小方塊；標題頁是三層錯開的大字。
+- 選項：`compact`（沒有大視窗，內容自己放進 `B` 環境的白紙方塊，邊界 4 mm；「頁數越少越好」時用）、`pal=cycle|random|名稱`、`seed=`、`eyes=`、`clouds=`、
+  `opacity=`、`cjkfont=`、`keepfonts`、`nodeco`、`nozh`。
+- 每頁自己指定（寫在 `\begin{frame}` 前）：`\wcpal{night}`、`\wcdeco{中文}{ENGLISH}`、`\look{night}{中文}{ENGLISH}`。
+  自己加調色盤：`\newcommand\palmine{\setpal{…九個 HTML 色碼…}}` 然後 `\wcpal{mine}` 或 `pal=mine`。
+- 另外提供：`\begin{B}{編號}{小標}…\end{B}`（一段一張白紙，7pt）、`col`（兩欄）、`\wctitlebar{左}{右}`、`\kb{式子}`（紅框）、`\R`、`\Bl`、`\fb`（不斷行的粗體）、`\wcbold`（會斷行的粗體）。
+- 用 xelatex 編兩次（16:9 和 4:3 都試過）。lualatex、pdflatex 只用一份英文投影片試過，編得過：兩者都沒有背景上的中文句子，pdflatex 沒有 Comic Sans，lualatex 的 `\wcbold` 是真的粗體。
+
+**PDF 為什麼小**（同一份 12 頁投影片量的）：不放點陣圖；中文只嵌一套字型（微軟正黑體 449 KB、新細明體 348 KB、細明體 347 KB、標楷體 282 KB，所以預設標楷體）；
+粗體不用真的粗體也不用 xeCJK 的 `AutoFakeBold`（各多嵌一套中文字，多 70–125 KB），改成 `\fb`（同一段字錯開印兩次）或 `\wcbold`（描邊）；
+英數用 Latin Modern、數學用 Computer Modern（beamer 的 serif 字型主題會把數學字母換成內文字型，要 `professionalfonts` 加 fontspec 的 `no-math`，主題已經做了）。
+
+**`combkit.weird_beamer`**：
+
+- `python -m combkit.weird_beamer 某份.tex [--pal random --seed 3 --opacity 1 --compact --nodeco …]`：自動轉檔。不改原檔，另外寫 `<檔名>_weird.tex`、
+  把主題檔放到旁邊、編譯兩次，印出頁數、大小、超出邊界幾處、缺字幾個。它把原來的 `\usetheme`、`\usecolortheme`、`\usefonttheme`、`\useinnertheme`、`\useoutertheme` 註解掉，
+  在 `\begin{document}` 前插入 `\usetheme[…]{weirdcore}`；原檔自己設顏色、字型、背景的那幾行不動，只列出來提醒。
+- `python -m combkit.weird_beamer --install 資料夾`：只複製主題檔。`--demo 資料夾`：寫一份四頁的範例 `weird_demo.tex` 並編譯。
+- 程式裡：`install(folder)`、`convert(tex, pal=…)`（傳回 `dict(tex, pdf, pages, kb, overfull, missing, notes)`）、`convert_text(src, options)`、`theme_options(...)`、`guess_engine(src)`、`compile_tex(tex, engine, runs)`、`demo(folder)`。
+- `check()`（`python -m combkit.weird_beamer`，不需要 LaTeX）；加 `--tex` 會真的用 xelatex 編範例和一份轉檔。範例 `ex219`。
+
+**轉完要自己看的**：自動轉檔只換樣式，不會重排內容。原來排得很滿的頁面可能超出視窗下緣（視窗比原來的版面矮約 1.2 cm）；
+原檔自己設的深色配色（白字）要手動拿掉；`\fb` 和標題列的字不會斷行，太長會超出去。要做「一幕一頁」那種緊湊版，內容要重寫成 `B` 方塊，轉檔工具做不到。
 
 ### 4.2z92 `combkit.nv_core`＋`combkit.draw.nv_draw`（numpy／scipy；畫圖要 ManimGL）
 
@@ -2007,6 +2169,11 @@ Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting
 | `ex209_storm_portrait.py` | `draw.storm_fx`：同一顆示範用的頭套四組配色的閃電哏圖（紫色雷雨、藍光束、黃色閃電、紅眼加火光），另存一張讀眼睛位置用的座標圖；不需要 ManimGL（`python ex209_storm_portrait.py`） |
 | `ex210_timeline_sprite.py` | `draw.sprite_kit`：四秒短片，一顆頭坐在折線尖端往上爬、到頂、翻一圈掉下來、落地壓扁；`TimelineScene` 的 `pose(t)` 和 numpy 合成的聲音共用時間軸，最後 `verify` 量成品、`frame_sheet` 抽格（`python ex210_timeline_sprite.py`） |
 | `ex211_plate_mix.py` | `draw.plate_mix`：同一顆示範用的頭放進四種數學物件：Apollonius 墊片的每個圓（`packed_discs`）、三股辮兩端（`braid_mob`，下股在交叉點切開）、4 階希臘拉丁方陣（`mosaic`）、線稿取 160 點算持續同調的條碼（`lineart_points`）；有源樣明體與宙黑體時另存一張字的三種畫法（`word_fill`、`word_outline`、`weight_portrait`） | `python ex211_plate_mix.py` → `renders/ex211_plate_mix.png`、`ex211_type.png` |
+| `ex219_weird_beamer.py` | `weird_beamer`：怪核 beamer 主題。寫一份四頁的範例（標題頁、普通的一頁、指定調色盤的一頁、緊湊寫法的一頁）並用 xelatex 編譯，再把一份套著 Madrid 主題的普通 beamer 自動轉成怪核版；不需要 ManimGL，需要 xelatex | `python ex219_weird_beamer.py` → `ex219_weird_beamer/weird_demo.pdf`、`ordinary_weird.pdf` |
+| `ex218_film_scene.py` | `draw.weird_film`＋`draw.weird_sound`＋`threshold_sde`：有旁白、音效、白雜訊與隨機背景的怪核教學短片「門檻上，誰是連續的？」（約 50 秒、1280×720、每秒 6 格）：兩個 $\sigma$ 的 OU → 六萬顆粒子的直方圖在門檻斷開 → $J=0$ 所以連續的是 $\sigma^2\pi$、$\pi$ 跳 $\frac14$、質量 $\frac23,\frac13$。每一段的背景用 `rand_backdrop()` 抽（改 `film_seed` 換一套）；旁白用 edge-tts（要連網；離線設 `WEIRD_VOICE=0`），`make_film(..., music_dir=None)` 混音。輸出 `ex218_film_scene.mp4` 與 `.srt` |
+| `ex217_weird_random.py` | `draw.weird_fx` 的隨機擺放：六個模板各出五張（最左是 `layout="fixed"` 原來手排的，右邊四張是不同的 `seed`），每張標出物件的個數；`seed=None` 與重現；再用 `WeirdLesson.eyes` 出一格畫面（眼睛隨機擺、避開公式） | `python ex217_weird_random.py` → `renders/ex217_sheet.png`、`ex217_lesson_eyes.png`（`--still` 不做最後一張） |
+| `ex216_weird_palettes.py` | `draw.weird_fx` 的調色盤：六個怪核模板各配一組不同的調色盤（`watchers`×`STAR_BUNNY`、`corridor`×`acid`、`mushroom`×`COSMIC_BLAZE`、`dream`×`MAGMA_MIST`、`stairs`×`bloodmoon`、`pool`×`gameboy`；三組內建、三組調色盤庫），總覽圖附色票；再用 `WeirdLesson` 的 `palette = "night"` 出一格畫面（背景換色、白紙黑字不換） | `python ex216_weird_palettes.py` → `renders/ex216_<模板>_<調色盤>.png` 六張、`ex216_sheet.png`、`ex216_lesson_night.png`（`--still` 不做最後一張） |
+| `ex215_weird_lesson.py` | `draw.weird_lesson`＋`galton_watson`：怪核風格的教學短片「這個姓氏會不會絕跡？」（約 27 秒、1280×720）：草地上的玩具例子與生成函數 → 棋盤虛空裡的蛛網圖（Windows 95 視窗，$q_n$ 一步一步爬向 $\frac12$）→ 天上的樓梯解 $f(s)=s$。公式在白紙上、黑字不糊，背景和裝飾字是怪核的畫法 | `python ex215_weird_lesson.py` → `renders/ex215_weird_lesson.mp4` |
 | `ex214_weird_film.py` | 怪核短片「歡迎回家」（20 秒、1280×720、有聲音）：小屋與眼睛 → 草地上的紅門打開 → 穿過棋盤虛空與眼睛蘑菇 → 回到同一片草地，窗戶裡有眼睛。每個鏡頭寫成「時間的函數」、硬切、預先算好的循環地板、釘在畫面上的雜訊；聲音用 numpy 合成（沒聽過，只量過峰值） | `python ex214_weird_film.py` → `renders/ex214_weird_film.mp4`、`.wav` |
 | `ex213_weird.py` | `draw.weird_fx`：六個怪核模板各出一張圖（眼睛小屋、走廊星星頭、眼睛蘑菇、電視頭、天上的樓梯、磁磚水道），美術風格對照表（`ex213_style.png`）、`mix` 隨機混搭九張（`ex213_mix.png`）、自訂配方與 `roughen`；再用 `Kitsch.mobs()` 做九秒短片：眼睛一隻一隻睜開、飄、眨眼 | `python ex213_weird.py` → `renders/ex213_*.png`、`ex213_watch.mp4`（`--still` 只出圖） |
 | `ex212_kitsch.py` | `draw.kitsch_fx`：五個「糟糕設計」模板各出一張圖（星星框、蕾絲鐵鍊、水分子、彩球、分格的臉），再用 `Kitsch.mobs()` 做四秒短片：每個字是獨立的圖層，一個一個彈出來 | `python ex212_kitsch.py` → `renders/ex212_*.png`、`ex212_pop.mp4`（`--still` 只出圖） |
@@ -2155,6 +2322,14 @@ catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `co
 ## 9. 版本、來源與授權
 
 - 版本號只寫在 `combkit/__init__.py` 的 `__version__`（`pyproject.toml` 會讀它）。
+- 1.239.0（2026-12-04）：新增 `threshold_sde.py`（門檻擴散與 AMLE：模擬、平穩密度與 $\kappa$ 遞迴、固定門檻的閉式解、門檻搜尋、資訊準則、反射原理、平均首達時間、Mehler 核；Sage 對照 20 項）、`draw/weird_film.py`（`FilmScene`：隨機調色盤＋隨機怪核模板的背景 `rand_backdrop`、照旁白長度走的 `say`、音效提示與 `cues.json`、`card`／`reveal`／`table`／`curve`／`hist`）、`draw/weird_sound.py`（合成音效、白雜訊、`weird_voice`、配樂串接、`make_film` 接片混音）。範例 `ex218`。來源：`manim\projects\amle_weird`。
+- 1.240.0（2026-12-04）：`draw/weird_film.py` 的 `FilmScene` 加英文字幕（`subs`＋`load_subs`：中文字幕下面一行小字英文，另寫 `.en.srt`；`WEIRD_EN=0` 關掉）；`draw/weird_sound.py` 加背景的隨機摩斯密碼（`morse`、`morse_units`、`morse_decode`、`morse_plan`，`make_film(..., morse_words=…)`，時刻表 `_morse.txt`）與 `plain_tex`。範例 `ex218` 兩樣都用上。來源：`manim\projects\amle_weird` 的 1080p 版。
+- 1.241.0（2026-12-04）：新增 `weird_beamer.py` 與 beamer 主題檔 `data/weird_beamer/beamerthemeweirdcore.sty`：任何 beamer 加一行 `\usetheme{weirdcore}` 就變怪核風格（每頁換調色盤、棋盤地板、眼睛、Win95 標題列、白色視窗、白紙方塊；全向量、中文只嵌一套標楷體、粗體不另外嵌字）；`python -m combkit.weird_beamer 某份.tex` 自動轉檔並編譯；`compact` 選項是「頁數越少越好」的緊湊版。`pyproject.toml` 的 package-data 加了 `data/weird_beamer/*.sty`。範例 `ex219`。來源：`manim\projects\amle_weird\beamer`（12 頁 304 KB，改用這個主題後逐頁比對和原來一樣）。沒有 Sage 對照：這是排版，不是數學。沒有試過 Linux／macOS（那裡沒有標楷體，主題會改用找得到的字型或關掉中文句子，這條路沒測）。
+- 1.241.1（2026-12-04）：`beamerthemeweirdcore.sty` 的短指令名不再蓋掉文件自己的定義：`\R`、`\Bl`、`\kb`、`\tg`、`\blkset`、`\look` 改用 `\providecommand`，`B`、`col` 環境只在沒人定義時才定義；另外提供一定存在的 `\wcR`、`\wcBl`、`\wckb`。原因：很多講義把 `\R` 定成實數，1.241.0 會報「已經定義」。第一個實際的轉檔例子：`manim\projects\armstrong_bt\notes\ch03\slides\`（導讀 §3.1 → 普通 beamer 9 頁 → 怪核版）。只重跑了 `python -m combkit.weird_beamer --tex` 和 amle_weird 的 `build.py`，沒有重跑整套自我測試（只改了 `.sty`）。
+- 1.242.0（2026-12-05）：`draw/weird_sound.py` 的 `make_film` 加 `speed`（播放倍率，例如 1.5：畫面重新編碼、影格率不變；旁白用 atempo 加快、音高不變；音效與摩斯密碼照新的時刻放、本身不加快；配樂維持原速；字幕與章節的時刻跟著縮）、`height`（把畫面縮到這個高度，例如拿 1080p 的各幕做 720p 的成品）、`crf`；另有 `frame_rate(path)`、`scale_cues(cues, speed)`。`speed=1` 且不給 `height` 時和以前一樣無損接片。來源：`manim\projects\amle_weird` 的第三版（1.5 倍速）。
+- 1.238.0（2026-12-03）：怪核模板的物件改成隨機擺放。六個模板加 `layout="random"`（預設）／`"fixed"`：眼睛、蘑菇、花、人、椅子的數量、大小、位置、角度由 `seed` 決定；`seed=None` 每次不同（seed 記在 `k.meta`）；數量參數 `n_eyes`、`n_figures`、`rows`、`n_flowers`、`n_chairs` 可給數字或範圍。新增 `scatter`、`fresh_seed`、`LAYOUTS`；`compose` 的個數可寫範圍；`WeirdLesson.eyes`。**模板不加參數時的輸出和 1.237.0 不同**（要舊的構圖加 `layout="fixed"`，逐像素相同，比對過六個模板各兩個 seed）；`compose`／`mix` 個數是整數時輸出不變（`mix` 六張比對過）。`ex213`、`ex216` 改成 `layout="fixed"`，輸出不變。範例 `ex217`。沒有 Sage 對照：這是排版，不是數學。
+- 1.237.0（2026-12-03）：怪核模板可以換調色盤。`draw/weird_fx` 加 `pal=`（六個模板、`compose`、`mix`、`roughen`）、`use_palette`／`set_palette`／`as_pal`／`pcol`、`WEIRD_PALS`（八組內建）、`pal_from_colors`（任何一串色碼或調色盤庫的調色盤 → 14 個角色）、`role_of`、`lab`／`unlab`／`mix_hex`、`palette_card`；`draw/weird_lesson` 的 `WeirdLesson` 加 `palette` 屬性、`set_palette`、`c`。不給調色盤時輸出和 1.236.0 逐像素相同（六個模板、`mix` 六張、`roughen` 比對過）。範例 `ex216`。沒有 Sage 對照：Sage 沒有 OKLab；色彩換算用兩種方式核對——「來回一趟得到原色碼」，以及紅、綠、藍、白四色的 OKLab 值和 Ottosson 發表的參考值相差不到 6e-4（都在 `check()` 裡）。
+- 1.236.0（2026-12-03）：新增 `galton_watson.py`（Galton–Watson 分支過程：$f_n$ 的精確係數、滅絕機率、平均與變異數、Poisson、兩個封閉形式的例子、Otter–Dwass、Borel、循環引理、和原 GIF 相同的模擬資料 `gif_data`；Sage 對照 14 項）與 `draw/weird_lesson.py`（怪核風格的教學影片基底 `WeirdLesson`：怪核背景＋白紙與 Windows 95 視窗上的清楚公式、字幕、GIF 播放器、家族樹），範例 `ex215`。來源是使用者的講義（外部素材 `BRANCHING_ASSETS`）；完整的 12 幕影片在 `manim\projects\gw_weird`。
 - 1.235.0（2026-12-03）：新增 `draw/weird_fx`（怪核模板，全部程式畫：`floor_uv`／`checker_floor`／`plane_tex`／`path_layer`、`sky`、`tunnel`、`corridor`、`render_boxes`＋`stairs_boxes`／`chair_boxes`；物件 `eye`、`house`、`door`、`mushroom`、`figure_star`、`tv_figure`、`flower_eye`、`rainbow`、`mist`；`ghost_text`、`grain_layer`、`pillarbox`、`degrade`；六個模板 `tpl_watchers`／`tpl_corridor`／`tpl_mushroom`／`tpl_dream`／`tpl_stairs`／`tpl_pool`；美術風格 `lowres`、`rough_cutout`、`paint_text`、`scribble`、`WEIRD_TEXTS`／`pick_text`、`apply_look`、`roughen`；混搭 `SCENES` × `PROPS` × 字：`compose`、`mix`、`place_ground`；`WEIRD_MUSIC_PROMPTS`），範例 `ex213`、短片 `ex214`。沒有 Sage 對照（只有透視投影）。
 - 1.234.0（2026-12-03）：新增 `draw/kitsch_fx`（「糟糕設計」模板：`word`／`style` 做立體字、多層描邊、浮雕、發光；背景 `halftone_bg`／`moire_bg`／`panel_bg`；裝飾 `star`、`sphere`、`molecule`、`bubble`、`sparkle`、`star_border`、`lace_border`、`chain`；`Kitsch` 圖層與五個模板 `tpl_star`／`tpl_lace`／`tpl_molecule`／`tpl_balls`／`tpl_rollcall`；`Kitsch.mobs()` 進 ManimGL），範例 `ex212`。沒有數學計算，所以沒有 Sage 對照。全套自我測試與 zip 和 1.233.0 一起做（1.233.0 沒有單獨的 zip）。
 - 1.233.0（2026-12-03）：新增 `draw/plate_mix`（把現成圖片塞進數學物件：`disc_face`、`mosaic`、`packed_discs`、`cells_image`、`glow_rgba`、`lineart_points`、`tone_grid`、`word_fill`／`word_outline`／`weight_portrait`、`pil_mob`、`braid_mob`、`ring_tracks`、`perm_layout`、`simplex`），整理自 wojak 計畫第 11–30 張範例圖，做的時候學到的事寫在模組開頭；範例 `ex211`。沒有新的數學計算，所以沒有 Sage 對照。

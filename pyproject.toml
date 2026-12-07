@@ -18,4 +18,4 @@ include = ["combkit*"]
 version = {attr = "combkit.__version__"}
 
 [tool.setuptools.package-data]
-combkit = ["data/*.json"]
+combkit = ["data/*.json", "data/weird_beamer/*.sty"]

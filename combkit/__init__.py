@@ -12,6 +12,8 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
     combkit.walk1d     一維隨機漫步（Rudnick & Gaspari 第 1 章）：走法數、二項分布、Stirling、高斯近似（純 Python）
     combkit.walk_gf    格子上的漫步與生成函數（第 2 章）：走法數、結構函數、布里淵區積分、Cauchy 步伐（純 Python）
     combkit.walk_rec   回家與維度（第 3 章）：回原點的生成函數、Watson 積分、逃脫機率（純 Python）
+    combkit.galton_watson  Galton–Watson 分支過程：f_n 的精確係數（pgf_iter）、滅絕機率、平均與變異數、Poisson、臨界／次臨界幾何的封閉形式、Otter–Dwass、Borel、循環引理、gif_data（Sage 對照）
+    combkit.threshold_sde  門檻擴散 dX＝(β_k0+β_k1X)dt+σ_kX^γdW 與近似最大概似 AMLE：模擬、平穩密度（κ 遞迴、σ²π 在門檻連續、各段質量）、固定門檻的閉式解 fit_fixed、門檻搜尋 search／search_fast、aic／bic／hqic、Euler 核、反射原理、平均首達時間 mfpt、Mehler 核（numpy＋scipy；Sage 對照 20 項）
     combkit.lattice_levy  整數晶格上的長程跳躍 P(ξ=n) ∝ |n|^(−1−α)：特徵函數、u_t、更新方程（FFT 求倒數）、首次回返、存活機率、回家機率 1 − 1/U(1)、Monte Carlo（numpy＋mpmath；Sage 對照）
     combkit.walk_bc    邊界條件與穩定態（第 4 章）：鏡像走路人、吸收牆、存活機率、1/r 與 Berg–Purcell（純 Python）
     combkit.walk_var   漫步的變形（第 5 章）：持續漫步、電報方程、Laplace 變換（Python＋numpy／scipy.special）
@@ -61,7 +63,11 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
     combkit.draw.sprite_kit  現成圖片當角色（Pillow＋ManimGL＋ffmpeg）：rgba／cached／duotone／face_tile／dye／stack_layers、pic、每格重擺的 Sprite、一個 pose(t) 管全片的 TimelineScene、bounce、lagged、write_wav、deliver、verify（量成品檔）、frame_sheet
     combkit.draw.plate_mix  把現成圖片塞進數學物件（Pillow＋numpy＋ManimGL）：disc_face、mosaic、packed_discs、cells_image、glow_rgba、lineart_points、tone_grid、word_fill／word_outline／weight_portrait、pil_mob、braid_mob、ring_tracks、perm_layout、simplex（範例 ex211）
     combkit.draw.kitsch_fx  「糟糕設計」模板（numpy＋scipy＋Pillow；Kitsch.mobs() 進 ManimGL）：word／style（立體字、描邊、浮雕、發光）、halftone_bg／moire_bg／panel_bg、star／sphere／molecule／bubble／sparkle、star_border／lace_border／chain、Kitsch 與 tpl_star／tpl_lace／tpl_molecule／tpl_balls／tpl_rollcall（範例 ex212）
-    combkit.draw.weird_fx   怪核（weirdcore）模板，全部程式畫（numpy＋scipy＋Pillow；用 kitsch_fx 的 Kitsch）：floor_uv／checker_floor／tunnel／corridor／render_boxes、eye／house／door／mushroom／figure_star／tv_figure／flower_eye、ghost_text／grain_layer／degrade、tpl_watchers／tpl_corridor／tpl_mushroom／tpl_dream／tpl_stairs／tpl_pool；美術風格 lowres／rough_cutout／paint_text／scribble／WEIRD_TEXTS／apply_look／roughen；混搭 SCENES × PROPS：compose、mix（範例 ex213）
+    combkit.draw.weird_fx   怪核（weirdcore）模板，全部程式畫（numpy＋scipy＋Pillow；用 kitsch_fx 的 Kitsch）：floor_uv／checker_floor／tunnel／corridor／render_boxes、eye／house／door／mushroom／figure_star／tv_figure／flower_eye、ghost_text／grain_layer／degrade、tpl_watchers／tpl_corridor／tpl_mushroom／tpl_dream／tpl_stairs／tpl_pool；美術風格 lowres／rough_cutout／paint_text／scribble／WEIRD_TEXTS／apply_look／roughen；混搭 SCENES × PROPS：compose、mix（範例 ex213）；調色盤 pal=／use_palette／WEIRD_PALS／pal_from_colors／as_pal（1.237.0，範例 ex216）；隨機擺放 layout="random"／seed=None／n_eyes=…、scatter（1.238.0，範例 ex217）
+    combkit.draw.weird_lesson  怪核風格的教學影片基底（ManimGL）：WeirdLesson（backdrop／title／deco／eye、白紙 paper／formula、win95 視窗、say 字幕、gif 播放、glitch；palette 屬性換調色盤；eyes 隨機擺眼睛）、family_tree（範例 ex215）
+    combkit.draw.weird_film  有旁白、音效與隨機背景的怪核教學影片基底（ManimGL）：FilmScene（rand_backdrop 抽調色盤與模板、say 合成旁白並照旁白的長度走、sfx、cues.json、card／reveal／table／curve／hist／dots／vline）、look_rng／pick_look
+    combkit.draw.weird_sound  怪核教學影片的聲音（numpy＋scipy＋ffmpeg，不需要 ManimGL）：14 種合成音效 sfx、白雜訊、weird_voice（把旁白弄得機械）、make_music（曲目串接）、make_film（接片＋混音＋.srt＋章節表；沒有配樂也可以）；1.240.0：背景的隨機摩斯密碼 morse／morse_plan（make_film 的 morse_words）；FilmScene.subs＋load_subs＝字幕下面的小字英文
+    combkit.weird_beamer  把任何 beamer 投影片變成怪核風格（純 Python＋LaTeX，不需要 ManimGL）：主題檔 data/weird_beamer/beamerthemeweirdcore.sty（每頁換調色盤、棋盤地板、眼睛、Win95 標題列、白紙方塊，全向量）、install、convert／convert_text（自動轉檔）、theme_options、demo、compile_tex
     combkit.draw.motion_fx  Motion Prompt 動態效果的 ManimGL 版（MIT）：Scramble（#129 解碼字）、CountUp（#007）、ImpactDrop（#024 落下＋鏡頭震動）、Pulse（#125 心跳）、Glitch／glitch_frames（#023）、LineDraw（#004）、Stagger（#002）、Blinds（#138）、boil（#136）；規格照原作
     combkit.mobius_angel  莫比烏斯天使：公式做的莫比烏斯帶（扭轉平均或集中在一處）、眼睛與金葉花紋、通用的曲面 → 體素 voxelize、正投影四視圖 ortho_views／view_sheet（numpy＋Pillow）；轉盤用 combkit.sprite_stack 或 StackSprite；variant=n 是花紋微妙不同的變體（形狀不變）
     combkit.catalan_forms  卡塔蘭物件的形狀資料（catart 平面藝術）：三角形形狀、Segner 分群、Narayana、不交叉分割、Tamari 格、Mondrian 矩形分割、平行四邊形多連方、分欄版面
@@ -188,4 +194,4 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
 匯入 combkit 本身不會載入 manim；只有 import combkit.draw 底下的模組才需要。
 （1.27.0：這段說明之前存檔時被轉碼弄壞，已重寫。）
 """
-__version__ = "1.235.0"
+__version__ = "1.242.0"

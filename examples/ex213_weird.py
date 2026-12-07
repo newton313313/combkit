@@ -40,7 +40,7 @@ RENDERS.mkdir(exist_ok=True)
 # ---- 六張圖（flatten 之後再 degrade：縮小、JPEG 壓一次、放大，才有那種舊圖的髒）
 made = {}
 for name, tpl in Wf.TEMPLATES.items():
-    k = tpl()
+    k = tpl(layout="fixed")                                    # 原來手排的構圖；隨機擺放見 ex217
     assert "grain" in k.names() and len(k.names()) >= 3
     made[name] = Wf.degrade(k.flatten(), 0.6, 40)
     assert made[name].size == k.size
@@ -88,7 +88,7 @@ k = Wf.compose("dusk", [dict(name="door", n=3), dict(name="chair", where="stand"
                text=["你確定你來過嗎", "門沒有鎖喔 :)"], size=(1440, 1080), seed=7, marks=1)
 assert {"door0", "door1", "door2", "chair0", "eye3", "text1", "mark0", "grain"} <= set(k.names())
 Wf.apply_look(k.flatten(), "jpeg").save(RENDERS / "ex213_custom.png")
-Wf.apply_look(Wf.roughen(Wf.tpl_dream(), seed=1).flatten(), "photo").save(RENDERS / "ex213_rough.png")
+Wf.apply_look(Wf.roughen(Wf.tpl_dream(layout="fixed"), seed=1).flatten(), "photo").save(RENDERS / "ex213_rough.png")
 print("ex213_mix.png  ex213_custom.png  ex213_rough.png")
 
 # ---- ManimGL：眼睛一隻一隻睜開，慢慢飄，一起眨一次眼，最後出一行字
@@ -99,7 +99,7 @@ if not STILL:
 
     class Watch(Scene):
         def construct(self):
-            k = Wf.tpl_watchers(size=(1920, 1080), text="你今天有交作業嗎")
+            k = Wf.tpl_watchers(size=(1920, 1080), text="你今天有交作業嗎", layout="fixed")
             bg, m = k.mobs(height=FRAME_HEIGHT, folder=RENDERS, prefix="_ex213_")
             eyes = [m[n] for n in k.names() if n.startswith("eye")]
             assert len(eyes) == 7 and "text" in m
