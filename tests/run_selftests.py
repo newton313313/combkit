@@ -169,6 +169,13 @@ ok = r.returncode == 0 and "punk_pal check: 6 palettes OK" in r.stdout
 print(f"[{'OK' if ok else 'FAIL'}] python -m combkit.draw.punk_pal")
 bad += not ok
 
+# 100 種轉場（draw 模組，需要 manimlib；check() 驗證清單與幾何小函數）
+r = subprocess.run([sys.executable, "-m", "combkit.draw.transitions"], cwd=ROOT, env=env, capture_output=True, text=True,
+                   encoding="utf-8", errors="replace")
+ok = r.returncode == 0 and "transitions：100 種轉場（10 類 × 10），清單與幾何小函數檢查通過" in r.stdout
+print(f"[{'OK' if ok else 'FAIL'}] python -m combkit.draw.transitions")
+bad += not ok
+
 # 國旗調色盤（draw 模組，需要 manimlib；check() 驗證對比度、每個官方色都用到）
 r = subprocess.run([sys.executable, "-m", "combkit.draw.flag_pal"], cwd=ROOT, env=env, capture_output=True, text=True,
                    encoding="utf-8", errors="replace")

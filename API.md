@@ -13976,6 +13976,58 @@ topo_gif.py —— 拓撲字體的收縮動畫（GIF）：粗字母沿纖維收�
 - `loop_times(fps=25, hold0=0.6, move=1.6, hold1=0.6)` — 
 - `save_gif(frames, path, fps=25)` — 相同的連續格 PIL 會自動合併成較長的一格，總長不變。
 
+## `combkit.draw.transitions`
+
+transitions —— 100 種轉場（ManimGL 1.7.2），任何計畫都能用（combkit 1.243.0）。
+
+常數：`DIAG`、`ACCENTS`、`Z`、`SCREEN`、`TRANSITIONS`、`_BY`、`FAMILIES`、`KEYS`
+
+- `seg(a, t0, t1)` — a 在 [t0, t1] 之間對應到 [0, 1]（外面截斷）。
+- `eio(t)` — 
+- `eout(t)` — 
+- `ein(t)` — 
+- `back_out(t, s=1.70158)` — 
+- `elastic_out(t)` — 
+- `bounce_out(t)` — 
+- `hash01(*k)` — 固定的偽隨機數 [0,1)：同樣的引數永遠得到同樣的值。
+- `signed_area(pts)` — 
+- `ccw(pts)` — 讓多邊形逆時針（面積為正）。
+- `inradius(pts, per_edge=24)` — 原點到多邊形邊界的最短距離（取樣）：形狀要放大幾倍才蓋滿畫面。
+- `regular(k, r=1.0, rot=PI / 2)` — 
+- `star(k=5, r=1.0, ratio=0.45, rot=PI / 2)` — 
+- `heart(n=72)` — 
+- `circle_pts(r=1.0, n=72, c=(0, 0))` — 
+- `unit_shape(pts)` — 縮放到內切半徑 = 1、逆時針。
+- `clip_half(poly, n, k)` — Sutherland–Hodgman：留下 dot(p, n) <= k 的部分。
+- `set_poly(vm, pts, holes=())` — 把 vm 的形狀設成多邊形 pts（可加洞；洞會自動改成順時針）。點太少就藏起來。
+- `shape(pts=None, color='#000000', opacity=1.0, stroke=None, width=0.0)` — 
+- `rect_pts(x0, y0, x1, y1)` — 
+- `rot_rect(c, length, thick, ang)` — 
+- `rotate_pts(P, c, ang)` — 
+- `aff(P, c, s=1.0, ang=0.0, d=(0, 0, 0), sx=1.0, sy=1.0)` — 以 c 為中心：先 sx、sy、s 縮放，再轉 ang，再平移 d。P 是 (N,3) 陣列。
+- **class `Snap`** — 記下 mob 每個有點的子物件的原始點與不透明度；map / each 從原始值重算，fade 用乘法。
+  - `.map(f)` — 
+  - `.each(f)` — 
+  - `.reset()` — 
+  - `.fade(k)` — 
+  - `.order(key='x')` — 碎片的排序值（0–1）：x 由左到右、y 由下到上、r 由中心往外。
+- **class `_Run`** — 
+  - `.a(i)` — 
+  - `.play(fn, rt=None)` — 
+  - `.add_fx(*mobs, fixed=True)` — 
+  - `.rm_fx(*mobs)` — 
+  - `.swap()` — 
+  - `.both()` — 
+  - `.done()` — 
+- `find(how)` — 編號（1–100）或名稱 → (編號, 名稱, 中文, 類別, 函數, 預設秒數)。
+- `pick(seed=None, family=None, exclude=())` — 隨機抽一種（可限定類別，例如 family="光圈"）。
+- `play_transition(scene, old, new, how='crossfade', run_time=None, color=None, accents=None, seed=0, family=None)` — 播一個轉場：old（可為 None）→ new。回傳用到的轉場名稱。
+- **class `TransitionMixin`** — 場景混入：self.go(new, how) 會從「目前畫面」轉到 new，並記住 new 是目前畫面。
+  - `.go(new, how='random', **kw)` — 
+  - `.set_current(mob)` — 
+- `catalogue()` — [(編號, 名稱, 中文, 類別, 預設秒數)]。
+- `check()` — 
+
 ## `combkit.draw.tree_art`
 
 tree_art.py —— Butcher 樹林（treeart）的畫法：有根樹（根在下）、巢狀圓、方法 × 樹的拼布、穩定區域與階星的點陣；純色底、無光暈。

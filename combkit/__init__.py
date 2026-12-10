@@ -67,6 +67,7 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
     combkit.draw.weird_lesson  怪核風格的教學影片基底（ManimGL）：WeirdLesson（backdrop／title／deco／eye、白紙 paper／formula、win95 視窗、say 字幕、gif 播放、glitch；palette 屬性換調色盤；eyes 隨機擺眼睛）、family_tree（範例 ex215）
     combkit.draw.weird_film  有旁白、音效與隨機背景的怪核教學影片基底（ManimGL）：FilmScene（rand_backdrop 抽調色盤與模板、say 合成旁白並照旁白的長度走、sfx、cues.json、card／reveal／table／curve／hist／dots／vline）、look_rng／pick_look
     combkit.draw.weird_sound  怪核教學影片的聲音（numpy＋scipy＋ffmpeg，不需要 ManimGL）：14 種合成音效 sfx、白雜訊、weird_voice（把旁白弄得機械）、make_music（曲目串接）、make_film（接片＋混音＋.srt＋章節表；沒有配樂也可以）；1.240.0：背景的隨機摩斯密碼 morse／morse_plan（make_film 的 morse_words）；FilmScene.subs＋load_subs＝字幕下面的小字英文
+    combkit.draw.transitions  100 種轉場（ManimGL）：play_transition(scene, old, new, how)，how 是編號 1–100、名稱或 "random"；十類各十種（擦除、遮板、光圈、推移、縮放、翻轉、溶解、粒子、扭曲、故障）；TransitionMixin.go(new, how)、TRANSITIONS／find／pick／catalogue（範例 ex220，總覽圖 TRANSITIONS.png）
     combkit.weird_beamer  把任何 beamer 投影片變成怪核風格（純 Python＋LaTeX，不需要 ManimGL）：主題檔 data/weird_beamer/beamerthemeweirdcore.sty（每頁換調色盤、棋盤地板、眼睛、Win95 標題列、白紙方塊，全向量）、install、convert／convert_text（自動轉檔）、theme_options、demo、compile_tex
     combkit.draw.motion_fx  Motion Prompt 動態效果的 ManimGL 版（MIT）：Scramble（#129 解碼字）、CountUp（#007）、ImpactDrop（#024 落下＋鏡頭震動）、Pulse（#125 心跳）、Glitch／glitch_frames（#023）、LineDraw（#004）、Stagger（#002）、Blinds（#138）、boil（#136）；規格照原作
     combkit.mobius_angel  莫比烏斯天使：公式做的莫比烏斯帶（扭轉平均或集中在一處）、眼睛與金葉花紋、通用的曲面 → 體素 voxelize、正投影四視圖 ortho_views／view_sheet（numpy＋Pillow）；轉盤用 combkit.sprite_stack 或 StackSprite；variant=n 是花紋微妙不同的變體（形狀不變）
@@ -194,4 +195,4 @@ combkit —— 組合數學＋ManimGL 的工具包（由 catalan930 專案整理
 匯入 combkit 本身不會載入 manim；只有 import combkit.draw 底下的模組才需要。
 （1.27.0：這段說明之前存檔時被轉碼弄壞，已重寫。）
 """
-__version__ = "1.242.0"
+__version__ = "1.243.0"

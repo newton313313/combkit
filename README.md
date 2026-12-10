@@ -2006,6 +2006,53 @@ OU 的 `mfpt`（模組用 scale／speed 的積分公式，Sage 腳本裡另寫 R
 **轉完要自己看的**：自動轉檔只換樣式，不會重排內容。原來排得很滿的頁面可能超出視窗下緣（視窗比原來的版面矮約 1.2 cm）；
 原檔自己設的深色配色（白字）要手動拿掉；`\fb` 和標題列的字不會斷行，太長會超出去。要做「一幕一頁」那種緊湊版，內容要重寫成 `B` 方塊，轉檔工具做不到。
 
+### 4.2i⁗′ `combkit.draw.transitions`（1.243.0；ManimGL）：100 種轉場
+
+給以後所有計畫用的換頁轉場，十大類、每類十種。不需要外部素材；全部用 ManimGL 的 VMobject 畫。
+
+```python
+from combkit.draw.transitions import play_transition, TransitionMixin, TRANSITIONS, find, pick
+play_transition(self, old, new, "iris_star")          # 名稱
+play_transition(self, old, new, 24, run_time=1.4)     # 編號 1–100
+play_transition(self, old, new, "random", seed=7, family="光圈")   # 隨機（可限定類別）
+play_transition(self, None, new, "wipe_lr")           # 片頭：沒有舊畫面
+
+class MyScene(TransitionMixin, Scene):                # self.go(new, how) 自動記住目前畫面
+    def construct(self):
+        self.go(slide1, "fade_black")
+        self.go(slide2, "shatter")
+```
+
+- `old`、`new` 是任何 Mobject（通常是一整頁的 `VGroup`）。轉場只動複本：播完 `old` 從場景移除、`new` 加進場景，兩者本身不變，可以再用。
+- 選項：`run_time`（每種有自己的預設，約 0.8–1.8 秒）、`color`（遮板顏色，預設是場景背景色）、`accents`（點綴色五個，預設 `ACCENTS`；可以傳任何 combkit 調色盤的顏色）、`seed`（帶隨機的轉場可重現）。
+- 清單：`TRANSITIONS`（編號、名稱、中文名、類別、預設秒數）、`KEYS`、`FAMILIES`、`find(how)`、`pick(seed, family, exclude)`、`catalogue()`（印成表）。
+
+| 編號 | 類別 | 內容 |
+|---|---|---|
+| 1–10 | 擦除 | 由左、右、下、上、斜向擦入，左右／上下對開門，寬銀幕黑邊，時鐘，波浪 |
+| 11–20 | 遮板 | 百葉窗（橫、直、斜），錯落長條，彩色疊板，棋盤格，隨機、對角、螺旋方塊，六角磚 |
+| 21–30 | 光圈 | 圓、方、菱形、星、心、六角、三角光圈，同心圓環，墨滴，泡泡 |
+| 31–40 | 推移 | 向左右上下推，新頁蓋上，舊頁滑落，左右裂開，旋轉木馬，彈性推移，甩鏡 |
+| 41–50 | 縮放 | 穿越放大，後退縮小，旋轉放大，縮成一點，九十度翻轉，滾動，鏡頭推近，鏡頭旋轉，盪出，螺旋吸入 |
+| 51–60 | 翻轉 | 水平／垂直翻牌，立方體，雙門，手風琴，翻頁，向後倒，翻板，骨牌，摺角 |
+| 61–70 | 溶解 | 交叉溶解，淡出黑、白、彩色，像素溶解，逐件淡出，柔光帶，閃光硬切，色洗，頻閃 |
+| 71–80 | 粒子 | 碎裂，化為灰燼，飛入組合，炸開再組合，重力掉落，漩渦，彩紙，沙落，磁吸，形狀變形 |
+| 81–90 | 扭曲 | 水波，扭轉，融化，魚眼，吸入，旗幟，斜切，果凍，拉長閃切，電視關機 |
+| 91–100 | 故障 | 紅藍錯位，橫切錯位，錄影帶跳軌，雜訊，底片燒灼，漏光，漫畫爆炸，速度線，字元雨，心跳 |
+
+每一種的樣子看 `TRANSITIONS.png`（10×10 總覽，每格是轉場進行到 35% 的畫面）或 `examples/renders/ex220_transitions.mp4`（100 種依序播一次，約 3 分鐘）。
+
+寫法與注意事項：
+
+- ManimGL 沒有裁切遮罩，「遮住再露出」的轉場用遮板（`fix_in_frame`、`z_index` 900）：關上 → 換內容 → 打開。光圈類打開時用中間挖洞的遮板：本機 ManimGL 用環繞數填色，洞的方向要和外框相反（`set_poly(vm, outer, holes=[...])` 會自動反轉）。字幕之類要蓋在轉場上面的東西，`z_index` 設 1000 以上。
+- 「動內容」的轉場用 `Snap`：記下每個子物件的原始點與不透明度，每一格從原始值重算；淡入淡出用乘法，原本沒填色的圖形不會被填上。
+- 碎裂、粒子類以葉子子物件為碎片（`Text` 的每個字、`Tex` 的每個符號），不到 10 片時另外撒三角碎片。
+- 頁面本身沒有底色時，滑動類（35 新頁蓋上、36 舊頁滑落、56 翻頁）會自動在頁面下墊一塊背景色的底板，才蓋得住底下那一頁。
+- 鏡頭類（47、48）動 `scene.frame`，每一格都從原始畫框重算，播完還原。不要用 `frame.set_height()` 一格一格改：本機版本連續呼叫會把畫框高度縮成 0，之後整片全黑。
+- 不是 3D：翻轉類用壓縮寬度假裝透視。場景若已經轉過 3D 鏡頭，遮板仍然是 `fix_in_frame`，但內容的變形是在畫面平面上做。
+- `check()`（`python -m combkit.draw.transitions`）：清單（100 種、編號連續、名稱不重複、每類十種）與幾何小函數（多邊形方向、半平面裁切、緩動函數端點）。畫面要跑範例 `ex220`。
+- 工具 `tools/transition_sheet.py`：從 `ex220` 的影片與時刻表做 10×10 總覽圖，或加 `--family 資料夾` 每類一張（每種三格：25%、50%、75%）。
+
 ### 4.2z92 `combkit.nv_core`＋`combkit.draw.nv_draw`（numpy／scipy；畫圖要 ManimGL）
 
 Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting NV centers with tensor networks*, PRA 111, 022604 (2025)（atom_zen 專案的動畫 Z01–Z08；正本在 `manim\projects\atom_zen\codes\utils\`，用 `tools/sync_from_atom_zen.py` 同步）。單位：rad/μs、μs、nm，ħ = 1，基底 |+1⟩, |0⟩, |−1⟩。
@@ -2169,6 +2216,7 @@ Saiphet & Braun, *Simulation of the dissipative dynamics of strongly interacting
 | `ex209_storm_portrait.py` | `draw.storm_fx`：同一顆示範用的頭套四組配色的閃電哏圖（紫色雷雨、藍光束、黃色閃電、紅眼加火光），另存一張讀眼睛位置用的座標圖；不需要 ManimGL（`python ex209_storm_portrait.py`） |
 | `ex210_timeline_sprite.py` | `draw.sprite_kit`：四秒短片，一顆頭坐在折線尖端往上爬、到頂、翻一圈掉下來、落地壓扁；`TimelineScene` 的 `pose(t)` 和 numpy 合成的聲音共用時間軸，最後 `verify` 量成品、`frame_sheet` 抽格（`python ex210_timeline_sprite.py`） |
 | `ex211_plate_mix.py` | `draw.plate_mix`：同一顆示範用的頭放進四種數學物件：Apollonius 墊片的每個圓（`packed_discs`）、三股辮兩端（`braid_mob`，下股在交叉點切開）、4 階希臘拉丁方陣（`mosaic`）、線稿取 160 點算持續同調的條碼（`lineart_points`）；有源樣明體與宙黑體時另存一張字的三種畫法（`word_fill`、`word_outline`、`weight_portrait`） | `python ex211_plate_mix.py` → `renders/ex211_plate_mix.png`、`ex211_type.png` |
+| `ex220_transitions.py` | `draw.transitions`：100 種轉場依序播一次（`TransitionGallery`，每頁一個大編號＋中文名＋六個圖形＋長條圖，下方字幕列出編號、名稱、類別與秒數；約 3 分鐘）；`TransitionSampler` 只播十種（每類一種）。播放時刻寫在 `renders/ex220_times_<類別>.json`，給 `tools/transition_sheet.py` 做總覽圖 | `manimgl ex220_transitions.py TransitionGallery -w -m`（在 examples\ 裡）→ `renders/ex220_transitions.mp4`；總覽圖：在 `combkit` 裡 `python tools/transition_sheet.py examples/renders/ex220_transitions.mp4 examples/renders/ex220_times_TransitionGallery.json TRANSITIONS.png` |
 | `ex219_weird_beamer.py` | `weird_beamer`：怪核 beamer 主題。寫一份四頁的範例（標題頁、普通的一頁、指定調色盤的一頁、緊湊寫法的一頁）並用 xelatex 編譯，再把一份套著 Madrid 主題的普通 beamer 自動轉成怪核版；不需要 ManimGL，需要 xelatex | `python ex219_weird_beamer.py` → `ex219_weird_beamer/weird_demo.pdf`、`ordinary_weird.pdf` |
 | `ex218_film_scene.py` | `draw.weird_film`＋`draw.weird_sound`＋`threshold_sde`：有旁白、音效、白雜訊與隨機背景的怪核教學短片「門檻上，誰是連續的？」（約 50 秒、1280×720、每秒 6 格）：兩個 $\sigma$ 的 OU → 六萬顆粒子的直方圖在門檻斷開 → $J=0$ 所以連續的是 $\sigma^2\pi$、$\pi$ 跳 $\frac14$、質量 $\frac23,\frac13$。每一段的背景用 `rand_backdrop()` 抽（改 `film_seed` 換一套）；旁白用 edge-tts（要連網；離線設 `WEIRD_VOICE=0`），`make_film(..., music_dir=None)` 混音。輸出 `ex218_film_scene.mp4` 與 `.srt` |
 | `ex217_weird_random.py` | `draw.weird_fx` 的隨機擺放：六個模板各出五張（最左是 `layout="fixed"` 原來手排的，右邊四張是不同的 `seed`），每張標出物件的個數；`seed=None` 與重現；再用 `WeirdLesson.eyes` 出一格畫面（眼睛隨機擺、避開公式） | `python ex217_weird_random.py` → `renders/ex217_sheet.png`、`ex217_lesson_eyes.png`（`--still` 不做最後一張） |
@@ -2327,6 +2375,7 @@ catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `co
 - 1.241.0（2026-12-04）：新增 `weird_beamer.py` 與 beamer 主題檔 `data/weird_beamer/beamerthemeweirdcore.sty`：任何 beamer 加一行 `\usetheme{weirdcore}` 就變怪核風格（每頁換調色盤、棋盤地板、眼睛、Win95 標題列、白色視窗、白紙方塊；全向量、中文只嵌一套標楷體、粗體不另外嵌字）；`python -m combkit.weird_beamer 某份.tex` 自動轉檔並編譯；`compact` 選項是「頁數越少越好」的緊湊版。`pyproject.toml` 的 package-data 加了 `data/weird_beamer/*.sty`。範例 `ex219`。來源：`manim\projects\amle_weird\beamer`（12 頁 304 KB，改用這個主題後逐頁比對和原來一樣）。沒有 Sage 對照：這是排版，不是數學。沒有試過 Linux／macOS（那裡沒有標楷體，主題會改用找得到的字型或關掉中文句子，這條路沒測）。
 - 1.241.1（2026-12-04）：`beamerthemeweirdcore.sty` 的短指令名不再蓋掉文件自己的定義：`\R`、`\Bl`、`\kb`、`\tg`、`\blkset`、`\look` 改用 `\providecommand`，`B`、`col` 環境只在沒人定義時才定義；另外提供一定存在的 `\wcR`、`\wcBl`、`\wckb`。原因：很多講義把 `\R` 定成實數，1.241.0 會報「已經定義」。第一個實際的轉檔例子：`manim\projects\armstrong_bt\notes\ch03\slides\`（導讀 §3.1 → 普通 beamer 9 頁 → 怪核版）。只重跑了 `python -m combkit.weird_beamer --tex` 和 amle_weird 的 `build.py`，沒有重跑整套自我測試（只改了 `.sty`）。
 - 1.242.0（2026-12-05）：`draw/weird_sound.py` 的 `make_film` 加 `speed`（播放倍率，例如 1.5：畫面重新編碼、影格率不變；旁白用 atempo 加快、音高不變；音效與摩斯密碼照新的時刻放、本身不加快；配樂維持原速；字幕與章節的時刻跟著縮）、`height`（把畫面縮到這個高度，例如拿 1080p 的各幕做 720p 的成品）、`crf`；另有 `frame_rate(path)`、`scale_cues(cues, speed)`。`speed=1` 且不給 `height` 時和以前一樣無損接片。來源：`manim\projects\amle_weird` 的第三版（1.5 倍速）。
+- 1.243.0（2026-12-11）：新增 `draw/transitions.py`：100 種轉場（十類各十種：擦除、遮板、光圈、推移、縮放、翻轉、溶解、粒子、扭曲、故障），`play_transition(scene, old, new, how)`、`TransitionMixin.go`、`pick`／`find`／`catalogue`；範例 `ex220`（全部依序播一次＋十種精選），工具 `tools/transition_sheet.py`（總覽圖），總覽圖 `TRANSITIONS.png`。全部是自己設計的，沒有借用外部程式碼。沒有 Sage 對照：這是動畫，不是數學。
 - 1.238.0（2026-12-03）：怪核模板的物件改成隨機擺放。六個模板加 `layout="random"`（預設）／`"fixed"`：眼睛、蘑菇、花、人、椅子的數量、大小、位置、角度由 `seed` 決定；`seed=None` 每次不同（seed 記在 `k.meta`）；數量參數 `n_eyes`、`n_figures`、`rows`、`n_flowers`、`n_chairs` 可給數字或範圍。新增 `scatter`、`fresh_seed`、`LAYOUTS`；`compose` 的個數可寫範圍；`WeirdLesson.eyes`。**模板不加參數時的輸出和 1.237.0 不同**（要舊的構圖加 `layout="fixed"`，逐像素相同，比對過六個模板各兩個 seed）；`compose`／`mix` 個數是整數時輸出不變（`mix` 六張比對過）。`ex213`、`ex216` 改成 `layout="fixed"`，輸出不變。範例 `ex217`。沒有 Sage 對照：這是排版，不是數學。
 - 1.237.0（2026-12-03）：怪核模板可以換調色盤。`draw/weird_fx` 加 `pal=`（六個模板、`compose`、`mix`、`roughen`）、`use_palette`／`set_palette`／`as_pal`／`pcol`、`WEIRD_PALS`（八組內建）、`pal_from_colors`（任何一串色碼或調色盤庫的調色盤 → 14 個角色）、`role_of`、`lab`／`unlab`／`mix_hex`、`palette_card`；`draw/weird_lesson` 的 `WeirdLesson` 加 `palette` 屬性、`set_palette`、`c`。不給調色盤時輸出和 1.236.0 逐像素相同（六個模板、`mix` 六張、`roughen` 比對過）。範例 `ex216`。沒有 Sage 對照：Sage 沒有 OKLab；色彩換算用兩種方式核對——「來回一趟得到原色碼」，以及紅、綠、藍、白四色的 OKLab 值和 Ottosson 發表的參考值相差不到 6e-4（都在 `check()` 裡）。
 - 1.236.0（2026-12-03）：新增 `galton_watson.py`（Galton–Watson 分支過程：$f_n$ 的精確係數、滅絕機率、平均與變異數、Poisson、兩個封閉形式的例子、Otter–Dwass、Borel、循環引理、和原 GIF 相同的模擬資料 `gif_data`；Sage 對照 14 項）與 `draw/weird_lesson.py`（怪核風格的教學影片基底 `WeirdLesson`：怪核背景＋白紙與 Windows 95 視窗上的清楚公式、字幕、GIF 播放器、家族樹），範例 `ex215`。來源是使用者的講義（外部素材 `BRANCHING_ASSETS`）；完整的 12 幕影片在 `manim\projects\gw_weird`。
