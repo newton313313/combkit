@@ -2633,6 +2633,14 @@ catalan930（`manim\projects\catalan930`）用的是同一批程式（放在 `co
 - 程式由 Claude（Anthropic）在 catalan930 專案中撰寫。數學內容依據：W. Chu (1987)、A. Selimi & M. Saračević (2019)、
   MIT 18.212 Lecture 1–4（使用者提供的整理）、W. Fulton《Young Tableaux》、G. N. Raney (1960)、I. M. Gessel (2016)；`rmt_moments` 依據標準的隨機矩陣動差法（Anderson–Guionnet–Zeitouni 第 2.1 節）與 Harer–Zagier (1986)。這些參考文獻本身不包含在工具包裡。
 - ManimGL 為 MIT 授權（3Blue1Brown 與貢獻者），不包含在本工具包裡。
+- **combkit 本身的授權：MIT**（2026-12-11 起），Copyright (c) 2026 newton313313，全文在 repo 根目錄的 `LICENSE`。
+- 第三方的部分照各自的授權，不因上面這條改變：
+  - `combkit/sprite_stack.py` 的前半與 `sprite_stack_viewer.html`：danielwh2/sprite-stacking，MIT，全文在 `combkit/sprite_stack_LICENSE.txt`；
+  - `combkit/draw/motion_fx.py`：Motion Prompt，MIT License (c) 2026 Shohei Ohtaki；
+  - `combkit/draw/manta.py`：改寫自 Noniv/abyssal-garden，MIT；
+  - `combkit/back_*.py`、`combkit/draw/back_art.py`：關卡設定與名稱出自 Backrooms Wiki 中文站，CC BY-SA；
+  - 各 `*_pal.py` 調色盤：只是從公開截圖量出的色碼，原作品的版權屬各自的權利人。
+- 字型檔不包含在 combkit 裡（用到的開源字型都是 SIL OFL 1.1，要另外安裝）。
 
 ---
 
